@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maratón - Modo Mesa y Panel de Moderador</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/socket.io/socket.io.js"></script>
+  <style>
+    .table-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 20px;
+    }
+    .table-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 20px;
+    }
+    .control-card {
+      background: #131d31;
+      border: 1px solid #233554;
+      border-radius: var(--border-radius-lg);
+      padding: 24px;
+    }
+    .card-title {
+      font-size: 1.4rem;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid #233554;
+      padding-bottom: 10px;
+    }
+    .team-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0b1324;
+      padding: 12px 16px;
+      border-radius: var(--border-radius-md);
+      margin-bottom: 10px;
+      border-left: 5px solid #334155;
+    }
+    .team-actions {
+      display: flex;
+      gap: 6px;
+    }
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.9rem;
+      border-radius: 6px;
+    }
+    .q-reader-box {
+      background: #0b1324;
+      border-radius: var(--border-radius-md);
+      padding: 20px;
+      margin-bottom: 16px;
+      border: 1px solid #233554;
+    }
+    .q-reader-text {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: #f8fafc;
+    }
+    .q-reader-opt {
+      padding: 8px 12px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+      background: #152238;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .q-reader-opt.correct-answer {
+      background: #064e3b;
+      border: 1px solid #10b981;
+      color: #a7f3d0;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="table-container">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+      <div>
+        <h1 class="brand-logo" style="font-size: 2.5rem;">MARATÓN</h1>
+        <p style="color: #94a3b8;">Panel de Moderador & Modo Mesa Tradicional</p>
+      </div>
+
+      <div style="display: flex; gap: 12px; align-items: center;">
+        <span style="font-weight: 700; color: #94a3b8;">SALA:</span>
+        <input type="text" id="table-room-input" value="MARA" style="width: 90px; text-align: center; text-transform: uppercase; font-family: monospace; font-size: 1.2rem; font-weight: 800; padding: 6px; background: #111c2e; border: 1px solid #3b82f6; border-radius: 6px; color: #60a5fa;">
+        <button class="btn btn-secondary btn-sm" id="btn-sync-room">Sincronizar</button>
+      </div>
+    </div>
+
+    <div class="table-grid">
+      <!-- Columna 1: Marcador y Control de Kilometraje -->
+      <div class="control-card">
+        <h2 class="card-title">🏃 Control de Kilometraje (0 - 42 KM)</h2>
+        <div id="teams-controls-list">
+          <!-- Lista de Equipos -->
+        </div>
+
+        <!-- Fila de La Ignorancia -->
+        <div class="team-row" style="border-left-color: #ef4444; background: #1c0a0a; margin-top: 16px;">
+          <div>
+            <strong style="color: #f87171; font-size: 1.15rem;">💀 La Ignorancia</strong>
+            <div id="table-km-ignorancia" style="color: #fbbf24; font-family: monospace; font-size: 1.2rem;">0 KM</div>
+          </div>
+          <div class="team-actions">
+            <button class="btn btn-secondary btn-sm" onclick="adjustKm('ignorancia', -1)">-1 KM</button>
+            <button class="btn btn-danger btn-sm" onclick="adjustKm('ignorancia', 1)">+1 KM</button>
+            <button class="btn btn-danger btn-sm" onclick="adjustKm('ignorancia', 2)">+2 KM</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Columna 2: Lector de Preguntas y Respuestas para el Moderador -->
+      <div class="control-card">
+        <h2 class="card-title">📖 Tarjeta de Pregunta en Turno</h2>
+
+        <div style="display: flex; gap: 10px; margin-bottom: 16px;">
+          <button class="btn btn-primary" id="btn-table-roll">🎲 Tirar Dado</button>
+          <button class="btn btn-accent" id="btn-table-next">❓ Siguiente Pregunta</button>
+        </div>
+
+        <div class="q-reader-box" id="q-reader-box">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+            <span class="cat-badge cultura" id="reader-cat">🎭 Cultura General</span>
+            <span style="font-weight: 800; color: #fbbf24;" id="reader-km">2 KM</span>
+          </div>
+
+          <div class="q-reader-text" id="reader-question-text">
+            Presiona "Tirar Dado" o "Siguiente Pregunta" para cargar una tarjeta.
+          </div>
+
+          <div id="reader-options-list">
+            <!-- Opciones con la respuesta correcta resaltada en verde para el anfitrión -->
+          </div>
+
+          <div id="reader-explanation" style="margin-top: 14px; font-size: 0.95rem; color: #94a3b8; font-style: italic;">
+          </div>
+        </div>
+
+        <!-- Acciones Rápidas de Resolución -->
+        <div style="display: flex; gap: 12px;">
+          <button class="btn btn-primary" id="btn-table-correct" style="flex: 1; background: #059669;">
+            ✅ Marcar Acierto de Equipo
+          </button>
+          <button class="btn btn-danger" id="btn-table-wrong" style="flex: 1;">
+            ❌ Fallo (Avanza Ignorancia)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/table.js"></script>
+</body>
+</html>

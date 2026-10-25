@@ -1,0 +1,17 @@
+{
+  "name": "maraton",
+  "version": "1.0.0",
+  "description": "Videojuego Maratón clásico adaptado para eventos por equipos de 5 integrantes",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

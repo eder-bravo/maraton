@@ -1,0 +1,360 @@
+/**
+ * play.css - Estilos optimizados para Celulares (Smartphones de los Participantes)
+ */
+
+body.player-page {
+  background: #090e1a;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.player-container {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 12px;
+  max-width: 540px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Header del Jugador */
+.player-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: var(--border-radius-md);
+  margin-bottom: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.player-team-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.player-team-icon {
+  font-size: 1.8rem;
+}
+
+.player-team-name {
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.player-name-badge {
+  font-size: 0.85rem;
+  color: #e2e8f0;
+  opacity: 0.9;
+}
+
+.player-km-badge {
+  font-family: monospace;
+  font-size: 1.3rem;
+  font-weight: 900;
+  background: rgba(0,0,0,0.3);
+  padding: 4px 10px;
+  border-radius: 8px;
+}
+
+/* Banner de Rol: Vocero o Deliberador */
+.role-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--border-radius-sm);
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.role-banner.vocero {
+  background: linear-gradient(135deg, #0284c7, #0369a1);
+  color: white;
+  border: 1px solid #38bdf8;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+}
+
+.role-banner.deliberador {
+  background: #1e293b;
+  color: #94a3b8;
+  border: 1px solid #334155;
+}
+
+/* Tarjeta de Pregunta Móvil */
+.mobile-question-card {
+  background: #131d31;
+  border: 1px solid #233554;
+  border-radius: var(--border-radius-md);
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.mobile-q-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.mobile-q-text {
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #f8fafc;
+}
+
+/* Opciones de Respuesta Táctiles */
+.mobile-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex: 1;
+}
+
+.mobile-option-btn {
+  background: #1a2744;
+  border: 2px solid #2b406e;
+  border-radius: var(--border-radius-md);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  min-height: 64px;
+}
+
+.mobile-option-btn:active {
+  transform: scale(0.98);
+}
+
+.mobile-option-btn.selected {
+  border-color: #38bdf8;
+  background: #1e3a66;
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+}
+
+.mobile-option-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.mobile-option-letter {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #0f172a;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.mobile-option-text {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #f1f5f9;
+}
+
+.teammates-votes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  justify-content: flex-end;
+  max-width: 140px;
+}
+
+.teammate-pill {
+  background: #3b82f6;
+  color: white;
+  font-size: 0.7rem;
+  padding: 2px 7px;
+  border-radius: 9999px;
+  font-weight: 700;
+}
+
+.mobile-option-btn.discarded {
+  opacity: 0.25;
+  pointer-events: none;
+  text-decoration: line-through;
+}
+
+/* Botón de Confirmación para el Vocero */
+.confirm-action-box {
+  margin-bottom: 12px;
+}
+
+.btn-confirm-team {
+  width: 100%;
+  padding: 16px;
+  font-size: 1.25rem;
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+  border-radius: var(--border-radius-md);
+  border: none;
+  font-family: var(--font-title);
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+  animation: pulseGlow 1.5s infinite;
+}
+
+.btn-confirm-team:disabled {
+  background: #334155;
+  box-shadow: none;
+  animation: none;
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Barra de Comodines */
+.powerups-dock {
+  background: #111c2e;
+  border: 1px solid #1e293b;
+  border-radius: var(--border-radius-md);
+  padding: 10px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.powerup-btn {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 8px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.powerup-btn:active:not(:disabled) {
+  transform: translateY(2px);
+}
+
+.powerup-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.powerup-icon {
+  font-size: 1.3rem;
+}
+
+.powerup-name {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #cbd5e1;
+}
+
+.powerup-qty {
+  font-size: 0.75rem;
+  background: #0f172a;
+  color: #fbbf24;
+  padding: 1px 6px;
+  border-radius: 9999px;
+  font-weight: 900;
+}
+
+/* Formulario de Entrada (Lobby Móvil) */
+.join-card {
+  background: #131d31;
+  border: 2px solid #233554;
+  border-radius: var(--border-radius-lg);
+  padding: 24px;
+  text-align: center;
+  margin-top: 30px;
+}
+
+.join-title {
+  font-size: 1.8rem;
+  margin-bottom: 8px;
+  color: #f8fafc;
+}
+
+.join-subtitle {
+  color: #94a3b8;
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+  text-align: left;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #cbd5e1;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.form-input {
+  width: 100%;
+  padding: 14px 16px;
+  background: #0b1120;
+  border: 1px solid #334155;
+  border-radius: var(--border-radius-md);
+  color: white;
+  font-size: 1.1rem;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.4);
+}
+
+.team-selector-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.team-option-card {
+  border: 2px solid #334155;
+  border-radius: var(--border-radius-md);
+  padding: 12px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: #0f172a;
+  transition: all 0.2s;
+}
+
+.team-option-card.selected {
+  border-color: #38bdf8;
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+}
+
+.team-members-pills {
+  display: flex;
+  gap: 4px;
+  font-size: 0.75rem;
+  color: #94a3b8;
+}

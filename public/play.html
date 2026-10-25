@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Maratón - Control de Jugador</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/play.css">
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/audio.js"></script>
+</head>
+<body class="player-page">
+  <div class="player-container">
+    <!-- PANTALLA 1: FORMULARIO DE INGRESO A LA SALA -->
+    <div class="join-card" id="join-view">
+      <h1 class="brand-logo" style="font-size: 2.2rem; margin-bottom: 6px;">MARATÓN</h1>
+      <h2 class="join-title">Únete a tu Escuadra</h2>
+      <p class="join-subtitle">Compite en equipo de 5 integrantes contra La Ignorancia</p>
+
+      <form id="join-form">
+        <div class="form-group">
+          <label class="form-label">Código de Sala:</label>
+          <input type="text" class="form-input" id="input-room" placeholder="MARA" maxlength="6" style="text-transform: uppercase; font-family: monospace; font-size: 1.3rem; letter-spacing: 2px; text-align: center;" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Tu Nombre o Apodo:</label>
+          <input type="text" class="form-input" id="input-name" placeholder="Ej. Carlos" maxlength="18" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Elige tu Equipo (máx 5 integrantes):</label>
+          <div class="team-selector-grid" id="team-selector-grid">
+            <div class="team-option-card selected" data-team="rojo" style="border-color: #ef4444;">
+              <span style="font-size: 2rem;">🦅</span>
+              <strong style="color: #ef4444;">Halcones</strong>
+              <span class="team-members-pills" id="rojo-count">0/5</span>
+            </div>
+            <div class="team-option-card" data-team="azul" style="border-color: #3b82f6;">
+              <span style="font-size: 2rem;">⚡</span>
+              <strong style="color: #3b82f6;">Titanes</strong>
+              <span class="team-members-pills" id="azul-count">0/5</span>
+            </div>
+            <div class="team-option-card" data-team="verde" style="border-color: #10b981;">
+              <span style="font-size: 2rem;">🐆</span>
+              <strong style="color: #10b981;">Jaguares</strong>
+              <span class="team-members-pills" id="verde-count">0/5</span>
+            </div>
+            <div class="team-option-card" data-team="amarillo" style="border-color: #f59e0b;">
+              <span style="font-size: 2rem;">☀️</span>
+              <strong style="color: #f59e0b;">Rayos</strong>
+              <span class="team-members-pills" id="amarillo-count">0/5</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="join-error" style="color: #f87171; font-size: 0.9rem; margin-bottom: 12px; display: none;"></div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.25rem;">
+          🚀 ¡Entrar a la Partida!
+        </button>
+      </form>
+    </div>
+
+    <!-- PANTALLA 2: JUEGO ACTIVO DEL JUGADOR -->
+    <div id="active-player-view" style="display: none; flex-direction: column; flex: 1;">
+      <!-- Header del Jugador -->
+      <header class="player-header" id="player-header" style="background: #1e293b; border-left: 5px solid #3b82f6;">
+        <div class="player-team-info">
+          <span class="player-team-icon" id="my-team-icon">🦅</span>
+          <div>
+            <div class="player-team-name" id="my-team-name">Los Halcones</div>
+            <div class="player-name-badge" id="my-player-name">Jugador: Carlos</div>
+          </div>
+        </div>
+        <div class="player-km-badge" id="my-team-km">0 KM</div>
+      </header>
+
+      <!-- Banner de Rol -->
+      <div class="role-banner deliberador" id="role-banner">
+        <span id="role-icon">💬</span>
+        <span id="role-text">Deliberador de Equipo (Vota para sugerir)</span>
+      </div>
+
+      <!-- Tarjeta de Pregunta en Móvil -->
+      <div class="mobile-question-card" id="mobile-q-card">
+        <div class="mobile-q-meta">
+          <span class="cat-badge cultura" id="mobile-cat-badge">🎭 Cultura</span>
+          <span style="font-weight: 800; color: #fbbf24; font-size: 0.95rem;" id="mobile-km-stake">2 KM</span>
+        </div>
+        <div class="mobile-q-text" id="mobile-q-text">
+          Esperando que el anfitrión lance la pregunta en el proyector...
+        </div>
+      </div>
+
+      <!-- Botones de Opciones A, B, C, D -->
+      <div class="mobile-options-list" id="mobile-options-list">
+        <button class="mobile-option-btn" data-index="0" type="button">
+          <div class="mobile-option-left">
+            <span class="mobile-option-letter">A</span>
+            <span class="mobile-option-text">Opción A</span>
+          </div>
+          <div class="teammates-votes" id="votes-0"></div>
+        </button>
+
+        <button class="mobile-option-btn" data-index="1" type="button">
+          <div class="mobile-option-left">
+            <span class="mobile-option-letter">B</span>
+            <span class="mobile-option-text">Opción B</span>
+          </div>
+          <div class="teammates-votes" id="votes-1"></div>
+        </button>
+
+        <button class="mobile-option-btn" data-index="2" type="button">
+          <div class="mobile-option-left">
+            <span class="mobile-option-letter">C</span>
+            <span class="mobile-option-text">Opción C</span>
+          </div>
+          <div class="teammates-votes" id="votes-2"></div>
+        </button>
+
+        <button class="mobile-option-btn" data-index="3" type="button">
+          <div class="mobile-option-left">
+            <span class="mobile-option-letter">D</span>
+            <span class="mobile-option-text">Opción D</span>
+          </div>
+          <div class="teammates-votes" id="votes-3"></div>
+        </button>
+      </div>
+
+      <!-- Botón de Confirmación para el Vocero -->
+      <div class="confirm-action-box" id="confirm-box" style="display: none;">
+        <button class="btn-confirm-team" id="btn-confirm-answer" disabled>
+          ✅ CONFIRMAR RESPUESTA DEL EQUIPO
+        </button>
+      </div>
+
+      <!-- Barra Inferior de Comodines de Equipo -->
+      <div class="powerups-dock">
+        <button class="powerup-btn" id="btn-powerup-freno" title="Freno a la Ignorancia (-2 KM)">
+          <span class="powerup-icon">🛡️</span>
+          <span class="powerup-name">Freno</span>
+          <span class="powerup-qty" id="qty-freno">1</span>
+        </button>
+
+        <button class="powerup-btn" id="btn-powerup-doble" title="Zancada Doble (x2 KM)">
+          <span class="powerup-icon">⚡</span>
+          <span class="powerup-name">Doble</span>
+          <span class="powerup-qty" id="qty-doble">1</span>
+        </button>
+
+        <button class="powerup-btn" id="btn-powerup-descarte" title="Descarte 50/50">
+          <span class="powerup-icon">🎯</span>
+          <span class="powerup-name">50/50</span>
+          <span class="powerup-qty" id="qty-descarte">1</span>
+        </button>
+
+        <button class="powerup-btn" id="btn-powerup-cambio" title="Relevo de Pregunta">
+          <span class="powerup-icon">🔄</span>
+          <span class="powerup-name">Cambio</span>
+          <span class="powerup-qty" id="qty-cambio">1</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/play.js"></script>
+</body>
+</html>

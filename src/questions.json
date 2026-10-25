@@ -1,0 +1,3502 @@
+[
+  {
+    "id": 1,
+    "category": "geografia",
+    "km": 2,
+    "question": "¿Cuál es el río más largo de México?",
+    "options": [
+      "Río Bravo",
+      "Río Lerma",
+      "Río Usumacinta",
+      "Río Balsas"
+    ],
+    "correct": 0,
+    "explanation": "El río Bravo tiene una longitud de más de 3,000 km en la frontera norte."
+  },
+  {
+    "id": 2,
+    "category": "geografia",
+    "km": 2,
+    "question": "¿Qué volcán mexicano nació en un campo de maíz en Michoacán en 1943?",
+    "options": [
+      "Popocatépetl",
+      "Paricutín",
+      "Iztaccíhuatl",
+      "Nevado de Toluca"
+    ],
+    "correct": 1,
+    "explanation": "El Paricutín es el volcán más joven de América del Norte."
+  },
+  {
+    "id": 3,
+    "category": "geografia",
+    "km": 1,
+    "question": "¿En qué estado mexicano se encuentra el Cañón del Sumidero?",
+    "options": [
+      "Oaxaca",
+      "Veracruz",
+      "Chiapas",
+      "Tabasco"
+    ],
+    "correct": 2,
+    "explanation": "El Cañón del Sumidero es atravesado por el río Grijalva en Chiapas."
+  },
+  {
+    "id": 4,
+    "category": "geografia",
+    "km": 2,
+    "question": "¿Cuál es la capital de Australia?",
+    "options": [
+      "Sídney",
+      "Melbourne",
+      "Canberra",
+      "Brisbane"
+    ],
+    "correct": 2,
+    "explanation": "Canberra fue elegida como capital de compromiso en 1908."
+  },
+  {
+    "id": 5,
+    "category": "geografia",
+    "km": 3,
+    "question": "¿Cuál es el desierto no polar más árido del planeta?",
+    "options": [
+      "Desierto del Sahara",
+      "Desierto de Atacama",
+      "Desierto de Sonora",
+      "Desierto de Gobi"
+    ],
+    "correct": 1,
+    "explanation": "El desierto de Atacama en Chile registra décadas sin precipitaciones."
+  },
+  {
+    "id": 6,
+    "category": "geografia",
+    "km": 1,
+    "question": "¿Cuál es la montaña más alta de México?",
+    "options": [
+      "Pico de Orizaba (Citlaltépetl)",
+      "Popocatépetl",
+      "Nevado de Colima",
+      "La Malinche"
+    ],
+    "correct": 0,
+    "explanation": "El Citlaltépetl mide 5,636 metros sobre el nivel del mar."
+  },
+  {
+    "id": 7,
+    "category": "geografia",
+    "km": 2,
+    "question": "¿Qué estrecho marítimo separa a España de Marruecos?",
+    "options": [
+      "Estrecho del Bósforo",
+      "Estrecho de Gibraltar",
+      "Estrecho de Magallanes",
+      "Estrecho de Ormuz"
+    ],
+    "correct": 1,
+    "explanation": "El estrecho de Gibraltar tiene solo 14.4 km de ancho en su punto más estrecho."
+  },
+  {
+    "id": 8,
+    "category": "geografia",
+    "km": 1,
+    "question": "¿Cuál es el océano más extenso de la Tierra?",
+    "options": [
+      "Atlántico",
+      "Índico",
+      "Pacífico",
+      "Ártico"
+    ],
+    "correct": 2,
+    "explanation": "El océano Pacífico cubre más de 165 millones de km²."
+  },
+  {
+    "id": 9,
+    "category": "geografia",
+    "km": 2,
+    "question": "¿Cuál es la cascada ininterrumpida más alta del mundo?",
+    "options": [
+      "Cataratas del Niágara",
+      "Cataratas del Iguazú",
+      "Salto Ángel",
+      "Cataratas Victoria"
+    ],
+    "correct": 2,
+    "explanation": "El Salto Ángel en Venezuela tiene 979 metros de caída ininterrumpida."
+  },
+  {
+    "id": 10,
+    "category": "geografia",
+    "km": 3,
+    "question": "¿Cuál es el país más grande del mundo por superficie territorial?",
+    "options": [
+      "Canadá",
+      "China",
+      "Estados Unidos",
+      "Rusia"
+    ],
+    "correct": 3,
+    "explanation": "Rusia abarca más de 17 millones de kilómetros cuadrados."
+  },
+  {
+    "id": 11,
+    "category": "geografia",
+    "km": 2,
+    "question": "¿Qué canal artificial une el Océano Atlántico con el Mar Rojo?",
+    "options": [
+      "Canal de Panamá",
+      "Canal de Suez",
+      "Canal de Corinto",
+      "Canal de Kiel"
+    ],
+    "correct": 1,
+    "explanation": "El Canal de Suez en Egipto se inauguró en 1869."
+  },
+  {
+    "id": 12,
+    "category": "geografia",
+    "km": 2,
+    "question": "¿En qué estado mexicano se ubican las Barrancas del Cobre?",
+    "options": [
+      "Sonora",
+      "Durango",
+      "Chihuahua",
+      "Zacatecas"
+    ],
+    "correct": 2,
+    "explanation": "Se encuentran en la Sierra Tarahumara de Chihuahua."
+  },
+  {
+    "id": 13,
+    "category": "geografia",
+    "km": 1,
+    "question": "¿Cuál es la capital de Canadá?",
+    "options": [
+      "Toronto",
+      "Montreal",
+      "Vancouver",
+      "Ottawa"
+    ],
+    "correct": 3,
+    "explanation": "Ottawa fue designada capital por la reina Victoria en 1857."
+  },
+  {
+    "id": 14,
+    "category": "geografia",
+    "km": 2,
+    "question": "¿Qué país sudamericano no tiene litoral marítimo directo?",
+    "options": [
+      "Paraguay",
+      "Uruguay",
+      "Ecuador",
+      "Guyana"
+    ],
+    "correct": 0,
+    "explanation": "Paraguay y Bolivia son los únicos países sin costa marítima en Sudamérica."
+  },
+  {
+    "id": 15,
+    "category": "geografia",
+    "km": 3,
+    "question": "¿Cuál es el lago navegable más alto del mundo?",
+    "options": [
+      "Lago Titicaca",
+      "Lago Baikal",
+      "Lago Victoria",
+      "Lago de Chapala"
+    ],
+    "correct": 0,
+    "explanation": "El Titicaca está situado a 3,812 metros de altitud entre Perú y Bolivia."
+  },
+  {
+    "id": 16,
+    "category": "geografia",
+    "km": 1,
+    "question": "¿Cuál es el lago natural más grande de México?",
+    "options": [
+      "Lago de Pátzcuaro",
+      "Lago de Chapala",
+      "Laguna de Catemaco",
+      "Lago de Cuitzeo"
+    ],
+    "correct": 1,
+    "explanation": "El lago de Chapala en Jalisco y Michoacán es el mayor lago natural del país."
+  },
+  {
+    "id": 17,
+    "category": "geografia",
+    "km": 2,
+    "question": "¿En qué continente se localiza el Desierto del Kalahari?",
+    "options": [
+      "Asia",
+      "África",
+      "Oceanía",
+      "América"
+    ],
+    "correct": 1,
+    "explanation": "El Kalahari abarca partes de Botsuana, Namibia y Sudáfrica."
+  },
+  {
+    "id": 18,
+    "category": "geografia",
+    "km": 2,
+    "question": "¿Cuál es la capital de la República Argentina?",
+    "options": [
+      "Rosario",
+      "Córdoba",
+      "Buenos Aires",
+      "Mendoza"
+    ],
+    "correct": 2,
+    "explanation": "Buenos Aires es la capital y mayor área metropolitana de Argentina."
+  },
+  {
+    "id": 19,
+    "category": "geografia",
+    "km": 3,
+    "question": "¿Cuál es la isla más grande del mundo que no es continente?",
+    "options": [
+      "Madagascar",
+      "Groenlandia",
+      "Nueva Guinea",
+      "Borneo"
+    ],
+    "correct": 1,
+    "explanation": "Groenlandia tiene más de 2.1 millones de km² de extensión."
+  },
+  {
+    "id": 20,
+    "category": "geografia",
+    "km": 2,
+    "question": "¿Qué río atraviesa la ciudad de Londres?",
+    "options": [
+      "Río Sena",
+      "Río Támesis",
+      "Río Danubio",
+      "Río Rin"
+    ],
+    "correct": 1,
+    "explanation": "El Támesis cruza el centro histórico de Londres."
+  },
+  {
+    "id": 21,
+    "category": "geografia",
+    "km": 1,
+    "question": "¿Cuántos estados conforman México además de la Ciudad de México?",
+    "options": [
+      "30",
+      "31",
+      "32",
+      "33"
+    ],
+    "correct": 1,
+    "explanation": "México se compone de 31 estados libres y soberanos y la Ciudad de México."
+  },
+  {
+    "id": 22,
+    "category": "geografia",
+    "km": 2,
+    "question": "¿Cuál es la cordillera continental más larga del planeta?",
+    "options": [
+      "Himalaya",
+      "Montañas Rocosas",
+      "Cordillera de los Andes",
+      "Alpes"
+    ],
+    "correct": 2,
+    "explanation": "Los Andes recorren cerca de 7,000 km por Sudamérica."
+  },
+  {
+    "id": 23,
+    "category": "geografia",
+    "km": 2,
+    "question": "¿Cuál es la capital de los Países Bajos?",
+    "options": [
+      "La Haya",
+      "Róterdam",
+      "Ámsterdam",
+      "Utrecht"
+    ],
+    "correct": 2,
+    "explanation": "Ámsterdam es la capital oficial de los Países Bajos."
+  },
+  {
+    "id": 24,
+    "category": "geografia",
+    "km": 3,
+    "question": "¿Cuál es el cuerpo de agua interior (lago cerrado) más grande del planeta?",
+    "options": [
+      "Mar Negro",
+      "Mar Caspio",
+      "Mar Báltico",
+      "Mar Muerto"
+    ],
+    "correct": 1,
+    "explanation": "El Mar Caspio es un lago endorreico de agua salobre con 371,000 km²."
+  },
+  {
+    "id": 25,
+    "category": "geografia",
+    "km": 1,
+    "question": "¿Qué cuerpo de agua baña el litoral oriental de México?",
+    "options": [
+      "Océano Pacífico",
+      "Golfo de México y Mar Caribe",
+      "Mar del Norte",
+      "Océano Índico"
+    ],
+    "correct": 1,
+    "explanation": "El Golfo de México y el Caribe forman la costa este de la República."
+  },
+  {
+    "id": 26,
+    "category": "geografia",
+    "km": 2,
+    "question": "¿En qué país se encuentra la ciudad arqueológica de Petra tallada en roca?",
+    "options": [
+      "Egipto",
+      "Jordania",
+      "Turquía",
+      "Líbano"
+    ],
+    "correct": 1,
+    "explanation": "Petra fue la capital del reino nabateo en la actual Jordania."
+  },
+  {
+    "id": 27,
+    "category": "geografia",
+    "km": 1,
+    "question": "¿Cuál es el país más poblado de la Tierra actualmente?",
+    "options": [
+      "India",
+      "China",
+      "Estados Unidos",
+      "Indonesia"
+    ],
+    "correct": 0,
+    "explanation": "La India superó a China en población en 2023 con más de 1,430 millones de habitantes."
+  },
+  {
+    "id": 28,
+    "category": "geografia",
+    "km": 2,
+    "question": "¿Cuál es la capital de España?",
+    "options": [
+      "Barcelona",
+      "Sevilla",
+      "Madrid",
+      "Valencia"
+    ],
+    "correct": 2,
+    "explanation": "Madrid es la capital de España desde 1561 con Felipe II."
+  },
+  {
+    "id": 29,
+    "category": "geografia",
+    "km": 3,
+    "question": "¿En qué océano se ubica la Fosa de las Marianas, la más profunda del planeta?",
+    "options": [
+      "Océano Atlántico",
+      "Océano Índico",
+      "Océano Pacífico",
+      "Océano Ártico"
+    ],
+    "correct": 2,
+    "explanation": "La Fosa de las Marianas alcanza casi 11,000 metros bajo el nivel del mar en el Pacífico."
+  },
+  {
+    "id": 30,
+    "category": "geografia",
+    "km": 2,
+    "question": "¿Qué río atraviesa la ciudad de París?",
+    "options": [
+      "Río Sena",
+      "Río Rin",
+      "Río Ródano",
+      "Río Loira"
+    ],
+    "correct": 0,
+    "explanation": "El río Sena divide a la capital francesa."
+  },
+  {
+    "id": 31,
+    "category": "geografia",
+    "km": 3,
+    "question": "¿Cuál es la capital oficial de Turquía?",
+    "options": [
+      "Estambul",
+      "Ankara",
+      "Esmirna",
+      "Bursa"
+    ],
+    "correct": 1,
+    "explanation": "Ankara fue declarada capital por Atatürk en 1923."
+  },
+  {
+    "id": 32,
+    "category": "geografia",
+    "km": 1,
+    "question": "¿En qué estado mexicano se ubica Chichén Itzá?",
+    "options": [
+      "Quintana Roo",
+      "Yucatán",
+      "Campeche",
+      "Chiapas"
+    ],
+    "correct": 1,
+    "explanation": "Chichén Itzá se sitúa en la península de Yucatán."
+  },
+  {
+    "id": 33,
+    "category": "geografia",
+    "km": 2,
+    "question": "¿Cuál es el río más caudaloso del mundo?",
+    "options": [
+      "Río Nilo",
+      "Río Amazonas",
+      "Río Yangtsé",
+      "Río Misisipi"
+    ],
+    "correct": 1,
+    "explanation": "El río Amazonas vierte más agua dulce al mar que los siguientes siete ríos combinados."
+  },
+  {
+    "id": 34,
+    "category": "geografia",
+    "km": 3,
+    "question": "¿Cuál es el pico más alto del continente africano?",
+    "options": [
+      "Monte Kenia",
+      "Kilimanjaro",
+      "Monte Atlas",
+      "Ras Dashen"
+    ],
+    "correct": 1,
+    "explanation": "El Kilimanjaro en Tanzania tiene 5,895 metros de altura."
+  },
+  {
+    "id": 35,
+    "category": "geografia",
+    "km": 2,
+    "question": "¿Qué país europeo tiene una reconocible forma de bota en el mapa?",
+    "options": [
+      "España",
+      "Grecia",
+      "Italia",
+      "Portugal"
+    ],
+    "correct": 2,
+    "explanation": "La península itálica simula la forma de una bota pateando a Sicilia."
+  },
+  {
+    "id": 36,
+    "category": "geografia",
+    "km": 1,
+    "question": "¿Cuál es la capital de Francia?",
+    "options": [
+      "Marsella",
+      "Lyon",
+      "París",
+      "Niza"
+    ],
+    "correct": 2,
+    "explanation": "París es la capital de la República Francesa."
+  },
+  {
+    "id": 37,
+    "category": "geografia",
+    "km": 2,
+    "question": "¿En qué cordillera montañosa se encuentra el Monte Everest?",
+    "options": [
+      "Los Andes",
+      "El Cáucaso",
+      "El Himalaya",
+      "Los Urales"
+    ],
+    "correct": 2,
+    "explanation": "El Everest se sitúa en la cordillera del Himalaya, en la frontera de Nepal y China."
+  },
+  {
+    "id": 38,
+    "category": "geografia",
+    "km": 2,
+    "question": "¿Cuál es el estado con mayor superficie territorial de México?",
+    "options": [
+      "Sonora",
+      "Coahuila",
+      "Chihuahua",
+      "Durango"
+    ],
+    "correct": 2,
+    "explanation": "Chihuahua abarca más de 247,000 km²."
+  },
+  {
+    "id": 39,
+    "category": "geografia",
+    "km": 3,
+    "question": "¿Qué estrecho separa a Alaska (EE.UU.) de Siberia (Rusia)?",
+    "options": [
+      "Estrecho de Bering",
+      "Estrecho de Malaca",
+      "Estrecho de Magallanes",
+      "Estrecho de Davis"
+    ],
+    "correct": 0,
+    "explanation": "El estrecho de Bering mide aproximadamente 82 kilómetros de ancho."
+  },
+  {
+    "id": 40,
+    "category": "geografia",
+    "km": 1,
+    "question": "¿Qué país sudamericano tiene mayor extensión de selva amazónica?",
+    "options": [
+      "Colombia",
+      "Perú",
+      "Brasil",
+      "Bolivia"
+    ],
+    "correct": 2,
+    "explanation": "Brasil alberga más del 60% de la cuenca amazónica."
+  },
+  {
+    "id": 41,
+    "category": "historia",
+    "km": 1,
+    "question": "¿En qué año inició la Revolución Mexicana con el llamado de Francisco I. Madero?",
+    "options": [
+      "1810",
+      "1857",
+      "1910",
+      "1917"
+    ],
+    "correct": 2,
+    "explanation": "Madero convocó al levantamiento el 20 de noviembre de 1910."
+  },
+  {
+    "id": 42,
+    "category": "historia",
+    "km": 2,
+    "question": "¿Quién fue llamado 'El Siervo de la Nación' en el movimiento de Independencia?",
+    "options": [
+      "Miguel Hidalgo",
+      "José María Morelos y Pavón",
+      "Vicente Guerrero",
+      "Ignacio Allende"
+    ],
+    "correct": 1,
+    "explanation": "Morelos adoptó ese título en los Sentimientos de la Nación de 1813."
+  },
+  {
+    "id": 43,
+    "category": "historia",
+    "km": 1,
+    "question": "¿Qué cultura mesoamericana esculpió las gigantescas cabezas colosales de piedra?",
+    "options": [
+      "Maya",
+      "Mexica",
+      "Olmeca",
+      "Tolteca"
+    ],
+    "correct": 2,
+    "explanation": "Los olmecas son conocidos como la cultura madre de Mesoamérica."
+  },
+  {
+    "id": 44,
+    "category": "historia",
+    "km": 2,
+    "question": "¿Quién fue el primer Presidente de México (1824-1829)?",
+    "options": [
+      "Benito Juárez",
+      "Guadalupe Victoria",
+      "Vicente Guerrero",
+      "Antonio López de Santa Anna"
+    ],
+    "correct": 1,
+    "explanation": "Guadalupe Victoria gobernó como el primer presidente constitucional."
+  },
+  {
+    "id": 45,
+    "category": "historia",
+    "km": 1,
+    "question": "¿En qué fecha se conmemora la victoria de México contra las fuerzas francesas en Puebla?",
+    "options": [
+      "16 de Septiembre",
+      "5 de Mayo",
+      "21 de Marzo",
+      "20 de Noviembre"
+    ],
+    "correct": 1,
+    "explanation": "El 5 de mayo de 1862 el general Ignacio Zaragoza venció en Puebla."
+  },
+  {
+    "id": 46,
+    "category": "historia",
+    "km": 2,
+    "question": "¿En qué año se promulgó la actual Constitución Política de México en Querétaro?",
+    "options": [
+      "1824",
+      "1857",
+      "1910",
+      "1917"
+    ],
+    "correct": 3,
+    "explanation": "Venustiano Carranza promulgó la Constitución el 5 de febrero de 1917."
+  },
+  {
+    "id": 47,
+    "category": "historia",
+    "km": 2,
+    "question": "¿Quién fue la emperatriz de México durante el Segundo Imperio junto a Maximiliano?",
+    "options": [
+      "Carlota de Bélgica",
+      "María Antonieta",
+      "Isabel la Católica",
+      "Sor Juana"
+    ],
+    "correct": 0,
+    "explanation": "Carlota reinó junto a Maximiliano de Habsburgo entre 1864 y 1867."
+  },
+  {
+    "id": 48,
+    "category": "historia",
+    "km": 3,
+    "question": "¿En qué año cayó Constantinopla en manos del Imperio Otomano?",
+    "options": [
+      "1492",
+      "1453",
+      "1521",
+      "1348"
+    ],
+    "correct": 1,
+    "explanation": "La caída de Constantinopla en 1453 marcó el fin de la Edad Media."
+  },
+  {
+    "id": 49,
+    "category": "historia",
+    "km": 1,
+    "question": "¿Quién dio el 'Grito de Dolores' la madrugada del 16 de septiembre de 1810?",
+    "options": [
+      "Ignacio Allende",
+      "Miguel Hidalgo y Costilla",
+      "Juan Aldama",
+      "Mariano Abasolo"
+    ],
+    "correct": 1,
+    "explanation": "Miguel Hidalgo inició la lucha de Independencia en Dolores, Guanajuato."
+  },
+  {
+    "id": 50,
+    "category": "historia",
+    "km": 2,
+    "question": "¿En qué año concluyó la Segunda Guerra Mundial?",
+    "options": [
+      "1939",
+      "1942",
+      "1945",
+      "1953"
+    ],
+    "correct": 2,
+    "explanation": "Terminó en 1945 con la capitulación de Alemania y Japón."
+  },
+  {
+    "id": 51,
+    "category": "historia",
+    "km": 3,
+    "question": "¿Qué civilización precolombina erigió la ciudadela de Machu Picchu en los Andes?",
+    "options": [
+      "Azteca",
+      "Maya",
+      "Inca",
+      "Moche"
+    ],
+    "correct": 2,
+    "explanation": "Los incas la edificaron en el siglo XV bajo el mandato del inca Pachacútec."
+  },
+  {
+    "id": 52,
+    "category": "historia",
+    "km": 2,
+    "question": "¿Quién fue el líder agrario revolucionario del sur con el lema 'Tierra y Libertad'?",
+    "options": [
+      "Pancho Villa",
+      "Emiliano Zapata",
+      "Álvaro Obregón",
+      "Venustiano Carranza"
+    ],
+    "correct": 1,
+    "explanation": "Emiliano Zapata encabezó el Ejército Libertador del Sur."
+  },
+  {
+    "id": 53,
+    "category": "historia",
+    "km": 1,
+    "question": "¿Qué presidente de México proclamó que 'El respeto al derecho ajeno es la paz'?",
+    "options": [
+      "Lázaro Cárdenas",
+      "Benito Juárez",
+      "Francisco I. Madero",
+      "Porfirio Díaz"
+    ],
+    "correct": 1,
+    "explanation": "Benito Juárez lo pronunció tras el triunfo de la República en 1867."
+  },
+  {
+    "id": 54,
+    "category": "historia",
+    "km": 2,
+    "question": "¿En qué año decretó el general Lázaro Cárdenas la Expropiación Petrolera en México?",
+    "options": [
+      "1917",
+      "1938",
+      "1945",
+      "1952"
+    ],
+    "correct": 1,
+    "explanation": "Fue decretada el 18 de marzo de 1938."
+  },
+  {
+    "id": 55,
+    "category": "historia",
+    "km": 3,
+    "question": "¿Quién fue el primer emperador de Roma, antes llamado Octavio?",
+    "options": [
+      "Julio César",
+      "César Augusto",
+      "Nerón",
+      "Marco Aurelio"
+    ],
+    "correct": 1,
+    "explanation": "Augusto gobernó desde el 27 a.C. iniciando la era imperial romana."
+  },
+  {
+    "id": 56,
+    "category": "historia",
+    "km": 2,
+    "question": "¿Qué tratado puso fin a la guerra de 1846-1848 entre México y Estados Unidos?",
+    "options": [
+      "Tratado de Velasco",
+      "Tratado de Guadalupe Hidalgo",
+      "Tratado McLane-Ocampo",
+      "Tratado de Bucareli"
+    ],
+    "correct": 1,
+    "explanation": "El Tratado de Guadalupe Hidalgo se firmó el 2 de febrero de 1848."
+  },
+  {
+    "id": 57,
+    "category": "historia",
+    "km": 1,
+    "question": "¿En qué año llegó Cristóbal Colón a América?",
+    "options": [
+      "1492",
+      "1519",
+      "1521",
+      "1453"
+    ],
+    "correct": 0,
+    "explanation": "Colón desembarcó el 12 de octubre de 1492 en la isla de Guanahani."
+  },
+  {
+    "id": 58,
+    "category": "historia",
+    "km": 2,
+    "question": "¿Qué emperador francés conquistó gran parte de Europa a inicios del siglo XIX?",
+    "options": [
+      "Luis XIV",
+      "Napoleón Bonaparte",
+      "Carlomagno",
+      "Felipe Augusto"
+    ],
+    "correct": 1,
+    "explanation": "Napoleón se coronó emperador en 1804 y reformó el derecho moderno."
+  },
+  {
+    "id": 59,
+    "category": "historia",
+    "km": 2,
+    "question": "¿En qué año cayó Tenochtitlan en poder de los conquistadores españoles?",
+    "options": [
+      "1492",
+      "1519",
+      "1521",
+      "1535"
+    ],
+    "correct": 2,
+    "explanation": "El 13 de agosto de 1521 cayó la capital mexica tras semanas de asedio."
+  },
+  {
+    "id": 60,
+    "category": "historia",
+    "km": 3,
+    "question": "¿Quién fue el último tlatoani y defensor de México-Tenochtitlan?",
+    "options": [
+      "Moctezuma II",
+      "Cuitláhuac",
+      "Cuauhtémoc",
+      "Ahízotl"
+    ],
+    "correct": 2,
+    "explanation": "Cuauhtémoc fue apresado el 13 de agosto de 1521 defendiendo su ciudad."
+  },
+  {
+    "id": 61,
+    "category": "historia",
+    "km": 1,
+    "question": "¿En qué año cayó el Muro de Berlín?",
+    "options": [
+      "1975",
+      "1989",
+      "1991",
+      "2000"
+    ],
+    "correct": 1,
+    "explanation": "El 9 de noviembre de 1989 cayó el muro que dividía a Alemania."
+  },
+  {
+    "id": 62,
+    "category": "historia",
+    "km": 2,
+    "question": "¿Quién encabezó la lucha de resistencia pacífica por la independencia de la India?",
+    "options": [
+      "Jawaharlal Nehru",
+      "Mahatma Gandhi",
+      "Subhas Chandra Bose",
+      "Rabindranath Tagore"
+    ],
+    "correct": 1,
+    "explanation": "Mahatma Gandhi lideró la desobediencia civil y no violencia."
+  },
+  {
+    "id": 63,
+    "category": "historia",
+    "km": 2,
+    "question": "¿Quién fue conocido como 'El Centauro del Norte' en la Revolución Mexicana?",
+    "options": [
+      "Pancho Villa",
+      "Felipe Ángeles",
+      "Pascual Orozco",
+      "Rodolfo Fierro"
+    ],
+    "correct": 0,
+    "explanation": "Doroteo Arango (Pancho Villa) comandó la célebre División del Norte."
+  },
+  {
+    "id": 64,
+    "category": "historia",
+    "km": 2,
+    "question": "¿Qué reina gobernó Gran Bretaña durante 63 años en el siglo XIX?",
+    "options": [
+      "Isabel I",
+      "Reina Victoria",
+      "Reina Ana",
+      "María Antonieta"
+    ],
+    "correct": 1,
+    "explanation": "La reina Victoria definió la Era Victoriana de 1837 a 1901."
+  },
+  {
+    "id": 65,
+    "category": "historia",
+    "km": 1,
+    "question": "¿Quién fue la 'Corregidora' de Querétaro que avisó del descubrimiento de la conspiración de 1810?",
+    "options": [
+      "Josefa Ortiz de Domínguez",
+      "Leona Vicario",
+      "Sor Juana",
+      "Margarita Maza"
+    ],
+    "correct": 0,
+    "explanation": "Doña Josefa Ortiz alertó a Ignacio Pérez para advertir a Hidalgo y Allende."
+  },
+  {
+    "id": 66,
+    "category": "historia",
+    "km": 2,
+    "question": "¿En qué barco zarpó Fidel Castro desde Tuxpan rumbo a Cuba en 1956?",
+    "options": [
+      "Victoria",
+      "Yate Granma",
+      "Santa María",
+      "Potemkin"
+    ],
+    "correct": 1,
+    "explanation": "El Granma zarpó con 82 guerrilleros el 25 de noviembre de 1956."
+  },
+  {
+    "id": 67,
+    "category": "historia",
+    "km": 1,
+    "question": "¿Qué faraona gobernó Egipto y fue famosa por su relación con Julio César y Marco Antonio?",
+    "options": [
+      "Nefertiti",
+      "Cleopatra VII",
+      "Hatshepsut",
+      "Nefertari"
+    ],
+    "correct": 1,
+    "explanation": "Cleopatra VII fue la última gobernante de la dinastía ptolemaica."
+  },
+  {
+    "id": 68,
+    "category": "historia",
+    "km": 2,
+    "question": "¿En qué año se firmó la Declaración de Independencia de los Estados Unidos?",
+    "options": [
+      "1776",
+      "1789",
+      "1804",
+      "1812"
+    ],
+    "correct": 0,
+    "explanation": "El 4 de julio de 1776 en Filadelfia."
+  },
+  {
+    "id": 69,
+    "category": "historia",
+    "km": 3,
+    "question": "¿Qué pueblo mesopotámico inventó la escritura cuneiforme?",
+    "options": [
+      "Egipcios",
+      "Sumerios",
+      "Fenicios",
+      "Persas"
+    ],
+    "correct": 1,
+    "explanation": "Los sumerios desarrollaron la escritura sobre tablillas de arcilla hacia el 3200 a.C."
+  },
+  {
+    "id": 70,
+    "category": "historia",
+    "km": 2,
+    "question": "¿Quién fue el célebre rey de los hunos conocido como 'El Azote de Dios'?",
+    "options": [
+      "Atila",
+      "Gengis Kan",
+      "Alarico",
+      "Odoacro"
+    ],
+    "correct": 0,
+    "explanation": "Atila aterrorizó tanto al Imperio Romano de Oriente como al de Occidente."
+  },
+  {
+    "id": 71,
+    "category": "historia",
+    "km": 2,
+    "question": "¿Qué líder británico guió a su nación durante la Segunda Guerra Mundial prometiendo sangre, esfuerzo y lágrimas?",
+    "options": [
+      "Neville Chamberlain",
+      "Winston Churchill",
+      "Clement Attlee",
+      "Anthony Eden"
+    ],
+    "correct": 1,
+    "explanation": "Winston Churchill fue primer ministro del Reino Unido en los momentos más oscuros de la guerra."
+  },
+  {
+    "id": 72,
+    "category": "historia",
+    "km": 2,
+    "question": "¿En qué año estalló la Primera Guerra Mundial tras el atentado de Sarajevo?",
+    "options": [
+      "1912",
+      "1914",
+      "1917",
+      "1939"
+    ],
+    "correct": 1,
+    "explanation": "Comenzó en el verano de 1914 y duró hasta noviembre de 1918."
+  },
+  {
+    "id": 73,
+    "category": "historia",
+    "km": 1,
+    "question": "¿Qué militar gobernó México de forma casi ininterrumpida de 1876 a 1911?",
+    "options": [
+      "Benito Juárez",
+      "Porfirio Díaz",
+      "Santa Anna",
+      "Victoriano Huerta"
+    ],
+    "correct": 1,
+    "explanation": "El Porfiriato duró más de tres décadas hasta el estallido revolucionario."
+  },
+  {
+    "id": 74,
+    "category": "historia",
+    "km": 2,
+    "question": "¿Qué general cartaginés cruzó los Alpes con elefantes de guerra para desafiar a Roma?",
+    "options": [
+      "Aníbal Barca",
+      "Amílcar",
+      "Asdrúbal",
+      "Escipión"
+    ],
+    "correct": 0,
+    "explanation": "Aníbal protagonizó una de las mayores hazañas bélicas de la antigüedad."
+  },
+  {
+    "id": 75,
+    "category": "historia",
+    "km": 1,
+    "question": "¿En qué año alunizó por primera vez el ser humano con la misión Apolo 11?",
+    "options": [
+      "1965",
+      "1969",
+      "1972",
+      "1975"
+    ],
+    "correct": 1,
+    "explanation": "Neil Armstrong y Buzz Aldrin caminaron sobre la Luna el 20 de julio de 1969."
+  },
+  {
+    "id": 76,
+    "category": "arte",
+    "km": 1,
+    "question": "¿Quién escribió la célebre novela 'Cien años de soledad'?",
+    "options": [
+      "Mario Vargas Llosa",
+      "Gabriel García Márquez",
+      "Julio Cortázar",
+      "Carlos Fuentes"
+    ],
+    "correct": 1,
+    "explanation": "García Márquez la publicó en 1967 ambientada en el mítico Macondo."
+  },
+  {
+    "id": 77,
+    "category": "arte",
+    "km": 1,
+    "question": "¿Qué pintora mexicana vivió en la célebre 'Casa Azul' de Coyoacán?",
+    "options": [
+      "María Izquierdo",
+      "Leonora Carrington",
+      "Frida Kahlo",
+      "Remedios Varo"
+    ],
+    "correct": 2,
+    "explanation": "Frida Kahlo nació, creó gran parte de su obra y falleció en la Casa Azul."
+  },
+  {
+    "id": 78,
+    "category": "arte",
+    "km": 2,
+    "question": "¿Quién pintó los frescos de la bóveda de la Capilla Sixtina?",
+    "options": [
+      "Leonardo da Vinci",
+      "Rafael Sanzio",
+      "Miguel Ángel",
+      "Donatello"
+    ],
+    "correct": 2,
+    "explanation": "Miguel Ángel pintó la Creación de Adán y el Juicio Final en el Vaticano."
+  },
+  {
+    "id": 79,
+    "category": "arte",
+    "km": 2,
+    "question": "¿Qué poeta novohispana escribió 'Hombres necios que acusáis a la mujer sin razón'?",
+    "options": [
+      "Sor Juana Inés de la Cruz",
+      "Rosario Castellanos",
+      "Elena Garro",
+      "Concha Urquiza"
+    ],
+    "correct": 0,
+    "explanation": "Sor Juana Inés de la Cruz es la mayor figura literaria del barroco hispanoamericano."
+  },
+  {
+    "id": 80,
+    "category": "arte",
+    "km": 2,
+    "question": "¿Quién escribió 'Don Quijote de la Mancha'?",
+    "options": [
+      "Lope de Vega",
+      "Francisco de Quevedo",
+      "Miguel de Cervantes Saavedra",
+      "Calderón de la Barca"
+    ],
+    "correct": 2,
+    "explanation": "Cervantes publicó la primera parte en 1605."
+  },
+  {
+    "id": 81,
+    "category": "arte",
+    "km": 1,
+    "question": "¿Qué escritor mexicano ganó el Premio Nobel de Literatura en 1990?",
+    "options": [
+      "Juan Rulfo",
+      "Octavio Paz",
+      "Carlos Fuentes",
+      "José Emilio Pacheco"
+    ],
+    "correct": 1,
+    "explanation": "Octavio Paz, autor de 'El laberinto de la soledad', fue laureado en 1990."
+  },
+  {
+    "id": 82,
+    "category": "arte",
+    "km": 2,
+    "question": "¿Quién es el autor de las obras maestras 'Pedro Páramo' y 'El llano en llamas'?",
+    "options": [
+      "Juan Rulfo",
+      "Alfonso Reyes",
+      "Jaime Sabines",
+      "Amado Nervo"
+    ],
+    "correct": 0,
+    "explanation": "Juan Rulfo revolucionó la narrativa moderna en español con estas dos obras."
+  },
+  {
+    "id": 83,
+    "category": "arte",
+    "km": 3,
+    "question": "¿Quién esculpió 'El Pensador'?",
+    "options": [
+      "Auguste Rodin",
+      "Gian Lorenzo Bernini",
+      "Antonio Canova",
+      "Alberto Giacometti"
+    ],
+    "correct": 0,
+    "explanation": "Rodin diseñó 'El Pensador' como figura central de Las Puertas del Infierno."
+  },
+  {
+    "id": 84,
+    "category": "arte",
+    "km": 2,
+    "question": "¿Qué pintor neerlandés pintó 'La noche estrellada' y 'Los girasoles'?",
+    "options": [
+      "Rembrandt",
+      "Vincent van Gogh",
+      "Johannes Vermeer",
+      "Claude Monet"
+    ],
+    "correct": 1,
+    "explanation": "Van Gogh es uno de los máximos exponentes del postimpresionismo."
+  },
+  {
+    "id": 85,
+    "category": "arte",
+    "km": 1,
+    "question": "¿Quién pintó la famosa 'Mona Lisa' (La Gioconda)?",
+    "options": [
+      "Miguel Ángel",
+      "Leonardo da Vinci",
+      "Sandro Botticelli",
+      "Tiziano"
+    ],
+    "correct": 1,
+    "explanation": "Leonardo da Vinci la pintó a principios del siglo XVI y se exhibe en el Louvre."
+  },
+  {
+    "id": 86,
+    "category": "arte",
+    "km": 2,
+    "question": "¿Qué dramaturgo inglés escribió 'Hamlet', 'Macbeth' y 'Otelo'?",
+    "options": [
+      "Charles Dickens",
+      "William Shakespeare",
+      "Oscar Wilde",
+      "George Orwell"
+    ],
+    "correct": 1,
+    "explanation": "Shakespeare es considerado el más grande escritor de la lengua inglesa."
+  },
+  {
+    "id": 87,
+    "category": "arte",
+    "km": 3,
+    "question": "¿Qué pintor español pintó el célebre cuadro 'Guernica' en 1937?",
+    "options": [
+      "Salvador Dalí",
+      "Pablo Picasso",
+      "Joan Miró",
+      "Francisco de Goya"
+    ],
+    "correct": 1,
+    "explanation": "Picasso plasmó el horror del bombardeo alemán sobre la villa vasca de Guernica."
+  },
+  {
+    "id": 88,
+    "category": "arte",
+    "km": 2,
+    "question": "¿Quién compuso 'Las bodas de Fígaro' y 'La flauta mágica'?",
+    "options": [
+      "Beethoven",
+      "Mozart",
+      "Bach",
+      "Chopin"
+    ],
+    "correct": 1,
+    "explanation": "Wolfgang Amadeus Mozart compuso obras cumbres del clasicismo musical."
+  },
+  {
+    "id": 89,
+    "category": "arte",
+    "km": 1,
+    "question": "¿Qué muralista mexicano pintó los murales de Palacio Nacional y fue esposo de Frida Kahlo?",
+    "options": [
+      "David Alfaro Siqueiros",
+      "José Clemente Orozco",
+      "Diego Rivera",
+      "Rufino Tamayo"
+    ],
+    "correct": 2,
+    "explanation": "Diego Rivera reflejó la historia viva de México en majestuosos murales públicos."
+  },
+  {
+    "id": 90,
+    "category": "arte",
+    "km": 2,
+    "question": "¿En qué museo de París se encuentra la famosa escultura 'Venus de Milo'?",
+    "options": [
+      "Museo de Orsay",
+      "Museo del Louvre",
+      "Centro Pompidou",
+      "Museo Rodin"
+    ],
+    "correct": 1,
+    "explanation": "La Venus de Milo se halla en el ala Sully del Museo del Louvre."
+  },
+  {
+    "id": 91,
+    "category": "arte",
+    "km": 3,
+    "question": "¿Quién escribió la novela distópica '1984' sobre el 'Gran Hermano'?",
+    "options": [
+      "Aldous Huxley",
+      "George Orwell",
+      "Ray Bradbury",
+      "Arthur C. Clarke"
+    ],
+    "correct": 1,
+    "explanation": "George Orwell la publicó en 1949 advirtiendo sobre el totalitarismo."
+  },
+  {
+    "id": 92,
+    "category": "arte",
+    "km": 2,
+    "question": "¿Qué compositor alemán concluyó su Novena Sinfonía estando totalmente sordo?",
+    "options": [
+      "Ludwig van Beethoven",
+      "Johannes Brahms",
+      "Richard Wagner",
+      "Franz Schubert"
+    ],
+    "correct": 0,
+    "explanation": "Beethoven compuso la Oda a la Alegría en su etapa final de sordera completa."
+  },
+  {
+    "id": 93,
+    "category": "arte",
+    "km": 2,
+    "question": "¿Quién escribió 'La metamorfosis', donde el protagonista despierta convertido en un insecto?",
+    "options": [
+      "Franz Kafka",
+      "Albert Camus",
+      "Jean-Paul Sartre",
+      "Hermann Hesse"
+    ],
+    "correct": 0,
+    "explanation": "Kafka publicó la historia de Gregorio Samsa en 1915."
+  },
+  {
+    "id": 94,
+    "category": "arte",
+    "km": 1,
+    "question": "¿Quién escribió la exitosa serie de novelas de 'Harry Potter'?",
+    "options": [
+      "J.R.R. Tolkien",
+      "J.K. Rowling",
+      "C.S. Lewis",
+      "George R.R. Martin"
+    ],
+    "correct": 1,
+    "explanation": "J.K. Rowling creó el universo del joven mago en Hogwarts."
+  },
+  {
+    "id": 95,
+    "category": "arte",
+    "km": 2,
+    "question": "¿Qué poeta mexicano es autor del célebre poema 'Los amorosos'?",
+    "options": [
+      "Jaime Sabines",
+      "Octavio Paz",
+      "José Gorostiza",
+      "Manuel Acuña"
+    ],
+    "correct": 0,
+    "explanation": "El chiapaneco Jaime Sabines escribió: 'Los amorosos callan. El amor es el silencio más fino...'"
+  },
+  {
+    "id": 96,
+    "category": "arte",
+    "km": 3,
+    "question": "¿Quién pintó 'El Grito' en 1893?",
+    "options": [
+      "Gustav Klimt",
+      "Edvard Munch",
+      "Egon Schiele",
+      "Paul Cézanne"
+    ],
+    "correct": 1,
+    "explanation": "El pintor noruego Edvard Munch es el autor de este ícono del expresionismo."
+  },
+  {
+    "id": 97,
+    "category": "arte",
+    "km": 2,
+    "question": "¿Quién es el autor de la hermosa fábula 'El Principito'?",
+    "options": [
+      "Antoine de Saint-Exupéry",
+      "Victor Hugo",
+      "Marcel Proust",
+      "Julio Verne"
+    ],
+    "correct": 0,
+    "explanation": "El aviador francés Saint-Exupéry ilustró y escribió este clásico en 1943."
+  },
+  {
+    "id": 98,
+    "category": "arte",
+    "km": 2,
+    "question": "¿Qué muralista jalisciense pintó 'El hombre en llamas' en el Hospicio Cabañas?",
+    "options": [
+      "Diego Rivera",
+      "David Alfaro Siqueiros",
+      "José Clemente Orozco",
+      "Dr. Atl"
+    ],
+    "correct": 2,
+    "explanation": "Orozco pintó la cúpula del Cabañas en Guadalajara entre 1936 y 1939."
+  },
+  {
+    "id": 99,
+    "category": "arte",
+    "km": 1,
+    "question": "¿Quién escribió 'Veinte mil leguas de viaje submarino'?",
+    "options": [
+      "H.G. Wells",
+      "Julio Verne",
+      "Arthur Conan Doyle",
+      "Robert Louis Stevenson"
+    ],
+    "correct": 1,
+    "explanation": "Julio Verne anticipó las maravillas del submarino con el Capitán Nemo y el Nautilus."
+  },
+  {
+    "id": 100,
+    "category": "arte",
+    "km": 2,
+    "question": "¿Quién escribió la célebre novela argentina 'Rayuela'?",
+    "options": [
+      "Jorge Luis Borges",
+      "Julio Cortázar",
+      "Ernesto Sabato",
+      "Adolfo Bioy Casares"
+    ],
+    "correct": 1,
+    "explanation": "Julio Cortázar publicó 'Rayuela' en 1963 proponiendo una lectura lúdica y múltiple."
+  },
+  {
+    "id": 101,
+    "category": "arte",
+    "km": 2,
+    "question": "¿Quién pintó 'Las Meninas' en el Siglo de Oro español?",
+    "options": [
+      "Diego Velázquez",
+      "Francisco de Goya",
+      "El Greco",
+      "Murillo"
+    ],
+    "correct": 0,
+    "explanation": "Velázquez pintó esta cumbre del arte universal en 1656; está en el Museo del Prado."
+  },
+  {
+    "id": 102,
+    "category": "arte",
+    "km": 3,
+    "question": "¿Quién escribió 'La divina comedia'?",
+    "options": [
+      "Dante Alighieri",
+      "Giovanni Boccaccio",
+      "Petrarca",
+      "Maquiavelo"
+    ],
+    "correct": 0,
+    "explanation": "Dante compuso la epopeya guiado por Virgilio y Beatriz a través del más allá."
+  },
+  {
+    "id": 103,
+    "category": "arte",
+    "km": 2,
+    "question": "¿Quién escribió 'Frankenstein o el moderno Prometeo' en 1818?",
+    "options": [
+      "Mary Shelley",
+      "Bram Stoker",
+      "Edgar Allan Poe",
+      "Jane Austen"
+    ],
+    "correct": 0,
+    "explanation": "Mary Shelley escribió esta obra fundacional de la ciencia ficción moderna a los 19 años."
+  },
+  {
+    "id": 104,
+    "category": "arte",
+    "km": 3,
+    "question": "¿Quién compuso los cuatro conciertos para violín conocidos como 'Las cuatro estaciones'?",
+    "options": [
+      "Antonio Vivaldi",
+      "J.S. Bach",
+      "Händel",
+      "Monteverdi"
+    ],
+    "correct": 0,
+    "explanation": "El compositor barroco veneciano Antonio Vivaldi los publicó en 1725."
+  },
+  {
+    "id": 105,
+    "category": "arte",
+    "km": 2,
+    "question": "¿Quién pintó relojes que se derriten en 'La persistencia de la memoria'?",
+    "options": [
+      "Salvador Dalí",
+      "Pablo Picasso",
+      "Joan Miró",
+      "René Magritte"
+    ],
+    "correct": 0,
+    "explanation": "El maestro del surrealismo Salvador Dalí la pintó en 1931."
+  },
+  {
+    "id": 106,
+    "category": "ciencia",
+    "km": 1,
+    "question": "¿Cuál es el planeta más grande de nuestro Sistema Solar?",
+    "options": [
+      "Saturno",
+      "Júpiter",
+      "Neptuno",
+      "Tierra"
+    ],
+    "correct": 1,
+    "explanation": "Júpiter tiene más de 1,300 veces el volumen de la Tierra."
+  },
+  {
+    "id": 107,
+    "category": "ciencia",
+    "km": 1,
+    "question": "¿Cuál es el símbolo químico del oro en la tabla periódica?",
+    "options": [
+      "Ag",
+      "Au",
+      "Fe",
+      "Cu"
+    ],
+    "correct": 1,
+    "explanation": "El símbolo Au proviene del latín 'aurum'."
+  },
+  {
+    "id": 108,
+    "category": "ciencia",
+    "km": 2,
+    "question": "¿Qué científico formuló la teoría de la relatividad y la fórmula E = mc²?",
+    "options": [
+      "Isaac Newton",
+      "Albert Einstein",
+      "Niels Bohr",
+      "Max Planck"
+    ],
+    "correct": 1,
+    "explanation": "Albert Einstein formuló la teoría de la relatividad especial y general."
+  },
+  {
+    "id": 109,
+    "category": "ciencia",
+    "km": 1,
+    "question": "¿Cuál es el órgano más grande del cuerpo humano?",
+    "options": [
+      "El hígado",
+      "La piel",
+      "Los pulmones",
+      "El intestino delgado"
+    ],
+    "correct": 1,
+    "explanation": "La piel humana cubre un promedio de 2 metros cuadrados."
+  },
+  {
+    "id": 110,
+    "category": "ciencia",
+    "km": 2,
+    "question": "¿Qué gas atmosférico absorben las plantas durante la fotosíntesis?",
+    "options": [
+      "Oxígeno",
+      "Nitrógeno",
+      "Dióxido de carbono (CO₂)",
+      "Metano"
+    ],
+    "correct": 2,
+    "explanation": "Fijan el CO₂ para convertirlo en glucosa liberando oxígeno."
+  },
+  {
+    "id": 111,
+    "category": "ciencia",
+    "km": 2,
+    "question": "¿Qué partícula subatómica tiene carga eléctrica negativa?",
+    "options": [
+      "Protón",
+      "Neutrón",
+      "Electrón",
+      "Positrón"
+    ],
+    "correct": 2,
+    "explanation": "El electrón orbita el núcleo atómico y posee carga elemental negativa."
+  },
+  {
+    "id": 112,
+    "category": "ciencia",
+    "km": 2,
+    "question": "¿A qué velocidad aproximada viaja la luz en el vacío?",
+    "options": [
+      "150,000 km/s",
+      "300,000 km/s",
+      "1,000,000 km/s",
+      "Velocidad del sonido"
+    ],
+    "correct": 1,
+    "explanation": "La velocidad de la luz c es aproximadamente 299,792 km/s."
+  },
+  {
+    "id": 113,
+    "category": "ciencia",
+    "km": 1,
+    "question": "¿Quién descubrió la penicilina a partir de un hongo en 1928?",
+    "options": [
+      "Louis Pasteur",
+      "Alexander Fleming",
+      "Robert Koch",
+      "Edward Jenner"
+    ],
+    "correct": 1,
+    "explanation": "Fleming descubrió que el moho Penicillium destruía bacterias infecciosas."
+  },
+  {
+    "id": 114,
+    "category": "ciencia",
+    "km": 1,
+    "question": "¿Cuál es el hueso más largo del cuerpo humano?",
+    "options": [
+      "Húmero",
+      "Tibia",
+      "Fémur",
+      "Peroné"
+    ],
+    "correct": 2,
+    "explanation": "El fémur se sitúa en el muslo y es el hueso más largo y fuerte del cuerpo."
+  },
+  {
+    "id": 115,
+    "category": "ciencia",
+    "km": 2,
+    "question": "¿Cuál es el elemento químico más abundante del Universo?",
+    "options": [
+      "Oxígeno",
+      "Helio",
+      "Hidrógeno",
+      "Carbono"
+    ],
+    "correct": 2,
+    "explanation": "El hidrógeno constituye aproximadamente el 75% de la masa del universo."
+  },
+  {
+    "id": 116,
+    "category": "ciencia",
+    "km": 3,
+    "question": "¿Qué científica ganó dos Premios Nobel en distintas ciencias (Física y Química)?",
+    "options": [
+      "Rosalind Franklin",
+      "Marie Curie",
+      "Lise Meitner",
+      "Ada Lovelace"
+    ],
+    "correct": 1,
+    "explanation": "Marie Curie fue galardonada por sus aportes a la radiactividad y el descubrimiento del radio y polonio."
+  },
+  {
+    "id": 117,
+    "category": "ciencia",
+    "km": 1,
+    "question": "¿Qué fuerza física atrae los cuerpos hacia el centro de la Tierra?",
+    "options": [
+      "Fuerza nuclear",
+      "Fuerza magnética",
+      "Fuerza gravitacional",
+      "Fuerza centrífuga"
+    ],
+    "correct": 2,
+    "explanation": "La gravedad es la aceleración producida por la atracción de la masa terrestre."
+  },
+  {
+    "id": 118,
+    "category": "ciencia",
+    "km": 2,
+    "question": "¿Cuál es la unidad básica y funcional de todo ser vivo?",
+    "options": [
+      "La célula",
+      "El tejido",
+      "El átomo",
+      "La molécula"
+    ],
+    "correct": 0,
+    "explanation": "La célula es la unidad morfológica y fisiológica de la vida."
+  },
+  {
+    "id": 119,
+    "category": "ciencia",
+    "km": 2,
+    "question": "¿Qué científico mexicano patentó el sistema de televisión a colores en 1940?",
+    "options": [
+      "Mario Molina",
+      "Guillermo González Camarena",
+      "Luis Miramontes",
+      "René Drucker"
+    ],
+    "correct": 1,
+    "explanation": "González Camarena inventó el sistema tricromático secuencial de campos a los 22 años."
+  },
+  {
+    "id": 120,
+    "category": "ciencia",
+    "km": 3,
+    "question": "¿Qué químico mexicano ganó el Premio Nobel de Química en 1995 por sus alertas sobre la capa de ozono?",
+    "options": [
+      "Mario Molina",
+      "Guillermo Haro",
+      "Marcos Moshinsky",
+      "Sandoval Vallarta"
+    ],
+    "correct": 0,
+    "explanation": "Mario Molina alertó al mundo del impacto destructor de los gases CFC en la estratosfera."
+  },
+  {
+    "id": 121,
+    "category": "ciencia",
+    "km": 1,
+    "question": "¿A cuántos grados Celsius hierve el agua a nivel del mar?",
+    "options": [
+      "80 °C",
+      "90 °C",
+      "100 °C",
+      "120 °C"
+    ],
+    "correct": 2,
+    "explanation": "A 1 atmósfera estándar, el punto de ebullición del agua pura es exactamente 100 °C."
+  },
+  {
+    "id": 122,
+    "category": "ciencia",
+    "km": 2,
+    "question": "¿Qué tipo sanguíneo se considera donante universal de glóbulos rojos?",
+    "options": [
+      "A positivo",
+      "B negativo",
+      "AB positivo",
+      "O negativo"
+    ],
+    "correct": 3,
+    "explanation": "Los eritrocitos O negativo carecen de antígenos A, B y factor Rh."
+  },
+  {
+    "id": 123,
+    "category": "ciencia",
+    "km": 2,
+    "question": "¿Qué molécula en doble hélice contiene la información genética de los seres vivos?",
+    "options": [
+      "ARN",
+      "ADN",
+      "Proteína",
+      "Glucosa"
+    ],
+    "correct": 1,
+    "explanation": "El ADN (ácido desoxirribonucleico) codifica las instrucciones de desarrollo y función biológica."
+  },
+  {
+    "id": 124,
+    "category": "ciencia",
+    "km": 1,
+    "question": "¿Cuál es el metal más ligero de la tabla periódica empleado en baterías modernas?",
+    "options": [
+      "Sodio",
+      "Litio",
+      "Aluminio",
+      "Magnesio"
+    ],
+    "correct": 1,
+    "explanation": "El litio (Li) tiene número atómico 3 y densidad sumamente baja."
+  },
+  {
+    "id": 125,
+    "category": "ciencia",
+    "km": 2,
+    "question": "¿En qué galaxia se localiza nuestro Sistema Solar?",
+    "options": [
+      "Andrómeda",
+      "Vía Láctea",
+      "Magallanes",
+      "Sombrero"
+    ],
+    "correct": 1,
+    "explanation": "La Vía Láctea es una galaxia espiral barrada con cientos de miles de millones de estrellas."
+  },
+  {
+    "id": 126,
+    "category": "ciencia",
+    "km": 2,
+    "question": "¿Qué naturalista escribió 'El origen de las especies' explicando la selección natural?",
+    "options": [
+      "Charles Darwin",
+      "Gregor Mendel",
+      "Lamarck",
+      "Wallace"
+    ],
+    "correct": 0,
+    "explanation": "Darwin publicó su obra monumental en 1859 tras su viaje en el HMS Beagle."
+  },
+  {
+    "id": 127,
+    "category": "ciencia",
+    "km": 2,
+    "question": "¿Cuál es el gas más abundante en la atmósfera terrestre?",
+    "options": [
+      "Oxígeno",
+      "Nitrógeno",
+      "Argón",
+      "Dióxido de carbono"
+    ],
+    "correct": 1,
+    "explanation": "El nitrógeno compone aproximadamente el 78% del aire seco terrestre."
+  },
+  {
+    "id": 128,
+    "category": "ciencia",
+    "km": 1,
+    "question": "¿Qué astro es la estrella central de nuestro Sistema Solar?",
+    "options": [
+      "La Luna",
+      "El Sol",
+      "Júpiter",
+      "Sirio"
+    ],
+    "correct": 1,
+    "explanation": "El Sol concentra más del 99.8% de la masa de todo el Sistema Solar."
+  },
+  {
+    "id": 129,
+    "category": "ciencia",
+    "km": 1,
+    "question": "¿Cuál es la fórmula química del agua pura?",
+    "options": [
+      "CO₂",
+      "H₂O",
+      "NaCl",
+      "CH₄"
+    ],
+    "correct": 1,
+    "explanation": "Dos átomos de hidrógeno enlazados con uno de oxígeno."
+  },
+  {
+    "id": 130,
+    "category": "ciencia",
+    "km": 3,
+    "question": "¿Qué partícula descubierta en el CERN en 2012 explica cómo adquieren masa las partículas fundamentales?",
+    "options": [
+      "Bosón de Higgs",
+      "Neutrino",
+      "Gluón",
+      "Quark"
+    ],
+    "correct": 0,
+    "explanation": "El bosón de Higgs confirmó el mecanismo propuesto por Peter Higgs en 1964."
+  },
+  {
+    "id": 131,
+    "category": "ciencia",
+    "km": 2,
+    "question": "¿Cuál es el mineral natural más duro en la escala de Mohs (valor 10)?",
+    "options": [
+      "Cuarzo",
+      "Topacio",
+      "Corindón",
+      "Diamante"
+    ],
+    "correct": 3,
+    "explanation": "El diamante está formado por carbono cristalino en red tetraédrica."
+  },
+  {
+    "id": 132,
+    "category": "ciencia",
+    "km": 1,
+    "question": "¿Cuál es el planeta más cercano al Sol?",
+    "options": [
+      "Mercurio",
+      "Venus",
+      "Marte",
+      "Tierra"
+    ],
+    "correct": 0,
+    "explanation": "Mercurio es el planeta más próximo al astro rey."
+  },
+  {
+    "id": 133,
+    "category": "ciencia",
+    "km": 2,
+    "question": "¿Qué capa atmosférica filtra la radiación ultravioleta del Sol?",
+    "options": [
+      "Troposfera",
+      "Capa de ozono (estratosfera)",
+      "Mesosfera",
+      "Termosfera"
+    ],
+    "correct": 1,
+    "explanation": "El ozono estratosférico absorbe la mayor parte de la radiación UV dañina."
+  },
+  {
+    "id": 134,
+    "category": "ciencia",
+    "km": 2,
+    "question": "¿Cuál es el animal más grande que habita en la Tierra actualmente?",
+    "options": [
+      "Elefante africano",
+      "Ballena azul",
+      "Orca",
+      "Tiburón ballena"
+    ],
+    "correct": 1,
+    "explanation": "La ballena azul puede pesar hasta 180 toneladas y medir 30 metros."
+  },
+  {
+    "id": 135,
+    "category": "ciencia",
+    "km": 1,
+    "question": "¿Qué órgano produce la hormona insulina en el cuerpo humano?",
+    "options": [
+      "Hígado",
+      "Páncreas",
+      "Riñón",
+      "Bazo"
+    ],
+    "correct": 1,
+    "explanation": "El páncreas secreta insulina para controlar la glucemia sanguínea."
+  },
+  {
+    "id": 136,
+    "category": "deportes",
+    "km": 1,
+    "question": "¿Cuántas Copas Mundiales masculinas de la FIFA ha ganado la selección de Brasil?",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "correct": 2,
+    "explanation": "Brasil es el único país pentacampeón (1958, 1962, 1970, 1994, 2002)."
+  },
+  {
+    "id": 137,
+    "category": "deportes",
+    "km": 1,
+    "question": "¿Qué legendario luchador mexicano fue llamado 'El Enmascarado de Plata'?",
+    "options": [
+      "Blue Demon",
+      "El Santo",
+      "Mil Máscaras",
+      "Tinieblas"
+    ],
+    "correct": 1,
+    "explanation": "El Santo (Rodolfo Guzmán Huerta) es la máxima leyenda de la lucha libre mexicana."
+  },
+  {
+    "id": 138,
+    "category": "deportes",
+    "km": 2,
+    "question": "¿Quién dirigió las películas ganadoras del Óscar 'El laberinto del fauno' y 'La forma del agua'?",
+    "options": [
+      "Alejandro G. Iñárritu",
+      "Guillermo del Toro",
+      "Alfonso Cuarón",
+      "Carlos Carrera"
+    ],
+    "correct": 1,
+    "explanation": "El cineasta tapatío Guillermo del Toro es maestro indiscutible de la fantasía cinematográfica."
+  },
+  {
+    "id": 139,
+    "category": "deportes",
+    "km": 1,
+    "question": "¿Cuántos jugadores conforman el equipo titular en la cancha en un partido de fútbol?",
+    "options": [
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "correct": 2,
+    "explanation": "Once futbolistas por bando inician en el campo de juego."
+  },
+  {
+    "id": 140,
+    "category": "deportes",
+    "km": 2,
+    "question": "¿En qué superficie se juega el torneo de tenis de Wimbledon en Londres?",
+    "options": [
+      "Césped natural",
+      "Tierra batida",
+      "Cemento duro",
+      "Pintura sintética"
+    ],
+    "correct": 0,
+    "explanation": "Wimbledon es el torneo más antiguo y el único Grand Slam jugado sobre hierba tradicional."
+  },
+  {
+    "id": 141,
+    "category": "deportes",
+    "km": 1,
+    "question": "¿Qué velocista jamaiquino ostenta el récord mundial de los 100 y 200 metros planos?",
+    "options": [
+      "Carl Lewis",
+      "Tyson Gay",
+      "Usain Bolt",
+      "Yohan Blake"
+    ],
+    "correct": 2,
+    "explanation": "Usain Bolt paró el cronómetro en 9.58 segundos en el Mundial de Berlín 2009."
+  },
+  {
+    "id": 142,
+    "category": "deportes",
+    "km": 1,
+    "question": "¿Qué comediante mexicano interpretó a Cantinflas?",
+    "options": [
+      "Mario Moreno",
+      "Germán Valdés",
+      "Adalberto Martínez",
+      "Manuel Valdés"
+    ],
+    "correct": 0,
+    "explanation": "Mario Moreno convirtió a Cantinflas en un ícono de la identidad popular iberoamericana."
+  },
+  {
+    "id": 143,
+    "category": "deportes",
+    "km": 2,
+    "question": "¿Qué pugilista mexicano es considerado el más grande boxeador de la historia nacional?",
+    "options": [
+      "Julio César Chávez",
+      "Canelo Álvarez",
+      "Juan Manuel Márquez",
+      "Rubén Olivares"
+    ],
+    "correct": 0,
+    "explanation": "Julio César Chávez ostentó un récord histórico invicto de 89 combates profesionales."
+  },
+  {
+    "id": 144,
+    "category": "deportes",
+    "km": 1,
+    "question": "¿Qué personaje vivía en un barril en la famosa vecindad creada por Chespirito?",
+    "options": [
+      "Don Ramón",
+      "Quico",
+      "El Chavo del 8",
+      "El Profesor Jirafales"
+    ],
+    "correct": 2,
+    "explanation": "El Chavo del 8 es el clásico televisivo que unió a varias generaciones de Latinoamérica."
+  },
+  {
+    "id": 145,
+    "category": "deportes",
+    "km": 2,
+    "question": "¿En qué país se originaron los Juegos Olímpicos en la antigüedad?",
+    "options": [
+      "Italia",
+      "Grecia",
+      "Egipto",
+      "Persia"
+    ],
+    "correct": 1,
+    "explanation": "Nacieron en Olimpia en el año 776 a.C. en honor a los dioses del Olimpo."
+  },
+  {
+    "id": 146,
+    "category": "deportes",
+    "km": 2,
+    "question": "¿Quién dirigió la película mexicana 'Roma' ganadora de tres premios de la Academia?",
+    "options": [
+      "Guillermo del Toro",
+      "Alfonso Cuarón",
+      "Alejandro G. Iñárritu",
+      "Amat Escalante"
+    ],
+    "correct": 1,
+    "explanation": "Alfonso Cuarón escribió y dirigió 'Roma', rodada en blanco y negro en la CDMX."
+  },
+  {
+    "id": 147,
+    "category": "deportes",
+    "km": 1,
+    "question": "¿Cuál es la distancia exacta de una carrera oficial de maratón?",
+    "options": [
+      "40 km",
+      "42.195 km",
+      "45 km",
+      "50 km"
+    ],
+    "correct": 1,
+    "explanation": "La distancia olímpica oficial es de 42 kilómetros y 195 metros."
+  },
+  {
+    "id": 148,
+    "category": "deportes",
+    "km": 2,
+    "question": "¿Qué futbolista argentino fue coronado campeón del mundo en Qatar 2022 y suma 8 Balones de Oro?",
+    "options": [
+      "Diego Maradona",
+      "Lionel Messi",
+      "Gabriel Batistuta",
+      "Kun Agüero"
+    ],
+    "correct": 1,
+    "explanation": "Messi llevó a la Albiceleste a su tercera estrella mundial en 2022."
+  },
+  {
+    "id": 149,
+    "category": "deportes",
+    "km": 2,
+    "question": "¿Qué astro brasileño del fútbol ganó tres Mundiales (1958, 1962, 1970)?",
+    "options": [
+      "Pelé",
+      "Zico",
+      "Ronaldo Nazário",
+      "Romário"
+    ],
+    "correct": 0,
+    "explanation": "Pelé (O Rei) es el único jugador en la historia que ha levantado tres Copas del Mundo."
+  },
+  {
+    "id": 150,
+    "category": "deportes",
+    "km": 1,
+    "question": "¿Cómo se llama el trofeo que se entrega al campeón del Super Bowl de la NFL?",
+    "options": [
+      "Trofeo Larry O'Brien",
+      "Trofeo Vince Lombardi",
+      "Copa Stanley",
+      "Trofeo Heisman"
+    ],
+    "correct": 1,
+    "explanation": "Honra al legendario entrenador Vince Lombardi de los Green Bay Packers."
+  },
+  {
+    "id": 151,
+    "category": "deportes",
+    "km": 2,
+    "question": "¿Qué pitcher sonorense desató la 'Fernandomanía' en las Grandes Ligas con los Dodgers en 1981?",
+    "options": [
+      "Fernando Valenzuela",
+      "Teodoro Higuera",
+      "Joakim Soria",
+      "Julio Urías"
+    ],
+    "correct": 0,
+    "explanation": "Fernando 'El Toro' Valenzuela cautivó al mundo del béisbol con su lanzamiento de tirabuzón."
+  },
+  {
+    "id": 152,
+    "category": "deportes",
+    "km": 2,
+    "question": "¿Qué guitarrista mexicano triunfó en Woodstock en 1969 con temas como 'Black Magic Woman'?",
+    "options": [
+      "Carlos Santana",
+      "Javier Bátiz",
+      "Alex Lora",
+      "Sergio Vallín"
+    ],
+    "correct": 0,
+    "explanation": "Carlos Santana fusionó magistralmente el rock con la percusión afrolatina."
+  },
+  {
+    "id": 153,
+    "category": "deportes",
+    "km": 3,
+    "question": "¿Quién es el atleta olímpico más condecorado de todos los tiempos con 28 medallas en natación?",
+    "options": [
+      "Michael Phelps",
+      "Mark Spitz",
+      "Ian Thorpe",
+      "Caeleb Dressel"
+    ],
+    "correct": 0,
+    "explanation": "Phelps conquistó 23 medallas de oro entre 2004 y 2016."
+  },
+  {
+    "id": 154,
+    "category": "deportes",
+    "km": 2,
+    "question": "¿Qué piloto tapatío de Fórmula 1 compite con Red Bull Racing logrando múltiples victorias en GP?",
+    "options": [
+      "Pedro Rodríguez",
+      "Sergio 'Checo' Pérez",
+      "Adrián Fernández",
+      "Esteban Gutiérrez"
+    ],
+    "correct": 1,
+    "explanation": "Checo Pérez es el piloto mexicano más laureado de la Fórmula 1 moderna."
+  },
+  {
+    "id": 155,
+    "category": "deportes",
+    "km": 1,
+    "question": "¿Qué cuarteto británico de Liverpool revolucionó la historia de la música con temas como 'Hey Jude'?",
+    "options": [
+      "The Rolling Stones",
+      "Queen",
+      "The Beatles",
+      "Pink Floyd"
+    ],
+    "correct": 2,
+    "explanation": "The Beatles es la banda más influyente y vendida en la historia del pop y rock."
+  },
+  {
+    "id": 156,
+    "category": "deportes",
+    "km": 2,
+    "question": "¿En qué emblemático estadio mexicano se consagraron Pelé en 1970 y Maradona en 1986?",
+    "options": [
+      "Estadio Azteca",
+      "Estadio Jalisco",
+      "Estadio Olímpico",
+      "Estadio Cuauhtémoc"
+    ],
+    "correct": 0,
+    "explanation": "El Estadio Azteca de la Ciudad de México es el templo sagrado del fútbol mundial."
+  },
+  {
+    "id": 157,
+    "category": "deportes",
+    "km": 3,
+    "question": "¿Qué basquetbolista legendario ganó 6 campeonatos con los Chicago Bulls en los años 90?",
+    "options": [
+      "LeBron James",
+      "Michael Jordan",
+      "Kobe Bryant",
+      "Magic Johnson"
+    ],
+    "correct": 1,
+    "explanation": "Michael Jordan lideró dos tricampeonatos mundiales con los Bulls."
+  },
+  {
+    "id": 158,
+    "category": "deportes",
+    "km": 1,
+    "question": "¿Cómo se llama el exitoso videojuego de construcción de bloques infinitos creado por Mojang?",
+    "options": [
+      "Roblox",
+      "Fortnite",
+      "Minecraft",
+      "Terraria"
+    ],
+    "correct": 2,
+    "explanation": "Minecraft es el videojuego más vendido de la historia."
+  },
+  {
+    "id": 159,
+    "category": "deportes",
+    "km": 2,
+    "question": "¿En qué ciudad se llevaron a cabo los Juegos Olímpicos de 1968?",
+    "options": [
+      "Tokio",
+      "Múnich",
+      "Ciudad de México",
+      "Roma"
+    ],
+    "correct": 2,
+    "explanation": "México 68 introdujo el tartán en pista y transmisiones satelitales a color."
+  },
+  {
+    "id": 160,
+    "category": "deportes",
+    "km": 1,
+    "question": "¿Quién compuso y cantó el himno vernáculo 'El Rey' ('Yo sé bien que estoy afuera...')?",
+    "options": [
+      "Vicente Fernández",
+      "José Alfredo Jiménez",
+      "Pedro Infante",
+      "Jorge Negrete"
+    ],
+    "correct": 1,
+    "explanation": "José Alfredo Jiménez es el compositor más insigne de la canción ranchera mexicana."
+  },
+  {
+    "id": 161,
+    "category": "cultura",
+    "km": 1,
+    "question": "¿Cuál es el ingrediente base e indispensable del guacamole mexicano?",
+    "options": [
+      "Tomate",
+      "Aguacate",
+      "Limón",
+      "Cilantro"
+    ],
+    "correct": 1,
+    "explanation": "El aguacate hass o criollo triturado da origen a esta salsa ancestral."
+  },
+  {
+    "id": 162,
+    "category": "cultura",
+    "km": 1,
+    "question": "¿Qué flor de pétalos anaranjados guía a los difuntos en los altares de Día de Muertos?",
+    "options": [
+      "Rosa",
+      "Girasol",
+      "Cempasúchil",
+      "Nochebuena"
+    ],
+    "correct": 2,
+    "explanation": "Cempasúchil proviene del náhuatl 'cempohualxochitl' (veinte flores)."
+  },
+  {
+    "id": 163,
+    "category": "cultura",
+    "km": 2,
+    "question": "¿Cuál es la moneda oficial de curso legal en Japón?",
+    "options": [
+      "Won",
+      "Yuan",
+      "Yen",
+      "Baht"
+    ],
+    "correct": 2,
+    "explanation": "El Yen (¥) es la moneda nacional japonesa."
+  },
+  {
+    "id": 164,
+    "category": "cultura",
+    "km": 1,
+    "question": "¿Qué bebida destilada con denominación de origen se elabora exclusivamente con agave tequilana Weber azul?",
+    "options": [
+      "Mezcal",
+      "Tequila",
+      "Bacanora",
+      "Pulque"
+    ],
+    "correct": 1,
+    "explanation": "El tequila es el destilado embajador de México por excelencia."
+  },
+  {
+    "id": 165,
+    "category": "cultura",
+    "km": 2,
+    "question": "¿Cómo concluye el refrán mexicano: 'Al nopal sólo se le arriman cuando...'?",
+    "options": [
+      "...tiene tunas",
+      "...hace frío",
+      "...no hay lluvia",
+      "...hay fiesta"
+    ],
+    "correct": 0,
+    "explanation": "Refleja a quienes solo buscan a los demás por conveniencia de beneficio."
+  },
+  {
+    "id": 166,
+    "category": "cultura",
+    "km": 1,
+    "question": "¿Cuál es el animal terrestre más veloz del mundo en carreras cortas?",
+    "options": [
+      "León",
+      "Caballo",
+      "Guepardo (Chita)",
+      "Antílope"
+    ],
+    "correct": 2,
+    "explanation": "El guepardo alcanza hasta 115 km/h en aceleraciones fulgurantes."
+  },
+  {
+    "id": 167,
+    "category": "cultura",
+    "km": 2,
+    "question": "¿Cómo se llama el triángulo que posee sus tres lados con longitudes diferentes?",
+    "options": [
+      "Equilátero",
+      "Isósceles",
+      "Escaleno",
+      "Rectángulo"
+    ],
+    "correct": 2,
+    "explanation": "El triángulo escaleno tiene lados y ángulos completamente desiguales."
+  },
+  {
+    "id": 168,
+    "category": "cultura",
+    "km": 1,
+    "question": "¿Cuántas teclas en total tiene un teclado de piano acústico estándar?",
+    "options": [
+      "66",
+      "76",
+      "88",
+      "100"
+    ],
+    "correct": 2,
+    "explanation": "Tiene exactamente 88 teclas: 52 blancas y 36 negras."
+  },
+  {
+    "id": 169,
+    "category": "cultura",
+    "km": 2,
+    "question": "¿Cuál es el idioma oficial más hablado en Brasil?",
+    "options": [
+      "Español",
+      "Portugués",
+      "Francés",
+      "Inglés"
+    ],
+    "correct": 1,
+    "explanation": "El portugués es la lengua vernácula y oficial de todo el territorio brasileño."
+  },
+  {
+    "id": 170,
+    "category": "cultura",
+    "km": 1,
+    "question": "¿Qué artesanía tradicional de 7 picos se rompe cantando en las posadas mexicanas?",
+    "options": [
+      "Alebrije",
+      "La piñata",
+      "Calaverita",
+      "Matraca"
+    ],
+    "correct": 1,
+    "explanation": "Los 7 picos simbolizan los pecados capitales que se vencen con los ojos vendados."
+  },
+  {
+    "id": 171,
+    "category": "cultura",
+    "km": 2,
+    "question": "¿De qué estado de México es originario el tradicional 'Chile en Nogada'?",
+    "options": [
+      "Puebla",
+      "Oaxaca",
+      "Jalisco",
+      "Michoacán"
+    ],
+    "correct": 0,
+    "explanation": "Creado por las monjas de Santa Mónica en Puebla para celebrar la Independencia."
+  },
+  {
+    "id": 172,
+    "category": "cultura",
+    "km": 1,
+    "question": "¿Qué letra romana representa numéricamente al valor 50?",
+    "options": [
+      "C",
+      "L",
+      "D",
+      "X"
+    ],
+    "correct": 1,
+    "explanation": "L equivale a 50 en la numeración romana."
+  },
+  {
+    "id": 173,
+    "category": "cultura",
+    "km": 2,
+    "question": "¿Qué bebida alcohólica prehispánica se produce por la fermentación del aguamiel del maguey?",
+    "options": [
+      "Tepache",
+      "Pulque",
+      "Tejuino",
+      "Pozol"
+    ],
+    "correct": 1,
+    "explanation": "El pulque era la 'bebida de los dioses' en el México antiguo."
+  },
+  {
+    "id": 174,
+    "category": "cultura",
+    "km": 3,
+    "question": "¿Qué artesanías de seres fantásticos y coloridos fueron creadas por don Pedro Linares?",
+    "options": [
+      "Los alebrijes",
+      "Los árboles de la vida",
+      "Las catrinas",
+      "Los toritos"
+    ],
+    "correct": 0,
+    "explanation": "Linares concibió los alebrijes en cartonería tras un delirio febril en 1936."
+  },
+  {
+    "id": 175,
+    "category": "cultura",
+    "km": 1,
+    "question": "¿Cuántos días tiene un año bisiesto?",
+    "options": [
+      "364",
+      "365",
+      "366",
+      "367"
+    ],
+    "correct": 2,
+    "explanation": "Suma el día 29 de febrero para ajustar el ciclo orbital solar."
+  },
+  {
+    "id": 176,
+    "category": "cultura",
+    "km": 2,
+    "question": "¿Cuál es el texto sagrado del islam?",
+    "options": [
+      "La Torá",
+      "El Corán",
+      "Los Vedas",
+      "El Talmud"
+    ],
+    "correct": 1,
+    "explanation": "El Corán es el libro revelado al profeta Mahoma."
+  },
+  {
+    "id": 177,
+    "category": "cultura",
+    "km": 1,
+    "question": "¿Quién fue el grabador de Aguascalientes que creó la icónica figura de 'La Catrina'?",
+    "options": [
+      "José Guadalupe Posada",
+      "Manuel Manilla",
+      "Leopoldo Méndez",
+      "Saturnino Herrán"
+    ],
+    "correct": 0,
+    "explanation": "Posada grabó 'La Calavera Garbancera' en 1912 criticando la vanidad social."
+  },
+  {
+    "id": 178,
+    "category": "cultura",
+    "km": 1,
+    "question": "¿Cómo se llama el platillo mexicano a base de granos de maíz cocido con carne en caldo caliente?",
+    "options": [
+      "Menudo",
+      "Pozole",
+      "Birria",
+      "Pancita"
+    ],
+    "correct": 1,
+    "explanation": "El pozole es el plato ceremonial festivo por antonomasia de México."
+  },
+  {
+    "id": 179,
+    "category": "cultura",
+    "km": 2,
+    "question": "¿Cómo se completa el refrán: 'Camarón que se duerme...'?",
+    "options": [
+      "...amanece en caldo",
+      "...se lo lleva la corriente",
+      "...nunca engorda",
+      "...pierde su silla"
+    ],
+    "correct": 1,
+    "explanation": "Sabio refrán popular sobre no descuidarse ante los retos de la vida."
+  },
+  {
+    "id": 180,
+    "category": "cultura",
+    "km": 1,
+    "question": "¿Qué postre mexicano se elabora mezclando semillas tostadas de amaranto con miel de piloncillo?",
+    "options": [
+      "Palanqueta",
+      "Alegría",
+      "Muégano",
+      "Glorias"
+    ],
+    "correct": 1,
+    "explanation": "Las alegrías de amaranto son patrimonio culinario desde la época mesoamericana."
+  },
+  {
+    "id": 181,
+    "category": "geografia",
+    "km": 2,
+    "question": "¿En qué país se encuentra la famosa cordillera de los Alpes Suizos?",
+    "options": [
+      "Austria",
+      "Suiza",
+      "Alemania",
+      "Francia"
+    ],
+    "correct": 1,
+    "explanation": "Suiza contiene las cumbres más emblemáticas de los Alpes, como el Cervino (Matterhorn)."
+  },
+  {
+    "id": 182,
+    "category": "geografia",
+    "km": 2,
+    "question": "¿Cuál es la capital de Alemania?",
+    "options": [
+      "Múnich",
+      "Fráncfort",
+      "Berlín",
+      "Hamburgo"
+    ],
+    "correct": 2,
+    "explanation": "Berlín es la capital federal y ciudad más poblada de Alemania."
+  },
+  {
+    "id": 183,
+    "category": "geografia",
+    "km": 1,
+    "question": "¿Qué país tiene forma alargada y estrecha entre la cordillera de los Andes y el océano Pacífico?",
+    "options": [
+      "Perú",
+      "Chile",
+      "Argentina",
+      "Ecuador"
+    ],
+    "correct": 1,
+    "explanation": "Chile tiene más de 4,300 km de largo y solo 177 km de ancho promedio."
+  },
+  {
+    "id": 184,
+    "category": "geografia",
+    "km": 2,
+    "question": "¿Cuál es la capital de Colombia?",
+    "options": [
+      "Medellín",
+      "Cali",
+      "Bogotá",
+      "Barranquilla"
+    ],
+    "correct": 2,
+    "explanation": "Bogotá es la capital colombiana situada a 2,640 metros sobre el nivel del mar."
+  },
+  {
+    "id": 185,
+    "category": "geografia",
+    "km": 3,
+    "question": "¿Qué país europeo alberga más de 180,000 lagos y es conocido como 'la tierra de los mil lagos'?",
+    "options": [
+      "Noruega",
+      "Suecia",
+      "Finlandia",
+      "Islandia"
+    ],
+    "correct": 2,
+    "explanation": "Finlandia cuenta con cerca de 188,000 lagos interiores."
+  },
+  {
+    "id": 186,
+    "category": "geografia",
+    "km": 1,
+    "question": "¿Qué río desemboca en el Golfo de México formando un inmenso delta en Luisiana?",
+    "options": [
+      "Río Colorado",
+      "Río Misisipi",
+      "Río Hudson",
+      "Río Columbia"
+    ],
+    "correct": 1,
+    "explanation": "El Misisipi es la principal arteria fluvial de los Estados Unidos."
+  },
+  {
+    "id": 187,
+    "category": "geografia",
+    "km": 2,
+    "question": "¿Cuál es la capital del estado de Jalisco en México?",
+    "options": [
+      "Zapopan",
+      "Guadalajara",
+      "Puerto Vallarta",
+      "Tlaquepaque"
+    ],
+    "correct": 1,
+    "explanation": "Guadalajara es la 'Perla Tapatía', cuna del mariachi y el tequila."
+  },
+  {
+    "id": 188,
+    "category": "geografia",
+    "km": 2,
+    "question": "¿En qué mar se ubican las islas de Cuba, Jamaica y Puerto Rico?",
+    "options": [
+      "Golfo de México",
+      "Mar Caribe",
+      "Mar de los Sargazos",
+      "Océano Atlántico Norte"
+    ],
+    "correct": 1,
+    "explanation": "El Mar Caribe baña las Antillas Mayores y Menores."
+  },
+  {
+    "id": 189,
+    "category": "geografia",
+    "km": 3,
+    "question": "¿Cuál es el volcán activo más alto del mundo?",
+    "options": [
+      "Ojos del Salado",
+      "Monte Fuji",
+      "Krakatoa",
+      "Vesubio"
+    ],
+    "correct": 0,
+    "explanation": "El Nevado Ojos del Salado en la frontera entre Chile y Argentina mide 6,893 metros."
+  },
+  {
+    "id": 190,
+    "category": "geografia",
+    "km": 1,
+    "question": "¿Qué país asiático está formado por un archipiélago de más de 6,800 islas?",
+    "options": [
+      "Corea del Sur",
+      "Japón",
+      "Tailandia",
+      "Vietnam"
+    ],
+    "correct": 1,
+    "explanation": "Japón comprende 4 islas principales (Honshu, Hokkaido, Kyushu y Shikoku) y miles de menores."
+  },
+  {
+    "id": 191,
+    "category": "geografia",
+    "km": 2,
+    "question": "¿Cuál es la capital de Portugal?",
+    "options": [
+      "Oporto",
+      "Lisboa",
+      "Coímbra",
+      "Faro"
+    ],
+    "correct": 1,
+    "explanation": "Lisboa, situada en la desembocadura del río Tajo, es una de las capitales más antiguas de Europa."
+  },
+  {
+    "id": 192,
+    "category": "geografia",
+    "km": 2,
+    "question": "¿En qué estado mexicano se encuentra la zona del silencio y la comarca lagunera?",
+    "options": [
+      "Chihuahua, Durango y Coahuila",
+      "Sonora y Sinaloa",
+      "Tamaulipas y Nuevo León",
+      "San Luis Potosí"
+    ],
+    "correct": 0,
+    "explanation": "La Zona del Silencio en la Reserva de la Biosfera de Mapimí abarca Durango, Coahuila y Chihuahua."
+  },
+  {
+    "id": 193,
+    "category": "historia",
+    "km": 2,
+    "question": "¿Quién fue el legendario conquistador de Babilonia y fundador del Imperio Aqueménida persa?",
+    "options": [
+      "Ciro el Grande",
+      "Darío I",
+      "Jerjes",
+      "Alejandro Magno"
+    ],
+    "correct": 0,
+    "explanation": "Ciro II el Grande proclamó el famoso Cilindro de Ciro en 539 a.C., considerado primera carta de derechos humanos."
+  },
+  {
+    "id": 194,
+    "category": "historia",
+    "km": 1,
+    "question": "¿En qué año se firmó el Tratado de Tlatelolco contra la proliferación nuclear en América Latina?",
+    "options": [
+      "1955",
+      "1967",
+      "1975",
+      "1982"
+    ],
+    "correct": 1,
+    "explanation": "Alfonso García Robles ganó el Nobel de la Paz en 1982 por impulsar este tratado histórico."
+  },
+  {
+    "id": 195,
+    "category": "historia",
+    "km": 2,
+    "question": "¿Qué papa encabezó la Iglesia Católica durante 26 años e influyó en la caída del comunismo soviético?",
+    "options": [
+      "Juan XXIII",
+      "Pablo VI",
+      "Juan Pablo II",
+      "Benedicto XVI"
+    ],
+    "correct": 2,
+    "explanation": "Karol Wojtyła (Juan Pablo II) visitó México en cinco ocasiones."
+  },
+  {
+    "id": 196,
+    "category": "historia",
+    "km": 3,
+    "question": "¿Quién fue el célebre cartógrafo flamenco que diseñó la proyección de mapa cilíndrica de 1569?",
+    "options": [
+      "Gerardus Mercator",
+      "Abraham Ortelius",
+      "Ptolomeo",
+      "Martin Waldseemüller"
+    ],
+    "correct": 0,
+    "explanation": "Mercator revolucionó la navegación marítima con su famosa proyección que preserva los rumbos."
+  },
+  {
+    "id": 197,
+    "category": "historia",
+    "km": 2,
+    "question": "¿En qué año se fundó la Organización de las Naciones Unidas (ONU) tras la Segunda Guerra Mundial?",
+    "options": [
+      "1919",
+      "1945",
+      "1948",
+      "1950"
+    ],
+    "correct": 1,
+    "explanation": "La Carta de las Naciones Unidas se firmó en San Francisco el 26 de junio de 1945."
+  },
+  {
+    "id": 198,
+    "category": "historia",
+    "km": 1,
+    "question": "¿Quién fue el gran rey de Macedonia que conquistó desde Grecia hasta la India antes de los 32 años?",
+    "options": [
+      "Filipo II",
+      "Alejandro Magno",
+      "Pericles",
+      "Leónidas"
+    ],
+    "correct": 1,
+    "explanation": "Alejandro Magno jamás fue derrotado en el campo de batalla."
+  },
+  {
+    "id": 199,
+    "category": "historia",
+    "km": 2,
+    "question": "¿Qué revolucionario mexicano promulgó el Plan de Ayala en 1911 exigiendo la restitución de tierras comunales?",
+    "options": [
+      "Pancho Villa",
+      "Emiliano Zapata",
+      "Pascual Orozco",
+      "Venustiano Carranza"
+    ],
+    "correct": 1,
+    "explanation": "Zapata firmó el Plan de Ayala en Ayala, Morelos."
+  },
+  {
+    "id": 200,
+    "category": "historia",
+    "km": 2,
+    "question": "¿Qué batalla naval de 1805 en las costas de Cádiz consolidó la hegemonía marítima británica bajo el Almirante Nelson?",
+    "options": [
+      "Batalla de Trafalgar",
+      "Batalla de Lepanto",
+      "Batalla de Jutlandia",
+      "Batalla de Waterloo"
+    ],
+    "correct": 0,
+    "explanation": "El almirante Horatio Nelson derrotó a la flota combinada franco-española."
+  },
+  {
+    "id": 201,
+    "category": "historia",
+    "km": 3,
+    "question": "¿Qué célebre líder de los derechos civiles en EE.UU. pronunció el discurso 'I Have a Dream' en 1963?",
+    "options": [
+      "Malcolm X",
+      "Martin Luther King Jr.",
+      "Rosa Parks",
+      "John Lewis"
+    ],
+    "correct": 1,
+    "explanation": "Martin Luther King Jr. lideró la Marcha sobre Washington por el trabajo y la libertad."
+  },
+  {
+    "id": 202,
+    "category": "historia",
+    "km": 1,
+    "question": "¿En qué año proclamó México las Leyes de Reforma impulsadas por Benito Juárez?",
+    "options": [
+      "1824",
+      "1859",
+      "1876",
+      "1910"
+    ],
+    "correct": 1,
+    "explanation": "Las Leyes de Reforma separaron definitivamente a la Iglesia del Estado."
+  },
+  {
+    "id": 203,
+    "category": "historia",
+    "km": 2,
+    "question": "¿Qué líder soviético impulsó las reformas de la 'Perestroika' y la 'Glásnost' en los años 80?",
+    "options": [
+      "Leonid Brézhnev",
+      "Mijaíl Gorbachov",
+      "Nikita Jrushchov",
+      "Borís Yeltsin"
+    ],
+    "correct": 1,
+    "explanation": "Gorbachov promovió la apertura y reestructuración política que desembocó en el fin de la URSS."
+  },
+  {
+    "id": 204,
+    "category": "historia",
+    "km": 2,
+    "question": "¿Qué presidente mexicano fundó el Instituto Politécnico Nacional (IPN) y PEMEX?",
+    "options": [
+      "Álvaro Obregón",
+      "Plutarco Elías Calles",
+      "Lázaro Cárdenas",
+      "Manuel Ávila Camacho"
+    ],
+    "correct": 2,
+    "explanation": "Lázaro Cárdenas del Río impulsó la educación técnica y el desarrollo petrolero estatal."
+  },
+  {
+    "id": 205,
+    "category": "arte",
+    "km": 2,
+    "question": "¿Quién es el autor de la célebre novela 'Crimen y castigo'?",
+    "options": [
+      "León Tolstói",
+      "Fiódor Dostoyevski",
+      "Antón Chéjov",
+      "Aleksandr Pushkin"
+    ],
+    "correct": 1,
+    "explanation": "Dostoyevski narra el dilema moral y psicológico de Rodión Raskólnikov."
+  },
+  {
+    "id": 206,
+    "category": "arte",
+    "km": 2,
+    "question": "¿Quién pintó 'La joven de la perla' a mediados del siglo XVII?",
+    "options": [
+      "Johannes Vermeer",
+      "Rembrandt",
+      "Frans Hals",
+      "Rubens"
+    ],
+    "correct": 0,
+    "explanation": "El maestro holandés de Delft, Johannes Vermeer, la pintó alrededor de 1665."
+  },
+  {
+    "id": 207,
+    "category": "arte",
+    "km": 1,
+    "question": "¿Qué famoso detective ficticio vive en el 221B de Baker Street en Londres?",
+    "options": [
+      "Hércules Poirot",
+      "Sherlock Holmes",
+      "Sam Spade",
+      "Inspector Clouseau"
+    ],
+    "correct": 1,
+    "explanation": "Creado por Sir Arthur Conan Doyle en 1887."
+  },
+  {
+    "id": 208,
+    "category": "arte",
+    "km": 2,
+    "question": "¿Quién compuso la famosa ópera 'Carmen' ambientada en Sevilla?",
+    "options": [
+      "Georges Bizet",
+      "Giuseppe Verdi",
+      "Giacomo Puccini",
+      "Gioachino Rossini"
+    ],
+    "correct": 0,
+    "explanation": "Bizet estrenó Carmen en París en 1875."
+  },
+  {
+    "id": 209,
+    "category": "arte",
+    "km": 3,
+    "question": "¿Qué poeta mexicano escribió 'Muerte sin fin', una de las cumbres líricas en español del siglo XX?",
+    "options": [
+      "José Gorostiza",
+      "Xavier Villaurrutia",
+      "Salvador Novo",
+      "Jaime Torres Bodet"
+    ],
+    "correct": 0,
+    "explanation": "José Gorostiza publicó 'Muerte sin fin' en 1939 con el grupo de los Contemporáneos."
+  },
+  {
+    "id": 210,
+    "category": "arte",
+    "km": 2,
+    "question": "¿Quién escribió la célebre novela 'Orgullo y prejuicio'?",
+    "options": [
+      "Charlotte Brontë",
+      "Jane Austen",
+      "Emily Brontë",
+      "Virginia Woolf"
+    ],
+    "correct": 1,
+    "explanation": "Jane Austen publicó las andanzas de Elizabeth Bennet y Mr. Darcy en 1813."
+  },
+  {
+    "id": 211,
+    "category": "arte",
+    "km": 1,
+    "question": "¿Quién pintó los relojes monumentales en los frescos de la Escuela de Atenas?",
+    "options": [
+      "Rafael Sanzio",
+      "Leonardo da Vinci",
+      "Miguel Ángel",
+      "Botticelli"
+    ],
+    "correct": 0,
+    "explanation": "Rafael pintó 'La escuela de Atenas' en las Estancias Vaticanas con Platón y Aristóteles al centro."
+  },
+  {
+    "id": 212,
+    "category": "arte",
+    "km": 2,
+    "question": "¿Qué escritor estadounidense escribió 'El viejo y el mar' y ganó el Nobel de Literatura en 1954?",
+    "options": [
+      "F. Scott Fitzgerald",
+      "Ernest Hemingway",
+      "John Steinbeck",
+      "William Faulkner"
+    ],
+    "correct": 1,
+    "explanation": "Hemingway retrató la épica batalla del pescador cubano Santiago contra un gran pez espada."
+  },
+  {
+    "id": 213,
+    "category": "arte",
+    "km": 3,
+    "question": "¿Quién compuso 'El barbero de Sevilla' y 'Guillermo Tell'?",
+    "options": [
+      "Gioachino Rossini",
+      "Vincenzo Bellini",
+      "Gaetano Donizetti",
+      "Giuseppe Verdi"
+    ],
+    "correct": 0,
+    "explanation": "Rossini fue el rey absoluto del bel canto italiano cómico y heroico."
+  },
+  {
+    "id": 214,
+    "category": "arte",
+    "km": 2,
+    "question": "¿Quién escribió la novela modernista 'La muerte de Artemio Cruz' y 'Aura'?",
+    "options": [
+      "Juan Rulfo",
+      "Carlos Fuentes",
+      "Jorge Ibargüengoitia",
+      "Fernando del Paso"
+    ],
+    "correct": 1,
+    "explanation": "Carlos Fuentes es uno de los grandes autores del Boom latinoamericano."
+  },
+  {
+    "id": 215,
+    "category": "arte",
+    "km": 1,
+    "question": "¿Qué pintor impresionista francés pintó series de nenúfares en su jardín de Giverny?",
+    "options": [
+      "Claude Monet",
+      "Pierre-Auguste Renoir",
+      "Edgar Degas",
+      "Paul Cézanne"
+    ],
+    "correct": 0,
+    "explanation": "Monet pintó cerca de 250 lienzos de sus amados nenúfares ('Nymphéas')."
+  },
+  {
+    "id": 216,
+    "category": "arte",
+    "km": 2,
+    "question": "¿Quién escribió la trilogía fantástica de 'El Señor de los Anillos'?",
+    "options": [
+      "J.R.R. Tolkien",
+      "C.S. Lewis",
+      "George R.R. Martin",
+      "Philip Pullman"
+    ],
+    "correct": 0,
+    "explanation": "El filólogo y académico de Oxford J.R.R. Tolkien creó la Tierra Media."
+  },
+  {
+    "id": 217,
+    "category": "ciencia",
+    "km": 2,
+    "question": "¿Qué tipo de energía aprovecha la fuerza del viento mediante aerogeneradores?",
+    "options": [
+      "Energía solar",
+      "Energía eólica",
+      "Energía geotérmica",
+      "Energía hidroeléctrica"
+    ],
+    "correct": 1,
+    "explanation": "La energía eólica transforma la energía cinética del viento en electricidad limpia."
+  },
+  {
+    "id": 218,
+    "category": "ciencia",
+    "km": 1,
+    "question": "¿Cuántos dientes permanentes tiene una persona adulta sana con muelas del juicio?",
+    "options": [
+      "28",
+      "30",
+      "32",
+      "36"
+    ],
+    "correct": 2,
+    "explanation": "Un adulto completo posee 32 piezas dentales (8 incisivos, 4 caninos, 8 premolares y 12 molares)."
+  },
+  {
+    "id": 219,
+    "category": "ciencia",
+    "km": 2,
+    "question": "¿Qué gas noble emite un característico brillo anaranjado en los anuncios luminosos?",
+    "options": [
+      "Helio",
+      "Neón",
+      "Argón",
+      "Kriptón"
+    ],
+    "correct": 1,
+    "explanation": "El gas neón (Ne) emite luz naranja rojiza al ser excitado eléctricamente."
+  },
+  {
+    "id": 220,
+    "category": "ciencia",
+    "km": 3,
+    "question": "¿Qué físico británico predijo la existencia de la radiación emitida por los agujeros negros?",
+    "options": [
+      "Stephen Hawking",
+      "Roger Penrose",
+      "Peter Higgs",
+      "Paul Dirac"
+    ],
+    "correct": 0,
+    "explanation": "La 'Radiación de Hawking' teoriza que los agujeros negros emiten partículas térmicas y pueden evaporarse."
+  },
+  {
+    "id": 221,
+    "category": "ciencia",
+    "km": 2,
+    "question": "¿Qué porcentaje aproximado de la superficie terrestre está cubierto por agua?",
+    "options": [
+      "50%",
+      "60%",
+      "71%",
+      "85%"
+    ],
+    "correct": 2,
+    "explanation": "Cerca del 71% del planeta es agua oceánica y continental."
+  },
+  {
+    "id": 222,
+    "category": "ciencia",
+    "km": 1,
+    "question": "¿Cuál es el principal combustible consumido por el cerebro humano para obtener energía?",
+    "options": [
+      "Lípidos",
+      "Glucosa",
+      "Proteínas",
+      "Fructosa"
+    ],
+    "correct": 1,
+    "explanation": "El cerebro humano consume cerca del 20% de toda la glucosa corporal diaria."
+  },
+  {
+    "id": 223,
+    "category": "ciencia",
+    "km": 2,
+    "question": "¿Qué planeta de nuestro Sistema Solar posee los anillos más vistosos y extensos?",
+    "options": [
+      "Urano",
+      "Júpiter",
+      "Saturno",
+      "Neptuno"
+    ],
+    "correct": 2,
+    "explanation": "Saturno cuenta con un complejo sistema de anillos compuesto de hielo y polvo rocoso."
+  },
+  {
+    "id": 224,
+    "category": "ciencia",
+    "km": 2,
+    "question": "¿Cuál es el proceso físico por el cual un líquido pasa al estado gaseoso a cualquier temperatura ambiente?",
+    "options": [
+      "Sublimación",
+      "Evaporación",
+      "Condensación",
+      "Fusión"
+    ],
+    "correct": 1,
+    "explanation": "La evaporación ocurre en la superficie de un líquido sin necesidad de alcanzar su punto de ebullición."
+  },
+  {
+    "id": 225,
+    "category": "ciencia",
+    "km": 3,
+    "question": "¿Quién inventó la píldora anticonceptiva oral en los laboratorios Syntex de México en 1951?",
+    "options": [
+      "Luis Ernesto Miramontes",
+      "Mario Molina",
+      "González Camarena",
+      "Ruy Pérez Tamayo"
+    ],
+    "correct": 0,
+    "explanation": "El químico nayarita Luis E. Miramontes sintetizó la noretisterona, base del primer anticonceptivo oral."
+  },
+  {
+    "id": 226,
+    "category": "ciencia",
+    "km": 1,
+    "question": "¿Qué escala mide la magnitud sismológica de la energía liberada en un terremoto?",
+    "options": [
+      "Escala de Mohs",
+      "Escala de Richter / Momento",
+      "Escala de Beaufort",
+      "Escala de Scoville"
+    ],
+    "correct": 1,
+    "explanation": "Las escalas sismológicas miden la energía sísmica liberada en el foco del movimiento telúrico."
+  },
+  {
+    "id": 227,
+    "category": "ciencia",
+    "km": 2,
+    "question": "¿Qué orgánulo celular es conocido como la 'central energética' de la célula eucariota?",
+    "options": [
+      "Ribosoma",
+      "Mitocondria",
+      "Aparato de Golgi",
+      "Lisosoma"
+    ],
+    "correct": 1,
+    "explanation": "Las mitocondrias sintetizan ATP mediante la fosforilación oxidativa."
+  },
+  {
+    "id": 228,
+    "category": "ciencia",
+    "km": 2,
+    "question": "¿Qué nombre recibe el cambio directo de estado de sólido a gas sin pasar por líquido?",
+    "options": [
+      "Fusión",
+      "Sublimación",
+      "Vaporización",
+      "Solidificación"
+    ],
+    "correct": 1,
+    "explanation": "La sublimación permite que sólidos como el hielo seco (CO₂) pasen directo a gas."
+  },
+  {
+    "id": 229,
+    "category": "deportes",
+    "km": 2,
+    "question": "¿Quién interpretó a 'Quico' en la serie cómica El Chavo del 8?",
+    "options": [
+      "Carlos Villagrán",
+      "Horacio Gómez Bolaños",
+      "Édgar Vivar",
+      "Florinda Meza"
+    ],
+    "correct": 0,
+    "explanation": "Carlos Villagrán dio vida a Quico con sus inolvidables cachetes inflados."
+  },
+  {
+    "id": 230,
+    "category": "deportes",
+    "km": 1,
+    "question": "¿Qué país fue campeón del mundo de fútbol en Brasil 2014 derrotando a Argentina?",
+    "options": [
+      "Alemania",
+      "España",
+      "Holanda",
+      "Francia"
+    ],
+    "correct": 0,
+    "explanation": "Alemania se coronó con gol de Mario Götze en el Estadio Maracaná."
+  },
+  {
+    "id": 231,
+    "category": "deportes",
+    "km": 2,
+    "question": "¿En qué deporte se entregan las prestigiosas 'Chaquetas Verdes' a sus campeones?",
+    "options": [
+      "Tenis",
+      "Golf (Torneo Masters de Augusta)",
+      "Hípica",
+      "Billar"
+    ],
+    "correct": 1,
+    "explanation": "El Masters de Augusta en Georgia entrega la codiciada Green Jacket."
+  },
+  {
+    "id": 232,
+    "category": "deportes",
+    "km": 3,
+    "question": "¿Qué clavadista mexicano ganó dos medallas olímpicas y da nombre a una fosa olímpica en la Alberca Olímpica?",
+    "options": [
+      "Joaquín Capilla",
+      "Fernando Platas",
+      "Rommel Pacheco",
+      "Jesús Mena"
+    ],
+    "correct": 0,
+    "explanation": "Joaquín Capilla es el máximo medallista olímpico mexicano en clavados (4 medallas)."
+  },
+  {
+    "id": 233,
+    "category": "deportes",
+    "km": 1,
+    "question": "¿Qué actor y comediante mexicano creó el programa dominical 'En Familia con Chabelo' durante 48 años?",
+    "options": [
+      "Xavier López 'Chabelo'",
+      "Mauricio Garcés",
+      "Paco Stanley",
+      "Cepillín"
+    ],
+    "correct": 0,
+    "explanation": "Xavier López interpretó al entrañable 'amigo de todos los niños' desde 1967 hasta 2015."
+  },
+  {
+    "id": 234,
+    "category": "deportes",
+    "km": 2,
+    "question": "¿Cuántos puntos vale un tiro encestado desde atrás de la línea de perímetro en baloncesto?",
+    "options": [
+      "1 punto",
+      "2 puntos",
+      "3 puntos",
+      "4 puntos"
+    ],
+    "correct": 2,
+    "explanation": "La línea de 3 puntos recompensa los tiros de larga distancia en el básquetbol."
+  },
+  {
+    "id": 235,
+    "category": "deportes",
+    "km": 2,
+    "question": "¿Qué directora de cine mexicana dirigió la multipremiada cinta 'Noche de fuego'?",
+    "options": [
+      "Tatiana Huezo",
+      "Issa López",
+      "María Novaro",
+      "Almudena Carracedo"
+    ],
+    "correct": 0,
+    "explanation": "Tatiana Huezo fue ovacionada en el Festival de Cannes por su poderosa película."
+  },
+  {
+    "id": 236,
+    "category": "deportes",
+    "km": 1,
+    "question": "¿Qué juego de mesa clásico mexicano de naipes tiene figuras como El Catrín, La Sirena, El Borracho y El Nopal?",
+    "options": [
+      "La Lotería Mexicana",
+      "Maratón",
+      "Dominó",
+      "Serpientes y Escaleras"
+    ],
+    "correct": 0,
+    "explanation": "La Lotería es una tradición entrañable ilustrada por Don Clemente Jacques."
+  },
+  {
+    "id": 237,
+    "category": "deportes",
+    "km": 3,
+    "question": "¿Quién fue el legendario portero mexicano apodado 'La Araña Negra' del fútbol mundial?",
+    "options": [
+      "Lev Yashin",
+      "Jorge Campos",
+      "Antonio Carbajal",
+      "Guillermo Ochoa"
+    ],
+    "correct": 0,
+    "explanation": "El soviético Lev Yashin es el único portero en ganar el Balón de Oro (1963)."
+  },
+  {
+    "id": 238,
+    "category": "deportes",
+    "km": 2,
+    "question": "¿Qué boxeador mexicano derrotó a Manny Pacquiao en 2012 con un fulminante nocaut en el sexto asalto?",
+    "options": [
+      "Juan Manuel Márquez",
+      "Erik Morales",
+      "Marco Antonio Barrera",
+      "Canelo Álvarez"
+    ],
+    "correct": 0,
+    "explanation": "'Dinamita' Márquez noqueó a Pacquiao en Las Vegas en una de las victorias más celebradas de México."
+  },
+  {
+    "id": 239,
+    "category": "deportes",
+    "km": 1,
+    "question": "¿Qué compañía de videojuegos creó la franquicia de 'Super Mario Bros' y 'The Legend of Zelda'?",
+    "options": [
+      "Sony",
+      "Nintendo",
+      "Sega",
+      "Microsoft"
+    ],
+    "correct": 1,
+    "explanation": "Nintendo, fundada en Kioto en 1889, es el gigante japonés de los videojuegos."
+  },
+  {
+    "id": 240,
+    "category": "cultura",
+    "km": 1,
+    "question": "¿Cuál es la moneda oficial de la Unión Europea compartida por más de 20 países?",
+    "options": [
+      "Libra esterlina",
+      "Euro (€)",
+      "Franco suizo",
+      "Corona"
+    ],
+    "correct": 1,
+    "explanation": "El Euro entró en circulación física el 1 de enero de 2002."
+  },
+  {
+    "id": 241,
+    "category": "cultura",
+    "km": 2,
+    "question": "¿Cómo se llama el tradicional sombrero cilíndrico de fieltro rojo con borla negra propio del Medio Oriente?",
+    "options": [
+      "Fez (o Tarbush)",
+      "Sombrero Panamá",
+      "Kufiya",
+      "Bicornio"
+    ],
+    "correct": 0,
+    "explanation": "El Fez fue popularizado durante el Imperio Otomano."
+  },
+  {
+    "id": 242,
+    "category": "cultura",
+    "km": 1,
+    "question": "¿Cuántas vidas se dice popularmente en la cultura hispana que tienen los gatos?",
+    "options": [
+      "7 vidas",
+      "9 vidas",
+      "5 vidas",
+      "1 vida"
+    ],
+    "correct": 0,
+    "explanation": "En los países de habla hispana se les atribuyen 7 vidas (en el mundo anglosajón, 9)."
+  },
+  {
+    "id": 243,
+    "category": "cultura",
+    "km": 2,
+    "question": "¿De qué planta se extrae el jarabe de chocolate natural?",
+    "options": [
+      "Del árbol de café",
+      "Del árbol de cacao (Theobroma cacao)",
+      "De la vainilla",
+      "Del mezquite"
+    ],
+    "correct": 1,
+    "explanation": "Theobroma cacao significa literalmente 'alimento de los dioses' en griego."
+  },
+  {
+    "id": 244,
+    "category": "cultura",
+    "km": 3,
+    "question": "¿Qué estado mexicano es el mayor productor de sal marina del mundo en las salinas de Guerrero Negro?",
+    "options": [
+      "Baja California Sur",
+      "Sonora",
+      "Colima",
+      "Yucatán"
+    ],
+    "correct": 0,
+    "explanation": "Las salinas de Guerrero Negro en BCS son la instalación salinera a cielo abierto más grande del orbe."
+  },
+  {
+    "id": 245,
+    "category": "cultura",
+    "km": 1,
+    "question": "¿Cuál es el color de las tres franjas de la bandera nacional de México de izquierda a derecha?",
+    "options": [
+      "Verde, Blanco y Rojo",
+      "Rojo, Blanco y Verde",
+      "Blanco, Verde y Rojo",
+      "Verde, Amarillo y Rojo"
+    ],
+    "correct": 0,
+    "explanation": "Verde (esperanza), Blanco (unidad) y Rojo (la sangre de los héroes de la patria)."
+  },
+  {
+    "id": 246,
+    "category": "cultura",
+    "km": 2,
+    "question": "¿Cómo se completa el refrán: 'Cría cuervos y...'?",
+    "options": [
+      "...te sacarán los ojos",
+      "...volarán alto",
+      "...nunca tendrán hambre",
+      "...llenarán el nido"
+    ],
+    "correct": 0,
+    "explanation": "Alude a la ingratitud de quienes pagan con malas acciones los favores recibidos."
+  },
+  {
+    "id": 247,
+    "category": "cultura",
+    "km": 1,
+    "question": "¿Cómo se llama el instrumento musical de cuerdas pulsadas con forma de pera y caja cóncava muy popular en el Renacimiento?",
+    "options": [
+      "El laúd",
+      "El clavicémbalo",
+      "El arpa",
+      "La gaita"
+    ],
+    "correct": 0,
+    "explanation": "El laúd fue el instrumento doméstico preferido durante el Renacimiento y Barroco."
+  },
+  {
+    "id": 248,
+    "category": "cultura",
+    "km": 2,
+    "question": "¿Qué animal marino tiene 3 corazones y sangre de color azul?",
+    "options": [
+      "El pulpo",
+      "La ballena",
+      "El tiburón blanco",
+      "La mantarraya"
+    ],
+    "correct": 0,
+    "explanation": "El pulpo transporta oxígeno mediante hemocianina rica en cobre, lo que tiñe su sangre de azul."
+  },
+  {
+    "id": 249,
+    "category": "cultura",
+    "km": 1,
+    "question": "¿Qué famosa avenida de la Ciudad de México alberga el Ángel de la Independencia y la Diana Cazadora?",
+    "options": [
+      "Paseo de la Reforma",
+      "Avenida Insurgentes",
+      "Eje Central",
+      "Avenida Juárez"
+    ],
+    "correct": 0,
+    "explanation": "Paseo de la Reforma fue trazado en la época de Maximiliano bajo el nombre de Paseo de la Emperatriz."
+  },
+  {
+    "id": 250,
+    "category": "cultura",
+    "km": 2,
+    "question": "¿Qué dulce tradicional mexicano se elabora batiendo claras de huevo con almíbar de azúcar en forma de merengue horneado?",
+    "options": [
+      "Merengues y Gaznates",
+      "Cocada",
+      "Borrachitos",
+      "Ate"
+    ],
+    "correct": 0,
+    "explanation": "Los merengues tradicionales los venden en duelas los famosos 'merengueros' ambulantes."
+  }
+]

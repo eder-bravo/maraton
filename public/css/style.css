@@ -1,0 +1,155 @@
+/**
+ * style.css - Estilos globales del Videojuego Maratón
+ * Estética Arcade / Show Televisivo con alto contraste y dinamismo
+ */
+
+:root {
+  --bg-main: #0b1120;
+  --bg-card: #151f32;
+  --bg-card-hover: #1e2c46;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  
+  /* Colores de Categorías Clásicas de Maratón */
+  --cat-geografia: #2563eb;
+  --cat-historia: #d97706;
+  --cat-arte: #dc2626;
+  --cat-ciencia: #16a34a;
+  --cat-deportes: #ea580c;
+  --cat-cultura: #7c3aed;
+  
+  /* Colores de Equipos */
+  --team-rojo: #ef4444;
+  --team-azul: #3b82f6;
+  --team-verde: #10b981;
+  --team-amarillo: #f59e0b;
+  --ignorancia-color: #0f172a;
+  --ignorancia-accent: #991b1b;
+
+  --border-radius-sm: 8px;
+  --border-radius-md: 14px;
+  --border-radius-lg: 20px;
+  
+  --font-title: 'Impact', 'Trebuchet MS', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* Tipografía */
+h1, h2, h3, .brand-title {
+  font-family: var(--font-title);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* Botones Base */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-title);
+  font-size: 1.1rem;
+  padding: 12px 24px;
+  border-radius: var(--border-radius-md);
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.18s ease-in-out;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  color: white;
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, #60a5fa, #2563eb);
+}
+
+.btn-accent {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #0b1120;
+  font-weight: bold;
+}
+.btn-accent:hover {
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+  color: white;
+}
+
+.btn-secondary {
+  background: #1e293b;
+  color: #cbd5e1;
+  border: 1px solid #334155;
+}
+.btn-secondary:hover {
+  background: #334155;
+  color: white;
+}
+
+/* Insignias de Categoría */
+.cat-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  color: white;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+.cat-badge.geografia { background-color: var(--cat-geografia); }
+.cat-badge.historia { background-color: var(--cat-historia); }
+.cat-badge.arte { background-color: var(--cat-arte); }
+.cat-badge.ciencia { background-color: var(--cat-ciencia); }
+.cat-badge.deportes { background-color: var(--cat-deportes); }
+.cat-badge.cultura { background-color: var(--cat-cultura); }
+
+/* Confeti y Animaciones */
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 15px rgba(59, 130, 246, 0.4); }
+  50% { box-shadow: 0 0 30px rgba(59, 130, 246, 0.8); }
+}
+
+@keyframes bounceSlow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes shakeWrong {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-10px); }
+  40%, 80% { transform: translateX(10px); }
+}
+
+.shake {
+  animation: shakeWrong 0.4s ease-in-out;
+}
