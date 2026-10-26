@@ -1,0 +1,26 @@
+name: Deploy to Production
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Deploy to maraton.ederbravo.com
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy on Oracle Server via SSH
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          script: |
+            set -euo pipefail
+            cd /srv/projects/maraton
+            git fetch origin main
+            git reset --hard origin/main
+            sudo docker compose up -d --build
+            curl -fsS http://127.0.0.1:3000/healthz
