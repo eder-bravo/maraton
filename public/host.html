@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Maratón - Pantalla Principal (Proyector/TV)</title>
+  <title>Maratón - Pantalla Principal (El Gran Estadio de 42 KM)</title>
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/host.css">
   <script src="/socket.io/socket.io.js"></script>
@@ -19,8 +19,12 @@
         <div class="room-pin-badge">
           <span class="pin-label">SALA</span>
           <span class="pin-code" id="pin-display">MARA</span>
-          <button class="btn btn-secondary" id="btn-show-qr" style="padding: 4px 10px; font-size: 0.85rem;" title="Ver Código QR">📱 QR</button>
+          <button class="btn btn-secondary" id="btn-show-qr" style="padding: 3px 8px; font-size: 0.8rem;" title="Ver Código QR">📱 QR</button>
         </div>
+      </div>
+
+      <div class="race-headline-ticker" id="race-headline-ticker">
+        🏃 ¡Bienvenidos al Maratón Clásico por Equipos!
       </div>
 
       <div class="host-controls">
@@ -29,77 +33,68 @@
       </div>
     </header>
 
-    <!-- Cuerpo Principal -->
-    <main class="host-main">
-      <!-- Columna Izquierda: Pista de 42 KM -->
-      <section class="track-panel">
-        <div class="track-header">
-          <h2 class="track-title">🏃 Pista de 42 Kilómetros</h2>
-          <span id="turn-indicator" style="font-size: 0.9rem; color: #94a3b8; font-weight: 700;">Ronda 1</span>
+    <!-- Main Stadium Container -->
+    <main class="host-main-stadium">
+      <!-- ======================================================== -->
+      <!-- SECCIÓN 1: EL GRAN TABLERO Y PISTA ATLÉTICA DE 42 KM     -->
+      <!-- ======================================================== -->
+      <section class="stadium-board-card">
+        <div class="stadium-board-header">
+          <h2 class="stadium-title">
+            <span>🏟️ Pista Oficial de Maratón (42 Kilómetros)</span>
+            <span id="turn-indicator" style="font-size: 0.85rem; color: #94a3b8; font-weight: 700; margin-left: 12px;">Ronda 1</span>
+          </h2>
+          <div class="stadium-milestones-legend">
+            <span class="legend-tag" style="border: 1px solid #059669; color: #34d399;">Km 0: Salida</span>
+            <span class="legend-tag" style="border: 1px solid #3b82f6; color: #93c5fd;">Km 10: Checkpoint</span>
+            <span class="legend-tag" style="border: 1px solid #d97706; color: #fde047;">Km 21: Medio Maratón</span>
+            <span class="legend-tag" style="border: 1px solid #9333ea; color: #e9d5ff;">Km 30: El Muro</span>
+            <span class="legend-tag" style="border: 1px solid #ffffff; color: #ffffff;">Km 42: Meta 🏁</span>
+          </div>
         </div>
 
-        <div class="track-lanes" id="lanes-container">
-          <!-- Carriles de Equipos renderizados dinámicamente -->
-        </div>
-
-        <!-- Carril de La Ignorancia -->
-        <div class="lane lane-ignorancia" id="lane-ignorancia" style="margin-top: 14px;">
-          <div class="lane-info">
-            <div class="team-badge" style="color: #f87171;">
-              <span style="font-size: 1.3rem;">💀</span>
-              <span>La Ignorancia</span>
-            </div>
-            <span class="team-km" id="km-ignorancia">0 KM</span>
-          </div>
-          <div class="progress-track">
-            <div class="progress-bar" id="bar-ignorancia" style="width: 0%;">
-              <div class="pawn">💀</div>
-            </div>
-          </div>
-          <div class="checkpoints-markers">
-            <span>0</span>
-            <span>10</span>
-            <span>20</span>
-            <span>30</span>
-            <span>🏁 42 KM</span>
-          </div>
+        <!-- Contenedor dinámico de los 5 carriles atléticos (4 equipos + Ignorancia) -->
+        <div class="stadium-lanes-container" id="stadium-lanes-container">
+          <!-- Renderizado en host.js -->
         </div>
       </section>
 
-      <!-- Columna Derecha: Escenario Activo -->
+      <!-- ======================================================== -->
+      <!-- SECCIÓN 2: ESCENARIO ACTIVO (DADOS, PREGUNTAS Y ESTADO) -->
+      <!-- ======================================================== -->
       <section class="stage-panel" id="stage-panel">
-        <!-- VISTA LOBBY (Antes de comenzar) -->
+        <!-- VISTA A: LOBBY DE SALA (Antes de iniciar) -->
         <div id="lobby-view" style="display: flex; flex-direction: column; flex: 1;">
-          <div style="text-align: center; margin-bottom: 16px;">
-            <h2 style="font-size: 2.2rem; color: #fbbf24; margin-bottom: 6px;">¡Preparen sus Escuadras!</h2>
-            <p style="color: #94a3b8; font-size: 1.15rem;">
-              Cada integrante debe escanear el QR o entrar a <strong style="color: #60a5fa;" id="join-url-text">maraton.ederbravo.com/play.html</strong> con la sala <strong style="color: #60a5fa;" id="lobby-pin-text">MARA</strong>
+          <div style="text-align: center; margin-bottom: 12px;">
+            <h2 style="font-size: 2rem; color: #fbbf24; margin-bottom: 4px;">¡Preparen sus Escuadras de 5 Integrantes!</h2>
+            <p style="color: #94a3b8; font-size: 1.05rem;">
+              Escanea el código QR o entra desde tu celular a <strong style="color: #60a5fa;" id="join-url-text">maraton.ederbravo.com/play.html</strong> con la sala <strong style="color: #60a5fa;" id="lobby-pin-text">MARA</strong>
             </p>
           </div>
 
           <div class="lobby-grid" id="lobby-teams-grid">
-            <!-- Equipos con lista de miembros en vivo -->
+            <!-- Roster de los 4 equipos -->
           </div>
 
-          <div style="margin-top: 24px; display: flex; justify-content: center; gap: 20px; align-items: center;">
-            <div style="display: flex; gap: 12px; align-items: center; background: #111c2e; padding: 10px 18px; border-radius: var(--border-radius-md);">
-              <label style="font-size: 0.9rem; color: #94a3b8; font-weight: 700;">Distancia:</label>
-              <select id="select-target-km" style="background: #1e293b; color: white; border: 1px solid #334155; padding: 6px 10px; border-radius: 6px;">
-                <option value="42" selected>42 KM (Maratón Clásico)</option>
+          <div style="margin-top: 18px; display: flex; justify-content: center; gap: 20px; align-items: center;">
+            <div style="display: flex; gap: 10px; align-items: center; background: #0f172a; padding: 8px 16px; border-radius: var(--border-radius-md); border: 1px solid #334155;">
+              <label style="font-size: 0.85rem; color: #94a3b8; font-weight: 700;">Distancia de Carrera:</label>
+              <select id="select-target-km" style="background: #1e293b; color: white; border: 1px solid #475569; padding: 6px 10px; border-radius: 6px;">
+                <option value="42" selected>42 KM (Maratón Oficial)</option>
                 <option value="21">21 KM (Medio Maratón)</option>
                 <option value="10">10 KM (Express)</option>
               </select>
             </div>
 
-            <button class="btn btn-accent" id="btn-start-game" style="font-size: 1.3rem; padding: 14px 32px;">
-              🚀 ¡COMENZAR MARATÓN!
+            <button class="btn btn-accent" id="btn-start-game" style="font-size: 1.25rem; padding: 12px 30px;">
+              🚀 ¡COMENZAR LA CARRERA!
             </button>
           </div>
         </div>
 
-        <!-- VISTA DE JUEGO ACTIVO -->
-        <div id="game-view" style="display: none; flex-direction: column; flex: 1;">
-          <!-- Barra de Turno Activo -->
+        <!-- VISTA B: JUEGO EN CURSO -->
+        <div id="game-view" style="display: none; flex-direction: column; flex: 1; min-height: 0;">
+          <!-- Barra Superior del Turno -->
           <div class="turn-banner" id="turn-banner">
             <div class="turn-team-title">
               <span id="turn-team-icon">🦅</span>
@@ -110,18 +105,18 @@
             </div>
           </div>
 
-          <!-- Área de Dado y Categoría -->
+          <!-- Fila de Dado y Botón de Acción -->
           <div class="dice-container" id="dice-container">
             <div class="dice-cube" id="dice-cube">🎲</div>
             <div class="dice-text">
-              <div class="dice-title" id="dice-category-title">Presiona el botón para tirar el dado</div>
-              <div class="dice-subtitle" id="dice-km-subtitle">Determinará la categoría y los kilómetros en juego</div>
+              <div class="dice-title" id="dice-category-title">Tira el dado para definir la categoría y el kilometraje</div>
+              <div class="dice-subtitle" id="dice-km-subtitle">Determinará los kilómetros en disputa para avanzar en la pista</div>
             </div>
-            <button class="btn btn-primary" id="btn-roll-dice" style="padding: 12px 20px;">🎲 Tirar Dado</button>
-            <button class="btn btn-accent" id="btn-trigger-question" style="display: none; padding: 12px 20px;">❓ Ver Pregunta</button>
+            <button class="btn btn-primary" id="btn-roll-dice" style="padding: 10px 18px;">🎲 Tirar Dado</button>
+            <button class="btn btn-accent" id="btn-trigger-question" style="display: none; padding: 10px 18px;">❓ Revelar Pregunta</button>
           </div>
 
-          <!-- Tarjeta de Pregunta -->
+          <!-- Tarjeta de Pregunta en Pantalla -->
           <div class="question-card" id="question-card">
             <div class="question-meta">
               <div class="cat-badge cultura" id="q-category-badge">🎭 Cultura General</div>
@@ -167,35 +162,35 @@
 
         <!-- OVERLAY DE RESOLUCIÓN -->
         <div class="resolution-overlay" id="resolution-overlay" style="display: none;">
-          <div class="res-banner" id="res-banner">¡CORRECTO! 🎉</div>
-          <div class="res-subtitle" id="res-subtitle">Los Halcones avanzan +2 KM</div>
+          <div class="res-banner" id="res-banner">¡ACIERTO DEL EQUIPO! 🎉</div>
+          <div class="res-subtitle" id="res-subtitle">Los Halcones avanzan +2 KM en la pista</div>
           <div class="res-explanation" id="res-explanation">Explicación detallada...</div>
-          <button class="btn btn-primary" id="btn-next-turn" style="margin-top: 24px; font-size: 1.25rem;">
+          <button class="btn btn-primary" id="btn-next-turn" style="margin-top: 18px; font-size: 1.15rem;">
             ➡️ Siguiente Turno
           </button>
         </div>
 
         <!-- OVERLAY DE VICTORIA -->
         <div class="resolution-overlay" id="victory-overlay" style="display: none;">
-          <div class="res-banner" id="victory-title" style="font-size: 4rem;">🏆 ¡CAMPEONES! 🏆</div>
-          <div class="res-subtitle" id="victory-subtitle" style="font-size: 2.2rem; color: #fbbf24;">
-            ¡Los Halcones han cruzado los 42 KM!
+          <div class="res-banner" id="victory-title" style="font-size: 3.5rem;">🏆 ¡CAMPEONES DEL MARATÓN! 🏆</div>
+          <div class="res-subtitle" id="victory-subtitle" style="font-size: 2rem; color: #fbbf24;">
+            ¡Los Halcones cruzaron los 42 KM de meta!
           </div>
-          <div id="victory-squad" style="margin: 20px 0; font-size: 1.4rem; color: #e2e8f0;"></div>
-          <button class="btn btn-accent" onclick="location.reload()" style="font-size: 1.3rem; padding: 14px 28px;">
-            🔄 Jugar Nueva Partida
+          <div id="victory-squad" style="margin: 16px 0; font-size: 1.3rem; color: #e2e8f0;"></div>
+          <button class="btn btn-accent" onclick="location.reload()" style="font-size: 1.2rem; padding: 12px 24px;">
+            🔄 Iniciar Nueva Partida
           </button>
         </div>
       </section>
     </main>
 
-    <!-- MODAL DE CÓDIGO QR -->
+    <!-- MODAL QR -->
     <div class="modal-overlay" id="qr-modal" style="display: none;">
       <div class="modal-content">
-        <h2 style="font-size: 1.8rem; color: #fbbf24;">Únete desde tu Celular</h2>
-        <p style="color: #94a3b8; margin: 8px 0 16px;">Escanea el código con tu cámara para ingresar directamente:</p>
+        <h2 style="font-size: 1.7rem; color: #fbbf24;">Únete desde tu Celular</h2>
+        <p style="color: #94a3b8; margin: 6px 0 14px;">Escanea el código con la cámara de tu smartphone:</p>
         <div id="qrcode-canvas"></div>
-        <div style="font-size: 1.4rem; font-weight: 800; color: #38bdf8; margin-bottom: 20px;" id="qr-modal-url"></div>
+        <div style="font-size: 1.3rem; font-weight: 800; color: #38bdf8; margin-bottom: 16px;" id="qr-modal-url"></div>
         <button class="btn btn-secondary" id="btn-close-qr" style="width: 100%;">Cerrar</button>
       </div>
     </div>

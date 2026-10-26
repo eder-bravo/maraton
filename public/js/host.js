@@ -1,11 +1,10 @@
 /**
- * host.js - Lógica del Cliente para la Pantalla Principal (Proyector/Smart TV)
+ * host.js - Lógica del Gran Estadio y Pista de 42 KM de Maratón
  */
 
 document.addEventListener('DOMContentLoaded', () => {
   const socket = io();
 
-  // Obtener código de sala de la URL o default 'MARA'
   const urlParams = new URLSearchParams(window.location.search);
   const roomCode = (urlParams.get('room') || 'MARA').toUpperCase();
 
@@ -13,18 +12,25 @@ document.addEventListener('DOMContentLoaded', () => {
   let timerInterval = null;
   let remainingSeconds = 30;
 
+  // Seguimiento de posiciones previas para animación de saltos casilla por casilla
+  const currentPositions = {
+    rojo: 0,
+    azul: 0,
+    verde: 0,
+    amarillo: 0,
+    ignorancia: 0
+  };
+
   // Elementos DOM
   const pinDisplay = document.getElementById('pin-display');
   const lobbyPinText = document.getElementById('lobby-pin-text');
   const joinUrlText = document.getElementById('join-url-text');
+  const raceHeadlineTicker = document.getElementById('race-headline-ticker');
   const lobbyView = document.getElementById('lobby-view');
   const gameView = document.getElementById('game-view');
-  const lanesContainer = document.getElementById('lanes-container');
+  const stadiumLanesContainer = document.getElementById('stadium-lanes-container');
   const lobbyTeamsGrid = document.getElementById('lobby-teams-grid');
   const turnIndicator = document.getElementById('turn-indicator');
-  const kmIgnorancia = document.getElementById('km-ignorancia');
-  const barIgnorancia = document.getElementById('bar-ignorancia');
-  const laneIgnorancia = document.getElementById('lane-ignorancia');
 
   const turnTeamIcon = document.getElementById('turn-team-icon');
   const turnTeamName = document.getElementById('turn-team-name');
@@ -69,22 +75,20 @@ document.addEventListener('DOMContentLoaded', () => {
   joinUrlText.textContent = `${window.location.host}/play.html`;
   qrModalUrl.textContent = playUrl;
 
-  // Generar QR Code
   if (typeof QRCode !== 'undefined') {
     new QRCode(qrcodeCanvas, {
       text: playUrl,
-      width: 220,
-      height: 220,
+      width: 200,
+      height: 200,
       colorDark: '#0b1120',
       colorLight: '#ffffff',
       correctLevel: QRCode.CorrectLevel.M
     });
   }
 
-  // Conectar Host a la sala
+  // Conectar Host
   socket.emit('host:join', { roomCode });
 
-  // Manejo de Audio y Pantalla Completa
   btnAudioToggle.addEventListener('click', () => {
     const isMuted = window.maratonAudio.toggleMute();
     btnAudioToggle.textContent = isMuted ? '🔇 Sonido: OFF' : '🔊 Sonido: ON';
@@ -103,44 +107,39 @@ document.addEventListener('DOMContentLoaded', () => {
   btnShowQr.addEventListener('click', () => { qrModal.style.display = 'flex'; });
   btnCloseQr.addEventListener('click', () => { qrModal.style.display = 'none'; });
 
-  // Iniciar Partida
   btnStartGame.addEventListener('click', () => {
     window.maratonAudio.init();
     socket.emit('host:start_game');
   });
 
-  // Tirar Dado
   btnRollDice.addEventListener('click', () => {
     window.maratonAudio.init();
     btnRollDice.disabled = true;
     diceCube.classList.add('dice-rolling');
     window.maratonAudio.playDiceRoll();
 
-    // Pequeño retardo de animación
     setTimeout(() => {
       socket.emit('host:roll_dice');
     }, 600);
   });
 
-  // Ver / Lanzar Pregunta
   btnTriggerQuestion.addEventListener('click', () => {
     btnTriggerQuestion.style.display = 'none';
     socket.emit('host:next_question');
   });
 
-  // Siguiente Turno
   btnNextTurn.addEventListener('click', () => {
     resolutionOverlay.style.display = 'none';
     btnRollDice.disabled = false;
     btnRollDice.style.display = 'inline-flex';
     btnTriggerQuestion.style.display = 'none';
-    diceCategoryTitle.textContent = 'Presiona el botón para tirar el dado';
-    diceKmSubtitle.textContent = 'Determinará la categoría y los kilómetros en juego';
+    diceCategoryTitle.textContent = 'Tira el dado para definir la categoría y el kilometraje';
+    diceKmSubtitle.textContent = 'Determinará los kilómetros en disputa para avanzar en la pista';
     diceCube.textContent = '🎲';
     clearOptionsHighlight();
   });
 
-  // --- RECEPCIÓN DE EVENTOS DE SOCKET.IO ---
+  // --- RECEPCIÓN DE SOCKET.IO ---
 
   socket.on('state:update', state => {
     gameState = state;
@@ -152,7 +151,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const diceIcons = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
     diceCube.textContent = diceIcons[dice.km - 1] || '🎲';
     diceCategoryTitle.textContent = `${dice.category.icon} Categoría: ${dice.category.name}`;
-    diceKmSubtitle.textContent = `¡Están en disputa ${dice.km} Kilómetro(s)!`;
+    diceKmSubtitle.textContent = `¡Están en juego ${dice.km} Kilómetro(s) de avance en la pista!`;
 
     btnRollDice.style.display = 'none';
     btnTriggerQuestion.style.display = 'inline-flex';
@@ -161,10 +160,6 @@ document.addEventListener('DOMContentLoaded', () => {
   socket.on('question:new', q => {
     resolutionOverlay.style.display = 'none';
     displayQuestion(q);
-  });
-
-  socket.on('team:deliberating', data => {
-    // Alguien está votando en el equipo
   });
 
   socket.on('team:votes_updated', ({ votes }) => {
@@ -190,70 +185,230 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // --- RENDERIZADO DEL ESTADO ---
+  // --- CONSTRUCCIÓN INICIAL Y ACTUALIZACIÓN DE LA PISTA ---
+
+  function buildTrackSkeleton(teams, targetKm) {
+    stadiumLanesContainer.innerHTML = '';
+
+    // Carriles de los Equipos
+    teams.forEach(team => {
+      const row = document.createElement('div');
+      row.className = 'race-lane-row';
+      row.id = `lane-row-${team.id}`;
+
+      row.innerHTML = `
+        <div class="lane-team-meta">
+          <div class="lane-team-name-box" style="color: ${team.color};">
+            <span style="font-size: 1.25rem;">${team.icon}</span>
+            <span>${team.name}</span>
+          </div>
+          <span class="lane-km-counter" id="km-text-${team.id}">0 KM</span>
+        </div>
+        <div class="lane-tiles-track" id="track-tiles-${team.id}">
+          <!-- 43 Casillas (0 a 42) -->
+        </div>
+      `;
+      stadiumLanesContainer.appendChild(row);
+
+      const track = row.querySelector(`#track-tiles-${team.id}`);
+      populateCasillas(track, team.id, team.color, team.icon);
+    });
+
+    // Carril de La Ignorancia
+    const ignRow = document.createElement('div');
+    ignRow.className = 'race-lane-row ignorancia-lane';
+    ignRow.id = 'lane-row-ignorancia';
+
+    ignRow.innerHTML = `
+      <div class="lane-team-meta">
+        <div class="lane-team-name-box" style="color: #ef4444;">
+          <span style="font-size: 1.25rem;">💀</span>
+          <span>La Ignorancia</span>
+        </div>
+        <span class="lane-km-counter" id="km-text-ignorancia" style="color: #ef4444;">0 KM</span>
+      </div>
+      <div class="lane-tiles-track" id="track-tiles-ignorancia">
+        <!-- 43 Casillas (0 a 42) -->
+      </div>
+    `;
+    stadiumLanesContainer.appendChild(ignRow);
+
+    const ignTrack = ignRow.querySelector('#track-tiles-ignorancia');
+    populateCasillas(ignTrack, 'ignorancia', '#ef4444', '💀');
+  }
+
+  function populateCasillas(trackElement, laneId, color, icon) {
+    trackElement.innerHTML = '';
+    for (let km = 0; km <= 42; km++) {
+      const tile = document.createElement('div');
+      tile.className = 'track-tile';
+      tile.dataset.km = km;
+
+      if (km === 0) {
+        tile.classList.add('tile-start');
+        tile.textContent = '0';
+      } else if (km === 10) {
+        tile.classList.add('tile-milestone');
+        tile.textContent = '10';
+      } else if (km === 21) {
+        tile.classList.add('tile-half');
+        tile.textContent = '21';
+      } else if (km === 30) {
+        tile.classList.add('tile-wall');
+        tile.textContent = '30';
+      } else if (km === 42) {
+        tile.classList.add('tile-finish');
+        tile.textContent = '🏁';
+      } else {
+        tile.textContent = km;
+      }
+
+      trackElement.appendChild(tile);
+    }
+
+    // Colocar el peón en el Km 0 inicialmente
+    placePawnOnTile(trackElement, 0, laneId, color, icon);
+  }
+
+  function placePawnOnTile(trackElement, km, laneId, color, icon) {
+    // Remover peón anterior de esta pista
+    const prevPawn = trackElement.querySelector('.lane-pawn');
+    if (prevPawn) prevPawn.remove();
+
+    const targetTile = trackElement.children[km];
+    if (!targetTile) return;
+
+    const pawn = document.createElement('div');
+    pawn.className = `lane-pawn ${laneId === 'ignorancia' ? 'ignorancia-pawn' : ''}`;
+    pawn.style.color = color;
+    pawn.innerHTML = icon;
+
+    targetTile.appendChild(pawn);
+
+    // Pintar casillas recorridas
+    for (let i = 0; i <= km; i++) {
+      if (trackElement.children[i]) {
+        trackElement.children[i].classList.add('traversed');
+      }
+    }
+  }
+
+  // Animación de salto casilla por casilla (Hop Step-by-Step)
+  function animatePawnHop(laneId, startKm, endKm, color, icon) {
+    const track = document.getElementById(`track-tiles-${laneId}`);
+    if (!track) return;
+
+    const distance = endKm - startKm;
+    if (distance <= 0) {
+      placePawnOnTile(track, endKm, laneId, color, icon);
+      return;
+    }
+
+    let currentStep = startKm;
+    const stepInterval = setInterval(() => {
+      currentStep++;
+      placePawnOnTile(track, currentStep, laneId, color, icon);
+
+      const activePawn = track.querySelector('.lane-pawn');
+      if (activePawn) {
+        activePawn.classList.add('pawn-hop');
+      }
+
+      // Reproducir sonido de pisada/salto
+      if (laneId === 'ignorancia') {
+        window.maratonAudio.playIgnoranceStomp();
+      } else {
+        window.maratonAudio.playStepHop();
+      }
+
+      if (currentStep >= endKm) {
+        clearInterval(stepInterval);
+        // Mostrar badge flotante "+N KM"
+        if (activePawn && distance > 0) {
+          const gainBadge = document.createElement('div');
+          gainBadge.className = 'floating-km-gain';
+          gainBadge.textContent = `+${distance} KM!`;
+          if (laneId === 'ignorancia') gainBadge.style.background = '#ef4444';
+          activePawn.appendChild(gainBadge);
+        }
+      }
+    }, 280);
+  }
+
+  // --- RENDERIZADO DEL ESTADO GENERAL ---
 
   function renderGameState(state) {
     if (!state) return;
 
+    // Si aún no se construyó la pista, construirla
+    if (!stadiumLanesContainer.hasChildNodes()) {
+      buildTrackSkeleton(state.teams, state.targetKm);
+    }
+
     turnIndicator.textContent = `Ronda ${state.turnNumber || 1}`;
 
-    // Mostrar Vista de Lobby o Juego
+    // Mostrar Lobby o Juego
     if (state.phase === 'lobby') {
       lobbyView.style.display = 'flex';
       gameView.style.display = 'none';
       renderLobbyTeams(state.teams);
+      raceHeadlineTicker.textContent = '🏁 Fase de Registro: Los 5 integrantes de cada escuadra se están uniendo...';
     } else {
       lobbyView.style.display = 'none';
       gameView.style.display = 'flex';
       renderActiveTurn(state);
+      updateRaceTicker(state);
     }
 
-    // Renderizar Carriles de la Pista
-    renderTrackLanes(state.teams, state.targetKm, state.activeTeam);
+    // Actualizar posiciones de cada equipo con animación si hubo avance
+    state.teams.forEach(team => {
+      const oldKm = currentPositions[team.id] || 0;
+      const newKm = team.km;
 
-    // Actualizar Carril de La Ignorancia
-    const ignPct = Math.min(100, (state.ignorancia.km / state.targetKm) * 100);
-    kmIgnorancia.textContent = `${state.ignorancia.km} KM`;
-    barIgnorancia.style.width = `${ignPct}%`;
+      const row = document.getElementById(`lane-row-${team.id}`);
+      if (row) {
+        row.classList.toggle('active-lane', team.id === state.activeTeam);
+      }
 
-    // Victoria
+      const kmText = document.getElementById(`km-text-${team.id}`);
+      if (kmText) kmText.textContent = `${newKm} KM`;
+
+      if (newKm !== oldKm) {
+        animatePawnHop(team.id, oldKm, newKm, team.color, team.icon);
+        currentPositions[team.id] = newKm;
+      }
+    });
+
+    // Actualizar La Ignorancia
+    const oldIgnKm = currentPositions.ignorancia || 0;
+    const newIgnKm = state.ignorancia.km;
+    const ignKmText = document.getElementById('km-text-ignorancia');
+    if (ignKmText) ignKmText.textContent = `${newIgnKm} KM`;
+
+    if (newIgnKm !== oldIgnKm) {
+      animatePawnHop('ignorancia', oldIgnKm, newIgnKm, '#ef4444', '💀');
+      currentPositions.ignorancia = newIgnKm;
+    }
+
     if (state.winner) {
       handleGameOver(state.winner);
     }
   }
 
-  function renderTrackLanes(teams, targetKm, activeTeamId) {
-    lanesContainer.innerHTML = '';
-    teams.forEach(team => {
-      const lane = document.createElement('div');
-      lane.className = `lane ${team.id === activeTeamId ? 'active-turn' : ''}`;
+  function updateRaceTicker(state) {
+    // Calcular líder de los equipos
+    const sorted = [...state.teams].sort((a, b) => b.km - a.km);
+    const leader = sorted[0];
+    const ignKm = state.ignorancia.km;
 
-      const pct = Math.min(100, (team.km / targetKm) * 100);
-
-      lane.innerHTML = `
-        <div class="lane-info">
-          <div class="team-badge" style="color: ${team.color};">
-            <span style="font-size: 1.3rem;">${team.icon}</span>
-            <span>${team.name}</span>
-            <span style="font-size: 0.8rem; color: #94a3b8; font-weight: normal;">(${team.membersCount}/5)</span>
-          </div>
-          <span class="team-km" style="color: ${team.color};">${team.km} KM</span>
-        </div>
-        <div class="progress-track">
-          <div class="progress-bar" style="width: ${pct}%; background: ${team.color};">
-            <div class="pawn" style="color: ${team.color};">${team.icon}</div>
-          </div>
-        </div>
-        <div class="checkpoints-markers">
-          <span>0</span>
-          <span>10</span>
-          <span>20</span>
-          <span>30</span>
-          <span>🏁 ${targetKm} KM</span>
-        </div>
-      `;
-      lanesContainer.appendChild(lane);
-    });
+    if (ignKm > leader.km) {
+      raceHeadlineTicker.innerHTML = `⚠️ <strong style="color:#ef4444;">¡ALERTA!</strong> La Ignorancia marcha de LÍDER con <strong>${ignKm} KM</strong> • ${leader.name} persigue a ${leader.km} KM`;
+    } else if (leader.km > 0) {
+      const diff = leader.km - ignKm;
+      raceHeadlineTicker.innerHTML = `🔥 <strong>${leader.icon} ${leader.name}</strong> a la cabeza con <strong>${leader.km} KM</strong> • Ignorancia a ${diff} KM de distancia`;
+    } else {
+      raceHeadlineTicker.textContent = '🏁 Salida del Maratón: ¡Todos los corredores listos en el Km 0!';
+    }
   }
 
   function renderLobbyTeams(teams) {
@@ -271,11 +426,11 @@ document.addEventListener('DOMContentLoaded', () => {
               ${i === 0 ? '<span style="font-size: 0.75rem; color: #38bdf8; margin-left: auto;">👑 Vocero 1</span>' : ''}
             </li>
           `).join('')
-        : `<li style="color: #64748b; font-size: 0.9rem; text-align: center; margin-top: 30px;">Esperando que se unan jugadores...</li>`;
+        : `<li style="color: #64748b; font-size: 0.85rem; text-align: center; margin-top: 30px;">Esperando que se unan jugadores...</li>`;
 
       card.innerHTML = `
         <div class="lobby-team-title" style="color: ${team.color};">
-          <span style="font-size: 1.5rem;">${team.icon}</span>
+          <span style="font-size: 1.4rem;">${team.icon}</span>
           <span style="font-weight: 800;">${team.name}</span>
           <span style="margin-left: auto; font-size: 0.85rem; color: #94a3b8;">${team.membersCount}/5</span>
         </div>
@@ -352,7 +507,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function updateVoterBadges(votes) {
-    // Limpiar votos anteriores
     Array.from(optionsGrid.children).forEach(box => {
       box.querySelector('.voters-container').innerHTML = '';
     });
@@ -388,7 +542,7 @@ document.addEventListener('DOMContentLoaded', () => {
       setTimeout(() => window.maratonAudio.playIgnoranceLaugh(), 400);
       resBanner.textContent = '💀 ¡LA IGNORANCIA AVANZA! 💀';
       resBanner.style.color = '#f87171';
-      resSubtitle.textContent = `La Ignorancia sumó +${res.ignoranceAdvance} KM y ya marcha en ${res.ignoranciaKm} KM`;
+      resSubtitle.textContent = `La Ignorancia sumó +${res.ignoranceAdvance} KM y ya marcha en el Km ${res.ignoranciaKm}`;
     }
 
     resExplanation.textContent = res.explanation || '';
@@ -401,20 +555,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (winner.type === 'team') {
       window.maratonAudio.playFanfare();
-      victoryTitle.textContent = '🏆 ¡EQUIPO CAMPEÓN! 🏆';
+      victoryTitle.textContent = '🏆 ¡CAMPEONES DEL MARATÓN! 🏆';
       victoryTitle.style.color = '#fbbf24';
-      victorySubtitle.textContent = `¡${winner.teamName} ha conquistado los 42 KM del Maratón!`;
+      victorySubtitle.textContent = `¡${winner.teamName} ha completado los 42 KM y vencido a La Ignorancia!`;
 
       const membersList = winner.members && winner.members.length > 0
         ? winner.members.map(m => `🌟 ${m.name}`).join(' &nbsp;•&nbsp; ')
         : '';
-      victorySquad.innerHTML = `<strong>Escuadra de Campeones:</strong><br>${membersList}`;
+      victorySquad.innerHTML = `<strong>Escuadra de Campeones (5 integrantes):</strong><br>${membersList}`;
     } else {
       window.maratonAudio.playIgnoranceLaugh();
-      victoryTitle.textContent = '💀 ¡GANÓ LA IGNORANCIA! 💀';
+      victoryTitle.textContent = '💀 ¡HA GANADO LA IGNORANCIA! 💀';
       victoryTitle.style.color = '#ef4444';
-      victorySubtitle.textContent = 'La Ignorancia llegó primero a la meta. ¡Todos los equipos han sido derrotados!';
-      victorySquad.innerHTML = '<em>"El conocimiento es una carrera que nunca se detiene. ¡Organizen la revancha!"</em>';
+      victorySubtitle.textContent = 'La Ignorancia cruzó primero el Km 42. ¡Todos los equipos han sido derrotados!';
+      victorySquad.innerHTML = '<em>"La ignorancia siempre avanza cuando el equipo duda. ¡Revancha inmediata!"</em>';
     }
   }
 

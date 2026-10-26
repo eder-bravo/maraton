@@ -23,4 +23,5 @@ jobs:
             git fetch origin main
             git reset --hard origin/main
             sudo docker compose up -d --build
-            curl -fsS http://127.0.0.1:3000/healthz
+            sleep 3
+            curl -fsS --retry 5 --retry-delay 2 https://maraton.ederbravo.com/healthz

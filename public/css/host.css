@@ -1,14 +1,16 @@
 /**
- * host.css - Estilos para la Pantalla Principal (Proyector / Smart TV)
+ * host.css - Estilos del Gran Estadio y Pista de 42 KM de Maratón
+ * Diseño inmersivo de juego de mesa atlético para Proyector / Smart TV
  */
 
 .host-container {
   display: flex;
   flex-direction: column;
   height: 100vh;
-  padding: 16px 24px;
+  padding: 12px 18px;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 20%, #1e293b 0%, #0b1120 70%, #030712 100%);
+  background: radial-gradient(circle at 50% 15%, #172554 0%, #0b1120 60%, #030712 100%);
+  color: var(--text-main);
 }
 
 /* Header Superior */
@@ -16,265 +18,395 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-bottom: 12px;
+  padding-bottom: 10px;
   border-bottom: 2px solid #1e293b;
+  flex-shrink: 0;
 }
 
 .brand-section {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
 }
 
 .brand-logo {
-  font-size: 2.2rem;
+  font-size: 2rem;
   font-weight: 900;
-  background: linear-gradient(135deg, #f59e0b, #ef4444);
+  background: linear-gradient(135deg, #fbbf24, #ef4444);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  text-shadow: 0 0 20px rgba(245, 158, 11, 0.3);
+  filter: drop-shadow(0 0 15px rgba(245, 158, 11, 0.4));
+  letter-spacing: 1px;
 }
 
 .room-pin-badge {
-  background: #1e293b;
+  background: #0f172a;
   border: 2px solid #3b82f6;
   border-radius: var(--border-radius-md);
-  padding: 6px 18px;
+  padding: 4px 14px;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .pin-label {
   color: var(--text-muted);
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   text-transform: uppercase;
   font-weight: 700;
 }
 
 .pin-code {
   font-family: monospace;
-  font-size: 1.8rem;
+  font-size: 1.5rem;
   font-weight: 900;
   color: #60a5fa;
   letter-spacing: 2px;
 }
 
-.host-controls {
+.race-headline-ticker {
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid #334155;
+  border-radius: 9999px;
+  padding: 6px 18px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #f1f5f9;
   display: flex;
-  gap: 12px;
+  align-items: center;
+  gap: 10px;
 }
 
-/* Cuerpo Principal dividido en 2 columnas: Pista y Escenario */
-.host-main {
-  display: grid;
-  grid-template-columns: 380px 1fr;
-  gap: 24px;
+.host-controls {
+  display: flex;
+  gap: 10px;
+}
+
+/* CONTENEDOR PRINCIPAL: PISTA ARRIBA, ESCENARIO ABAJO */
+.host-main-stadium {
+  display: flex;
+  flex-direction: column;
   flex: 1;
-  margin-top: 16px;
+  gap: 14px;
+  margin-top: 10px;
   min-height: 0;
 }
 
-/* Columna Izquierda: Pista de 42 KM */
-.track-panel {
-  background: rgba(15, 23, 42, 0.85);
-  border: 1px solid #1e293b;
+/* ======================================================== */
+/* 🏃 SECCIÓN 1: EL GRAN TABLERO DE LA PISTA (42 KM)        */
+/* ======================================================== */
+.stadium-board-card {
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.95) 0%, rgba(11, 17, 32, 0.98) 100%);
+  border: 2px solid #233554;
   border-radius: var(--border-radius-lg);
-  padding: 16px;
+  padding: 12px 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5), inset 0 0 40px rgba(15, 23, 42, 0.8);
   display: flex;
   flex-direction: column;
+  flex-shrink: 0;
+  position: relative;
   overflow: hidden;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
 }
 
-.track-header {
+.stadium-board-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 14px;
+  margin-bottom: 8px;
 }
 
-.track-title {
-  font-size: 1.3rem;
-  color: #cbd5e1;
-}
-
-.track-lanes {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  flex: 1;
-  justify-content: space-around;
-}
-
-.lane {
-  background: #111c2e;
-  border-radius: var(--border-radius-md);
-  padding: 10px 14px;
-  border: 1px solid #1e293b;
-  transition: all 0.3s ease;
-}
-
-.lane.active-turn {
-  border-color: #f59e0b;
-  box-shadow: 0 0 15px rgba(245, 158, 11, 0.25);
-  background: #17253d;
-}
-
-.lane-info {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-weight: 700;
-  font-size: 1rem;
-  margin-bottom: 6px;
-}
-
-.team-badge {
+.stadium-title {
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #f8fafc;
   display: flex;
   align-items: center;
   gap: 8px;
+  text-transform: uppercase;
 }
 
-.team-km {
+.stadium-milestones-legend {
+  display: flex;
+  gap: 14px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.legend-tag {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #1e293b;
+  color: #cbd5e1;
+}
+
+/* Contenedor de Carriles Atléticos */
+.stadium-lanes-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+/* Fila de un Carril */
+.race-lane-row {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  align-items: center;
+  gap: 12px;
+  background: #0d1527;
+  border: 1px solid #1e293b;
+  border-radius: var(--border-radius-md);
+  padding: 4px 10px;
+  position: relative;
+  transition: all 0.25s ease;
+}
+
+.race-lane-row.active-lane {
+  border-color: #fbbf24;
+  background: #15223c;
+  box-shadow: 0 0 15px rgba(251, 191, 36, 0.3);
+}
+
+.race-lane-row.ignorancia-lane {
+  background: #1a0808;
+  border-color: #551414;
+}
+.race-lane-row.ignorancia-lane.active-lane {
+  border-color: #ef4444;
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.4);
+}
+
+/* Info del Equipo en el Carril */
+.lane-team-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.lane-team-name-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lane-km-counter {
   font-family: monospace;
   font-size: 1.15rem;
+  font-weight: 900;
   color: #fbbf24;
+  background: rgba(0,0,0,0.4);
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1px solid #334155;
+  white-space: nowrap;
 }
 
-.progress-track {
+/* Pista de Casillas del Carril (0 a 42) */
+.lane-tiles-track {
+  display: grid;
+  grid-template-columns: repeat(43, minmax(0, 1fr));
+  gap: 2px;
+  background: #080d19;
+  padding: 3px;
+  border-radius: 6px;
+  border: 1px solid #1b2842;
   position: relative;
-  height: 18px;
-  background: #090d16;
-  border-radius: 9999px;
-  overflow: visible;
-  border: 1px solid #233554;
 }
 
-.progress-bar {
-  height: 100%;
-  border-radius: 9999px;
-  transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+/* Casilla Individual de Kilómetro */
+.track-tile {
+  height: 28px;
+  background: #111a2e;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #475569;
   position: relative;
+  transition: all 0.2s;
+  user-select: none;
 }
 
-.pawn {
+/* Hitos / Casillas Especiales */
+.track-tile.tile-start {
+  background: #064e3b;
+  color: #34d399;
+  border: 1px solid #059669;
+}
+.track-tile.tile-milestone {
+  background: #1e3a8a;
+  color: #93c5fd;
+  border: 1px solid #3b82f6;
+  font-weight: 900;
+}
+.track-tile.tile-half {
+  background: #78350f;
+  color: #fde047;
+  border: 1px solid #d97706;
+  font-weight: 900;
+}
+.track-tile.tile-wall {
+  background: #581c87;
+  color: #e9d5ff;
+  border: 1px solid #9333ea;
+  font-weight: 900;
+}
+.track-tile.tile-finish {
+  background: repeating-linear-gradient(45deg, #000, #000 4px, #fff 4px, #fff 8px);
+  color: #000;
+  border: 1px solid #fff;
+  font-weight: 900;
+  text-shadow: 0 0 3px #fff;
+}
+
+/* Camino ya recorrido por el peón */
+.track-tile.traversed {
+  background: #1e293b;
+  color: #94a3b8;
+}
+
+/* Peón Atlético en su Casilla */
+.lane-pawn {
   position: absolute;
-  right: -12px;
-  top: -8px;
-  width: 32px;
-  height: 32px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   background: white;
   color: black;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.1rem;
-  box-shadow: 0 0 10px rgba(0,0,0,0.6);
-  border: 2px solid currentColor;
-  transition: transform 0.2s;
+  font-size: 0.95rem;
+  box-shadow: 0 0 12px rgba(0,0,0,0.8), 0 0 8px currentColor;
+  border: 2px solid white;
+  z-index: 10;
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.pawn:hover {
-  transform: scale(1.15);
+.lane-pawn.pawn-hop {
+  animation: hopAnim 0.4s ease-in-out;
 }
 
-.checkpoints-markers {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.75rem;
-  color: #64748b;
-  margin-top: 4px;
-  padding: 0 2px;
+@keyframes hopAnim {
+  0% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -90%) scale(1.35); }
+  100% { transform: translate(-50%, -50%) scale(1); }
 }
 
-/* Carril de La Ignorancia */
-.lane-ignorancia {
-  background: #1c0a0a;
-  border: 1px solid #7f1d1d;
-}
-.lane-ignorancia.active-turn {
-  border-color: #ef4444;
-  box-shadow: 0 0 15px rgba(239, 68, 68, 0.4);
-}
-.lane-ignorancia .progress-track {
-  background: #0d0303;
-  border-color: #551414;
-}
-.lane-ignorancia .progress-bar {
-  background: linear-gradient(90deg, #7f1d1d, #ef4444);
-}
-.lane-ignorancia .pawn {
+.lane-pawn.ignorancia-pawn {
   background: #000;
   color: #ef4444;
   border-color: #ef4444;
+  box-shadow: 0 0 14px rgba(239, 68, 68, 0.7);
 }
 
-/* Columna Derecha: Escenario Activo */
+/* Indicador flotante "+2 KM" */
+.floating-km-gain {
+  position: absolute;
+  top: -24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #10b981;
+  color: white;
+  font-weight: 900;
+  font-size: 0.75rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  animation: floatUp 1.2s forwards;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+@keyframes floatUp {
+  0% { opacity: 0; transform: translate(-50%, 0); }
+  30% { opacity: 1; transform: translate(-50%, -10px); }
+  100% { opacity: 0; transform: translate(-50%, -24px); }
+}
+
+/* ======================================================== */
+/* 🎭 SECCIÓN 2: EL ESCENARIO DE JUEGO (DADO Y PREGUNTA)    */
+/* ======================================================== */
 .stage-panel {
   display: flex;
   flex-direction: column;
-  background: rgba(15, 23, 42, 0.85);
-  border: 1px solid #1e293b;
+  flex: 1;
+  background: rgba(15, 23, 42, 0.92);
+  border: 2px solid #233554;
   border-radius: var(--border-radius-lg);
-  padding: 24px;
+  padding: 16px 20px;
+  min-height: 0;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.5);
 }
 
-/* Barra de Turno Activo */
+/* Barra de Turno */
 .turn-banner {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 12px 20px;
-  background: #1e293b;
+  padding: 8px 16px;
+  background: #111c2e;
   border-radius: var(--border-radius-md);
-  margin-bottom: 20px;
+  margin-bottom: 12px;
+  border-left: 6px solid #fbbf24;
 }
 
 .turn-team-title {
   display: flex;
   align-items: center;
-  gap: 12px;
-  font-size: 1.6rem;
+  gap: 10px;
+  font-size: 1.4rem;
 }
 
 .vocero-tag {
   background: #0f172a;
-  padding: 6px 14px;
+  padding: 4px 12px;
   border-radius: 9999px;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   color: #38bdf8;
   border: 1px solid #0284c7;
 }
 
-/* Dado Animado */
+/* Área de Dados y Acción */
 .dice-container {
   display: flex;
   align-items: center;
-  gap: 20px;
-  background: #111c2e;
-  padding: 16px 24px;
+  gap: 16px;
+  background: #0e1726;
+  padding: 10px 18px;
   border-radius: var(--border-radius-md);
-  margin-bottom: 20px;
+  margin-bottom: 12px;
 }
 
 .dice-cube {
-  width: 70px;
-  height: 70px;
+  width: 54px;
+  height: 54px;
   background: white;
-  border-radius: 14px;
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 2.2rem;
+  font-size: 1.8rem;
   font-weight: 900;
   color: #0b1120;
-  box-shadow: 0 8px 16px rgba(0,0,0,0.4), inset 0 -4px 6px rgba(0,0,0,0.2);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.4);
   transition: transform 0.5s ease;
+  flex-shrink: 0;
 }
 
 .dice-rolling {
@@ -290,63 +422,64 @@
 .dice-text {
   flex: 1;
 }
-
 .dice-title {
-  font-size: 1.25rem;
-  color: #cbd5e1;
+  font-size: 1.15rem;
+  color: #f1f5f9;
+  font-weight: 800;
 }
 .dice-subtitle {
   color: #94a3b8;
-  font-size: 0.95rem;
+  font-size: 0.85rem;
 }
 
-/* Tarjeta de Pregunta Gigante */
+/* Tarjeta de Pregunta en Pantalla */
 .question-card {
   flex: 1;
   display: flex;
   flex-direction: column;
-  background: #0b1324;
-  border: 2px solid #233554;
+  background: #090e1a;
+  border: 2px solid #1e293b;
   border-radius: var(--border-radius-md);
-  padding: 24px;
+  padding: 16px 20px;
+  min-height: 0;
   position: relative;
-  box-shadow: inset 0 0 40px rgba(0,0,0,0.4);
+  overflow: hidden;
 }
 
 .question-meta {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 16px;
+  margin-bottom: 10px;
 }
 
 .km-stake-badge {
   background: #d97706;
   color: white;
   font-weight: 900;
-  padding: 6px 16px;
+  padding: 4px 12px;
   border-radius: 9999px;
-  font-size: 1rem;
+  font-size: 0.9rem;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 0.5px;
 }
 
 .question-text {
-  font-size: 2rem;
+  font-size: clamp(1.3rem, 2.2vw, 1.8rem);
   line-height: 1.35;
   font-weight: 700;
-  margin-bottom: 24px;
+  margin-bottom: 14px;
   color: #f8fafc;
-  min-height: 90px;
+  min-height: 55px;
 }
 
 /* Barra de Tiempo */
 .timer-container {
-  margin-bottom: 24px;
+  margin-bottom: 14px;
 }
 
 .timer-bar-track {
-  height: 12px;
+  height: 10px;
   background: #1e293b;
   border-radius: 9999px;
   overflow: hidden;
@@ -359,43 +492,41 @@
   border-radius: 9999px;
   transition: width 1s linear, background-color 0.3s;
 }
-
 .timer-bar-fill.warning {
   background: linear-gradient(90deg, #f59e0b, #ef4444);
 }
-
 .timer-bar-fill.critical {
   background: #ef4444;
   box-shadow: 0 0 15px #ef4444;
-  animation: pulseGlow 0.5s infinite;
 }
 
-/* Opciones A, B, C, D */
+/* Opciones de Respuesta */
 .options-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  gap: 12px;
   flex: 1;
+  min-height: 0;
 }
 
 .option-box {
-  background: #152238;
-  border: 2px solid #283e65;
+  background: #121c2e;
+  border: 2px solid #233554;
   border-radius: var(--border-radius-md);
-  padding: 16px 20px;
+  padding: 12px 16px;
   display: flex;
   align-items: center;
-  gap: 14px;
-  font-size: 1.3rem;
+  gap: 12px;
+  font-size: 1.15rem;
   font-weight: 600;
   color: #e2e8f0;
-  transition: all 0.25s;
   position: relative;
+  transition: all 0.2s;
 }
 
 .option-letter {
-  width: 38px;
-  height: 38px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   background: #1e293b;
   border: 1px solid #475569;
@@ -403,7 +534,7 @@
   align-items: center;
   justify-content: center;
   font-weight: 900;
-  font-size: 1.15rem;
+  font-size: 1rem;
   flex-shrink: 0;
 }
 
@@ -411,7 +542,7 @@
   background: #064e3b;
   border-color: #10b981;
   color: #ecfdf5;
-  box-shadow: 0 0 25px rgba(16, 185, 129, 0.4);
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
 }
 .option-box.correct .option-letter {
   background: #10b981;
@@ -422,19 +553,17 @@
   background: #450a0a;
   border-color: #ef4444;
   color: #fef2f2;
-  opacity: 0.7;
+  opacity: 0.6;
 }
 
 .option-box.discarded {
   opacity: 0.25;
   text-decoration: line-through;
-  filter: grayscale(1);
 }
 
-/* Votos de equipo flotantes en la opción */
 .voters-container {
   position: absolute;
-  right: 12px;
+  right: 10px;
   top: 50%;
   transform: translateY(-50%);
   display: flex;
@@ -444,90 +573,54 @@
 .voter-tag {
   background: #3b82f6;
   color: white;
-  font-size: 0.75rem;
-  padding: 3px 8px;
+  font-size: 0.7rem;
+  padding: 2px 7px;
   border-radius: 9999px;
   font-weight: 700;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
 }
 
-/* Overlay de Resolución (Acierto o Ignorancia) */
+/* Overlays de Resolución y Victoria */
 .resolution-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(11, 17, 32, 0.95);
+  background: rgba(11, 17, 32, 0.96);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 32px;
+  padding: 24px;
   z-index: 50;
   animation: fadeIn 0.3s ease;
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; transform: scale(0.97); }
-  to { opacity: 1; transform: scale(1); }
-}
-
 .res-banner {
-  font-size: 3rem;
-  margin-bottom: 12px;
+  font-size: 2.8rem;
+  margin-bottom: 8px;
 }
 
 .res-subtitle {
-  font-size: 1.6rem;
+  font-size: 1.5rem;
   color: #cbd5e1;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 }
 
 .res-explanation {
   background: #1e293b;
-  padding: 18px 28px;
+  padding: 16px 24px;
   border-radius: var(--border-radius-md);
   max-width: 700px;
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   color: #94a3b8;
   border-left: 4px solid #3b82f6;
 }
 
-/* Modal de QR / Código de Sala */
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.8);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 100;
-}
-
-.modal-content {
-  background: #1e293b;
-  padding: 32px;
-  border-radius: var(--border-radius-lg);
-  border: 2px solid #3b82f6;
-  text-align: center;
-  max-width: 480px;
-  box-shadow: 0 20px 50px rgba(0,0,0,0.6);
-}
-
-#qrcode-canvas {
-  display: flex;
-  justify-content: center;
-  margin: 20px 0;
-  background: white;
-  padding: 16px;
-  border-radius: var(--border-radius-md);
-}
-
-/* Vista Lobby (Antes de Iniciar Partida) */
+/* Vista Lobby */
 .lobby-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 16px;
-  margin-top: 24px;
+  margin-top: 20px;
 }
 
 .lobby-team-card {
@@ -535,7 +628,7 @@
   border: 2px solid #1e293b;
   border-radius: var(--border-radius-md);
   padding: 16px;
-  min-height: 220px;
+  min-height: 200px;
   display: flex;
   flex-direction: column;
 }
@@ -564,4 +657,33 @@
   border-radius: var(--border-radius-sm);
   margin-bottom: 6px;
   font-size: 0.95rem;
+}
+
+/* Modal QR */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.modal-content {
+  background: #1e293b;
+  padding: 28px;
+  border-radius: var(--border-radius-lg);
+  border: 2px solid #3b82f6;
+  text-align: center;
+  max-width: 440px;
+}
+
+#qrcode-canvas {
+  display: flex;
+  justify-content: center;
+  margin: 16px 0;
+  background: white;
+  padding: 14px;
+  border-radius: var(--border-radius-md);
 }

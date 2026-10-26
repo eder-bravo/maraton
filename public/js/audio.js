@@ -35,9 +35,7 @@ class MaratonAudio {
 
     const ctx = this.ctx;
     const now = ctx.currentTime;
-    const duration = 0.8;
 
-    // Ráfagas de ruido blanco filtrado simulando dados golpeando la mesa
     for (let i = 0; i < 7; i++) {
       const burstTime = now + (i * 0.1) + (Math.random() * 0.04);
       const osc = ctx.createOscillator();
@@ -56,6 +54,57 @@ class MaratonAudio {
       osc.start(burstTime);
       osc.stop(burstTime + 0.09);
     }
+  }
+
+  // Salto / Paso de Peón avanzando en la casilla
+  playStepHop() {
+    if (this.muted) return;
+    this.init();
+    if (!this.ctx) return;
+
+    const ctx = this.ctx;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(320, now);
+    osc.frequency.exponentialRampToValueAtTime(640, now + 0.08);
+    osc.frequency.exponentialRampToValueAtTime(400, now + 0.15);
+
+    gain.gain.setValueAtTime(this.volume * 0.25, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc.start(now);
+    osc.stop(now + 0.16);
+  }
+
+  // Pisada siniestra de La Ignorancia
+  playIgnoranceStomp() {
+    if (this.muted) return;
+    this.init();
+    if (!this.ctx) return;
+
+    const ctx = this.ctx;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(110, now);
+    osc.frequency.exponentialRampToValueAtTime(45, now + 0.22);
+
+    gain.gain.setValueAtTime(this.volume * 0.35, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc.start(now);
+    osc.stop(now + 0.23);
   }
 
   // Tic-tac de reloj
@@ -92,7 +141,6 @@ class MaratonAudio {
     const ctx = this.ctx;
     const now = ctx.currentTime;
 
-    // Primer golpe grave
     const osc1 = ctx.createOscillator();
     const gain1 = ctx.createGain();
     osc1.type = 'sine';
@@ -105,7 +153,6 @@ class MaratonAudio {
     osc1.start(now);
     osc1.stop(now + 0.13);
 
-    // Segundo golpe más rápido
     const osc2 = ctx.createOscillator();
     const gain2 = ctx.createGain();
     osc2.type = 'sine';
@@ -127,7 +174,6 @@ class MaratonAudio {
 
     const ctx = this.ctx;
     const now = ctx.currentTime;
-    // C5 (523Hz), E5 (659Hz), G5 (784Hz), C6 (1046Hz)
     const freqs = [523.25, 659.25, 783.99, 1046.50];
 
     freqs.forEach((freq, idx) => {
@@ -158,7 +204,6 @@ class MaratonAudio {
     const ctx = this.ctx;
     const now = ctx.currentTime;
 
-    // Dos osciladores en diente de sierra desafinados para efecto zumbador áspero
     [130, 137].forEach(freq => {
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
@@ -177,7 +222,7 @@ class MaratonAudio {
     });
   }
 
-  // La Ignorancia avanza: Acorde siniestro y risa malévola sintetizada
+  // La Ignorancia avanza: Acorde siniestro y risa malévola
   playIgnoranceLaugh() {
     if (this.muted) return;
     this.init();
@@ -186,11 +231,10 @@ class MaratonAudio {
     const ctx = this.ctx;
     const now = ctx.currentTime;
 
-    // Tono grave disonante (Trítono / Diabolus in musica)
     const oscLow = ctx.createOscillator();
     const gainLow = ctx.createGain();
     oscLow.type = 'sawtooth';
-    oscLow.frequency.setValueAtTime(92.5, now); // F#2
+    oscLow.frequency.setValueAtTime(92.5, now);
     gainLow.gain.setValueAtTime(this.volume * 0.35, now);
     gainLow.gain.exponentialRampToValueAtTime(0.001, now + 1.2);
     oscLow.connect(gainLow);
@@ -198,7 +242,6 @@ class MaratonAudio {
     oscLow.start(now);
     oscLow.stop(now + 1.3);
 
-    // Carcajadas sintetizadas en pulsos descendentes ("Ja-Ja-Ja")
     const laughs = [
       { t: 0.15, f: 380 },
       { t: 0.35, f: 340 },
@@ -235,14 +278,13 @@ class MaratonAudio {
     const ctx = this.ctx;
     const now = ctx.currentTime;
 
-    // Notas de marcha triunfal: G4, C5, E5, G5 con sustain
     const notes = [
-      { t: 0.0, d: 0.15, f: 392.00 }, // G4
-      { t: 0.18, d: 0.15, f: 392.00 }, // G4
-      { t: 0.36, d: 0.15, f: 392.00 }, // G4
-      { t: 0.54, d: 0.6, f: 523.25 }, // C5
-      { t: 1.2, d: 0.2, f: 659.25 },  // E5
-      { t: 1.45, d: 0.9, f: 783.99 }  // G5
+      { t: 0.0, d: 0.15, f: 392.00 },
+      { t: 0.18, d: 0.15, f: 392.00 },
+      { t: 0.36, d: 0.15, f: 392.00 },
+      { t: 0.54, d: 0.6, f: 523.25 },
+      { t: 1.2, d: 0.2, f: 659.25 },
+      { t: 1.45, d: 0.9, f: 783.99 }
     ];
 
     notes.forEach(n => {
@@ -265,5 +307,4 @@ class MaratonAudio {
   }
 }
 
-// Instancia global
 window.maratonAudio = new MaratonAudio();
