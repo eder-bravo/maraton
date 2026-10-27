@@ -217,6 +217,22 @@
   stroke-width: 4px !important;
 }
 
+/* Flechas Direccionales de Apoyo Visual */
+.tile-arrow {
+  pointer-events: none;
+  opacity: 0.85;
+  transition: opacity 0.25s, transform 0.25s;
+}
+
+.board-casilla:hover .tile-arrow {
+  opacity: 1;
+}
+
+.board-casilla:hover .tile-arrow path {
+  stroke: #ffffff;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.8));
+}
+
 /* Estilos de Fichas SVG */
 .board-pawn {
   cursor: pointer;
@@ -291,6 +307,20 @@
   position: relative;
   overflow: hidden;
   box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.lobby-headline {
+  font-size: clamp(1.2rem, 1.8vw, 1.7rem);
+  font-weight: 900;
+  color: #fbbf24;
+  margin-bottom: 4px;
+  line-height: 1.25;
+}
+
+.lobby-subheadline {
+  color: #94a3b8;
+  font-size: clamp(0.85rem, 1.1vw, 1rem);
+  line-height: 1.35;
 }
 
 /* Roster de Equipos en Lobby */

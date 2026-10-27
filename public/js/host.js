@@ -105,6 +105,30 @@ document.addEventListener('DOMContentLoaded', () => {
     40: '40'
   };
 
+  // Flechas direccionales estratégicas en casillas clave (grados de rotación horaria)
+  // 0 = izquierda ◀, 90 = arriba ▲, 180 = derecha ▶, 270 = abajo ▼
+  const CASILLAS_ARROWS = {
+    2: 0,    // left ◀
+    4: 0,    // left ◀
+    6: 90,   // up ▲ (esquina exterior inferior-izq)
+    8: 90,   // up ▲
+    12: 180, // right ▶ (esquina exterior superior-izq)
+    14: 180, // right ▶
+    17: 180, // right ▶
+    18: 270, // down ▼ (esquina exterior superior-der)
+    21: 270, // down ▼
+    23: 0,   // left ◀ (entrada a la espiral interna)
+    26: 0,   // left ◀
+    28: 90,  // up ▲ (esquina interna inferior-izq)
+    31: 90,  // up ▲
+    32: 180, // right ▶ (esquina interna superior-izq)
+    34: 180, // right ▶
+    36: 270, // down ▼ (esquina interna superior-der)
+    38: 270, // down ▼
+    39: 0,   // left ◀
+    41: 0    // left ◀ (recta final directo a la meta 🏁)
+  };
+
   // Posiciones registradas de cada ficha para animar saltos casilla por casilla
   const currentPositions = {
     rojo: 0,
@@ -193,34 +217,48 @@ document.addEventListener('DOMContentLoaded', () => {
       const y = coord.row * 100 + 3;
       const w = 94;
       const h = 94;
+      const cx = x + w / 2;
+      const cy = y + h / 2;
 
       const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
       g.setAttribute('id', `casilla-${i}`);
       g.setAttribute('class', 'board-casilla');
 
       if (i === 0) {
-        // Casilla 0: Salida
+        // Casilla 0: Salida con texto en la parte superior y flechas en el centro
         g.innerHTML = `
-          <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="#94a3b8" stroke="#475569" stroke-width="2.5"/>
-          <text x="${x + w/2}" y="${y + 42}" text-anchor="middle" font-family="'Arial Black', sans-serif" font-weight="900" font-size="20" fill="#0f172a">SALIDA</text>
-          <text x="${x + w/2}" y="${y + 70}" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="24" fill="#0f172a">◀◀◀</text>
+          <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="#94a3b8" stroke="#059669" stroke-width="2.5"/>
+          <text x="${cx}" y="${y + 22}" text-anchor="middle" font-family="'Arial Black', sans-serif" font-weight="900" font-size="13" fill="#0f172a" letter-spacing="1">SALIDA</text>
+          <g transform="translate(${cx}, ${cy - 2})">
+            <path d="M 10 -10 L -4 0 L 10 10 M 20 -10 L 6 0 L 20 10" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
         `;
       } else if (i === 42) {
         // Casilla 42: Meta Ajedrezada
         g.innerHTML = `
           <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="url(#checkers-pattern)" stroke="#fbbf24" stroke-width="4"/>
           <rect x="${x + 6}" y="${y + 28}" width="${w - 12}" height="${h - 56}" rx="6" fill="rgba(0,0,0,0.88)" stroke="#fbbf24" stroke-width="1.5"/>
-          <text x="${x + w/2}" y="${y + 54}" text-anchor="middle" font-family="'Arial Black', sans-serif" font-weight="900" font-size="18" fill="#fbbf24">🏁 META</text>
+          <text x="${cx}" y="${y + 54}" text-anchor="middle" font-family="'Arial Black', sans-serif" font-weight="900" font-size="18" fill="#fbbf24">🏁 META</text>
         `;
       } else {
-        // Casillas intermedias numeradas con paleta clásica
+        // Casillas intermedias con paleta clásica
         const color = CASILLAS_COLORS[i];
         let content = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${color}" stroke="#062211" stroke-width="2"/>`;
 
         if (MILESTONES[i]) {
+          // Hitos kilométricos numéricos (5, 10, 15, 20...)
           const num = MILESTONES[i];
           content += `
-            <text x="${x + w/2}" y="${y + 64}" text-anchor="middle" font-family="'Arial Black', sans-serif" font-weight="900" font-size="44" fill="#ffffff" filter="drop-shadow(0 3px 6px rgba(0,0,0,0.6))">${num}</text>
+            <text x="${cx}" y="${y + 64}" text-anchor="middle" font-family="'Arial Black', sans-serif" font-weight="900" font-size="44" fill="#ffffff" filter="drop-shadow(0 3px 6px rgba(0,0,0,0.6))">${num}</text>
+          `;
+        } else if (CASILLAS_ARROWS[i] !== undefined) {
+          // Flechas de apoyo visual para guiar la dirección de avance
+          const deg = CASILLAS_ARROWS[i];
+          content += `
+            <g class="tile-arrow" transform="translate(${cx}, ${cy}) rotate(${deg})">
+              <path d="M 6 -14 L -8 0 L 6 14" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.4))"/>
+              <path d="M 18 -14 L 4 0 L 18 14" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
           `;
         }
         g.innerHTML = content;
@@ -252,7 +290,7 @@ document.addEventListener('DOMContentLoaded', () => {
       // Posición inicial en Km 0 (Salida)
       const coord = CASILLAS_COORDS[0];
       const cx = coord.col * 100 + 50;
-      const cy = coord.row * 100 + 50;
+      const cy = coord.row * 100 + 56;
       g.setAttribute('transform', `translate(${cx}, ${cy})`);
 
       if (cfg.isIgnorance) {
@@ -304,11 +342,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     // 5 fichas (ej. Salida Km 0)
     return [
-      { dx: -20, dy: -20 },
-      { dx: 20, dy: -20 },
-      { dx: -20, dy: 20 },
-      { dx: 20, dy: 20 },
-      { dx: 0, dy: 0 }
+      { dx: -20, dy: -14 },
+      { dx: 20, dy: -14 },
+      { dx: -20, dy: 16 },
+      { dx: 20, dy: 16 },
+      { dx: 0, dy: 2 }
     ][indexInTile];
   }
 
@@ -355,7 +393,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const group = tileGroups[km];
       const coord = CASILLAS_COORDS[Math.min(km, 42)];
       const baseCx = coord.col * 100 + 50;
-      const baseCy = coord.row * 100 + 50;
+      // Para Km 0 (Salida) bajamos ligeramente el centro base para no tapar el texto SALIDA
+      const baseCy = km === 0 ? (coord.row * 100 + 56) : (coord.row * 100 + 50);
 
       group.forEach((pawnId, idx) => {
         const offset = getPawnOffsets(idx, group.length);
@@ -379,7 +418,7 @@ document.addEventListener('DOMContentLoaded', () => {
     for (let k = fromKm + 1; k <= toKm; k++) {
       const coord = CASILLAS_COORDS[Math.min(k, 42)];
       const cx = coord.col * 100 + 50;
-      const cy = coord.row * 100 + 50;
+      const cy = k === 0 ? (coord.row * 100 + 56) : (coord.row * 100 + 50);
 
       // Resaltar casilla activa
       const casillaEl = document.getElementById(`casilla-${k}`);
