@@ -502,7 +502,7 @@ document.addEventListener('DOMContentLoaded', () => {
       dicePhasePill.textContent = 'Listo para tirar el dado';
       diceInstructionTitle.textContent = `${activeTeam.name} lanza el dado`;
       diceInstructionSub.textContent = activeTeam.connected
-        ? `Presiona "Girar el dado" en el celular de ${activeTeam.name} para sortear la categoría y abrir la pregunta.`
+        ? `${activeTeam.name} elige 1 km o 2 km desde su celular y presiona "Girar el dado" para sortear la categoría.`
         : `Conecta el celular de ${activeTeam.name} en ${window.location.host}/play.html para iniciar su turno.`;
     } else if (state.phase === 'dice_rolling' && state.diceResult) {
       diceStageCard.style.display = 'flex';
@@ -632,7 +632,8 @@ document.addEventListener('DOMContentLoaded', () => {
       feedbackKmDelta.style.backgroundColor = '#b91c1c';
     }
 
-    feedbackExplanation.textContent = res.explanation || '';
+    const nextHint = res.nextTeamName ? ` · Siguiente turno: ${res.nextTeamName}` : '';
+    feedbackExplanation.textContent = `${res.explanation || ''}${nextHint}`;
   }
 
   function showVictoryBanner(winner) {

@@ -204,7 +204,7 @@ body.phone-body {
 .phone-status-line {
   display: block;
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--accent-ochre);
 }
 
@@ -231,13 +231,13 @@ body.phone-body {
 }
 
 .phone-stat-label {
-  font-size: 13px;
+  font-size: 12px;
   color: var(--muted);
 }
 
 .phone-stat-val {
   font-family: var(--font-mono);
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 700;
   color: var(--ink);
 }
@@ -246,33 +246,34 @@ body.phone-body {
   color: #f87171;
 }
 
-/* Estado A: Lanzamiento del Dado */
+/* ======================================================== */
+/* ESTADO A: ES MI TURNO · SELECCIÓN DE 1/2 KM Y DADO       */
+/* ======================================================== */
 .phone-roll-stage {
-  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   text-align: center;
   background-color: var(--surface);
   border: 1px solid var(--hairline);
+  border-top: 1px solid var(--top-highlight);
   border-radius: var(--r-lg);
-  padding: var(--s-6) var(--s-5);
+  padding: var(--s-5);
 }
 
 .phone-pill {
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--accent-ochre);
-  background-color: rgba(229, 168, 18, 0.12);
-  border: 1px solid rgba(229, 168, 18, 0.28);
-  padding: 4px 12px;
+  background-color: rgba(229, 168, 18, 0.14);
+  border: 1px solid rgba(229, 168, 18, 0.32);
+  padding: 4px 14px;
   border-radius: 999px;
-  margin-bottom: var(--s-5);
+  margin-bottom: var(--s-4);
 }
 
 .phone-die-box {
-  margin-bottom: var(--s-5);
+  margin-bottom: var(--s-4);
   filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
 }
 
@@ -287,29 +288,168 @@ body.phone-body {
 }
 
 .phone-stage-title {
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--ink);
-  margin-bottom: var(--s-2);
+  margin-bottom: var(--s-1);
 }
 
 .phone-stage-copy {
-  font-size: 16px;
+  font-size: 15px;
   color: var(--ink-secondary);
-  line-height: 1.5;
-  margin-bottom: var(--s-6);
+  line-height: 1.45;
+  margin-bottom: var(--s-4);
   max-width: 34ch;
+}
+
+.stake-selector {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--s-3);
+  width: 100%;
+  margin-bottom: var(--s-4);
+}
+
+.stake-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: var(--s-3);
+  border-radius: var(--r-md);
+  background-color: var(--bg);
+  border: 1.5px solid var(--hairline-strong);
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.stake-option.is-selected {
+  background-color: rgba(229, 168, 18, 0.14);
+  border-color: var(--accent-ochre);
+  color: var(--ink);
+}
+
+.stake-option-km {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.stake-option-desc {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.stake-option.is-selected .stake-option-desc {
+  color: var(--accent-ochre);
 }
 
 .btn-roll-action {
   width: 100%;
-  min-height: 56px;
+  min-height: 54px;
   font-size: 17px;
   font-weight: 700;
 }
 
-/* Estado B: Hoja de Pregunta */
+/* ======================================================== */
+/* ESTADO B: NO ES MI TURNO · PANTALLA CLARA DE ESPERA      */
+/* ======================================================== */
+.phone-wait-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background-color: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-lg);
+  padding: var(--s-6) var(--s-5);
+  gap: var(--s-4);
+}
+
+.wait-kicker {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--hairline);
+  padding: 4px 14px;
+  border-radius: 999px;
+}
+
+.wait-active-banner {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  padding: var(--s-4);
+  border-radius: var(--r-md);
+  background-color: var(--bg);
+  border: 2px solid var(--wait-team-color, #d93829);
+  text-align: left;
+}
+
+.wait-active-token {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background-color: var(--wait-team-color, #d93829);
+  border: 2.5px solid var(--paper);
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.wait-active-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.wait-active-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.wait-active-name {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.wait-phase-box {
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  padding: var(--s-4);
+}
+
+.wait-phase-title {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: var(--s-2);
+}
+
+.wait-phase-desc {
+  font-size: 14px;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+/* ======================================================== */
+/* ESTADO C: ES MI TURNO · HOJA DE PREGUNTA                 */
+/* ======================================================== */
 .phone-question-sheet {
   display: flex;
   flex-direction: column;
@@ -355,7 +495,7 @@ body.phone-body {
 }
 
 .phone-q-prompt {
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 700;
   color: var(--ink-dark);
   line-height: 1.35;
@@ -371,7 +511,7 @@ body.phone-body {
 
 .phone-opt-card {
   width: 100%;
-  min-height: 56px;
+  min-height: 54px;
   display: flex;
   align-items: center;
   gap: var(--s-3);
@@ -452,7 +592,9 @@ body.phone-body {
   background-color: #16a34a;
 }
 
-/* Estado C: Resultado */
+/* ======================================================== */
+/* ESTADO D: RESULTADO Y RELEVO ("¡ME TOCA!")               */
+/* ======================================================== */
 .phone-result-sheet {
   background-color: var(--paper);
   color: var(--ink-dark);
@@ -464,13 +606,13 @@ body.phone-body {
 .phone-result-tag {
   display: inline-block;
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--ink-dark-muted);
   margin-bottom: var(--s-2);
 }
 
 .phone-result-title {
-  font-size: 24px;
+  font-size: 23px;
   font-weight: 700;
   margin-bottom: var(--s-1);
 }
@@ -479,12 +621,64 @@ body.phone-body {
   font-family: var(--font-mono);
   font-size: 16px;
   font-weight: 700;
-  margin-bottom: var(--s-4);
+  margin-bottom: var(--s-3);
 }
 
 .phone-result-copy {
-  font-size: 16px;
+  font-size: 15px;
   color: var(--ink-dark-muted);
   line-height: 1.5;
   margin-bottom: var(--s-5);
+}
+
+.phone-handoff-notice {
+  background-color: var(--paper-muted);
+  border: 1px solid rgba(20, 22, 20, 0.14);
+  border-radius: var(--r-md);
+  padding: var(--s-3) var(--s-4);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.handoff-wait-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-dark-muted);
+}
+
+.handoff-wait-team {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink-dark);
+}
+
+.phone-handoff-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-3);
+  padding-top: var(--s-2);
+}
+
+.handoff-mine-badge {
+  font-size: 13px;
+  font-weight: 700;
+  color: #15803d;
+  background-color: #dcfce7;
+  border: 1px solid #86efac;
+  padding: 4px 14px;
+  border-radius: 999px;
+}
+
+.btn-me-toca {
+  min-height: 56px;
+  font-size: 18px;
+  font-weight: 800;
+  background-color: #15803d;
+  color: #ffffff;
+}
+
+.btn-me-toca:hover:not(:disabled) {
+  background-color: #16a34a;
 }

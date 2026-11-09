@@ -263,17 +263,18 @@ class MaratonGame {
     return { success: true, state: this.getPublicState() };
   }
 
-  rollDice() {
-    const diceKm = Math.floor(Math.random() * 3) + 1; // 1, 2 o 3 KM
+  rollDice(preferredKm = null) {
+    const validStake = (preferredKm === 1 || preferredKm === 2 || preferredKm === 3)
+      ? preferredKm
+      : (Math.floor(Math.random() * 2) + 1); // 1 o 2 KM según regla de Maratón Clásico
     const catKeys = Object.keys(CATEGORIES);
-    const catIndex = Math.floor(Math.random() * catKeys.length);
-    const categoryKey = catKeys[catIndex];
-    const pips = Math.floor(Math.random() * 6) + 1;
+    const pips = Math.floor(Math.random() * 6) + 1; // Cara 1 a 6 corresponde a las 6 categorías
+    const categoryKey = catKeys[(pips - 1) % catKeys.length];
 
     this.currentDice = {
       success: true,
-      km: diceKm,
-      stakeKm: diceKm,
+      km: validStake,
+      stakeKm: validStake,
       pips,
       dieRoll: pips,
       categoryKey,
@@ -289,14 +290,22 @@ class MaratonGame {
     return this.currentDice;
   }
 
-  nextQuestion(forcedCategory = null) {
+  nextQuestion(forcedCategory = null, preferredKm = null) {
     const hadExplicitDice = Boolean(this.currentDice);
-    const dice = this.currentDice || this.rollDice();
+    const dice = this.currentDice || this.rollDice(preferredKm);
     const categoryKey = forcedCategory || dice.categoryKey;
+    const requestedKm = preferredKm || (hadExplicitDice ? dice.km : null);
 
     let candidates = this.questionBank.filter(
       q => q.category === categoryKey && !this.usedQuestionIds.has(q.id)
     );
+
+    if (requestedKm) {
+      const byStake = candidates.filter(q => q.km === requestedKm);
+      if (byStake.length > 0) {
+        candidates = byStake;
+      }
+    }
 
     if (candidates.length === 0) {
       candidates = this.questionBank.filter(q => !this.usedQuestionIds.has(q.id));
@@ -310,8 +319,8 @@ class MaratonGame {
     const selected = candidates[Math.floor(Math.random() * candidates.length)];
     this.usedQuestionIds.add(selected.id);
 
-    const kmStake = hadExplicitDice
-      ? dice.km
+    const kmStake = requestedKm
+      ? requestedKm
       : (selected.km || (dice ? dice.km : 2));
 
     this.currentQuestion = {
@@ -563,9 +572,12 @@ class MaratonGame {
     } else {
       this.phase = 'resolved';
       this.activeTeamIndex = (this.activeTeamIndex + 1) % this.teams.length;
+      this.ensureActiveTeamConnected();
       this.turnNumber++;
       this.currentDice = null;
     }
+
+    const nextActiveTeam = this.getActiveTeam();
 
     this.resolution = {
       isCorrect,
@@ -587,8 +599,11 @@ class MaratonGame {
       ignoranceAdvance,
       ignoranciaGain: ignoranceAdvance,
       winner: this.winner,
-      nextTeam: this.getActiveTeam().id,
-      nextVocero: this.getActiveCaptain(this.getActiveTeam())
+      nextTeam: nextActiveTeam.id,
+      nextTeamName: nextActiveTeam.name,
+      nextTeamColor: nextActiveTeam.color,
+      nextTeamToken: nextActiveTeam.token || nextActiveTeam.icon || '1',
+      nextVocero: this.getActiveCaptain(nextActiveTeam)
     };
 
     return { success: true, resolution: this.resolution };

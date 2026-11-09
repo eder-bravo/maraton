@@ -1,7 +1,10 @@
 /**
  * play.js - Controlador Oficial para el Celular Único por Equipo (Maratón Clásico)
- * Sigue la arquitectura limpia de tasteskill.dev: sentence case, un solo estado activo
- * por pantalla y retroalimentación inmediata hacia el tablero.
+ * - Cuando NO es tu turno, muestra una pantalla clara indicando qué equipo está jugando
+ *   (con su ficha, color y fase actual), sin mostrar opciones de respuesta confusas.
+ * - En tu turno, te permite elegir si juegas por 1 km o por 2 km antes de girar el dado.
+ * - Al terminar una pregunta, el equipo que ya jugó sólo ve su resultado (sin botón),
+ *   y el equipo al que le toca ve el botón "¡Me toca!" para iniciar su turno.
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -14,6 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let myTeam = null;
   let gameState = null;
   let selectedOptionIndex = null;
+  let selectedStakeKm = 2;
   let lastTurnNotifiedKey = '';
 
   const connectView = document.getElementById('connect-view');
@@ -36,7 +40,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const phoneDiePips = document.getElementById('phone-die-pips');
   const phoneRollTitle = document.getElementById('phone-roll-title');
   const phoneRollDesc = document.getElementById('phone-roll-desc');
+  const stakeSelectorGroup = document.getElementById('stake-selector-group');
   const btnRollDice = document.getElementById('btn-roll-dice');
+
+  const phoneWaitCard = document.getElementById('phone-wait-card');
+  const waitActiveBanner = document.getElementById('wait-active-banner');
+  const waitActiveToken = document.getElementById('wait-active-token');
+  const waitActiveName = document.getElementById('wait-active-name');
+  const waitPhaseTitle = document.getElementById('wait-phase-title');
+  const waitPhaseDesc = document.getElementById('wait-phase-desc');
 
   const phoneQuestionStage = document.getElementById('phone-question-stage');
   const phoneCatDot = document.getElementById('phone-cat-dot');
@@ -45,14 +57,19 @@ document.addEventListener('DOMContentLoaded', () => {
   const phoneQuestionText = document.getElementById('phone-question-text');
   const phoneOptionsStack = document.getElementById('phone-options-stack');
   const phoneConfirmFooter = document.getElementById('phone-confirm-footer');
-  const btnConfirmAnswer = document.getElementById('phone-confirm-footer').querySelector('#btn-confirm-answer');
+  const btnConfirmAnswer = document.getElementById('btn-confirm-answer');
 
   const phoneResultCard = document.getElementById('phone-result-card');
+  const phoneResultTag = document.getElementById('phone-result-tag');
   const phoneResultVerdict = document.getElementById('phone-result-verdict');
   const phoneResultKm = document.getElementById('phone-result-km');
   const phoneResultExplanation = document.getElementById('phone-result-explanation');
+  const phoneHandoffWait = document.getElementById('phone-handoff-wait');
+  const phoneNextTeamLabel = document.getElementById('phone-next-team-label');
+  const phoneHandoffMine = document.getElementById('phone-handoff-mine');
   const btnPhoneNextTurn = document.getElementById('btn-phone-next-turn');
 
+  // Selección de equipo al conectarse
   teamPickGrid.querySelectorAll('.team-tile').forEach(btn => {
     if (btn.dataset.team === selectedTeamId) {
       teamPickGrid.querySelectorAll('.team-tile').forEach(b => b.classList.remove('selected'));
@@ -62,6 +79,18 @@ document.addEventListener('DOMContentLoaded', () => {
       teamPickGrid.querySelectorAll('.team-tile').forEach(b => b.classList.remove('selected'));
       btn.classList.add('selected');
       selectedTeamId = btn.dataset.team;
+    });
+  });
+
+  // Selector de 1 km o 2 km antes de tirar el dado
+  stakeSelectorGroup.querySelectorAll('.stake-option').forEach(btn => {
+    btn.addEventListener('click', () => {
+      stakeSelectorGroup.querySelectorAll('.stake-option').forEach(b => b.classList.remove('is-selected'));
+      btn.classList.add('is-selected');
+      selectedStakeKm = parseInt(btn.dataset.km, 10) || 2;
+      if (!btnRollDice.disabled) {
+        btnRollDice.textContent = `Girar el dado por ${selectedStakeKm}\u00A0km`;
+      }
     });
   });
 
@@ -110,6 +139,36 @@ document.addEventListener('DOMContentLoaded', () => {
     }).join('');
   }
 
+  function renderWaitingStage(activeTeam, state) {
+    phoneRollCard.style.display = 'none';
+    phoneQuestionStage.style.display = 'none';
+    phoneResultCard.style.display = 'none';
+    phoneWaitCard.style.display = 'flex';
+
+    const otherName = activeTeam ? activeTeam.name : 'Otro equipo';
+    const otherColor = activeTeam ? activeTeam.color : '#d93829';
+    const otherToken = activeTeam ? (activeTeam.token || activeTeam.icon || '1') : '1';
+
+    waitActiveBanner.style.setProperty('--wait-team-color', otherColor);
+    waitActiveToken.style.backgroundColor = otherColor;
+    waitActiveToken.textContent = otherToken;
+    waitActiveName.textContent = otherName;
+
+    if (state.phase === 'question' && state.currentQuestion) {
+      const q = state.currentQuestion;
+      const catName = q.category?.name || 'Cultura General';
+      const stake = q.stakeKm || 2;
+      waitPhaseTitle.textContent = `Respondiendo ${catName} por ${stake}\u00A0km`;
+      waitPhaseDesc.textContent = `${otherName} está eligiendo su respuesta en este momento. Observa la pregunta en la pantalla del tablero.`;
+    } else if (state.phase === 'dice_rolling') {
+      waitPhaseTitle.textContent = `${otherName} está girando el dado`;
+      waitPhaseDesc.textContent = 'Sorteando la categoría de la pregunta en el tablero principal.';
+    } else {
+      waitPhaseTitle.textContent = `Esperando el tiro de ${otherName}`;
+      waitPhaseDesc.textContent = `${otherName} tiene el turno para elegir distancia y lanzar el dado. Te avisaremos aquí cuando te toque.`;
+    }
+  }
+
   function renderControllerState(state) {
     if (!state || !myTeam) return;
 
@@ -124,63 +183,62 @@ document.addEventListener('DOMContentLoaded', () => {
     myTeamKm.textContent = `${myTeam.km}\u00A0km`;
     phoneIgKm.textContent = `${state.ignorancia.km}\u00A0km`;
 
+    if (state.phase === 'resolved' && state.resolution) {
+      renderResolutionOnPhone(state.resolution);
+      return;
+    }
+
     const activeTeam = state.activeTeam || state.teams[state.currentTeamIndex];
     const isMyTurn = Boolean(activeTeam && activeTeam.id === myTeam.id);
 
     if (isMyTurn) {
-      turnStatusHeadline.textContent = 'Es tu turno';
+      turnStatusHeadline.textContent = 'Es tu turno ahora';
       turnStatusHeadline.style.color = '#e5a812';
-      if (state.phase === 'turn_start') {
-        turnStatusSub.textContent = 'Tu turno está activo';
-        const notifyKey = `${state.roundNumber}-${myTeam.id}-turn_start`;
-        if (notifyKey !== lastTurnNotifiedKey) {
-          lastTurnNotifiedKey = notifyKey;
-          if (navigator.vibrate) navigator.vibrate([120, 60, 120]);
-          if (window.maratonAudio) window.maratonAudio.playTurnChime();
-        }
-      }
-    } else {
-      const otherName = activeTeam ? activeTeam.name : 'Otro equipo';
-      turnStatusHeadline.textContent = `Turno de ${otherName}`;
-      turnStatusHeadline.style.color = '#9aa39c';
-      turnStatusSub.textContent = `Juega ${otherName}`;
-    }
+      phoneWaitCard.style.display = 'none';
 
-    if (state.phase === 'turn_start' || state.phase === 'dice_rolling') {
-      phoneRollCard.style.display = 'flex';
-      phoneQuestionStage.style.display = 'none';
-      phoneResultCard.style.display = 'none';
+      if (state.phase === 'turn_start' || state.phase === 'dice_rolling') {
+        phoneRollCard.style.display = 'flex';
+        phoneQuestionStage.style.display = 'none';
+        phoneResultCard.style.display = 'none';
 
-      if (isMyTurn) {
         if (state.phase === 'turn_start') {
+          turnStatusSub.textContent = 'Tu turno está activo';
+          const notifyKey = `${state.roundNumber}-${myTeam.id}-turn_start`;
+          if (notifyKey !== lastTurnNotifiedKey) {
+            lastTurnNotifiedKey = notifyKey;
+            if (navigator.vibrate) navigator.vibrate([120, 60, 120]);
+            if (window.maratonAudio) window.maratonAudio.playTurnChime();
+          }
+
           phoneDiePreview.classList.remove('rolling');
           renderDiePipsOnPhone(5);
-          phoneRollTitle.textContent = 'Listo para girar el dado';
-          phoneRollDesc.textContent = 'Presiona el botón para lanzar el dado en el tablero y abrir tu pregunta.';
+          phoneRollTitle.textContent = 'Elige tu distancia y tira';
+          phoneRollDesc.textContent = 'El dado de 6 caras sorteará la categoría en el tablero principal.';
+          stakeSelectorGroup.style.display = 'grid';
           btnRollDice.disabled = false;
-          btnRollDice.textContent = 'Girar el dado';
+          btnRollDice.textContent = `Girar el dado por ${selectedStakeKm}\u00A0km`;
         } else {
+          stakeSelectorGroup.style.display = 'none';
           btnRollDice.disabled = true;
           btnRollDice.textContent = 'Girando el dado...';
         }
-      } else {
-        phoneDiePreview.classList.remove('rolling');
-        renderDiePipsOnPhone(5);
-        phoneRollTitle.textContent = `Esperando a ${activeTeam?.shortName || 'otro equipo'}`;
-        phoneRollDesc.textContent = `${activeTeam ? activeTeam.name : 'El equipo en turno'} está lanzando el dado en el tablero.`;
-        btnRollDice.disabled = true;
-        btnRollDice.textContent = 'Esperando tu turno';
-      }
-    } else if (state.phase === 'question' && state.currentQuestion) {
-      phoneRollCard.style.display = 'none';
-      phoneResultCard.style.display = 'none';
-      phoneQuestionStage.style.display = 'flex';
+      } else if (state.phase === 'question' && state.currentQuestion) {
+        phoneRollCard.style.display = 'none';
+        phoneResultCard.style.display = 'none';
+        phoneQuestionStage.style.display = 'flex';
 
-      renderQuestionOnPhone(state.currentQuestion, isMyTurn, state.selectedOption);
+        renderQuestionOnPhone(state.currentQuestion, state.selectedOption);
+      }
+    } else {
+      const otherName = activeTeam ? activeTeam.name : 'Otro equipo';
+      turnStatusHeadline.textContent = `En espera · Juega ${otherName}`;
+      turnStatusHeadline.style.color = '#9aa39c';
+
+      renderWaitingStage(activeTeam, state);
     }
   }
 
-  function renderQuestionOnPhone(q, isMyTurn, currentSelectedOption) {
+  function renderQuestionOnPhone(q, currentSelectedOption) {
     const catColor = q.category?.color || '#dd4f19';
     phoneCatDot.style.backgroundColor = catColor;
     phoneCatTitle.textContent = q.category?.name || 'Cultura General';
@@ -190,7 +248,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const letters = ['A', 'B', 'C', 'D'];
     phoneOptionsStack.querySelectorAll('.phone-opt-card').forEach((btn, idx) => {
       btn.classList.remove('is-selected', 'is-correct', 'is-wrong');
-      btn.disabled = !isMyTurn;
+      btn.disabled = false;
       btn.querySelector('.phone-opt-key').textContent = letters[idx];
       btn.querySelector('.phone-opt-text').textContent = q.options[idx] || '';
 
@@ -199,19 +257,63 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    if (isMyTurn) {
-      phoneConfirmFooter.style.display = 'block';
-      if (currentSelectedOption !== null && currentSelectedOption !== undefined) {
-        selectedOptionIndex = currentSelectedOption;
-        btnConfirmAnswer.disabled = false;
-        btnConfirmAnswer.textContent = `Confirmar opción ${letters[currentSelectedOption]}`;
-      } else {
-        selectedOptionIndex = null;
-        btnConfirmAnswer.disabled = true;
-        btnConfirmAnswer.textContent = 'Selecciona una opción';
-      }
+    phoneConfirmFooter.style.display = 'block';
+    if (currentSelectedOption !== null && currentSelectedOption !== undefined) {
+      selectedOptionIndex = currentSelectedOption;
+      btnConfirmAnswer.disabled = false;
+      btnConfirmAnswer.textContent = `Confirmar opción ${letters[currentSelectedOption]}`;
     } else {
-      phoneConfirmFooter.style.display = 'none';
+      selectedOptionIndex = null;
+      btnConfirmAnswer.disabled = true;
+      btnConfirmAnswer.textContent = 'Selecciona una opción';
+    }
+  }
+
+  function renderResolutionOnPhone(res) {
+    if (!myTeam || !res) return;
+
+    phoneRollCard.style.display = 'none';
+    phoneWaitCard.style.display = 'none';
+    phoneQuestionStage.style.display = 'none';
+    phoneResultCard.style.display = 'block';
+
+    const wasAnsweringTeam = Boolean(res.teamId === myTeam.id);
+    const isNextTeam = Boolean(res.nextTeam === myTeam.id);
+    const nextTeamName = res.nextTeamName || 'el siguiente equipo';
+
+    if (wasAnsweringTeam) {
+      phoneResultTag.textContent = 'Resultado de tu turno';
+    } else {
+      phoneResultTag.textContent = `Turno de ${res.teamName || 'equipo anterior'}`;
+    }
+
+    if (res.isCorrect) {
+      phoneResultVerdict.textContent = `Respuesta correcta · ${res.teamName}`;
+      phoneResultVerdict.style.color = '#15803d';
+      phoneResultKm.textContent = `+${res.kmChange || res.kmGained || 1}\u00A0km en el tablero`;
+      phoneResultKm.style.color = '#15803d';
+    } else {
+      phoneResultVerdict.textContent = `Respuesta incorrecta · ${res.teamName}`;
+      phoneResultVerdict.style.color = '#b91c1c';
+      phoneResultKm.textContent = `La Ignorancia avanza +${res.ignoranciaGain || 1}\u00A0km`;
+      phoneResultKm.style.color = '#b91c1c';
+    }
+
+    phoneResultExplanation.textContent = res.explanation || '';
+
+    if (isNextTeam) {
+      turnStatusHeadline.textContent = '¡Te toca el siguiente turno!';
+      turnStatusHeadline.style.color = '#22c55e';
+      phoneHandoffWait.style.display = 'none';
+      phoneHandoffMine.style.display = 'flex';
+      btnPhoneNextTurn.textContent = '¡Me toca!';
+      if (navigator.vibrate) navigator.vibrate([100, 50, 140]);
+    } else {
+      turnStatusHeadline.textContent = `Siguiente turno: ${nextTeamName}`;
+      turnStatusHeadline.style.color = '#9aa39c';
+      phoneHandoffMine.style.display = 'none';
+      phoneHandoffWait.style.display = 'flex';
+      phoneNextTeamLabel.textContent = `Ahora le toca a ${nextTeamName}`;
     }
   }
 
@@ -221,13 +323,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     btnRollDice.disabled = true;
     btnRollDice.textContent = 'Girando el dado...';
+    stakeSelectorGroup.style.display = 'none';
     phoneDiePreview.classList.add('rolling');
 
-    socket.emit('team:roll_dice', { roomCode }, res => {
+    socket.emit('team:roll_dice', { roomCode, stakeKm: selectedStakeKm }, res => {
       if (res && res.error) {
         phoneDiePreview.classList.remove('rolling');
+        stakeSelectorGroup.style.display = 'grid';
         btnRollDice.disabled = false;
-        btnRollDice.textContent = 'Girar el dado';
+        btnRollDice.textContent = `Girar el dado por ${selectedStakeKm}\u00A0km`;
       }
     });
   });
@@ -262,24 +366,30 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   btnPhoneNextTurn.addEventListener('click', () => {
+    if (navigator.vibrate) navigator.vibrate(40);
     socket.emit('turn:next', { roomCode });
   });
 
   socket.on('state:sync', state => {
     gameState = state;
-    if (myTeam && state.phase !== 'resolved') {
+    if (myTeam) {
       renderControllerState(state);
     }
   });
 
   socket.on('dice:rolled', data => {
+    if (!myTeam || !gameState) return;
+    const activeTeam = data.activeTeam || gameState.activeTeam;
+    const isMyTurn = Boolean(activeTeam && activeTeam.id === myTeam.id);
+    if (!isMyTurn) return;
+
     const roll = data.diceResult || data.dice || {};
     phoneDiePreview.classList.add('rolling');
     setTimeout(() => {
       phoneDiePreview.classList.remove('rolling');
       renderDiePipsOnPhone(roll.dieRoll || 6);
       const catName = roll.category?.name || 'Cultura General';
-      const stake = roll.stakeKm || 2;
+      const stake = roll.stakeKm || selectedStakeKm;
       phoneRollTitle.textContent = `${catName} por ${stake}\u00A0km`;
       phoneRollDesc.textContent = 'Abriendo pregunta en tu pantalla...';
     }, 550);
@@ -292,50 +402,30 @@ document.addEventListener('DOMContentLoaded', () => {
     const activeTeam = data.activeTeam || gameState.activeTeam;
     const isMyTurn = Boolean(activeTeam && activeTeam.id === myTeam.id);
 
-    phoneRollCard.style.display = 'none';
-    phoneResultCard.style.display = 'none';
-    phoneQuestionStage.style.display = 'flex';
+    if (isMyTurn) {
+      phoneRollCard.style.display = 'none';
+      phoneWaitCard.style.display = 'none';
+      phoneResultCard.style.display = 'none';
+      phoneQuestionStage.style.display = 'flex';
 
-    renderQuestionOnPhone({
-      prompt: q.prompt || q.question,
-      options: q.options,
-      category: q.category || q.categoryInfo,
-      stakeKm: q.stakeKm || q.kmStake || data.kmStake || 2
-    }, isMyTurn, null);
+      renderQuestionOnPhone({
+        prompt: q.prompt || q.question,
+        options: q.options,
+        category: q.category || q.categoryInfo,
+        stakeKm: q.stakeKm || q.kmStake || data.kmStake || 2
+      }, null);
+    } else {
+      renderWaitingStage(activeTeam, {
+        phase: 'question',
+        currentQuestion: {
+          category: q.category || q.categoryInfo,
+          stakeKm: q.stakeKm || q.kmStake || data.kmStake || 2
+        }
+      });
+    }
   });
 
   socket.on('question:resolved', res => {
-    if (!myTeam) return;
-
-    const chosenIdx = res.chosenIndex !== undefined ? res.chosenIndex : res.winningOption;
-    const correctIdx = res.correctIndex;
-
-    phoneOptionsStack.querySelectorAll('.phone-opt-card').forEach((btn, idx) => {
-      btn.disabled = true;
-      btn.classList.remove('is-selected');
-      if (idx === correctIdx) {
-        btn.classList.add('is-correct');
-      } else if (idx === chosenIdx) {
-        btn.classList.add('is-wrong');
-      }
-    });
-
-    phoneConfirmFooter.style.display = 'none';
-    phoneQuestionStage.style.display = 'none';
-    phoneResultCard.style.display = 'block';
-
-    if (res.isCorrect) {
-      phoneResultVerdict.textContent = `Respuesta correcta · ${res.teamName}`;
-      phoneResultVerdict.style.color = '#15803d';
-      phoneResultKm.textContent = `+${res.kmChange || res.kmGained || 1}\u00A0km en el tablero`;
-      phoneResultKm.style.color = '#15803d';
-    } else {
-      phoneResultVerdict.textContent = 'Respuesta incorrecta';
-      phoneResultVerdict.style.color = '#b91c1c';
-      phoneResultKm.textContent = `La Ignorancia avanza +${res.ignoranciaGain || 1}\u00A0km`;
-      phoneResultKm.style.color = '#b91c1c';
-    }
-
-    phoneResultExplanation.textContent = res.explanation || '';
+    renderResolutionOnPhone(res);
   });
 });

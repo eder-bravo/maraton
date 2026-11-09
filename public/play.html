@@ -77,19 +77,19 @@
     <!-- PANTALLA 2: MANDO EN VIVO DEL EQUIPO                     -->
     <!-- ======================================================== -->
     <section class="live-controller" id="controller-view" style="display: none;">
-      <!-- Barra compacta de identidad y marcador -->
+      <!-- Barra compacta de identidad de MI equipo y marcador -->
       <header class="phone-topbar" id="phone-team-header">
         <div class="phone-team-id">
           <span class="phone-token" id="my-team-token">1</span>
           <div>
-            <span class="phone-status-line" id="turn-status-headline">En turno</span>
+            <span class="phone-status-line" id="turn-status-headline">Tu equipo</span>
             <h2 class="phone-team-title" id="my-team-name">Equipo Rojo</h2>
           </div>
         </div>
 
         <div class="phone-scores">
           <div class="phone-stat">
-            <span class="phone-stat-label">Equipo</span>
+            <span class="phone-stat-label">Tu avance</span>
             <strong class="phone-stat-val" id="my-team-km">0 km</strong>
           </div>
           <div class="phone-stat">
@@ -99,12 +99,14 @@
         </div>
       </header>
 
-      <!-- ESTADO A: GIRAR EL DADO -->
+      <!-- ====================================================== -->
+      <!-- ESTADO A: ES MI TURNO · ELEGIR 1 O 2 KM Y GIRAR DADO   -->
+      <!-- ====================================================== -->
       <div class="phone-roll-stage" id="phone-roll-card">
-        <span class="phone-pill" id="turn-status-sub">Tu turno está activo</span>
+        <span class="phone-pill" id="turn-status-sub">Es tu turno de jugar</span>
 
         <div class="phone-die-box" id="phone-die-preview">
-          <svg viewBox="0 0 100 100" width="112" height="112" role="img" aria-label="Dado de seis caras">
+          <svg viewBox="0 0 100 100" width="96" height="96" role="img" aria-label="Dado de seis caras">
             <rect x="6" y="6" width="88" height="88" rx="20" fill="#f5f2ea" stroke="#d5cfc0" stroke-width="3"/>
             <g id="phone-die-pips">
               <circle cx="30" cy="30" r="8" fill="#141614"/>
@@ -116,17 +118,53 @@
           </svg>
         </div>
 
-        <h3 class="phone-stage-title" id="phone-roll-title">Es tu turno de tirar</h3>
+        <h3 class="phone-stage-title" id="phone-roll-title">Elige tu distancia y tira</h3>
         <p class="phone-stage-copy" id="phone-roll-desc">
-          Presiona el botón para girar el dado en el tablero principal y abrir la pregunta de tu equipo.
+          El dado sorteará una de las 6 categorías en el tablero principal.
         </p>
 
+        <!-- Selector oficial de Maratón Clásico: 1 km o 2 km -->
+        <div class="stake-selector" id="stake-selector-group" role="radiogroup" aria-label="Elige los kilómetros en juego">
+          <button type="button" class="stake-option" data-km="1">
+            <strong class="stake-option-km">Por 1 km</strong>
+            <span class="stake-option-desc">Avance estándar</span>
+          </button>
+          <button type="button" class="stake-option is-selected" data-km="2">
+            <strong class="stake-option-km">Por 2 km</strong>
+            <span class="stake-option-desc">Mayor reto</span>
+          </button>
+        </div>
+
         <button type="button" class="btn btn-primary btn-roll-action" id="btn-roll-dice">
-          Girar el dado
+          Girar el dado por 2 km
         </button>
       </div>
 
-      <!-- ESTADO B: RESPONDER PREGUNTA -->
+      <!-- ====================================================== -->
+      <!-- ESTADO B: NO ES MI TURNO · PANTALLA CLARA DE ESPERA    -->
+      <!-- ====================================================== -->
+      <div class="phone-wait-stage" id="phone-wait-card" style="display: none;">
+        <span class="wait-kicker">Turno en curso en el tablero</span>
+
+        <div class="wait-active-banner" id="wait-active-banner">
+          <span class="wait-active-token" id="wait-active-token">1</span>
+          <div class="wait-active-info">
+            <span class="wait-active-label">Está jugando ahora</span>
+            <strong class="wait-active-name" id="wait-active-name">Equipo Rojo</strong>
+          </div>
+        </div>
+
+        <div class="wait-phase-box">
+          <strong class="wait-phase-title" id="wait-phase-title">Lanzando el dado</strong>
+          <p class="wait-phase-desc" id="wait-phase-desc">
+            Observa la pantalla principal del tablero. En cuanto sea el turno de tu equipo, aquí aparecerá el botón para tomar el turno.
+          </p>
+        </div>
+      </div>
+
+      <!-- ====================================================== -->
+      <!-- ESTADO C: ES MI TURNO · RESPONDER PREGUNTA             -->
+      <!-- ====================================================== -->
       <div class="phone-question-sheet" id="phone-question-stage" style="display: none;">
         <header class="phone-sheet-head" id="phone-trivia-header">
           <div class="phone-cat-wrap">
@@ -167,15 +205,28 @@
         </div>
       </div>
 
-      <!-- ESTADO C: RESULTADO DEL TURNO -->
+      <!-- ====================================================== -->
+      <!-- ESTADO D: RESULTADO DEL TURNO Y RELEVO ("¡ME TOCA!")   -->
+      <!-- ====================================================== -->
       <div class="phone-result-sheet" id="phone-result-card" style="display: none;">
-        <span class="phone-result-tag">Resultado del turno</span>
+        <span class="phone-result-tag" id="phone-result-tag">Resultado del turno</span>
         <h3 class="phone-result-title" id="phone-result-verdict">Respuesta correcta</h3>
         <p class="phone-result-delta" id="phone-result-km">+2 km en el tablero</p>
         <p class="phone-result-copy" id="phone-result-explanation"></p>
-        <button type="button" class="btn btn-secondary btn-block" id="btn-phone-next-turn">
-          Siguiente turno
-        </button>
+
+        <!-- Mensaje para el equipo que acaba de terminar o que sigue esperando (SIN botón) -->
+        <div class="phone-handoff-notice" id="phone-handoff-wait" style="display: none;">
+          <span class="handoff-wait-label">Siguiente turno en la pista</span>
+          <strong class="handoff-wait-team" id="phone-next-team-label">Sigue Equipo Azul</strong>
+        </div>
+
+        <!-- Botón exclusivo para el equipo al que YA LE TOCA el siguiente turno -->
+        <div class="phone-handoff-cta" id="phone-handoff-mine" style="display: none;">
+          <span class="handoff-mine-badge">Ya es tu turno</span>
+          <button type="button" class="btn btn-primary btn-block btn-me-toca" id="btn-phone-next-turn">
+            ¡Me toca!
+          </button>
+        </div>
       </div>
     </section>
   </main>

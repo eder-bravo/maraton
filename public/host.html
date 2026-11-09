@@ -22,7 +22,7 @@
     </div>
 
     <!-- ======================================================== -->
-    <!-- BARRA SUPERIOR ÚNICA (MARCADOR UNIFICADO + AUDIO)        -->
+    <!-- BARRA SUPERIOR ÚNICA (EN UNA SOLA LÍNEA)                 -->
     <!-- ======================================================== -->
     <header class="topbar">
       <div class="topbar-brand">
@@ -36,8 +36,8 @@
       </nav>
 
       <div class="topbar-utilities">
-        <button type="button" class="btn btn-ghost" id="btn-audio-master" aria-label="Alternar audio y música">Audio activo</button>
-        <button type="button" class="btn btn-ghost" id="btn-reset-game" aria-label="Reiniciar partida">Reiniciar</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-audio-master" aria-label="Alternar audio y música">Audio activo</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-game" aria-label="Reiniciar partida">Reiniciar</button>
       </div>
     </header>
 
@@ -82,122 +82,159 @@
         </svg>
       </section>
 
-      <!-- COLUMNA DERECHA: ESCENARIO ÚNICO DEL TURNO Y PREGUNTA ACTIVA -->
+      <!-- COLUMNA DERECHA: CONSOLA UNIFICADA DEL TURNO Y PREGUNTA ACTIVA -->
       <section class="turn-stage" aria-label="Turno actual y pregunta en juego">
-        <!-- Cabecera limpia del equipo en turno -->
-        <header class="turn-header" id="turn-header">
-          <div class="turn-identity">
-            <span class="turn-token" id="active-team-token">1</span>
-            <div class="turn-titles">
-              <span class="turn-meta" id="active-turn-kicker">Equipo en turno</span>
-              <h1 class="turn-team-name" id="active-team-name">Equipo Rojo</h1>
-            </div>
-          </div>
-
-          <div class="turn-stats">
-            <div class="stat-item">
-              <span class="stat-label">Avance</span>
-              <strong class="stat-value" id="active-team-km">0 km</strong>
-            </div>
-            <div class="stat-item">
-              <span class="stat-label">La Ignorancia</span>
-              <strong class="stat-value stat-value-ig" id="ignorance-km">0 km</strong>
-            </div>
-          </div>
-        </header>
-
-        <!-- ====================================================== -->
-        <!-- ESTADO 1: ESPERANDO TIRO DEL DADO DESDE EL CELULAR     -->
-        <!-- ====================================================== -->
-        <div class="roll-stage" id="dice-stage-card">
-          <div class="roll-stage-inner">
-            <span class="stage-tag" id="dice-phase-pill">Esperando lanzamiento</span>
-
-            <div class="die-figure" id="svg-die-wrapper">
-              <svg id="die-svg" viewBox="0 0 100 100" width="144" height="144" role="img" aria-label="Dado de seis caras">
-                <rect x="6" y="6" width="88" height="88" rx="20" fill="#f5f2ea" stroke="#d5cfc0" stroke-width="3"/>
-                <g id="die-pips-layer">
-                  <circle cx="30" cy="30" r="8" fill="#141614"/>
-                  <circle cx="70" cy="30" r="8" fill="#141614"/>
-                  <circle cx="50" cy="50" r="8" fill="#dd4f19"/>
-                  <circle cx="30" cy="70" r="8" fill="#141614"/>
-                  <circle cx="70" cy="70" r="8" fill="#141614"/>
-                </g>
-              </svg>
+        <div class="turn-console">
+          <!-- Cabecera integrada del equipo en turno -->
+          <header class="turn-header" id="turn-header">
+            <div class="turn-identity">
+              <span class="turn-token" id="active-team-token">1</span>
+              <div class="turn-titles">
+                <span class="turn-meta" id="active-turn-kicker">Equipo en turno</span>
+                <h1 class="turn-team-name" id="active-team-name">Equipo Rojo</h1>
+              </div>
             </div>
 
-            <h2 class="roll-headline" id="dice-instruction-title">
-              Equipo Rojo tiene el turno para girar el dado
-            </h2>
-            <p class="roll-subline" id="dice-instruction-sub">
-              El equipo presiona "Girar el dado" desde su celular para sortear la categoría y abrir la pregunta.
-            </p>
-          </div>
-        </div>
-
-        <!-- ====================================================== -->
-        <!-- ESTADO 2: TARJETA DE PREGUNTA ACTIVA E INTERACCIÓN     -->
-        <!-- ====================================================== -->
-        <article class="question-sheet" id="trivia-card-surface" style="display: none;">
-          <header class="sheet-header" id="trivia-card-header">
-            <div class="sheet-category">
-              <span class="sheet-cat-dot" id="q-cat-dot"></span>
-              <span class="sheet-cat-name" id="q-cat-name">Cultura General</span>
-            </div>
-            <div class="sheet-meta-right">
-              <span class="sheet-stake" id="q-stake-pill">Por 2 km</span>
-              <span class="sheet-timer-text" id="trivia-timer-seconds">30 s</span>
+            <div class="turn-stats">
+              <div class="stat-item">
+                <span class="stat-label">Avance</span>
+                <strong class="stat-value" id="active-team-km">0 km</strong>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">La Ignorancia</span>
+                <strong class="stat-value stat-value-ig" id="ignorance-km">0 km</strong>
+              </div>
             </div>
           </header>
 
-          <div class="sheet-progress-track">
-            <div class="sheet-progress-fill" id="trivia-timer-fill"></div>
+          <!-- ====================================================== -->
+          <!-- ESTADO 1: ESPERANDO TIRO DEL DADO DESDE EL CELULAR     -->
+          <!-- ====================================================== -->
+          <div class="roll-stage" id="dice-stage-card">
+            <div class="roll-stage-top">
+              <div class="die-figure" id="svg-die-wrapper">
+                <svg id="die-svg" viewBox="0 0 100 100" width="116" height="116" role="img" aria-label="Dado de seis caras">
+                  <rect x="6" y="6" width="88" height="88" rx="20" fill="#f5f2ea" stroke="#d5cfc0" stroke-width="3"/>
+                  <g id="die-pips-layer">
+                    <circle cx="30" cy="30" r="8" fill="#141614"/>
+                    <circle cx="70" cy="30" r="8" fill="#141614"/>
+                    <circle cx="50" cy="50" r="8" fill="#dd4f19"/>
+                    <circle cx="30" cy="70" r="8" fill="#141614"/>
+                    <circle cx="70" cy="70" r="8" fill="#141614"/>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="roll-copy-wrap">
+                <span class="stage-tag" id="dice-phase-pill">Listo para tirar el dado</span>
+                <h2 class="roll-headline" id="dice-instruction-title">
+                  Equipo Rojo lanza el dado
+                </h2>
+                <p class="roll-subline" id="dice-instruction-sub">
+                  El equipo elige en su celular si juega por 1 km o 2 km y presiona "Girar el dado".
+                </p>
+              </div>
+            </div>
+
+            <!-- Leyenda oficial de las 6 caras del dado de Maratón Clásico -->
+            <div class="categories-legend" aria-label="Categorías del dado de 6 caras">
+              <div class="cat-legend-item">
+                <span class="cat-legend-face">1</span>
+                <span class="cat-legend-dot" style="background-color: #1d5fa7;"></span>
+                <span class="cat-legend-label">Geografía</span>
+              </div>
+              <div class="cat-legend-item">
+                <span class="cat-legend-face">2</span>
+                <span class="cat-legend-dot" style="background-color: #b86b14;"></span>
+                <span class="cat-legend-label">Historia</span>
+              </div>
+              <div class="cat-legend-item">
+                <span class="cat-legend-face">3</span>
+                <span class="cat-legend-dot" style="background-color: #b82929;"></span>
+                <span class="cat-legend-label">Arte y Literatura</span>
+              </div>
+              <div class="cat-legend-item">
+                <span class="cat-legend-face">4</span>
+                <span class="cat-legend-dot" style="background-color: #1f7343;"></span>
+                <span class="cat-legend-label">Ciencias y Técnica</span>
+              </div>
+              <div class="cat-legend-item">
+                <span class="cat-legend-face">5</span>
+                <span class="cat-legend-dot" style="background-color: #c95118;"></span>
+                <span class="cat-legend-label">Deportes</span>
+              </div>
+              <div class="cat-legend-item">
+                <span class="cat-legend-face">6</span>
+                <span class="cat-legend-dot" style="background-color: #5c3799;"></span>
+                <span class="cat-legend-label">Cultura General</span>
+              </div>
+            </div>
           </div>
 
-          <div class="sheet-question-wrap">
-            <h2 class="sheet-question-text" id="q-text"></h2>
+          <!-- ====================================================== -->
+          <!-- ESTADO 2: TARJETA DE PREGUNTA ACTIVA E INTERACCIÓN     -->
+          <!-- ====================================================== -->
+          <article class="question-sheet" id="trivia-card-surface" style="display: none;">
+            <header class="sheet-header" id="trivia-card-header">
+              <div class="sheet-category">
+                <span class="sheet-cat-dot" id="q-cat-dot"></span>
+                <span class="sheet-cat-name" id="q-cat-name">Cultura General</span>
+              </div>
+              <div class="sheet-meta-right">
+                <span class="sheet-stake" id="q-stake-pill">Por 2 km</span>
+                <span class="sheet-timer-text" id="trivia-timer-seconds">30 s</span>
+              </div>
+            </header>
+
+            <div class="sheet-progress-track">
+              <div class="sheet-progress-fill" id="trivia-timer-fill"></div>
+            </div>
+
+            <div class="sheet-question-wrap">
+              <h2 class="sheet-question-text" id="q-text"></h2>
+            </div>
+
+            <div class="sheet-options-grid" id="trivia-options-list">
+              <div class="sheet-option" data-index="0">
+                <span class="sheet-option-key">A</span>
+                <span class="sheet-option-label"></span>
+                <span class="sheet-option-tag"></span>
+              </div>
+              <div class="sheet-option" data-index="1">
+                <span class="sheet-option-key">B</span>
+                <span class="sheet-option-label"></span>
+                <span class="sheet-option-tag"></span>
+              </div>
+              <div class="sheet-option" data-index="2">
+                <span class="sheet-option-key">C</span>
+                <span class="sheet-option-label"></span>
+                <span class="sheet-option-tag"></span>
+              </div>
+              <div class="sheet-option" data-index="3">
+                <span class="sheet-option-key">D</span>
+                <span class="sheet-option-label"></span>
+                <span class="sheet-option-tag"></span>
+              </div>
+            </div>
+
+            <!-- Pie de resolución automático (sin botones en el tablero) -->
+            <footer class="sheet-resolution" id="trivia-feedback-footer" style="display: none;">
+              <div class="resolution-top">
+                <strong class="resolution-verdict" id="feedback-verdict">Respuesta correcta</strong>
+                <span class="resolution-delta" id="feedback-km-delta">+2 km</span>
+              </div>
+              <p class="resolution-explanation" id="feedback-explanation"></p>
+            </footer>
+          </article>
+
+          <!-- ====================================================== -->
+          <!-- ESTADO 3: META ALCANZADA (42 KM)                       -->
+          <!-- ====================================================== -->
+          <div class="victory-sheet" id="victory-stage-banner" style="display: none;">
+            <span class="stage-tag">Meta de 42 kilómetros alcanzada</span>
+            <h2 class="victory-headline" id="victory-headline">Campeones del Maratón</h2>
+            <p class="victory-sub" id="victory-sub"></p>
           </div>
-
-          <div class="sheet-options-grid" id="trivia-options-list">
-            <div class="sheet-option" data-index="0">
-              <span class="sheet-option-key">A</span>
-              <span class="sheet-option-label"></span>
-              <span class="sheet-option-tag"></span>
-            </div>
-            <div class="sheet-option" data-index="1">
-              <span class="sheet-option-key">B</span>
-              <span class="sheet-option-label"></span>
-              <span class="sheet-option-tag"></span>
-            </div>
-            <div class="sheet-option" data-index="2">
-              <span class="sheet-option-key">C</span>
-              <span class="sheet-option-label"></span>
-              <span class="sheet-option-tag"></span>
-            </div>
-            <div class="sheet-option" data-index="3">
-              <span class="sheet-option-key">D</span>
-              <span class="sheet-option-label"></span>
-              <span class="sheet-option-tag"></span>
-            </div>
-          </div>
-
-          <!-- Pie de resolución automático (sin botones en el tablero) -->
-          <footer class="sheet-resolution" id="trivia-feedback-footer" style="display: none;">
-            <div class="resolution-top">
-              <strong class="resolution-verdict" id="feedback-verdict">Respuesta correcta</strong>
-              <span class="resolution-delta" id="feedback-km-delta">+2 km</span>
-            </div>
-            <p class="resolution-explanation" id="feedback-explanation"></p>
-          </footer>
-        </article>
-
-        <!-- ====================================================== -->
-        <!-- ESTADO 3: META ALCANZADA (42 KM)                       -->
-        <!-- ====================================================== -->
-        <div class="victory-sheet" id="victory-stage-banner" style="display: none;">
-          <span class="stage-tag">Meta de 42 kilómetros alcanzada</span>
-          <h2 class="victory-headline" id="victory-headline">Campeones del Maratón</h2>
-          <p class="victory-sub" id="victory-sub"></p>
         </div>
       </section>
     </main>

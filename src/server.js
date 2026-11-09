@@ -214,7 +214,8 @@ io.on('connection', socket => {
     }
 
     clearRoomTimers(code);
-    const dice = game.rollDice();
+    const preferredKm = payload.stakeKm ? parseInt(payload.stakeKm, 10) : null;
+    const dice = game.rollDice(preferredKm);
     game.phase = 'dice_rolling';
 
     if (typeof callback === 'function') {
@@ -224,6 +225,7 @@ io.on('connection', socket => {
     io.to(`room_${code}`).emit('dice:rolled', {
       dice,
       km: dice.km,
+      stakeKm: dice.stakeKm,
       category: dice.category,
       categoryKey: dice.categoryKey,
       activeTeam: game.getActiveTeam()
@@ -232,7 +234,7 @@ io.on('connection', socket => {
 
     // Tras la animación del dado (1.3s), lanzar automáticamente la pregunta
     const timerId = setTimeout(() => {
-      const q = game.nextQuestion(dice.categoryKey);
+      const q = game.nextQuestion(dice.categoryKey, dice.km);
       const qPayload = {
         ...q,
         question: q,
@@ -329,7 +331,7 @@ io.on('connection', socket => {
     if (game.phase === 'game_over' && game.winner) {
       io.to(`room_${currentRoomCode}`).emit('game:victory', { winner: game.winner });
     } else {
-      // Avanzar automáticamente al siguiente turno después de mostrar la resolución y el avance de ficha
+      // Avanzar automáticamente al siguiente turno si el equipo entrante no presiona "¡Me toca!" en 14s
       const code = currentRoomCode;
       const nextTimer = setTimeout(() => {
         const g = roomManager.getRoom(code);
@@ -341,7 +343,7 @@ io.on('connection', socket => {
             activeTeamName: g.getActiveTeam().name
           });
         }
-      }, 6500);
+      }, 14000);
       setRoomTimer(code, 'nextTurnTimer', nextTimer);
     }
   }
