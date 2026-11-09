@@ -1,233 +1,216 @@
 /**
- * host.css - Estética Editorial y de Estudio de Televisión "Maratón Clásico"
- * Cero emojis. Superficie verde bosque original, tarjetas marfil táctiles,
- * tipografía limpia y contraste de lectura a distancia para pantalla con bocinas.
+ * host.css - Diseño de Pantalla Principal de Maratón Clásico (Reglas de tasteskill.dev)
+ * - Un solo sistema en 100svh con márgenes iguales (24px) y separación de 24px.
+ * - Cero tarjetas triplemente anidadas alrededor del tablero.
+ * - Un solo marcador en la barra superior (sin tiras duplicadas debajo del tablero).
+ * - Un solo estado activo en la columna derecha (jamás mostrar cajas vacías "Opción A/B/C/D" mientras se espera el dado).
  */
 
-.board-screen-shell {
+.board-shell {
   display: flex;
   flex-direction: column;
-  height: 100vh;
+  height: 100svh;
   width: 100vw;
-  padding: 10px 16px;
+  padding: var(--s-4) var(--s-5);
+  background-color: var(--bg);
+  color: var(--ink);
   overflow: hidden;
-  background: radial-gradient(circle at 30% 20%, #103c21 0%, #072112 68%, #04140a 100%);
-  color: var(--text-cream);
-  box-sizing: border-box;
 }
 
 /* ======================================================== */
-/* BANNER PARA DESBLOQUEAR WEB AUDIO API                    */
+/* AVISO DE ACTIVACIÓN DE AUDIO                             */
 /* ======================================================== */
-.audio-unlock-banner {
+.audio-notice {
   display: none;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  background: linear-gradient(90deg var(--in-oklab), #dd4f19, #b83709);
-  color: #ffffff;
-  padding: 8px 16px;
-  border-radius: var(--border-radius-sm);
-  border: 1.5px solid #f8f3e8;
-  margin-bottom: 8px;
+  gap: var(--s-4);
+  background-color: var(--surface-elevated);
+  border: 1px solid var(--accent-ochre);
+  border-radius: var(--r-md);
+  padding: var(--s-2) var(--s-4);
+  margin-bottom: var(--s-3);
+  font-size: 14px;
+  color: var(--ink);
   flex-shrink: 0;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
 }
 
-.audio-unlock-banner.visible {
+.audio-notice.visible {
   display: flex;
 }
 
-.audio-unlock-text {
-  font-size: 0.9rem;
-  line-height: 1.35;
-}
-
 /* ======================================================== */
-/* BARRA SUPERIOR EDITORIAL                                 */
+/* BARRA SUPERIOR ÚNICA (52px)                              */
 /* ======================================================== */
-.studio-topbar {
+.topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding-bottom: 8px;
-  border-bottom: 1.5px solid rgba(229, 168, 18, 0.32);
+  gap: var(--s-5);
+  height: 52px;
+  padding-bottom: var(--s-3);
+  border-bottom: 1px solid var(--hairline);
   flex-shrink: 0;
 }
 
-.studio-brand {
+.topbar-brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--s-3);
+  flex-shrink: 0;
 }
 
-.maraton-emblem {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background: #072112;
-  border: 2px solid #dd4f19;
-  color: #f8f3e8;
-  font-family: 'Georgia', serif;
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r-sm);
+  background-color: #0b2d18;
+  border: 1.5px solid var(--accent-vermilion);
+  color: var(--paper);
+  font-family: Georgia, serif;
   font-weight: 900;
-  font-size: 1.65rem;
+  font-size: 22px;
   line-height: 1;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: inset 0 0 10px rgba(221, 79, 25, 0.35);
 }
 
-.studio-brand-titles {
-  display: flex;
-  flex-direction: column;
-}
-
-.studio-title {
-  font-size: 1.25rem;
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  color: #f8f3e8;
-  line-height: 1.1;
-}
-
-.studio-subtitle {
-  font-size: 0.7rem;
+.brand-name {
+  font-size: 18px;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  color: #e5a812;
-  margin-top: 2px;
+  letter-spacing: -0.02em;
+  color: var(--ink);
 }
 
-/* Tira de estado de los 4 equipos en la barra superior */
-.connected-teams-strip {
+/* Marcador unificado en la barra superior */
+.scoreboard-ribbon {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--s-2);
+  flex-wrap: nowrap;
 }
 
-.team-conn-pill {
-  display: flex;
+.score-pill {
+  display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  border-radius: 6px;
-  background: rgba(7, 33, 18, 0.85);
-  border: 1.5px solid rgba(255, 255, 255, 0.16);
-  font-size: 0.76rem;
-  font-weight: 800;
-  color: var(--text-muted);
+  gap: var(--s-2);
+  height: 36px;
+  padding: 0 var(--s-3);
+  border-radius: var(--r-sm);
+  background-color: var(--surface);
+  border: 1px solid var(--hairline);
+  font-size: 14px;
+  color: var(--muted);
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
-.team-conn-pill.is-connected {
-  color: #f8f3e8;
-  background: rgba(17, 66, 36, 0.9);
+.score-pill.is-active {
+  background-color: var(--surface-elevated);
+  border-color: var(--accent-ochre);
+  color: var(--ink);
 }
 
-.team-conn-dot {
-  width: 8px;
-  height: 8px;
+.score-pill-token {
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
-  background: #4b5563;
+  font-size: 11px;
+  font-weight: 800;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
-.team-conn-pill.is-connected .team-conn-dot {
-  background: #22c55e;
-  box-shadow: 0 0 8px #22c55e;
+.score-pill-name {
+  font-weight: 500;
+  white-space: nowrap;
 }
 
-.studio-actions {
+.score-pill-km {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--ink);
+  margin-left: 2px;
+}
+
+.score-conn-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.18);
+}
+
+.score-pill.is-connected .score-conn-dot {
+  background-color: #22c55e;
+}
+
+.topbar-utilities {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--s-2);
+  flex-shrink: 0;
 }
 
-.connect-hint-pill {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  background: rgba(7, 33, 18, 0.9);
-  border: 1px solid rgba(229, 168, 18, 0.45);
-  padding: 5px 10px;
-  border-radius: 6px;
-  font-size: 0.76rem;
-}
-
-.hint-label {
-  color: var(--text-muted);
-  font-weight: 800;
-  letter-spacing: 0.04em;
-}
-
-.hint-url {
-  color: #e5a812;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-weight: 800;
+.join-link {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
   text-decoration: none;
+  padding: 6px 10px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--hairline);
+  transition: color 0.16s ease, border-color 0.16s ease;
 }
 
-.btn-studio-ctrl {
-  padding: 6px 11px;
-  font-size: 0.76rem;
+.join-link:hover {
+  color: var(--ink);
+  border-color: var(--hairline-strong);
 }
 
 /* ======================================================== */
-/* LAYOUT PRINCIPAL EN 2 COLUMNAS                           */
+/* ESCENARIO EN 2 COLUMNAS (IGUAL PESO Y ALINEACIÓN)        */
 /* ======================================================== */
-.studio-main-grid {
+.arena-grid {
   display: grid;
-  grid-template-columns: minmax(470px, 1.04fr) minmax(440px, 1fr);
-  gap: 16px;
+  grid-template-columns: minmax(480px, calc(100svh - 92px)) minmax(460px, 1fr);
+  gap: var(--s-5);
   flex: 1;
-  margin-top: 10px;
+  padding-top: var(--s-4);
   min-height: 0;
   overflow: hidden;
 }
 
 /* ======================================================== */
-/* COLUMNA IZQUIERDA: TABLERO ESPIRAL DE 42 KM              */
+/* COLUMNA IZQUIERDA: TABLERO ESPIRAL SIN CAJAS ANIDADAS    */
 /* ======================================================== */
-.board-stage-column {
-  display: flex;
-  flex-direction: column;
-  background: linear-gradient(180deg var(--in-oklab), #0d351d 0%, #072112 100%);
-  border: 2px solid #235333;
-  border-radius: var(--border-radius-lg);
-  padding: 10px 12px;
-  min-height: 0;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
-}
-
-.maraton-board-frame {
-  flex: 1;
+.board-canvas-wrap {
   display: flex;
   align-items: center;
   justify-content: center;
   min-height: 0;
-  background: #061c0f;
-  border: 3px solid #1a4728;
-  border-radius: var(--border-radius-md);
-  padding: 6px;
-  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.85);
-  overflow: hidden;
+  height: 100%;
+  width: 100%;
 }
 
-.maraton-board-frame svg {
-  width: 100%;
+.board-canvas-wrap svg {
   height: 100%;
+  width: auto;
   max-width: 100%;
   max-height: 100%;
+  aspect-ratio: 1 / 1;
   display: block;
+  border-radius: var(--r-lg);
 }
 
-/* Casillas y flechas direccionales */
 .board-casilla rect {
   transition: filter 0.2s ease, stroke-width 0.2s ease;
 }
 
 .board-casilla.casilla-active-hop rect {
-  filter: brightness(1.35) drop-shadow(0 0 10px #e5a812);
+  filter: brightness(1.32) drop-shadow(0 0 10px #e5a812);
   stroke: #ffffff !important;
   stroke-width: 4px !important;
 }
@@ -247,562 +230,485 @@
 
 @keyframes svgPawnBounce {
   0% { transform: scale(1); }
-  50% { transform: scale(1.38) translateY(-7px); }
+  50% { transform: scale(1.36) translateY(-7px); }
   100% { transform: scale(1); }
 }
 
-/* Tira inferior de posiciones de los 4 equipos + La Ignorancia */
-.board-standings-strip {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 8px;
-  margin-top: 8px;
-  flex-shrink: 0;
+/* ======================================================== */
+/* COLUMNA DERECHA: ESCENARIO ÚNICO DE TURNO Y PREGUNTA     */
+/* ======================================================== */
+.turn-stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  min-height: 0;
+  height: 100%;
 }
 
-.standing-card {
-  background: #072112;
-  border: 1.5px solid #1e4b2c;
-  border-left-width: 5px;
-  border-radius: 8px;
-  padding: 5px 8px;
+/* Cabecera del equipo en turno: un paso sobre el fondo (#101612), borde de 1px */
+.turn-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
+  gap: var(--s-5);
+  background-color: var(--surface);
+  border: 1px solid var(--hairline);
+  border-top: 1px solid var(--top-highlight);
+  border-radius: var(--r-lg);
+  padding: var(--s-4) var(--s-5);
+  flex-shrink: 0;
 }
 
-.standing-card.is-active-turn {
-  background: #123e23;
-  border-color: #e5a812;
-  box-shadow: 0 0 12px rgba(229, 168, 18, 0.28);
-}
-
-.standing-left {
+.turn-identity {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--s-4);
   min-width: 0;
 }
 
-.standing-token {
-  width: 22px;
-  height: 22px;
+.turn-token {
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
-  font-size: 0.72rem;
-  font-weight: 900;
+  background-color: var(--team-rojo);
+  border: 2px solid var(--paper);
   color: #ffffff;
+  font-size: 20px;
+  font-weight: 800;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  border: 1.5px solid rgba(255, 255, 255, 0.8);
 }
 
-.standing-name {
-  font-size: 0.76rem;
-  font-weight: 800;
-  color: #f8f3e8;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.standing-km {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.92rem;
-  font-weight: 900;
-  color: #e5a812;
-  flex-shrink: 0;
-}
-
-/* ======================================================== */
-/* COLUMNA DERECHA: EQUIPO EN TURNO + PREGUNTA E INTERACCIÓN */
-/* ======================================================== */
-.interaction-stage-column {
+.turn-titles {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  min-height: 0;
-  overflow: hidden;
-}
-
-/* 1. Cabecera del Equipo Actual */
-.active-team-panel {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  background: linear-gradient(135deg var(--in-oklab), #103b20 0%, #092715 100%);
-  border: 2px solid #29603b;
-  border-left: 8px solid #d93829;
-  border-radius: var(--border-radius-md);
-  padding: 12px 16px;
-  flex-shrink: 0;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-}
-
-.active-team-badge-group {
-  display: flex;
-  align-items: center;
-  gap: 12px;
   min-width: 0;
 }
 
-.active-team-token {
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  background: #d93829;
-  border: 3px solid #f8f3e8;
-  color: #ffffff;
-  font-size: 1.35rem;
-  font-weight: 900;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+.turn-meta {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
 }
 
-.active-team-info {
-  min-width: 0;
-}
-
-.active-turn-kicker {
-  font-size: 0.72rem;
-  font-weight: 900;
-  letter-spacing: 0.12em;
-  color: #e5a812;
-  text-transform: uppercase;
-}
-
-.active-team-name {
-  font-size: clamp(1.2rem, 1.3vw + 0.6rem, 1.65rem);
-  font-weight: 900;
-  color: #f8f3e8;
-  line-height: 1.15;
+.turn-team-name {
+  font-size: clamp(22px, 1.8vw, 28px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  line-height: 1.2;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.active-team-metrics {
+.turn-stats {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--s-5);
   flex-shrink: 0;
 }
 
-.metric-box {
-  background: rgba(7, 33, 18, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 8px;
-  padding: 6px 12px;
-  text-align: right;
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
 }
 
-.metric-box-ignorance {
-  border-color: rgba(217, 56, 41, 0.5);
+.stat-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
 }
 
-.metric-label {
-  display: block;
-  font-size: 0.65rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  color: var(--text-muted);
+.stat-value {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
 }
 
-.metric-value {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 1.15rem;
-  font-weight: 900;
-  color: #e5a812;
-}
-
-.metric-box-ignorance .metric-value {
+.stat-value-ig {
   color: #f87171;
 }
 
-/* 2. Panel del Dado (Previo a la pregunta) */
-.dice-stage-card {
-  background: linear-gradient(180deg var(--in-oklab), #113e22 0%, #092615 100%);
-  border: 2px solid #2b633d;
-  border-radius: var(--border-radius-md);
-  padding: 14px 18px;
-  flex-shrink: 0;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
-}
-
-.dice-stage-header {
-  margin-bottom: 10px;
-}
-
-.phase-pill {
-  display: inline-block;
-  background: rgba(229, 168, 18, 0.18);
-  border: 1px solid #e5a812;
-  color: #e5a812;
-  font-size: 0.72rem;
-  font-weight: 900;
-  letter-spacing: 0.1em;
-  padding: 3px 10px;
-  border-radius: 4px;
-  text-transform: uppercase;
-}
-
-.dice-stage-body {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-}
-
-.svg-die-wrapper {
-  cursor: pointer;
-  flex-shrink: 0;
-  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.5));
-  transition: transform 0.25s ease;
-}
-
-.svg-die-wrapper:hover {
-  transform: scale(1.04);
-}
-
-.svg-die-wrapper.rolling svg {
-  animation: dieTumble 0.55s infinite linear;
-}
-
-@keyframes dieTumble {
-  0% { transform: rotate(0deg) scale(0.95); }
-  50% { transform: rotate(180deg) scale(1.08); }
-  100% { transform: rotate(360deg) scale(0.95); }
-}
-
-.dice-stage-copy {
-  flex: 1;
-}
-
-.dice-instruction-title {
-  font-size: 1.1rem;
-  font-weight: 800;
-  color: #f8f3e8;
-  line-height: 1.3;
-  margin-bottom: 4px;
-}
-
-.dice-instruction-sub {
-  font-size: 0.86rem;
-  color: var(--text-muted);
-  line-height: 1.4;
-  margin-bottom: 10px;
-}
-
-.dice-fallback-actions {
-  display: flex;
-  gap: 10px;
-}
-
-/* 3. Tarjeta de Pregunta Impresa en Cartulina Marfil (Anti-AI-Slop) */
-.trivia-card-surface {
+/* ======================================================== */
+/* ESTADO 1: PANEL DE LANZAMIENTO DEL DADO (ESPACIO COMPLETO) */
+/* ======================================================== */
+.roll-stage {
   flex: 1;
   display: flex;
-  flex-direction: column;
-  background: var(--card-ivory);
-  color: var(--text-ink);
-  border: 3px solid var(--card-ivory-border);
-  border-radius: var(--border-radius-lg);
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
-  overflow: hidden;
-  min-height: 0;
-}
-
-.trivia-card-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px 18px;
-  background: #dd4f19;
-  color: #ffffff;
-  border-bottom: 2px solid rgba(0, 0, 0, 0.15);
-  flex-shrink: 0;
-}
-
-.trivia-cat-group {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.trivia-cat-code {
-  background: rgba(0, 0, 0, 0.28);
-  padding: 3px 8px;
-  border-radius: 4px;
-  font-size: 0.74rem;
-  font-weight: 900;
-  letter-spacing: 0.1em;
-}
-
-.trivia-cat-name {
-  font-size: 1rem;
-  font-weight: 900;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-}
-
-.trivia-stake-pill {
-  background: #171917;
-  color: #e5a812;
-  padding: 4px 12px;
-  border-radius: 6px;
-  font-size: 0.82rem;
-  font-weight: 900;
-  letter-spacing: 0.08em;
-}
-
-/* Barra de Tiempo */
-.trivia-timer-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 8px 18px 0 18px;
-  flex-shrink: 0;
-}
-
-.trivia-timer-track {
-  flex: 1;
-  height: 8px;
-  background: #dfd6c3;
-  border-radius: 999px;
-  overflow: hidden;
-}
-
-.trivia-timer-fill {
-  height: 100%;
-  width: 100%;
-  background: #15803d;
-  transition: width 1s linear, background-color 0.3s ease;
-}
-
-.trivia-timer-seconds {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.88rem;
-  font-weight: 900;
-  color: #3f443f;
-  min-width: 36px;
-  text-align: right;
-}
-
-/* Cuerpo de la Pregunta */
-.trivia-question-body {
-  padding: 12px 18px 10px 18px;
-  flex-shrink: 0;
-}
-
-.trivia-question-text {
-  font-size: clamp(1.12rem, 1.15vw + 0.55rem, 1.45rem);
-  font-weight: 800;
-  color: #141614;
-  line-height: 1.35;
-}
-
-/* Lista de Opciones A, B, C, D */
-.trivia-options-list {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-  padding: 4px 18px 14px 18px;
-  flex: 1;
-  min-height: 0;
-}
-
-.trivia-option-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  background: #efe7d6;
-  border: 2.5px solid #cfc3aa;
-  border-radius: 10px;
-  padding: 10px 14px;
-  transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
-  position: relative;
-}
-
-.trivia-option-letter {
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
-  background: #171917;
-  color: #f8f3e8;
-  font-size: 1rem;
-  font-weight: 900;
-  display: inline-flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
+  background-color: var(--surface);
+  border: 1px solid var(--hairline);
+  border-top: 1px solid var(--top-highlight);
+  border-radius: var(--r-lg);
+  padding: var(--s-7);
+  min-height: 0;
 }
 
-.trivia-option-text {
-  font-size: clamp(0.95rem, 0.8vw + 0.5rem, 1.15rem);
-  font-weight: 700;
-  color: #171917;
-  line-height: 1.28;
-  flex: 1;
+.roll-stage-inner {
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 
-.trivia-option-status {
-  font-size: 0.72rem;
-  font-weight: 900;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  padding: 3px 8px;
-  border-radius: 4px;
-  display: none;
-  flex-shrink: 0;
+.stage-tag {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent-ochre);
+  background-color: rgba(229, 168, 18, 0.12);
+  border: 1px solid rgba(229, 168, 18, 0.28);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: var(--s-6);
 }
 
-/* Interacción en vivo cuando el equipo selecciona una opción en su celular */
-.trivia-option-row.is-team-selected {
-  background: #fff8e1;
-  border-color: #d97706;
-  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.28);
+.die-figure {
+  cursor: pointer;
+  margin-bottom: var(--s-6);
+  filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.45));
+  transition: transform 0.2s ease;
+}
+
+.die-figure:hover {
   transform: translateY(-2px);
 }
 
-.trivia-option-row.is-team-selected .trivia-option-letter {
-  background: #d97706;
-  color: #ffffff;
+.die-figure.rolling svg {
+  animation: dieTumble 0.52s infinite linear;
 }
 
-.trivia-option-row.is-team-selected .trivia-option-status {
-  display: inline-block;
-  background: #d97706;
-  color: #ffffff;
+@keyframes dieTumble {
+  0% { transform: rotate(0deg) scale(0.96); }
+  50% { transform: rotate(180deg) scale(1.05); }
+  100% { transform: rotate(360deg) scale(0.96); }
 }
 
-/* Estado al resolverse la respuesta */
-.trivia-option-row.is-correct {
-  background: #dcfce7;
-  border-color: #15803d;
-  box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.25);
+.roll-headline {
+  font-size: clamp(24px, 2vw, 32px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  line-height: 1.22;
+  margin-bottom: var(--s-3);
 }
 
-.trivia-option-row.is-correct .trivia-option-letter {
-  background: #15803d;
-  color: #ffffff;
+.roll-subline {
+  font-size: 16px;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+  max-width: 42ch;
+  margin-bottom: var(--s-6);
 }
 
-.trivia-option-row.is-correct .trivia-option-status {
-  display: inline-block;
-  background: #15803d;
-  color: #ffffff;
+.roll-actions {
+  display: flex;
+  justify-content: center;
 }
 
-.trivia-option-row.is-wrong-choice {
-  background: #fee2e2;
-  border-color: #b91c1c;
+/* ======================================================== */
+/* ESTADO 2: TARJETA DE PREGUNTA ACTIVA (PAPEL CLÁSICO)     */
+/* ======================================================== */
+.question-sheet {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--paper);
+  color: var(--ink-dark);
+  border: 1px solid var(--paper-border);
+  border-radius: var(--r-lg);
+  padding: var(--s-6);
+  min-height: 0;
+  overflow: hidden;
 }
 
-.trivia-option-row.is-wrong-choice .trivia-option-letter {
-  background: #b91c1c;
-  color: #ffffff;
-}
-
-.trivia-option-row.is-wrong-choice .trivia-option-status {
-  display: inline-block;
-  background: #b91c1c;
-  color: #ffffff;
-}
-
-/* Pie de retroalimentación dentro de la misma tarjeta de pregunta */
-.trivia-feedback-footer {
-  background: #e6dcc8;
-  border-top: 2px solid #c8bc9e;
-  padding: 10px 18px;
+.sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  margin-bottom: var(--s-3);
   flex-shrink: 0;
 }
 
-.feedback-headline-row {
-  display: flex;
+.sheet-category {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  margin-bottom: 4px;
+  gap: var(--s-2);
 }
 
-.feedback-verdict {
-  font-size: 1.05rem;
-  font-weight: 900;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+.sheet-cat-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--accent-vermilion);
 }
 
-.feedback-km-delta {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.95rem;
-  font-weight: 900;
-  padding: 2px 10px;
-  border-radius: 4px;
-  background: #171917;
-  color: #f8f3e8;
-}
-
-.feedback-explanation {
-  font-size: 0.88rem;
-  color: #2c302c;
-  line-height: 1.38;
-  margin-bottom: 8px;
-}
-
-.feedback-next-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.feedback-auto-note {
-  font-size: 0.76rem;
+.sheet-cat-name {
+  font-size: 15px;
   font-weight: 700;
-  color: #525852;
+  color: var(--ink-dark);
 }
 
-/* Banner de Victoria Final */
-.victory-stage-banner {
-  background: linear-gradient(135deg var(--in-oklab), #144928 0%, #072112 100%);
-  border: 3px solid #e5a812;
-  border-radius: var(--border-radius-lg);
-  padding: 20px;
+.sheet-meta-right {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.sheet-stake {
+  background-color: var(--ink-dark);
+  color: var(--paper);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.sheet-timer-text {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink-dark-muted);
+  min-width: 42px;
+  text-align: right;
+}
+
+.sheet-progress-track {
+  width: 100%;
+  height: 4px;
+  background-color: rgba(20, 22, 20, 0.1);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: var(--s-6);
+  flex-shrink: 0;
+}
+
+.sheet-progress-fill {
+  height: 100%;
+  width: 100%;
+  background-color: #15803d;
+  transition: width 1s linear, background-color 0.3s ease;
+}
+
+.sheet-question-wrap {
+  margin-bottom: var(--s-6);
+  flex-shrink: 0;
+}
+
+.sheet-question-text {
+  font-size: clamp(22px, 1.85vw, 30px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink-dark);
+  line-height: 1.35;
+}
+
+/* Cuadrícula 2x2 de opciones con espaciado generoso (24px) */
+.sheet-options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--s-4);
+  flex: 1;
+  min-height: 0;
+}
+
+.sheet-option {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--paper-muted);
+  border: 1.5px solid rgba(20, 22, 20, 0.12);
+  border-radius: var(--r-md);
+  padding: var(--s-5);
+  transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.sheet-option-key {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-sm);
+  background-color: var(--ink-dark);
+  color: var(--paper);
+  font-size: 14px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--s-3);
+  flex-shrink: 0;
+}
+
+.sheet-option-label {
+  font-size: clamp(17px, 1.15vw, 20px);
+  font-weight: 600;
+  color: var(--ink-dark);
+  line-height: 1.4;
+  flex: 1;
+}
+
+.sheet-option-tag {
+  display: none;
+  align-self: flex-start;
+  margin-top: var(--s-3);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+/* Selección en tiempo real desde el celular */
+.sheet-option.is-team-selected {
+  background-color: #fef3c7;
+  border-color: #d97706;
+  transform: translateY(-2px);
+}
+
+.sheet-option.is-team-selected .sheet-option-key {
+  background-color: #d97706;
+  color: #ffffff;
+}
+
+.sheet-option.is-team-selected .sheet-option-tag {
+  display: inline-block;
+  background-color: #d97706;
+  color: #ffffff;
+}
+
+/* Respuesta confirmada: Correcta / Incorrecta */
+.sheet-option.is-correct {
+  background-color: #dcfce7;
+  border-color: #15803d;
+}
+
+.sheet-option.is-correct .sheet-option-key {
+  background-color: #15803d;
+  color: #ffffff;
+}
+
+.sheet-option.is-correct .sheet-option-tag {
+  display: inline-block;
+  background-color: #15803d;
+  color: #ffffff;
+}
+
+.sheet-option.is-wrong-choice {
+  background-color: #fee2e2;
+  border-color: #b91c1c;
+}
+
+.sheet-option.is-wrong-choice .sheet-option-key {
+  background-color: #b91c1c;
+  color: #ffffff;
+}
+
+.sheet-option.is-wrong-choice .sheet-option-tag {
+  display: inline-block;
+  background-color: #b91c1c;
+  color: #ffffff;
+}
+
+/* Pie de resolución */
+.sheet-resolution {
+  margin-top: var(--s-4);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--paper-border);
+  flex-shrink: 0;
+}
+
+.resolution-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--s-2);
+}
+
+.resolution-verdict {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.resolution-delta {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: #ffffff;
+  background-color: var(--ink-dark);
+}
+
+.resolution-explanation {
+  font-size: 15px;
+  color: var(--ink-dark-muted);
+  line-height: 1.5;
+  margin-bottom: var(--s-3);
+}
+
+.resolution-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+}
+
+.resolution-note {
+  font-size: 13px;
+  color: var(--ink-dark-muted);
+}
+
+/* ======================================================== */
+/* ESTADO 3: META ALCANZADA                                 */
+/* ======================================================== */
+.victory-sheet {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   text-align: center;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
-}
-
-.victory-kicker {
-  font-size: 0.8rem;
-  font-weight: 900;
-  letter-spacing: 0.14em;
-  color: #e5a812;
-  margin-bottom: 6px;
+  background-color: var(--surface);
+  border: 1px solid var(--accent-ochre);
+  border-radius: var(--r-lg);
+  padding: var(--s-7);
 }
 
 .victory-headline {
-  font-size: 2rem;
-  font-weight: 900;
-  color: #f8f3e8;
-  margin-bottom: 8px;
+  font-size: clamp(28px, 2.5vw, 40px);
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: var(--s-3);
 }
 
 .victory-sub {
-  font-size: 1.05rem;
-  color: var(--text-muted);
-  margin-bottom: 16px;
+  font-size: 18px;
+  color: var(--ink-secondary);
+  max-width: 44ch;
+  margin-bottom: var(--s-6);
 }
 
-@media (max-width: 1080px) {
-  .studio-main-grid {
-    grid-template-columns: 1fr;
+@media (max-width: 1023px) {
+  .board-shell {
+    height: auto;
+    min-height: 100svh;
     overflow-y: auto;
   }
-  .maraton-board-frame {
-    height: 460px;
+  .topbar {
+    flex-wrap: wrap;
+    height: auto;
+    padding-bottom: var(--s-3);
+  }
+  .arena-grid {
+    grid-template-columns: 1fr;
+  }
+  .board-canvas-wrap svg {
+    max-height: 520px;
   }
 }

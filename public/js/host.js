@@ -1,7 +1,9 @@
 /**
- * host.js - Controlador de la Pantalla Oficial del Tablero (Maratón Clásico)
- * Cero emojis. Sincronización en tiempo real con los celulares de los equipos,
- * música de fondo permanente y efectos de avance casilla por casilla.
+ * host.js - Controlador de la Pantalla Principal del Tablero (Maratón Clásico)
+ * Sigue la arquitectura limpia de tasteskill.dev:
+ * - Un solo marcador superior unificado (equipos + conexión + kilómetros).
+ * - Un solo estado visible en la columna derecha (Lanzamiento de dado O Pregunta activa).
+ * - Jamás muestra tarjetas vacías de relleno ("Opción A/B/C/D") antes de lanzar la pregunta.
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -14,74 +16,56 @@ document.addEventListener('DOMContentLoaded', () => {
   let timerInterval = null;
   let remainingSeconds = 30;
   let lastAnnouncedTurnKey = '';
+  let masterAudioEnabled = true;
 
-  // Coordenadas ortogonales de las 43 casillas (Km 0 a Km 42) en cuadrícula 7x7
   const CASILLAS_COORDS = [
-    // Tramo 1: Fila inferior hacia el Oeste (0 a 6)
-    { col: 6, row: 6 }, // 0: SALIDA
-    { col: 5, row: 6 }, // 1
-    { col: 4, row: 6 }, // 2
-    { col: 3, row: 6 }, // 3
-    { col: 2, row: 6 }, // 4
-    { col: 1, row: 6 }, // 5: Hito 5
-    { col: 0, row: 6 }, // 6: Esquina inferior-izquierda
-
-    // Tramo 2: Columna izquierda hacia el Norte (7 a 12)
-    { col: 0, row: 5 }, // 7
-    { col: 0, row: 4 }, // 8
-    { col: 0, row: 3 }, // 9
-    { col: 0, row: 2 }, // 10: Hito 10
-    { col: 0, row: 1 }, // 11
-    { col: 0, row: 0 }, // 12: Esquina superior-izquierda
-
-    // Tramo 3: Fila superior hacia el Este (13 a 18)
-    { col: 1, row: 0 }, // 13
-    { col: 2, row: 0 }, // 14
-    { col: 3, row: 0 }, // 15: Hito 15
-    { col: 4, row: 0 }, // 16
-    { col: 5, row: 0 }, // 17
-    { col: 6, row: 0 }, // 18: Esquina superior-derecha
-
-    // Tramo 4: Columna derecha hacia el Sur (19 a 23)
-    { col: 6, row: 1 }, // 19
-    { col: 6, row: 2 }, // 20: Hito 20
-    { col: 6, row: 3 }, // 21
-    { col: 6, row: 4 }, // 22
-    { col: 6, row: 5 }, // 23: Entrada al anillo interior
-
-    // Tramo 5: Anillo interior inferior hacia el Oeste (24 a 28)
-    { col: 5, row: 5 }, // 24
-    { col: 4, row: 5 }, // 25: Hito 25
-    { col: 3, row: 5 }, // 26
-    { col: 2, row: 5 }, // 27
-    { col: 1, row: 5 }, // 28: Esquina interior inferior-izquierda
-
-    // Tramo 6: Anillo interior izquierdo hacia el Norte (29 a 32)
-    { col: 1, row: 4 }, // 29
-    { col: 1, row: 3 }, // 30: Hito 30
-    { col: 1, row: 2 }, // 31
-    { col: 1, row: 1 }, // 32: Esquina interior superior-izquierda
-
-    // Tramo 7: Anillo interior superior hacia el Este (33 a 36)
-    { col: 2, row: 1 }, // 33
-    { col: 3, row: 1 }, // 34
-    { col: 4, row: 1 }, // 35: Hito 35
-    { col: 5, row: 1 }, // 36: Esquina interior superior-derecha
-
-    // Tramo 8: Anillo interior derecho hacia el Sur (37 a 39)
-    { col: 5, row: 2 }, // 37
-    { col: 5, row: 3 }, // 38
-    { col: 5, row: 4 }, // 39
-
-    // Tramo 9: Recta final hacia el Oeste rumbo a la Meta (40 a 42)
-    { col: 4, row: 4 }, // 40: Hito 40
-    { col: 3, row: 4 }, // 41
-    { col: 2, row: 4 }  // 42: META
+    { col: 6, row: 6 },
+    { col: 5, row: 6 },
+    { col: 4, row: 6 },
+    { col: 3, row: 6 },
+    { col: 2, row: 6 },
+    { col: 1, row: 6 },
+    { col: 0, row: 6 },
+    { col: 0, row: 5 },
+    { col: 0, row: 4 },
+    { col: 0, row: 3 },
+    { col: 0, row: 2 },
+    { col: 0, row: 1 },
+    { col: 0, row: 0 },
+    { col: 1, row: 0 },
+    { col: 2, row: 0 },
+    { col: 3, row: 0 },
+    { col: 4, row: 0 },
+    { col: 5, row: 0 },
+    { col: 6, row: 0 },
+    { col: 6, row: 1 },
+    { col: 6, row: 2 },
+    { col: 6, row: 3 },
+    { col: 6, row: 4 },
+    { col: 6, row: 5 },
+    { col: 5, row: 5 },
+    { col: 4, row: 5 },
+    { col: 3, row: 5 },
+    { col: 2, row: 5 },
+    { col: 1, row: 5 },
+    { col: 1, row: 4 },
+    { col: 1, row: 3 },
+    { col: 1, row: 2 },
+    { col: 1, row: 1 },
+    { col: 2, row: 1 },
+    { col: 3, row: 1 },
+    { col: 4, row: 1 },
+    { col: 5, row: 1 },
+    { col: 5, row: 2 },
+    { col: 5, row: 3 },
+    { col: 5, row: 4 },
+    { col: 4, row: 4 },
+    { col: 3, row: 4 },
+    { col: 2, row: 4 }
   ];
 
-  // Paleta impresa auténtica del tablero Maratón Clásico
   const CASILLAS_COLORS = [
-    '#9aa5b1', // 0: Salida
+    '#9aa5b1',
     '#dd4f19', '#e5a812', '#6e8522', '#dd4f19', '#dd4f19',
     '#e5a812', '#6e8522', '#f0b917',
     '#dd4f19', '#6e8522', '#e5a812', '#dd4f19', '#6e8522', '#f0b917',
@@ -106,7 +90,6 @@ document.addEventListener('DOMContentLoaded', () => {
     40: '40'
   };
 
-  // Flechas chevron de apoyo visual (0=Oeste, 90=Norte, 180=Este, 270=Sur)
   const CASILLAS_ARROWS = {
     2: 0,
     4: 0,
@@ -140,18 +123,14 @@ document.addEventListener('DOMContentLoaded', () => {
   // Referencias DOM
   const audioUnlockBanner = document.getElementById('audio-unlock-banner');
   const btnUnlockAudio = document.getElementById('btn-unlock-audio');
-  const connectedTeamsStrip = document.getElementById('connected-teams-strip');
+  const scoreboardRibbon = document.getElementById('scoreboard-ribbon');
   const playUrlDisplay = document.getElementById('play-url-display');
-  const btnMusicToggle = document.getElementById('btn-music-toggle');
-  const btnSfxToggle = document.getElementById('btn-sfx-toggle');
+  const btnAudioMaster = document.getElementById('btn-audio-master');
   const btnResetGame = document.getElementById('btn-reset-game');
-  const btnFullscreen = document.getElementById('btn-fullscreen');
 
   const casillasLayer = document.getElementById('casillas-layer');
   const pawnsLayer = document.getElementById('pawns-layer');
-  const boardStandingsStrip = document.getElementById('board-standings-strip');
 
-  const activeTeamPanel = document.getElementById('active-team-panel');
   const activeTeamToken = document.getElementById('active-team-token');
   const activeTurnKicker = document.getElementById('active-turn-kicker');
   const activeTeamName = document.getElementById('active-team-name');
@@ -167,8 +146,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const btnBoardRollFallback = document.getElementById('btn-board-roll-fallback');
 
   const triviaCardSurface = document.getElementById('trivia-card-surface');
-  const triviaCardHeader = document.getElementById('trivia-card-header');
-  const qCatCode = document.getElementById('q-cat-code');
+  const qCatDot = document.getElementById('q-cat-dot');
   const qCatName = document.getElementById('q-cat-name');
   const qStakePill = document.getElementById('q-stake-pill');
   const triviaTimerFill = document.getElementById('trivia-timer-fill');
@@ -190,7 +168,7 @@ document.addEventListener('DOMContentLoaded', () => {
   playUrlDisplay.href = `/play.html?room=${roomCode}`;
 
   // ========================================================
-  // 1. GESTIÓN DE MÚSICA DE FONDO PERMANENTE Y AUDIO
+  // 1. AUDIO Y MÚSICA DE FONDO PERMANENTE
   // ========================================================
   function attemptStartStudioAudio() {
     window.maratonAudio.startBackgroundMusic();
@@ -216,24 +194,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   btnUnlockAudio.addEventListener('click', unlockAudioFromGesture);
 
-  btnMusicToggle.addEventListener('click', () => {
+  btnAudioMaster.addEventListener('click', () => {
     unlockAudioFromGesture();
-    const musicOn = window.maratonAudio.toggleBackgroundMusic();
-    btnMusicToggle.textContent = musicOn ? 'Música: ACTIVA' : 'Música: PAUSADA';
-  });
-
-  btnSfxToggle.addEventListener('click', () => {
-    unlockAudioFromGesture();
-    const sfxOn = window.maratonAudio.toggle();
-    btnSfxToggle.textContent = sfxOn ? 'Efectos: ACTIVOS' : 'Efectos: SILENCIADOS';
-  });
-
-  btnFullscreen.addEventListener('click', () => {
-    if (!document.fullscreenElement) {
-      document.documentElement.requestFullscreen().catch(() => {});
-    } else {
-      document.exitFullscreen().catch(() => {});
-    }
+    masterAudioEnabled = window.maratonAudio.toggle();
+    btnAudioMaster.textContent = masterAudioEnabled ? 'Audio activo' : 'Audio silenciado';
   });
 
   btnResetGame.addEventListener('click', () => {
@@ -245,7 +209,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ========================================================
-  // 2. CONSTRUCCIÓN DEL TABLERO ESPIRAL SVG (42 KM)
+  // 2. TABLERO ESPIRAL DE 42 KM
   // ========================================================
   function initSvgBoard() {
     casillasLayer.innerHTML = '';
@@ -378,7 +342,7 @@ document.addEventListener('DOMContentLoaded', () => {
         token: 'IG',
         name: 'La Ignorancia',
         shortName: 'Ignorancia',
-        color: '#d93829',
+        color: '#27272a',
         connected: true,
         isIgnorance: true
       }
@@ -424,8 +388,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
-    renderConnectedTeamsHeader(gameState.teams);
-    renderStandingsStrip(pawnsData);
+    renderUnifiedScoreboard(pawnsData);
   }
 
   async function animatePawnHopSequence(pawnId, fromKm, toKm, isIgnorance) {
@@ -458,44 +421,30 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  function renderConnectedTeamsHeader(teams) {
-    connectedTeamsStrip.innerHTML = '';
-    teams.forEach(t => {
-      const pill = document.createElement('div');
-      pill.className = `team-conn-pill ${t.connected ? 'is-connected' : ''}`;
-      pill.style.borderColor = t.connected ? t.color : 'rgba(255,255,255,0.16)';
-      pill.innerHTML = `
-        <span class="team-conn-dot"></span>
-        <span>${t.shortName || t.name}</span>
-      `;
-      connectedTeamsStrip.appendChild(pill);
-    });
-  }
-
-  function renderStandingsStrip(pawnsData) {
-    boardStandingsStrip.innerHTML = '';
+  function renderUnifiedScoreboard(pawnsData) {
+    scoreboardRibbon.innerHTML = '';
     const activeTeamId = gameState.activeTeam ? gameState.activeTeam.id : gameState.teams[gameState.currentTeamIndex]?.id;
 
     pawnsData.forEach(p => {
       const isTurn = !p.isIgnorance && p.id === activeTeamId;
-      const card = document.createElement('div');
-      card.className = `standing-card ${isTurn ? 'is-active-turn' : ''}`;
-      card.style.borderLeftColor = p.color;
+      const pill = document.createElement('div');
+      pill.className = `score-pill ${isTurn ? 'is-active' : ''} ${p.connected && !p.isIgnorance ? 'is-connected' : ''}`;
 
-      const tokenBg = p.isIgnorance ? '#18181b' : p.color;
-      card.innerHTML = `
-        <div class="standing-left">
-          <span class="standing-token" style="background: ${tokenBg};">${p.token}</span>
-          <span class="standing-name">${p.shortName}</span>
-        </div>
-        <span class="standing-km">${p.km} KM</span>
+      const tokenBg = p.isIgnorance ? '#27272a' : p.color;
+      const dotHtml = p.isIgnorance ? '' : '<span class="score-conn-dot" title="Estado del celular"></span>';
+
+      pill.innerHTML = `
+        <span class="score-pill-token" style="background-color: ${tokenBg};">${p.token}</span>
+        <span class="score-pill-name">${p.shortName}</span>
+        <span class="score-pill-km">${p.km}&nbsp;km</span>
+        ${dotHtml}
       `;
-      boardStandingsStrip.appendChild(card);
+      scoreboardRibbon.appendChild(pill);
     });
   }
 
   // ========================================================
-  // 3. RENDERIZADO DE DADO SVG (PUNTOS DE 1 A 6)
+  // 3. DADO DE 6 CARAS EN SVG
   // ========================================================
   function renderDiePips(faceNumber) {
     const pipPositions = {
@@ -509,31 +458,29 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const coords = pipPositions[faceNumber] || pipPositions[5];
     diePipsLayer.innerHTML = coords.map(([cx, cy]) => {
-      const fill = (faceNumber === 1 || (faceNumber === 5 && cx === 50 && cy === 50)) ? '#dd4f19' : '#171917';
+      const fill = (faceNumber === 1 || (faceNumber === 5 && cx === 50 && cy === 50)) ? '#dd4f19' : '#141614';
       const r = faceNumber === 1 ? 12 : 8;
       return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"/>`;
     }).join('');
   }
 
   // ========================================================
-  // 4. SINCRONIZACIÓN DE EQUIPO EN TURNO Y PREGUNTA ACTUAL
+  // 4. ESTADO DE LA COLUMNA DERECHA (UN SOLO PANEL ACTIVO)
   // ========================================================
   function renderStageFromState(state) {
     const activeTeam = state.activeTeam || state.teams[state.currentTeamIndex];
     if (!activeTeam) return;
 
-    // Actualizar panel del equipo actual
-    activeTeamPanel.style.borderLeftColor = activeTeam.color;
-    activeTeamToken.style.background = activeTeam.color;
+    activeTeamToken.style.backgroundColor = activeTeam.color;
     activeTeamToken.textContent = activeTeam.token || activeTeam.icon || '1';
     activeTeamName.textContent = activeTeam.name;
-    activeTeamKm.textContent = `${activeTeam.km} KM`;
-    ignoranceKm.textContent = `${state.ignorancia.km} KM`;
+    activeTeamKm.textContent = `${activeTeam.km}\u00A0km`;
+    ignoranceKm.textContent = `${state.ignorancia.km}\u00A0km`;
 
-    const connStatus = activeTeam.connected ? 'CELULAR CONECTADO EN VIVO' : 'ESPERANDO CONEXIÓN DEL CELULAR';
-    activeTurnKicker.textContent = `EQUIPO EN TURNO • ${connStatus}`;
+    activeTurnKicker.textContent = activeTeam.connected
+      ? 'Equipo en turno · Celular conectado'
+      : 'Equipo en turno · Esperando celular';
 
-    // Avisar sonoramente cuando inicia un nuevo turno
     const turnKey = `${state.roundNumber}-${activeTeam.id}-${state.phase}`;
     if (state.phase === 'turn_start' && turnKey !== lastAnnouncedTurnKey) {
       lastAnnouncedTurnKey = turnKey;
@@ -546,42 +493,26 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     victoryStageBanner.style.display = 'none';
-    triviaCardSurface.style.display = 'flex';
 
     if (state.phase === 'turn_start') {
       clearInterval(timerInterval);
-      diceStageCard.style.display = 'block';
-      triviaFeedbackFooter.style.display = 'none';
+      // Mostrar únicamente el panel del dado; ocultar la tarjeta de pregunta vacía
+      diceStageCard.style.display = 'flex';
+      triviaCardSurface.style.display = 'none';
       svgDieWrapper.classList.remove('rolling');
       renderDiePips(5);
 
-      dicePhasePill.textContent = 'TURNO LISTO PARA LANZAR EL DADO';
-      diceInstructionTitle.textContent = `Esperando que ${activeTeam.name} presione "GIRAR EL DADO" en su celular`;
+      dicePhasePill.textContent = 'Listo para tirar el dado';
+      diceInstructionTitle.textContent = `${activeTeam.name} lanza el dado`;
       diceInstructionSub.textContent = activeTeam.connected
-        ? 'El botón de lanzamiento ya está habilitado en el celular del equipo.'
-        : `Conecta el celular del equipo en ${window.location.host}/play.html o usa el botón de abajo.`;
-
-      // Tarjeta de pregunta en estado de espera limpia
-      triviaCardHeader.style.background = '#244b32';
-      qCatCode.textContent = 'EN ESPERA';
-      qCatName.textContent = `Turno de ${activeTeam.shortName || activeTeam.name}`;
-      qStakePill.textContent = 'GIRA EL DADO';
-      triviaTimerFill.style.width = '100%';
-      triviaTimerSeconds.textContent = '--';
-      qText.textContent = `En cuanto ${activeTeam.name} presione "GIRAR EL DADO" desde su celular, se sorteará la categoría, los kilómetros en disputa y se abrirá aquí la pregunta oficial.`;
-
-      const letters = ['A', 'B', 'C', 'D'];
-      Array.from(triviaOptionsList.children).forEach((row, idx) => {
-        row.className = 'trivia-option-row';
-        row.querySelector('.trivia-option-letter').textContent = letters[idx];
-        row.querySelector('.trivia-option-text').textContent = `Opción ${letters[idx]}`;
-        row.querySelector('.trivia-option-status').textContent = '';
-      });
+        ? 'Presiona "Girar el dado" en el celular del equipo para sortear la categoría y abrir la pregunta.'
+        : `Conecta el celular del equipo en ${window.location.host}/play.html o gira el dado desde aquí.`;
     } else if (state.phase === 'dice_rolling' && state.diceResult) {
-      diceStageCard.style.display = 'block';
+      diceStageCard.style.display = 'flex';
+      triviaCardSurface.style.display = 'none';
       renderDiePips(state.diceResult.dieRoll || 6);
-      dicePhasePill.textContent = `DADO LANZADO • CARA ${state.diceResult.dieRoll}`;
-      diceInstructionTitle.textContent = `${state.diceResult.category.name} • Por ${state.diceResult.stakeKm} KM`;
+      dicePhasePill.textContent = `Cara ${state.diceResult.dieRoll || state.diceResult.stakeKm}`;
+      diceInstructionTitle.textContent = `${state.diceResult.category.name} por ${state.diceResult.stakeKm}\u00A0km`;
       diceInstructionSub.textContent = 'Abriendo tarjeta de pregunta en pantalla y en el celular del equipo...';
     } else if (state.phase === 'question' && state.currentQuestion) {
       populateQuestionCard(state.currentQuestion, state.selectedOption);
@@ -590,26 +521,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function populateQuestionCard(q, selectedIdx = null) {
     diceStageCard.style.display = 'none';
+    triviaCardSurface.style.display = 'flex';
     triviaFeedbackFooter.style.display = 'none';
 
     const catColor = q.category?.color || '#dd4f19';
-    triviaCardHeader.style.background = catColor;
-    qCatCode.textContent = q.category?.code || 'MARATÓN';
+    qCatDot.style.backgroundColor = catColor;
     qCatName.textContent = q.category?.name || 'Cultura General';
-    qStakePill.textContent = `POR ${q.stakeKm || 2} ${q.stakeKm === 1 ? 'KILÓMETRO' : 'KILÓMETROS'}`;
-    qText.textContent = q.prompt;
+    const stake = q.stakeKm || 2;
+    qStakePill.textContent = `Por ${stake}\u00A0km`;
+    qText.textContent = q.prompt || q.question;
 
     const letters = ['A', 'B', 'C', 'D'];
     Array.from(triviaOptionsList.children).forEach((row, idx) => {
-      row.className = 'trivia-option-row';
-      row.querySelector('.trivia-option-letter').textContent = letters[idx];
-      row.querySelector('.trivia-option-text').textContent = q.options[idx] || '';
-      const statusEl = row.querySelector('.trivia-option-status');
-      statusEl.textContent = '';
+      row.className = 'sheet-option';
+      row.querySelector('.sheet-option-key').textContent = letters[idx];
+      row.querySelector('.sheet-option-label').textContent = q.options[idx] || '';
+      const tagEl = row.querySelector('.sheet-option-tag');
+      tagEl.textContent = '';
 
       if (selectedIdx === idx) {
         row.classList.add('is-team-selected');
-        statusEl.textContent = 'SELECCIONADA POR EL EQUIPO';
+        tagEl.textContent = 'Seleccionada por el equipo';
       }
     });
   }
@@ -617,12 +549,12 @@ document.addEventListener('DOMContentLoaded', () => {
   function highlightLiveTeamSelection(optionIndex, teamName) {
     Array.from(triviaOptionsList.children).forEach((row, idx) => {
       row.classList.remove('is-team-selected');
-      const statusEl = row.querySelector('.trivia-option-status');
+      const tagEl = row.querySelector('.sheet-option-tag');
       if (idx === optionIndex) {
         row.classList.add('is-team-selected');
-        statusEl.textContent = `SELECCIÓN DE ${(teamName || 'EQUIPO').toUpperCase()}`;
+        tagEl.textContent = `Seleccionada por ${teamName || 'el equipo'}`;
       } else {
-        statusEl.textContent = '';
+        tagEl.textContent = '';
       }
     });
   }
@@ -632,13 +564,13 @@ document.addEventListener('DOMContentLoaded', () => {
     remainingSeconds = seconds;
     triviaTimerFill.style.width = '100%';
     triviaTimerFill.style.backgroundColor = '#15803d';
-    triviaTimerSeconds.textContent = `${remainingSeconds}s`;
+    triviaTimerSeconds.textContent = `${remainingSeconds}\u00A0s`;
 
     timerInterval = setInterval(() => {
       remainingSeconds--;
       const pct = Math.max(0, (remainingSeconds / seconds) * 100);
       triviaTimerFill.style.width = `${pct}%`;
-      triviaTimerSeconds.textContent = `${Math.max(0, remainingSeconds)}s`;
+      triviaTimerSeconds.textContent = `${Math.max(0, remainingSeconds)}\u00A0s`;
 
       if (remainingSeconds <= 5 && remainingSeconds > 0) {
         triviaTimerFill.style.backgroundColor = '#b91c1c';
@@ -656,21 +588,22 @@ document.addEventListener('DOMContentLoaded', () => {
   function renderResolvedQuestionOnCard(res) {
     clearInterval(timerInterval);
     diceStageCard.style.display = 'none';
+    triviaCardSurface.style.display = 'flex';
 
     const chosenIdx = res.chosenIndex !== undefined ? res.chosenIndex : res.winningOption;
     const correctIdx = res.correctIndex;
 
     Array.from(triviaOptionsList.children).forEach((row, idx) => {
       row.classList.remove('is-team-selected', 'is-correct', 'is-wrong-choice');
-      const statusEl = row.querySelector('.trivia-option-status');
-      statusEl.textContent = '';
+      const tagEl = row.querySelector('.sheet-option-tag');
+      tagEl.textContent = '';
 
       if (idx === correctIdx) {
         row.classList.add('is-correct');
-        statusEl.textContent = chosenIdx === correctIdx ? 'RESPUESTA DEL EQUIPO • CORRECTA' : 'RESPUESTA CORRECTA';
+        tagEl.textContent = chosenIdx === correctIdx ? 'Respuesta del equipo · Correcta' : 'Respuesta correcta';
       } else if (idx === chosenIdx) {
         row.classList.add('is-wrong-choice');
-        statusEl.textContent = 'SELECCIÓN INCORRECTA';
+        tagEl.textContent = 'Selección incorrecta';
       }
     });
 
@@ -678,16 +611,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (res.isCorrect) {
       window.maratonAudio.playCorrect();
-      feedbackVerdict.textContent = `RESPUESTA CORRECTA — AVANZA ${(res.teamName || 'EL EQUIPO').toUpperCase()}`;
+      feedbackVerdict.textContent = `Respuesta correcta · Avanza ${res.teamName || 'el equipo'}`;
       feedbackVerdict.style.color = '#15803d';
-      feedbackKmDelta.textContent = `+${res.kmChange || res.kmGained || 1} KM`;
-      feedbackKmDelta.style.background = '#15803d';
+      feedbackKmDelta.textContent = `+${res.kmChange || res.kmGained || 1}\u00A0km`;
+      feedbackKmDelta.style.backgroundColor = '#15803d';
     } else {
       window.maratonAudio.playWrong();
-      feedbackVerdict.textContent = 'RESPUESTA INCORRECTA — AVANZA LA IGNORANCIA';
+      feedbackVerdict.textContent = 'Respuesta incorrecta · Avanza La Ignorancia';
       feedbackVerdict.style.color = '#b91c1c';
-      feedbackKmDelta.textContent = `+${res.ignoranciaGain || res.ignoranceAdvance || 1} KM IGNORANCIA`;
-      feedbackKmDelta.style.background = '#b91c1c';
+      feedbackKmDelta.textContent = `+${res.ignoranciaGain || res.ignoranceAdvance || 1}\u00A0km Ignorancia`;
+      feedbackKmDelta.style.backgroundColor = '#b91c1c';
     }
 
     feedbackExplanation.textContent = res.explanation || '';
@@ -697,22 +630,22 @@ document.addEventListener('DOMContentLoaded', () => {
     clearInterval(timerInterval);
     diceStageCard.style.display = 'none';
     triviaCardSurface.style.display = 'none';
-    victoryStageBanner.style.display = 'block';
+    victoryStageBanner.style.display = 'flex';
 
     window.maratonAudio.playFanfare();
 
     if (winner && (winner.type === 'team' || (winner.id && winner.id !== 'ignorancia'))) {
-      const winnerName = winner.name || winner.teamName || 'El Equipo Ganador';
-      victoryHeadline.textContent = `${winnerName.toUpperCase()} GANA EL MARATÓN`;
+      const winnerName = winner.name || winner.teamName || 'El equipo ganador';
+      victoryHeadline.textContent = `${winnerName} gana el Maratón`;
       victorySub.textContent = 'Cruzaron la meta de los 42 kilómetros antes que La Ignorancia.';
     } else {
-      victoryHeadline.textContent = 'LA IGNORANCIA CRUZÓ LA META PRIMERO';
-      victorySub.textContent = 'La ficha negra alcanzó el kilómetro 42. Presiona "Iniciar Nueva Partida" para la revancha.';
+      victoryHeadline.textContent = 'La Ignorancia cruzó la meta primero';
+      victorySub.textContent = 'La ficha negra alcanzó el kilómetro 42. Inicia una nueva partida para la revancha.';
     }
   }
 
   // ========================================================
-  // 5. EVENTOS DE SOCKET.IO EN TIEMPO REAL
+  // 5. EVENTOS SOCKET.IO
   // ========================================================
   socket.emit('host:join', { roomCode }, (res) => {
     if (res && res.success && res.state) {
@@ -741,44 +674,41 @@ document.addEventListener('DOMContentLoaded', () => {
     const roll = data.diceResult || data.dice || {};
     window.maratonAudio.playDiceRoll();
 
-    diceStageCard.style.display = 'block';
+    diceStageCard.style.display = 'flex';
+    triviaCardSurface.style.display = 'none';
     svgDieWrapper.classList.add('rolling');
-    dicePhasePill.textContent = 'GIRANDO EL DADO...';
+    dicePhasePill.textContent = 'Girando el dado...';
 
     setTimeout(() => {
       svgDieWrapper.classList.remove('rolling');
       renderDiePips(roll.dieRoll || 6);
       const catName = roll.category?.name || roll.category || 'Cultura General';
       const stake = roll.stakeKm || roll.km || 2;
-      dicePhasePill.textContent = `RESULTADO DEL DADO: ${roll.dieRoll || stake}`;
-      diceInstructionTitle.textContent = `${catName} — Por ${stake} ${stake === 1 ? 'Kilómetro' : 'Kilómetros'}`;
-      diceInstructionSub.textContent = 'Mostrando pregunta en el tablero y en el celular del equipo...';
-    }, 620);
+      dicePhasePill.textContent = `Cara ${roll.dieRoll || stake}`;
+      diceInstructionTitle.textContent = `${catName} por ${stake}\u00A0km`;
+      diceInstructionSub.textContent = 'Abriendo pregunta en pantalla y en el celular del equipo...';
+    }, 600);
   });
 
-  function handleQuestionOpened(payload) {
-    const q = payload.question;
+  socket.on('question:new', (payload) => {
+    const q = payload.question || payload;
     if (!q) return;
     window.maratonAudio.playQuestionReveal();
     populateQuestionCard({
       prompt: q.prompt || q.question,
       options: q.options,
-      category: q.category,
-      stakeKm: q.stakeKm || payload.kmStake || 2,
+      category: q.category || q.categoryInfo,
+      stakeKm: q.stakeKm || q.kmStake || payload.kmStake || 2,
       timeLimitSec: q.timeLimitSec || q.timeLimit || 30
     }, null);
     startQuestionCountdown(q.timeLimitSec || q.timeLimit || 30);
-  }
+  });
 
-  socket.on('question:new', handleQuestionOpened);
-
-  // Interacción en vivo cuando el equipo toca una opción en su celular
   socket.on('team:option_selected', (data) => {
     window.maratonAudio.playOptionSelect(data.optionIndex);
     highlightLiveTeamSelection(data.optionIndex, data.teamShortName || data.teamName);
   });
 
-  // Resolución cuando el equipo confirma su respuesta en el celular
   socket.on('question:resolved', (res) => {
     renderResolvedQuestionOnCard(res);
   });
@@ -787,7 +717,6 @@ document.addEventListener('DOMContentLoaded', () => {
     showVictoryBanner(data.winner);
   });
 
-  // Botones de apoyo en el tablero
   function triggerFallbackRoll() {
     unlockAudioFromGesture();
     socket.emit('host:roll_dice', { roomCode });
@@ -801,7 +730,6 @@ document.addEventListener('DOMContentLoaded', () => {
     socket.emit('turn:next', { roomCode });
   });
 
-  // Inicializar tablero y música al cargar
   initSvgBoard();
   attemptStartStudioAudio();
 });

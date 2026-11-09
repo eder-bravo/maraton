@@ -15,10 +15,10 @@ const CATEGORIES = {
 };
 
 const DEFAULT_TEAMS = [
-  { id: 'rojo', name: 'Equipo Rojo — Halcones', shortName: 'Equipo Rojo', color: '#d93829', icon: '1', token: '1', code: 'E1' },
-  { id: 'azul', name: 'Equipo Azul — Titanes', shortName: 'Equipo Azul', color: '#1d63b8', icon: '2', token: '2', code: 'E2' },
-  { id: 'verde', name: 'Equipo Verde — Jaguares', shortName: 'Equipo Verde', color: '#1b8a4b', icon: '3', token: '3', code: 'E3' },
-  { id: 'amarillo', name: 'Equipo Amarillo — Rayos', shortName: 'Equipo Amarillo', color: '#d99316', icon: '4', token: '4', code: 'E4' }
+  { id: 'rojo', name: 'Equipo Rojo', shortName: 'Equipo Rojo', color: '#d93829', icon: '1', token: '1', code: 'E1' },
+  { id: 'azul', name: 'Equipo Azul', shortName: 'Equipo Azul', color: '#1d63b8', icon: '2', token: '2', code: 'E2' },
+  { id: 'verde', name: 'Equipo Verde', shortName: 'Equipo Verde', color: '#1b8a4b', icon: '3', token: '3', code: 'E3' },
+  { id: 'amarillo', name: 'Equipo Amarillo', shortName: 'Equipo Amarillo', color: '#d99316', icon: '4', token: '4', code: 'E4' }
 ];
 
 class MaratonGame {

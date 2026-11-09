@@ -1,231 +1,215 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-type="gaming">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Maratón Clásico — Tablero Oficial en Vivo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Maratón Clásico: Tablero oficial de 42 kilómetros</title>
+  <meta name="description" content="Tablero oficial en vivo de Maratón Clásico por equipos con pista espiral de 42 kilómetros y sincronización en tiempo real.">
+  <meta name="page-type" content="gaming">
+  <meta name="site-kind" content="gaming">
+  <meta name="theme-color" content="#080b09">
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/host.css">
   <script src="/socket.io/socket.io.js"></script>
   <script src="/js/audio.js"></script>
 </head>
 <body>
-  <div class="board-screen-shell" id="board-screen-shell">
-    <!-- Barra de activación de audio cuando el navegador bloquea autoplay inicial -->
-    <div class="audio-unlock-banner" id="audio-unlock-banner">
-      <div class="audio-unlock-text">
-        <strong>AUDIO DE CONCURSO LISTO:</strong> Haz clic en cualquier parte de la pantalla o en este botón para activar la música de fondo permanente y los efectos del tablero.
-      </div>
-      <button type="button" class="btn btn-primary" id="btn-unlock-audio">Activar Audio y Música</button>
+  <div class="board-shell">
+    <!-- Aviso discreto sólo si el navegador bloqueó el inicio automático de Web Audio -->
+    <div class="audio-notice" id="audio-unlock-banner" role="status">
+      <span>Haz clic en cualquier lugar para activar la música de fondo y el audio del tablero.</span>
+      <button type="button" class="btn btn-primary" id="btn-unlock-audio">Activar audio</button>
     </div>
 
     <!-- ======================================================== -->
-    <!-- BARRA SUPERIOR EDITORIAL (SIN EMOJIS)                    -->
+    <!-- BARRA SUPERIOR ÚNICA (MARCADOR UNIFICADO + CONTROLES)    -->
     <!-- ======================================================== -->
-    <header class="studio-topbar">
-      <div class="studio-brand">
-        <div class="maraton-emblem" aria-hidden="true">m</div>
-        <div class="studio-brand-titles">
-          <h1 class="studio-title">MARATÓN CLÁSICO</h1>
-          <span class="studio-subtitle">PANTALLA OFICIAL DEL TABLERO • 42 KILÓMETROS</span>
-        </div>
+    <header class="topbar">
+      <div class="topbar-brand">
+        <span class="brand-mark" aria-hidden="true">m</span>
+        <span class="brand-name">Maratón Clásico</span>
       </div>
 
-      <!-- Estado de conexión de los 4 celulares de equipo -->
-      <div class="connected-teams-strip" id="connected-teams-strip" aria-label="Equipos conectados">
+      <!-- Marcador único de los 4 equipos y La Ignorancia (sin duplicados abajo) -->
+      <nav class="scoreboard-ribbon" id="scoreboard-ribbon" aria-label="Posiciones en la pista">
         <!-- Renderizado por host.js -->
-      </div>
+      </nav>
 
-      <div class="studio-actions">
-        <div class="connect-hint-pill">
-          <span class="hint-label">CELULAR DE EQUIPO:</span>
-          <a href="/play.html" target="_blank" class="hint-url" id="play-url-display">maraton.ederbravo.com/play.html</a>
-        </div>
-        <button type="button" class="btn btn-secondary btn-studio-ctrl" id="btn-music-toggle">Música: ACTIVA</button>
-        <button type="button" class="btn btn-secondary btn-studio-ctrl" id="btn-sfx-toggle">Efectos: ACTIVOS</button>
-        <button type="button" class="btn btn-secondary btn-studio-ctrl" id="btn-reset-game" title="Reiniciar el tablero al Kilómetro 0">Reiniciar</button>
-        <button type="button" class="btn btn-secondary btn-studio-ctrl" id="btn-fullscreen">Pantalla Completa</button>
+      <div class="topbar-utilities">
+        <a href="/play.html" target="_blank" class="join-link" id="play-url-display">maraton.ederbravo.com/play.html</a>
+        <button type="button" class="btn btn-ghost" id="btn-audio-master" aria-label="Alternar audio y música">Audio activo</button>
+        <button type="button" class="btn btn-ghost" id="btn-reset-game" aria-label="Reiniciar partida">Reiniciar</button>
       </div>
     </header>
 
     <!-- ======================================================== -->
-    <!-- ESCENARIO EN 2 COLUMNAS: TABLERO + EQUIPO/PREGUNTA       -->
+    <!-- ESCENARIO PRINCIPAL EN 2 COLUMNAS BALANCEADAS            -->
     <!-- ======================================================== -->
-    <main class="studio-main-grid">
-      <!-- COLUMNA IZQUIERDA: EL TABLERO ESPIRAL DE 42 KM -->
-      <section class="board-stage-column" aria-label="Tablero de 42 Kilómetros">
-        <div class="maraton-board-frame">
-          <svg id="maraton-svg-board" viewBox="0 0 700 700" preserveAspectRatio="xMidYMid meet">
-            <defs>
-              <pattern id="checkers-pattern" width="24" height="24" patternUnits="userSpaceOnUse">
-                <rect width="12" height="12" fill="#ffffff" />
-                <rect x="12" width="12" height="12" fill="#111111" />
-                <rect y="12" width="12" height="12" fill="#111111" />
-                <rect x="12" y="12" width="12" height="12" fill="#ffffff" />
-              </pattern>
-              <filter id="pawn-drop-shadow" x="-40%" y="-40%" width="180%" height="180%">
-                <feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="rgba(0,0,0,0.68)"/>
-              </filter>
-            </defs>
+    <main class="arena-grid" id="top">
+      <!-- COLUMNA IZQUIERDA: EL TABLERO ESPIRAL DE 42 KM A ESCALA COMPLETA -->
+      <section class="board-canvas-wrap" data-visual aria-label="Tablero espiral de 42 kilómetros">
+        <svg id="maraton-svg-board" viewBox="0 0 700 700" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Pista espiral de 42 kilómetros de Maratón Clásico">
+          <defs>
+            <pattern id="checkers-pattern" width="24" height="24" patternUnits="userSpaceOnUse">
+              <rect width="12" height="12" fill="#ffffff" />
+              <rect x="12" width="12" height="12" fill="#111111" />
+              <rect y="12" width="12" height="12" fill="#111111" />
+              <rect x="12" y="12" width="12" height="12" fill="#ffffff" />
+            </pattern>
+            <filter id="pawn-drop-shadow" x="-40%" y="-40%" width="180%" height="180%">
+              <feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="rgba(0,0,0,0.68)"/>
+            </filter>
+          </defs>
 
-            <!-- Base verde bosque original de Maratón -->
-            <rect width="700" height="700" rx="18" fill="#0b2d18" stroke="#2c5e3b" stroke-width="6"/>
+          <!-- Tablero verde bosque original de Maratón -->
+          <rect width="700" height="700" rx="20" fill="#0b2d18" stroke="rgba(244,242,237,0.16)" stroke-width="2"/>
 
-            <!-- Plaza Central con el logotipo retro "m" de Maratón -->
-            <g id="center-logo-plaza">
-              <rect x="296" y="196" width="208" height="208" rx="12" fill="#072112" stroke="#e5a812" stroke-width="3.5"/>
-              <rect x="303" y="203" width="194" height="194" rx="8" fill="none" stroke="rgba(248, 243, 232, 0.35)" stroke-width="1.5" stroke-dasharray="6,4"/>
+          <!-- Plaza Central con el logotipo retro "m" de Maratón -->
+          <g id="center-logo-plaza">
+            <rect x="296" y="196" width="208" height="208" rx="12" fill="#072112" stroke="#e5a812" stroke-width="3"/>
+            <rect x="304" y="204" width="192" height="192" rx="8" fill="none" stroke="rgba(248, 243, 232, 0.28)" stroke-width="1.5" stroke-dasharray="6,4"/>
 
-              <path d="M 334 290 C 334 250, 368 250, 380 280 C 392 250, 426 250, 438 280 C 450 250, 484 250, 484 290 L 484 315 L 472 315 L 472 290 C 472 265, 452 265, 442 288 L 442 315 L 430 315 L 430 288 C 420 265, 400 265, 390 288 L 390 315 L 378 315 L 378 288 C 368 265, 348 265, 346 290 L 346 315 L 334 315 Z" fill="#f8f3e8" stroke="#dd4f19" stroke-width="3.2" filter="drop-shadow(0 3px 5px rgba(0,0,0,0.55))"/>
+            <path d="M 334 290 C 334 250, 368 250, 380 280 C 392 250, 426 250, 438 280 C 450 250, 484 250, 484 290 L 484 315 L 472 315 L 472 290 C 472 265, 452 265, 442 288 L 442 315 L 430 315 L 430 288 C 420 265, 400 265, 390 288 L 390 315 L 378 315 L 378 288 C 368 265, 348 265, 346 290 L 346 315 L 334 315 Z" fill="#f8f3e8" stroke="#dd4f19" stroke-width="3.2" filter="drop-shadow(0 3px 5px rgba(0,0,0,0.55))"/>
 
-              <text x="400" y="346" text-anchor="middle" font-family="'Arial Black', Impact, sans-serif" font-weight="900" font-size="22" fill="#f8f3e8" letter-spacing="3">MARATÓN</text>
-              <text x="400" y="372" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="16" fill="#e5a812">Clásico</text>
-            </g>
+            <text x="400" y="346" text-anchor="middle" font-family="'Arial Black', Impact, sans-serif" font-weight="900" font-size="22" fill="#f8f3e8" letter-spacing="3">MARATÓN</text>
+            <text x="400" y="372" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="16" fill="#e5a812">Clásico</text>
+          </g>
 
-            <!-- Capa de las 43 casillas (Km 0 a Km 42) -->
-            <g id="casillas-layer"></g>
+          <!-- Capa de las 43 casillas (Km 0 a Km 42) -->
+          <g id="casillas-layer"></g>
 
-            <!-- Capa de fichas numeradas (1, 2, 3, 4 e IG) -->
-            <g id="pawns-layer"></g>
-          </svg>
-        </div>
-
-        <!-- Marcador inferior de posiciones en la pista -->
-        <div class="board-standings-strip" id="board-standings-strip">
-          <!-- Renderizado dinámico en host.js -->
-        </div>
+          <!-- Capa de fichas numeradas (1, 2, 3, 4 e IG) -->
+          <g id="pawns-layer"></g>
+        </svg>
       </section>
 
-      <!-- COLUMNA DERECHA: EQUIPO ACTUAL + PREGUNTA ACTUAL E INTERACCIÓN EN VIVO -->
-      <section class="interaction-stage-column" aria-label="Equipo en turno y pregunta actual">
-        <!-- 1. Bloque de Equipo Actual en Turno -->
-        <div class="active-team-panel" id="active-team-panel">
-          <div class="active-team-badge-group">
-            <div class="active-team-token" id="active-team-token">1</div>
-            <div class="active-team-info">
-              <div class="active-turn-kicker" id="active-turn-kicker">EQUIPO EN TURNO</div>
-              <h2 class="active-team-name" id="active-team-name">Equipo Rojo — Halcones</h2>
+      <!-- COLUMNA DERECHA: ESCENARIO ÚNICO DEL TURNO Y PREGUNTA ACTIVA -->
+      <section class="turn-stage" aria-label="Turno actual y pregunta en juego">
+        <!-- Cabecera limpia del equipo en turno -->
+        <header class="turn-header" id="turn-header">
+          <div class="turn-identity">
+            <span class="turn-token" id="active-team-token">1</span>
+            <div class="turn-titles">
+              <span class="turn-meta" id="active-turn-kicker">Equipo en turno</span>
+              <h1 class="turn-team-name" id="active-team-name">Equipo Rojo</h1>
             </div>
-          </div>
-          <div class="active-team-metrics">
-            <div class="metric-box">
-              <span class="metric-label">POSICIÓN</span>
-              <span class="metric-value" id="active-team-km">0 KM</span>
-            </div>
-            <div class="metric-box metric-box-ignorance">
-              <span class="metric-label">LA IGNORANCIA</span>
-              <span class="metric-value" id="ignorance-km">0 KM</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 2. Panel de Estado del Dado (Visible cuando el equipo está por girar el dado) -->
-        <div class="dice-stage-card" id="dice-stage-card">
-          <div class="dice-stage-header">
-            <span class="phase-pill" id="dice-phase-pill">LISTO PARA TIRAR EL DADO</span>
           </div>
 
-          <div class="dice-stage-body">
-            <!-- Dado SVG de 6 caras con puntos clásicos -->
-            <div class="svg-die-wrapper" id="svg-die-wrapper" title="Haz clic para girar el dado si necesitas activarlo desde el tablero">
-              <svg id="die-svg" viewBox="0 0 100 100" width="96" height="96">
-                <rect x="6" y="6" width="88" height="88" rx="18" fill="#f8f3e8" stroke="#c8bc9e" stroke-width="4"/>
+          <div class="turn-stats">
+            <div class="stat-item">
+              <span class="stat-label">Avance</span>
+              <strong class="stat-value" id="active-team-km">0 km</strong>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">La Ignorancia</span>
+              <strong class="stat-value stat-value-ig" id="ignorance-km">0 km</strong>
+            </div>
+          </div>
+        </header>
+
+        <!-- ====================================================== -->
+        <!-- ESTADO 1: ESPERANDO TIRO DEL DADO (OCUPA TODO EL PANEL) -->
+        <!-- ====================================================== -->
+        <div class="roll-stage" id="dice-stage-card">
+          <div class="roll-stage-inner">
+            <span class="stage-tag" id="dice-phase-pill">Esperando lanzamiento</span>
+
+            <div class="die-figure" id="svg-die-wrapper" title="Girar el dado">
+              <svg id="die-svg" viewBox="0 0 100 100" width="144" height="144" role="img" aria-label="Dado de seis caras">
+                <rect x="6" y="6" width="88" height="88" rx="20" fill="#f5f2ea" stroke="#d5cfc0" stroke-width="3"/>
                 <g id="die-pips-layer">
-                  <circle cx="30" cy="30" r="8" fill="#171917"/>
-                  <circle cx="70" cy="30" r="8" fill="#171917"/>
+                  <circle cx="30" cy="30" r="8" fill="#141614"/>
+                  <circle cx="70" cy="30" r="8" fill="#141614"/>
                   <circle cx="50" cy="50" r="8" fill="#dd4f19"/>
-                  <circle cx="30" cy="70" r="8" fill="#171917"/>
-                  <circle cx="70" cy="70" r="8" fill="#171917"/>
+                  <circle cx="30" cy="70" r="8" fill="#141614"/>
+                  <circle cx="70" cy="70" r="8" fill="#141614"/>
                 </g>
               </svg>
             </div>
 
-            <div class="dice-stage-copy">
-              <h3 class="dice-instruction-title" id="dice-instruction-title">
-                Esperando que el equipo presione "GIRAR EL DADO" en su celular
-              </h3>
-              <p class="dice-instruction-sub" id="dice-instruction-sub">
-                El celular del equipo en turno ya recibió el aviso para lanzar el dado y abrir su pregunta.
-              </p>
-              <div class="dice-fallback-actions">
-                <button type="button" class="btn btn-secondary" id="btn-board-roll-fallback">
-                  Girar Dado desde Pantalla
-                </button>
-              </div>
+            <h2 class="roll-headline" id="dice-instruction-title">
+              Equipo Rojo tiene el turno para girar el dado
+            </h2>
+            <p class="roll-subline" id="dice-instruction-sub">
+              Presiona "Girar el dado" en el celular del equipo para sortear la categoría y abrir la pregunta.
+            </p>
+
+            <div class="roll-actions">
+              <button type="button" class="btn btn-secondary" id="btn-board-roll-fallback">
+                Girar dado desde pantalla
+              </button>
             </div>
           </div>
         </div>
 
-        <!-- 3. Tarjeta Clásica de Pregunta e Interacción de Respuesta en Vivo -->
-        <article class="trivia-card-surface" id="trivia-card-surface">
-          <!-- Cabecera de Categoría y Kilómetros en juego -->
-          <header class="trivia-card-header" id="trivia-card-header">
-            <div class="trivia-cat-group">
-              <span class="trivia-cat-code" id="q-cat-code">CULTURA</span>
-              <span class="trivia-cat-name" id="q-cat-name">Cultura General</span>
+        <!-- ====================================================== -->
+        <!-- ESTADO 2: TARJETA DE PREGUNTA ACTIVA (SÓLO EN PREGUNTA) -->
+        <!-- ====================================================== -->
+        <article class="question-sheet" id="trivia-card-surface" style="display: none;">
+          <header class="sheet-header" id="trivia-card-header">
+            <div class="sheet-category">
+              <span class="sheet-cat-dot" id="q-cat-dot"></span>
+              <span class="sheet-cat-name" id="q-cat-name">Cultura General</span>
             </div>
-            <div class="trivia-stake-pill" id="q-stake-pill">POR 2 KILÓMETROS</div>
+            <div class="sheet-meta-right">
+              <span class="sheet-stake" id="q-stake-pill">Por 2 km</span>
+              <span class="sheet-timer-text" id="trivia-timer-seconds">30 s</span>
+            </div>
           </header>
 
-          <!-- Barra de tiempo y contador numérico -->
-          <div class="trivia-timer-row">
-            <div class="trivia-timer-track">
-              <div class="trivia-timer-fill" id="trivia-timer-fill"></div>
-            </div>
-            <span class="trivia-timer-seconds" id="trivia-timer-seconds">30s</span>
+          <div class="sheet-progress-track">
+            <div class="sheet-progress-fill" id="trivia-timer-fill"></div>
           </div>
 
-          <!-- Texto de la Pregunta Actual -->
-          <div class="trivia-question-body">
-            <p class="trivia-question-text" id="q-text">
-              Cuando el equipo en turno gire el dado desde su celular, aquí aparecerá la pregunta oficial y se iluminará en tiempo real la respuesta que seleccionen.
-            </p>
+          <div class="sheet-question-wrap">
+            <h2 class="sheet-question-text" id="q-text"></h2>
           </div>
 
-          <!-- Opciones A, B, C, D con iluminación en vivo de la selección del celular -->
-          <div class="trivia-options-list" id="trivia-options-list">
-            <div class="trivia-option-row" data-index="0">
-              <span class="trivia-option-letter">A</span>
-              <span class="trivia-option-text">Opción A</span>
-              <span class="trivia-option-status"></span>
+          <div class="sheet-options-grid" id="trivia-options-list">
+            <div class="sheet-option" data-index="0">
+              <span class="sheet-option-key">A</span>
+              <span class="sheet-option-label"></span>
+              <span class="sheet-option-tag"></span>
             </div>
-            <div class="trivia-option-row" data-index="1">
-              <span class="trivia-option-letter">B</span>
-              <span class="trivia-option-text">Opción B</span>
-              <span class="trivia-option-status"></span>
+            <div class="sheet-option" data-index="1">
+              <span class="sheet-option-key">B</span>
+              <span class="sheet-option-label"></span>
+              <span class="sheet-option-tag"></span>
             </div>
-            <div class="trivia-option-row" data-index="2">
-              <span class="trivia-option-letter">C</span>
-              <span class="trivia-option-text">Opción C</span>
-              <span class="trivia-option-status"></span>
+            <div class="sheet-option" data-index="2">
+              <span class="sheet-option-key">C</span>
+              <span class="sheet-option-label"></span>
+              <span class="sheet-option-tag"></span>
             </div>
-            <div class="trivia-option-row" data-index="3">
-              <span class="trivia-option-letter">D</span>
-              <span class="trivia-option-text">Opción D</span>
-              <span class="trivia-option-status"></span>
+            <div class="sheet-option" data-index="3">
+              <span class="sheet-option-key">D</span>
+              <span class="sheet-option-label"></span>
+              <span class="sheet-option-tag"></span>
             </div>
           </div>
 
-          <!-- Pie de retroalimentación inmediata al confirmar respuesta -->
-          <footer class="trivia-feedback-footer" id="trivia-feedback-footer" style="display: none;">
-            <div class="feedback-headline-row">
-              <strong class="feedback-verdict" id="feedback-verdict">RESPUESTA CORRECTA</strong>
-              <span class="feedback-km-delta" id="feedback-km-delta">+2 KM</span>
+          <!-- Pie de resolución dentro de la tarjeta cuando se confirma respuesta -->
+          <footer class="sheet-resolution" id="trivia-feedback-footer" style="display: none;">
+            <div class="resolution-top">
+              <strong class="resolution-verdict" id="feedback-verdict">Respuesta correcta</strong>
+              <span class="resolution-delta" id="feedback-km-delta">+2 km</span>
             </div>
-            <p class="feedback-explanation" id="feedback-explanation"></p>
-            <div class="feedback-next-row">
-              <span class="feedback-auto-note" id="feedback-auto-note">Avanzando al siguiente turno automáticamente...</span>
-              <button type="button" class="btn btn-outline-dark" id="btn-next-turn-now">Siguiente Turno Ahora</button>
+            <p class="resolution-explanation" id="feedback-explanation"></p>
+            <div class="resolution-actions">
+              <span class="resolution-note">Siguiente turno automático en unos segundos</span>
+              <button type="button" class="btn btn-secondary" id="btn-next-turn-now">Siguiente turno</button>
             </div>
           </footer>
         </article>
 
-        <!-- Banner de Fin de Carrera (Solo cuando alguien llega al Km 42) -->
-        <div class="victory-stage-banner" id="victory-stage-banner" style="display: none;">
-          <div class="victory-kicker">META ALCANZADA • 42 KILÓMETROS</div>
-          <h2 class="victory-headline" id="victory-headline">CAMPEONES DEL MARATÓN</h2>
+        <!-- ====================================================== -->
+        <!-- ESTADO 3: META ALCANZADA (42 KM)                       -->
+        <!-- ====================================================== -->
+        <div class="victory-sheet" id="victory-stage-banner" style="display: none;">
+          <span class="stage-tag">Meta de 42 kilómetros alcanzada</span>
+          <h2 class="victory-headline" id="victory-headline">Campeones del Maratón</h2>
           <p class="victory-sub" id="victory-sub"></p>
-          <button type="button" class="btn btn-primary" id="btn-new-match">Iniciar Nueva Partida</button>
+          <button type="button" class="btn btn-primary" id="btn-new-match">Nueva partida</button>
         </div>
       </section>
     </main>

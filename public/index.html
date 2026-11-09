@@ -1,141 +1,164 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-type="gaming">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Maratón Clásico — El Juego Consentido de México</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Maratón Clásico: Carrera de trivia de 42 kilómetros por equipos</title>
+  <meta name="description" content="Juego de mesa y trivia en vivo Maratón Clásico para equipos con tablero espiral de 42 kilómetros y mando móvil.">
+  <meta name="page-type" content="gaming">
+  <meta name="site-kind" content="gaming">
+  <meta name="theme-color" content="#080b09">
   <link rel="stylesheet" href="/css/style.css">
   <style>
-    .landing-shell {
-      max-width: 920px;
+    .hero-screen {
+      height: 100svh;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 40px 20px;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-    }
-    .landing-kicker {
-      display: inline-block;
-      background: rgba(229, 168, 18, 0.16);
-      border: 1px solid #e5a812;
-      color: #e5a812;
-      font-size: 0.78rem;
-      font-weight: 900;
-      letter-spacing: 0.12em;
-      padding: 6px 14px;
-      border-radius: 6px;
-      text-transform: uppercase;
-      margin-bottom: 18px;
-    }
-    .landing-wordmark {
-      font-size: clamp(2.8rem, 6vw, 4.8rem);
-      font-weight: 900;
-      color: #f8f3e8;
-      letter-spacing: 0.08em;
-      line-height: 1.05;
-      margin-bottom: 8px;
-    }
-    .landing-edition {
-      font-family: Georgia, serif;
-      font-style: italic;
-      font-size: clamp(1.3rem, 2.5vw, 1.9rem);
-      color: #e5a812;
-      margin-bottom: 16px;
-    }
-    .landing-lead {
-      font-size: 1.08rem;
-      color: var(--text-muted);
-      max-width: 640px;
-      line-height: 1.5;
-      margin-bottom: 36px;
-    }
-    .surfaces-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 22px;
-      width: 100%;
-    }
-    .surface-card {
-      background: var(--card-ivory);
-      color: var(--text-ink);
-      border: 3px solid var(--card-ivory-border);
-      border-radius: var(--border-radius-lg);
-      padding: 28px 24px;
-      text-align: left;
-      text-decoration: none;
+      padding: var(--s-7) var(--s-5);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
-      transition: transform 0.2s ease, border-color 0.2s ease;
     }
-    .surface-card:hover {
-      transform: translateY(-4px);
-      border-color: #e5a812;
+    .hero-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--hairline);
+      padding-bottom: var(--s-4);
     }
-    .surface-number {
-      display: inline-block;
-      background: #171917;
-      color: #e5a812;
-      font-size: 0.74rem;
+    .hero-brand {
+      display: flex;
+      align-items: center;
+      gap: var(--s-3);
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .hero-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--r-sm);
+      background-color: #0b2d18;
+      border: 1.5px solid var(--accent-vermilion);
+      color: var(--paper);
+      font-family: Georgia, serif;
       font-weight: 900;
-      letter-spacing: 0.1em;
-      padding: 4px 10px;
-      border-radius: 4px;
-      margin-bottom: 12px;
-      text-transform: uppercase;
+      font-size: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
-    .surface-title {
-      font-size: 1.5rem;
-      font-weight: 900;
-      color: #141614;
-      margin-bottom: 8px;
+    .hero-body {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: var(--s-7);
+      align-items: center;
     }
-    .surface-desc {
-      font-size: 0.96rem;
-      color: #3f443f;
-      line-height: 1.45;
-      margin-bottom: 22px;
+    .hero-title {
+      font-size: clamp(36px, 4.5vw, 56px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      margin-bottom: var(--s-4);
+    }
+    .hero-lead {
+      font-size: 18px;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+      max-width: 48ch;
+      margin-bottom: var(--s-6);
+    }
+    .cards-pair {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--s-4);
+    }
+    .entry-card {
+      background-color: var(--surface);
+      border: 1px solid var(--hairline);
+      border-top: 1px solid var(--top-highlight);
+      border-radius: var(--r-lg);
+      padding: var(--s-6);
+      text-decoration: none;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-2);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .entry-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-ochre);
+    }
+    .entry-tag {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-ochre);
+    }
+    .entry-heading {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .entry-copy {
+      font-size: 16px;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+    .hero-foot {
+      font-size: 14px;
+      color: var(--muted);
+      border-top: 1px solid var(--hairline);
+      padding-top: var(--s-4);
+      display: flex;
+      justify-content: space-between;
+    }
+    @media (max-width: 820px) {
+      .hero-screen { height: auto; min-height: 100svh; }
+      .hero-body { grid-template-columns: 1fr; gap: var(--s-5); padding: var(--s-5) 0; }
     }
   </style>
 </head>
 <body>
-  <main class="landing-shell">
-    <span class="landing-kicker">CONCURSO OFICIAL POR EQUIPOS • 42 KILÓMETROS</span>
-    <h1 class="landing-wordmark">MARATÓN</h1>
-    <div class="landing-edition">Clásico</div>
-    <p class="landing-lead">
-      Selecciona la vista correspondiente: la pantalla principal del tablero con música y efectos en vivo, o el mando móvil para el celular único de cada equipo.
-    </p>
+  <div class="hero-screen">
+    <header class="hero-nav">
+      <div class="hero-brand">
+        <span class="hero-mark" aria-hidden="true">m</span>
+        <span>Maratón Clásico</span>
+      </div>
+      <span style="font-size: 14px; color: var(--muted);">Pista oficial de 42 kilómetros</span>
+    </header>
 
-    <div class="surfaces-grid">
-      <!-- Página 1: Pantalla del Tablero -->
-      <a href="/host.html" class="surface-card">
-        <div>
-          <span class="surface-number">PÁGINA 1 • PANTALLA Y BOCINAS</span>
-          <h2 class="surface-title">Tablero Oficial de Maratón</h2>
-          <p class="surface-desc">
-            Muestra la pista espiral de 42 kilómetros, el equipo actual en turno, la tarjeta de pregunta activa y la selección en vivo con música de fondo permanente.
-          </p>
+    <main class="hero-body" id="top">
+      <div>
+        <h1 class="hero-title">Carrera de trivia por equipos contra La Ignorancia.</h1>
+        <p class="hero-lead">
+          Abre el tablero principal en la pantalla con bocinas y conecta un único celular por equipo para lanzar el dado y responder cada tarjeta en tiempo real.
+        </p>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <a href="/host.html" class="btn btn-primary">Abrir tablero principal</a>
+          <a href="/play.html" class="btn btn-secondary">Conectar celular de equipo</a>
         </div>
-        <span class="btn btn-primary" style="width: 100%;">ABRIR TABLERO PRINCIPAL</span>
-      </a>
+      </div>
 
-      <!-- Página 2: Celular del Equipo -->
-      <a href="/play.html" class="surface-card">
-        <div>
-          <span class="surface-number">PÁGINA 2 • 1 CELULAR POR EQUIPO</span>
-          <h2 class="surface-title">Celular de Equipo</h2>
-          <p class="surface-desc">
-            Conecta a tu escuadra en un único celular, recibe el aviso cuando sea tu turno, presiona el botón para girar el dado y responde la pregunta en vivo.
-          </p>
-        </div>
-        <span class="btn btn-accent" style="width: 100%;">CONECTAR CELULAR DE EQUIPO</span>
-      </a>
-    </div>
-  </main>
+      <div class="cards-pair">
+        <a href="/host.html" class="entry-card">
+          <span class="entry-tag">1 · Pantalla principal y audio</span>
+          <h2 class="entry-heading">Tablero de 42 kilómetros</h2>
+          <p class="entry-copy">Muestra la espiral oficial, el equipo en turno, la pregunta activa y el avance de las fichas con música permanente.</p>
+        </a>
+
+        <a href="/play.html" class="entry-card">
+          <span class="entry-tag">2 · Mando por escuadra</span>
+          <h2 class="entry-heading">Celular del equipo</h2>
+          <p class="entry-copy">Recibe el aviso de turno, gira el dado desde el teléfono y selecciona la respuesta que se ilumina en vivo en la pantalla.</p>
+        </a>
+      </div>
+    </main>
+
+    <footer class="hero-foot">
+      <span>Maratón Clásico · Edición por equipos</span>
+      <span>42 kilómetros hasta la meta</span>
+    </footer>
+  </div>
 </body>
 </html>

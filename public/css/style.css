@@ -1,174 +1,154 @@
 /**
- * style.css - Sistema de Diseño Editorial y de Estudio para Maratón Clásico
- * Inspirado en el tablero y empaque original mexicano (verde bosque, crema editorial, naranja bermellón y ocre dorado)
+ * style.css - Sistema de Diseño Unificado (Basado en tasteskill.dev: system.md & cards.md)
+ * Superficie 92% neutra (#080b09 / #101612), líneas de 1px (11% ink), escala de espaciado
+ * estricta (4, 8, 12, 16, 24, 32, 48, 64), tipografía en sentence case y cero ruido visual.
  */
 
-:root {
-  --in-oklab: ;
-  --in-oklch: ;
-
-  /* Paleta Oficial Maratón Clásico */
-  --bg-forest-deep: #072112;
-  --bg-forest-main: #0c311b;
-  --bg-forest-panel: #103c22;
-  --border-forest: #1f5c37;
-  --border-gold: #d99b16;
-
-  /* Papel de Tarjeta de Pregunta */
-  --card-ivory: #f8f3e8;
-  --card-ivory-alt: #efe8d8;
-  --card-border: #d5cbb8;
-  --ink-primary: #141715;
-  --ink-secondary: #454d48;
-
-  /* Texto sobre fondo oscuro */
-  --text-light: #f5f2eb;
-  --text-muted: #a3bca9;
-
-  /* Acentos del Tablero */
-  --accent-orange: #dd4f19;
-  --accent-gold: #e5a812;
-  --accent-olive: #6e8522;
-
-  /* Categorías */
-  --cat-geografia: #1c5ca6;
-  --cat-historia: #b56812;
-  --cat-arte: #b82929;
-  --cat-ciencia: #1d7041;
-  --cat-deportes: #c95018;
-  --cat-cultura: #593596;
-
-  /* Equipos */
-  --team-rojo: #d93829;
-  --team-azul: #1d63b8;
-  --team-verde: #1f8a4c;
-  --team-amarillo: #d4940a;
-  --ignorancia-color: #141414;
-
-  --border-radius-sm: 6px;
-  --border-radius-md: 10px;
-  --border-radius-lg: 14px;
-
-  --font-display: 'Helvetica Neue', 'Arial Black', Impact, sans-serif;
-  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --font-serif: Georgia, 'Times New Roman', serif;
-  --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
-}
-
-@supports (background: linear-gradient(in oklab, white, black)) {
+@supports (background: linear-gradient(in oklab, red, blue)) {
   :root {
     --in-oklab: in oklab;
-    --in-oklch: in oklch;
   }
 }
 
-* {
+:root {
+  /* Paleta base neutra (90-95% neutral interface; el color proviene del tablero y del equipo activo) */
+  --bg: #080b09;
+  --surface: #101612;
+  --surface-elevated: #161f19;
+  --paper: #f5f2ea;
+  --paper-muted: #eae5d7;
+  --paper-border: rgba(20, 22, 20, 0.12);
+
+  /* Tinta y jerarquía de lectura (>= 7:1 para lectura principal, >= 4.5:1 para etiquetas) */
+  --ink: #f4f2ed;
+  --ink-secondary: rgba(244, 242, 237, 0.84);
+  --muted: #9aa39c;
+  --ink-dark: #141614;
+  --ink-dark-muted: #525752;
+
+  /* Líneas divisorias de 1px (8 a 14% de tinta, nunca bordes gruesos múltiples) */
+  --hairline: rgba(244, 242, 237, 0.11);
+  --hairline-strong: rgba(244, 242, 237, 0.2);
+  --top-highlight: rgba(255, 255, 255, 0.06);
+
+  /* Colores auténticos del tablero Maratón y equipos */
+  --accent-vermilion: #dd4f19;
+  --accent-ochre: #e5a812;
+  --accent-olive: #6e8522;
+  --team-rojo: #d93829;
+  --team-azul: #1d63b8;
+  --team-verde: #1b8a4b;
+  --team-amarillo: #d99316;
+
+  /* Escala de espaciado estricta (tasteskill system.md) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+
+  /* Familia única de radios */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 20px;
+
+  /* Tipografía */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+*, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  -webkit-tap-highlight-color: transparent;
 }
 
-body {
-  font-family: var(--font-body);
-  background-color: var(--bg-forest-deep);
-  color: var(--text-light);
+html, body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
   line-height: 1.5;
-  text-align: start;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
-/* Botones de Estudio */
+/* Botones del sistema: una sola familia geométrica, micro-interacción limpia sin brillos de neón */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  font-family: var(--font-body);
-  font-weight: 800;
-  font-size: 0.95rem;
-  letter-spacing: 0.03em;
-  padding: 0.7rem 1.25rem;
-  border-radius: var(--border-radius-sm);
-  border: 2px solid transparent;
-  cursor: pointer;
+  gap: var(--s-2);
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: var(--r-md);
+  border: 1px solid transparent;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
   text-decoration: none;
-  transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  cursor: pointer;
+  transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
+  user-select: none;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
 }
 
 .btn:active:not(:disabled) {
-  transform: translateY(1px);
+  transform: translateY(0);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--accent-ochre);
+  outline-offset: 2px;
 }
 
 .btn:disabled {
-  opacity: 0.45;
+  opacity: 0.42;
   cursor: not-allowed;
+  transform: none;
 }
 
 .btn-primary {
-  background: linear-gradient(to bottom var(--in-oklab), #e85820, #c43f0f);
+  background-color: var(--accent-vermilion);
   color: #ffffff;
-  border-color: #f27646;
-  box-shadow: 0 3px 0 #7c2405, 0 6px 14px rgba(0, 0, 0, 0.35);
+  border-color: rgba(255, 255, 255, 0.14);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: linear-gradient(to bottom var(--in-oklab), #f0642d, #d44714);
-}
-
-.btn-accent {
-  background: linear-gradient(to bottom var(--in-oklab), #f2b722, #d4940a);
-  color: #141715;
-  border-color: #f9cf63;
-  box-shadow: 0 3px 0 #855800, 0 6px 14px rgba(0, 0, 0, 0.35);
-}
-
-.btn-accent:hover:not(:disabled) {
-  background: linear-gradient(to bottom var(--in-oklab), #f7c33e, #df9e10);
+  background-color: #ea5a22;
 }
 
 .btn-secondary {
-  background-color: var(--bg-forest-panel);
-  color: var(--text-light);
-  border: 1px solid var(--border-forest);
+  background-color: var(--surface-elevated);
+  color: var(--ink);
+  border-color: var(--hairline-strong);
 }
 
 .btn-secondary:hover:not(:disabled) {
-  background-color: #164f2d;
-  border-color: #2f8050;
+  background-color: #1f2b23;
 }
 
-.btn-danger {
-  background: linear-gradient(to bottom var(--in-oklab), #d93829, #a82216);
-  color: #ffffff;
-  border-color: #e86356;
+.btn-ghost {
+  background-color: transparent;
+  color: var(--muted);
+  border-color: var(--hairline);
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
 }
 
-/* Etiquetas de Categoría */
-.cat-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.3rem 0.75rem;
-  border-radius: 4px;
-  font-weight: 800;
-  font-size: 0.8rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #ffffff;
-}
-
-.cat-badge.geografia { background-color: var(--cat-geografia); }
-.cat-badge.historia { background-color: var(--cat-historia); }
-.cat-badge.arte { background-color: var(--cat-arte); }
-.cat-badge.ciencia { background-color: var(--cat-ciencia); }
-.cat-badge.deportes { background-color: var(--cat-deportes); }
-.cat-badge.cultura { background-color: var(--cat-cultura); }
-
-/* Patrón de Bandera a Cuadros con Conic Gradient */
-.checkered-strip {
-  background: repeating-conic-gradient(#141414 0 25%, #f8f3e8 0 50%) 0 / 14px 14px;
+.btn-ghost:hover:not(:disabled) {
+  color: var(--ink);
+  border-color: var(--hairline-strong);
+  background-color: rgba(255, 255, 255, 0.04);
 }

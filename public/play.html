@@ -1,204 +1,184 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-type="gaming">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Maratón Clásico — Celular Oficial de Equipo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Maratón Clásico: Mando móvil de equipo</title>
+  <meta name="description" content="Mando móvil para el celular único de cada equipo en Maratón Clásico.">
+  <meta name="page-type" content="gaming">
+  <meta name="site-kind" content="gaming">
+  <meta name="theme-color" content="#080b09">
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/play.css">
   <script src="/socket.io/socket.io.js"></script>
   <script src="/js/audio.js"></script>
 </head>
-<body class="team-phone-body">
-  <div class="team-phone-shell">
+<body class="phone-body">
+  <main class="phone-shell" id="top">
     <!-- ======================================================== -->
-    <!-- VISTA 1: CONEXIÓN DEL CELULAR DEL EQUIPO                 -->
+    <!-- PANTALLA 1: SELECCIONAR Y CONECTAR EQUIPO                -->
     <!-- ======================================================== -->
-    <section class="connect-team-card" id="connect-view">
-      <div class="connect-brand-row">
-        <div class="maraton-emblem-sm" aria-hidden="true">m</div>
+    <section class="connect-stage" id="connect-view">
+      <header class="connect-header">
+        <span class="brand-mark" aria-hidden="true">m</span>
         <div>
-          <h1 class="connect-brand-title">MARATÓN CLÁSICO</h1>
-          <p class="connect-brand-sub">CONTROL OFICIAL • 1 CELULAR POR EQUIPO</p>
+          <h1 class="connect-title">Maratón Clásico</h1>
+          <p class="connect-subtitle">Mando oficial para el celular del equipo</p>
         </div>
-      </div>
+      </header>
 
-      <p class="connect-instructions">
-        Selecciona el color de tu escuadra para conectar el celular de tu equipo al tablero principal.
-      </p>
-
-      <form id="connect-team-form">
-        <div class="field-block">
-          <label class="field-label">1. ELIGE TU EQUIPO:</label>
-          <div class="team-pick-grid" id="team-pick-grid">
-            <button type="button" class="team-pick-btn selected" data-team="rojo" style="--team-color: #d93829;">
-              <span class="team-pick-token" style="background: #d93829;">1</span>
-              <span class="team-pick-name">Equipo Rojo</span>
-              <span class="team-pick-sub">Halcones</span>
+      <form id="connect-team-form" class="connect-form">
+        <div class="field-group">
+          <span class="field-label" id="team-pick-label">Elige tu equipo</span>
+          <div class="team-grid" id="team-pick-grid" role="radiogroup" aria-labelledby="team-pick-label">
+            <button type="button" class="team-tile selected" data-team="rojo" style="--t-color: #d93829;">
+              <span class="team-tile-token" style="background-color: #d93829;">1</span>
+              <span class="team-tile-name">Equipo Rojo</span>
             </button>
 
-            <button type="button" class="team-pick-btn" data-team="azul" style="--team-color: #1d63b8;">
-              <span class="team-pick-token" style="background: #1d63b8;">2</span>
-              <span class="team-pick-name">Equipo Azul</span>
-              <span class="team-pick-sub">Titanes</span>
+            <button type="button" class="team-tile" data-team="azul" style="--t-color: #1d63b8;">
+              <span class="team-tile-token" style="background-color: #1d63b8;">2</span>
+              <span class="team-tile-name">Equipo Azul</span>
             </button>
 
-            <button type="button" class="team-pick-btn" data-team="verde" style="--team-color: #1b8a4b;">
-              <span class="team-pick-token" style="background: #1b8a4b;">3</span>
-              <span class="team-pick-name">Equipo Verde</span>
-              <span class="team-pick-sub">Jaguares</span>
+            <button type="button" class="team-tile" data-team="verde" style="--t-color: #1b8a4b;">
+              <span class="team-tile-token" style="background-color: #1b8a4b;">3</span>
+              <span class="team-tile-name">Equipo Verde</span>
             </button>
 
-            <button type="button" class="team-pick-btn" data-team="amarillo" style="--team-color: #d99316;">
-              <span class="team-pick-token" style="background: #d99316;">4</span>
-              <span class="team-pick-name">Equipo Amarillo</span>
-              <span class="team-pick-sub">Rayos</span>
+            <button type="button" class="team-tile" data-team="amarillo" style="--t-color: #d99316;">
+              <span class="team-tile-token" style="background-color: #d99316;">4</span>
+              <span class="team-tile-name">Equipo Amarillo</span>
             </button>
           </div>
         </div>
 
-        <div class="field-block">
-          <label class="field-label" for="input-custom-name">2. NOMBRE DE TU ESCUADRA (OPCIONAL):</label>
+        <div class="field-group">
+          <label class="field-label" for="input-custom-name">Nombre personalizado (opcional)</label>
           <input
             type="text"
             id="input-custom-name"
-            class="field-input"
-            placeholder="Ej. Equipo Rojo — Los Halcones"
+            class="text-field"
+            autocomplete="organization"
+            placeholder="Ej. Los Halcones"
             maxlength="28"
           >
         </div>
 
-        <div class="connect-error-box" id="connect-error-box" style="display: none;"></div>
+        <p class="form-error" id="connect-error-box" role="alert" style="display: none;"></p>
 
-        <button type="submit" class="btn btn-primary btn-connect-submit">
-          CONECTAR CELULAR DEL EQUIPO
+        <button type="submit" class="btn btn-primary btn-block">
+          Conectar equipo
         </button>
       </form>
     </section>
 
     <!-- ======================================================== -->
-    <!-- VISTA 2: MANDO ACTIVO DEL EQUIPO EN PARTIDA              -->
+    <!-- PANTALLA 2: MANDO EN VIVO DEL EQUIPO                     -->
     <!-- ======================================================== -->
-    <section class="controller-view" id="controller-view" style="display: none;">
-      <!-- Cabecera del Equipo Conectado -->
-      <header class="phone-team-header" id="phone-team-header">
-        <div class="phone-team-left">
-          <span class="phone-team-token" id="my-team-token">1</span>
-          <div class="phone-team-titles">
-            <span class="phone-team-kicker">CELULAR CONECTADO</span>
-            <h2 class="phone-team-name" id="my-team-name">Equipo Rojo — Halcones</h2>
+    <section class="live-controller" id="controller-view" style="display: none;">
+      <!-- Barra compacta de identidad y marcador -->
+      <header class="phone-topbar" id="phone-team-header">
+        <div class="phone-team-id">
+          <span class="phone-token" id="my-team-token">1</span>
+          <div>
+            <span class="phone-status-line" id="turn-status-headline">En turno</span>
+            <h2 class="phone-team-title" id="my-team-name">Equipo Rojo</h2>
           </div>
         </div>
-        <div class="phone-team-scores">
-          <div class="phone-score-pill">
-            <span class="score-label">TU EQUIPO</span>
-            <strong class="score-val" id="my-team-km">0 KM</strong>
+
+        <div class="phone-scores">
+          <div class="phone-stat">
+            <span class="phone-stat-label">Equipo</span>
+            <strong class="phone-stat-val" id="my-team-km">0 km</strong>
           </div>
-          <div class="phone-score-pill score-pill-ig">
-            <span class="score-label">IGNORANCIA</span>
-            <strong class="score-val" id="phone-ig-km">0 KM</strong>
+          <div class="phone-stat">
+            <span class="phone-stat-label">Ignorancia</span>
+            <strong class="phone-stat-val phone-stat-ig" id="phone-ig-km">0 km</strong>
           </div>
         </div>
       </header>
 
-      <!-- Banner de Feedback de Turno (¡Ya te toca! / Esperando otro equipo) -->
-      <div class="turn-status-banner" id="turn-status-banner">
-        <div class="turn-status-indicator" id="turn-status-indicator"></div>
-        <div class="turn-status-copy">
-          <strong class="turn-status-headline" id="turn-status-headline">ES EL TURNO DE TU EQUIPO</strong>
-          <span class="turn-status-sub" id="turn-status-sub">Estás listo para presionar el botón de girar el dado</span>
-        </div>
-      </div>
+      <!-- ESTADO A: GIRAR EL DADO -->
+      <div class="phone-roll-stage" id="phone-roll-card">
+        <span class="phone-pill" id="turn-status-sub">Tu turno está activo</span>
 
-      <!-- ====================================================== -->
-      <!-- PANEL A: BOTÓN PARA GIRAR EL DADO (Cuando toca turno)  -->
-      <!-- ====================================================== -->
-      <div class="phone-roll-card" id="phone-roll-card">
-        <div class="phone-die-preview" id="phone-die-preview">
-          <svg viewBox="0 0 100 100" width="84" height="84">
-            <rect x="6" y="6" width="88" height="88" rx="18" fill="#f8f3e8" stroke="#c8bc9e" stroke-width="4"/>
+        <div class="phone-die-box" id="phone-die-preview">
+          <svg viewBox="0 0 100 100" width="112" height="112" role="img" aria-label="Dado de seis caras">
+            <rect x="6" y="6" width="88" height="88" rx="20" fill="#f5f2ea" stroke="#d5cfc0" stroke-width="3"/>
             <g id="phone-die-pips">
-              <circle cx="30" cy="30" r="8" fill="#171917"/>
-              <circle cx="70" cy="30" r="8" fill="#171917"/>
+              <circle cx="30" cy="30" r="8" fill="#141614"/>
+              <circle cx="70" cy="30" r="8" fill="#141614"/>
               <circle cx="50" cy="50" r="8" fill="#dd4f19"/>
-              <circle cx="30" cy="70" r="8" fill="#171917"/>
-              <circle cx="70" cy="70" r="8" fill="#171917"/>
+              <circle cx="30" cy="70" r="8" fill="#141614"/>
+              <circle cx="70" cy="70" r="8" fill="#141614"/>
             </g>
           </svg>
         </div>
 
-        <h3 class="phone-roll-title" id="phone-roll-title">YA TE TOCA: LISTO PARA TIRAR</h3>
-        <p class="phone-roll-desc" id="phone-roll-desc">
+        <h3 class="phone-stage-title" id="phone-roll-title">Es tu turno de tirar</h3>
+        <p class="phone-stage-copy" id="phone-roll-desc">
           Presiona el botón para girar el dado en el tablero principal y abrir la pregunta de tu equipo.
         </p>
 
-        <button type="button" class="btn-giant-roll" id="btn-roll-dice">
-          GIRAR EL DADO
+        <button type="button" class="btn btn-primary btn-roll-action" id="btn-roll-dice">
+          Girar el dado
         </button>
       </div>
 
-      <!-- ====================================================== -->
-      <!-- PANEL B: TARJETA DE PREGUNTA Y OPCIONES DE RESPUESTA   -->
-      <!-- ====================================================== -->
-      <div class="phone-question-stage" id="phone-question-stage" style="display: none;">
-        <div class="phone-trivia-card">
-          <div class="phone-trivia-header" id="phone-trivia-header">
-            <span class="phone-cat-title" id="phone-cat-title">CULTURA GENERAL</span>
-            <span class="phone-stake-badge" id="phone-stake-badge">POR 2 KM</span>
+      <!-- ESTADO B: RESPONDER PREGUNTA -->
+      <div class="phone-question-sheet" id="phone-question-stage" style="display: none;">
+        <header class="phone-sheet-head" id="phone-trivia-header">
+          <div class="phone-cat-wrap">
+            <span class="phone-cat-dot" id="phone-cat-dot"></span>
+            <span class="phone-cat-name" id="phone-cat-title">Cultura General</span>
           </div>
+          <span class="phone-stake-pill" id="phone-stake-badge">Por 2 km</span>
+        </header>
 
-          <div class="phone-question-body">
-            <p class="phone-question-text" id="phone-question-text">
-              Cargando pregunta...
-            </p>
-          </div>
+        <p class="phone-q-prompt" id="phone-question-text"></p>
 
-          <!-- Opciones A, B, C, D táctiles -->
-          <div class="phone-options-stack" id="phone-options-stack">
-            <button type="button" class="phone-option-btn" data-index="0">
-              <span class="phone-opt-letter">A</span>
-              <span class="phone-opt-text">Opción A</span>
-            </button>
+        <div class="phone-options-list" id="phone-options-stack">
+          <button type="button" class="phone-opt-card" data-index="0">
+            <span class="phone-opt-key">A</span>
+            <span class="phone-opt-text"></span>
+          </button>
 
-            <button type="button" class="phone-option-btn" data-index="1">
-              <span class="phone-opt-letter">B</span>
-              <span class="phone-opt-text">Opción B</span>
-            </button>
+          <button type="button" class="phone-opt-card" data-index="1">
+            <span class="phone-opt-key">B</span>
+            <span class="phone-opt-text"></span>
+          </button>
 
-            <button type="button" class="phone-option-btn" data-index="2">
-              <span class="phone-opt-letter">C</span>
-              <span class="phone-opt-text">Opción C</span>
-            </button>
+          <button type="button" class="phone-opt-card" data-index="2">
+            <span class="phone-opt-key">C</span>
+            <span class="phone-opt-text"></span>
+          </button>
 
-            <button type="button" class="phone-option-btn" data-index="3">
-              <span class="phone-opt-letter">D</span>
-              <span class="phone-opt-text">Opción D</span>
-            </button>
-          </div>
+          <button type="button" class="phone-opt-card" data-index="3">
+            <span class="phone-opt-key">D</span>
+            <span class="phone-opt-text"></span>
+          </button>
+        </div>
 
-          <!-- Botón de confirmación de respuesta del equipo -->
-          <div class="phone-confirm-footer" id="phone-confirm-footer">
-            <button type="button" class="btn-confirm-answer" id="btn-confirm-answer" disabled>
-              ELIGE UNA OPCIÓN PARA RESPONDER
-            </button>
-          </div>
+        <div class="phone-confirm-wrap" id="phone-confirm-footer">
+          <button type="button" class="btn btn-primary btn-confirm-action" id="btn-confirm-answer" disabled>
+            Selecciona una opción
+          </button>
         </div>
       </div>
 
-      <!-- ====================================================== -->
-      <!-- PANEL C: RETROALIMENTACIÓN DE RESPUESTA                -->
-      <!-- ====================================================== -->
-      <div class="phone-result-card" id="phone-result-card" style="display: none;">
-        <div class="phone-result-kicker" id="phone-result-kicker">RESULTADO DEL TURNO</div>
-        <h3 class="phone-result-verdict" id="phone-result-verdict">RESPUESTA CORRECTA</h3>
-        <p class="phone-result-km" id="phone-result-km">+2 KM EN EL TABLERO</p>
-        <p class="phone-result-explanation" id="phone-result-explanation"></p>
-        <button type="button" class="btn btn-primary btn-next-turn-phone" id="btn-phone-next-turn">
-          SIGUIENTE TURNO
+      <!-- ESTADO C: RESULTADO DEL TURNO -->
+      <div class="phone-result-sheet" id="phone-result-card" style="display: none;">
+        <span class="phone-result-tag">Resultado del turno</span>
+        <h3 class="phone-result-title" id="phone-result-verdict">Respuesta correcta</h3>
+        <p class="phone-result-delta" id="phone-result-km">+2 km en el tablero</p>
+        <p class="phone-result-copy" id="phone-result-explanation"></p>
+        <button type="button" class="btn btn-secondary btn-block" id="btn-phone-next-turn">
+          Siguiente turno
         </button>
       </div>
     </section>
-  </div>
+  </main>
 
   <script src="/js/play.js"></script>
 </body>
