@@ -1,9 +1,9 @@
 /**
  * host.js - Controlador de la Pantalla Principal del Tablero (Maratón Clásico)
- * Sigue la arquitectura limpia de tasteskill.dev:
- * - Un solo marcador superior unificado (equipos + conexión + kilómetros).
- * - Un solo estado visible en la columna derecha (Lanzamiento de dado O Pregunta activa).
- * - Jamás muestra tarjetas vacías de relleno ("Opción A/B/C/D") antes de lanzar la pregunta.
+ * - Pantalla 100% de visualización (sin botones de "Siguiente turno" ni controles intrusivos).
+ * - Cuando un equipo selecciona una respuesta en su celular, la opción muestra explícitamente
+ *   el número, color y nombre de ese equipo (ej. "Seleccionada por Rojos").
+ * - La ficha negra de La Ignorancia usa un icono geométrico claro (sin la sigla "IG").
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -124,7 +124,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const audioUnlockBanner = document.getElementById('audio-unlock-banner');
   const btnUnlockAudio = document.getElementById('btn-unlock-audio');
   const scoreboardRibbon = document.getElementById('scoreboard-ribbon');
-  const playUrlDisplay = document.getElementById('play-url-display');
   const btnAudioMaster = document.getElementById('btn-audio-master');
   const btnResetGame = document.getElementById('btn-reset-game');
 
@@ -143,7 +142,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const diePipsLayer = document.getElementById('die-pips-layer');
   const diceInstructionTitle = document.getElementById('dice-instruction-title');
   const diceInstructionSub = document.getElementById('dice-instruction-sub');
-  const btnBoardRollFallback = document.getElementById('btn-board-roll-fallback');
 
   const triviaCardSurface = document.getElementById('trivia-card-surface');
   const qCatDot = document.getElementById('q-cat-dot');
@@ -157,15 +155,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const feedbackVerdict = document.getElementById('feedback-verdict');
   const feedbackKmDelta = document.getElementById('feedback-km-delta');
   const feedbackExplanation = document.getElementById('feedback-explanation');
-  const btnNextTurnNow = document.getElementById('btn-next-turn-now');
 
   const victoryStageBanner = document.getElementById('victory-stage-banner');
   const victoryHeadline = document.getElementById('victory-headline');
   const victorySub = document.getElementById('victory-sub');
-  const btnNewMatch = document.getElementById('btn-new-match');
-
-  playUrlDisplay.textContent = `${window.location.host}/play.html`;
-  playUrlDisplay.href = `/play.html?room=${roomCode}`;
 
   // ========================================================
   // 1. AUDIO Y MÚSICA DE FONDO PERMANENTE
@@ -201,10 +194,6 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   btnResetGame.addEventListener('click', () => {
-    socket.emit('host:reset_game', { roomCode });
-  });
-
-  btnNewMatch.addEventListener('click', () => {
     socket.emit('host:reset_game', { roomCode });
   });
 
@@ -275,7 +264,7 @@ document.addEventListener('DOMContentLoaded', () => {
       { id: 'azul', color: '#1d63b8', token: '2' },
       { id: 'verde', color: '#1b8a4b', token: '3' },
       { id: 'amarillo', color: '#d99316', token: '4' },
-      { id: 'ignorancia', color: '#18181b', token: 'IG', isIgnorance: true }
+      { id: 'ignorancia', color: '#18181b', isIgnorance: true }
     ];
 
     pawnConfigs.forEach(cfg => {
@@ -289,11 +278,13 @@ document.addEventListener('DOMContentLoaded', () => {
       g.setAttribute('transform', `translate(${cx}, ${cy})`);
 
       if (cfg.isIgnorance) {
+        // Ficha Negra de La Ignorancia (anillo concéntrico clásico sin siglas confusas)
         g.innerHTML = `
+          <title>Ficha Negra: La Ignorancia</title>
           <circle r="18" fill="rgba(0,0,0,0.55)" filter="url(#pawn-drop-shadow)" cy="3"/>
-          <circle r="16.5" fill="#18181b" stroke="#d93829" stroke-width="2.5"/>
-          <circle r="12.5" fill="#27272a" stroke="#f8f3e8" stroke-width="1"/>
-          <text y="4.5" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="11.5" font-weight="900" fill="#f8f3e8" letter-spacing="0.5">IG</text>
+          <circle r="16.5" fill="#141416" stroke="#ef4444" stroke-width="2.5"/>
+          <circle r="10.5" fill="#27272a" stroke="#f8f3e8" stroke-width="1.5"/>
+          <circle r="4.5" fill="#ef4444"/>
         `;
       } else {
         g.innerHTML = `
@@ -339,10 +330,10 @@ document.addEventListener('DOMContentLoaded', () => {
       {
         id: 'ignorancia',
         km: Math.min(gameState.ignorancia.km, 42),
-        token: 'IG',
+        token: '',
         name: 'La Ignorancia',
-        shortName: 'Ignorancia',
-        color: '#27272a',
+        shortName: 'La Ignorancia',
+        color: '#18181b',
         connected: true,
         isIgnorance: true
       }
@@ -430,12 +421,14 @@ document.addEventListener('DOMContentLoaded', () => {
       const pill = document.createElement('div');
       pill.className = `score-pill ${isTurn ? 'is-active' : ''} ${p.connected && !p.isIgnorance ? 'is-connected' : ''}`;
 
-      const tokenBg = p.isIgnorance ? '#27272a' : p.color;
+      const tokenHtml = p.isIgnorance
+        ? '<span class="score-pill-token token-ignorancia" title="Ficha Negra: La Ignorancia"></span>'
+        : `<span class="score-pill-token" style="background-color: ${p.color};">${p.token}</span>`;
       const dotHtml = p.isIgnorance ? '' : '<span class="score-conn-dot" title="Estado del celular"></span>';
 
       pill.innerHTML = `
-        <span class="score-pill-token" style="background-color: ${tokenBg};">${p.token}</span>
-        <span class="score-pill-name">${p.shortName}</span>
+        ${tokenHtml}
+        <span class="score-pill-name">${p.name}</span>
         <span class="score-pill-km">${p.km}&nbsp;km</span>
         ${dotHtml}
       `;
@@ -467,6 +460,11 @@ document.addEventListener('DOMContentLoaded', () => {
   // ========================================================
   // 4. ESTADO DE LA COLUMNA DERECHA (UN SOLO PANEL ACTIVO)
   // ========================================================
+  function getActiveTeamObject() {
+    if (!gameState) return { name: 'Equipo Rojo', color: '#d93829', token: '1' };
+    return gameState.activeTeam || gameState.teams[gameState.currentTeamIndex] || gameState.teams[0];
+  }
+
   function renderStageFromState(state) {
     const activeTeam = state.activeTeam || state.teams[state.currentTeamIndex];
     if (!activeTeam) return;
@@ -496,7 +494,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (state.phase === 'turn_start') {
       clearInterval(timerInterval);
-      // Mostrar únicamente el panel del dado; ocultar la tarjeta de pregunta vacía
       diceStageCard.style.display = 'flex';
       triviaCardSurface.style.display = 'none';
       svgDieWrapper.classList.remove('rolling');
@@ -505,21 +502,22 @@ document.addEventListener('DOMContentLoaded', () => {
       dicePhasePill.textContent = 'Listo para tirar el dado';
       diceInstructionTitle.textContent = `${activeTeam.name} lanza el dado`;
       diceInstructionSub.textContent = activeTeam.connected
-        ? 'Presiona "Girar el dado" en el celular del equipo para sortear la categoría y abrir la pregunta.'
-        : `Conecta el celular del equipo en ${window.location.host}/play.html o gira el dado desde aquí.`;
+        ? `Presiona "Girar el dado" en el celular de ${activeTeam.name} para sortear la categoría y abrir la pregunta.`
+        : `Conecta el celular de ${activeTeam.name} en ${window.location.host}/play.html para iniciar su turno.`;
     } else if (state.phase === 'dice_rolling' && state.diceResult) {
       diceStageCard.style.display = 'flex';
       triviaCardSurface.style.display = 'none';
       renderDiePips(state.diceResult.dieRoll || 6);
       dicePhasePill.textContent = `Cara ${state.diceResult.dieRoll || state.diceResult.stakeKm}`;
       diceInstructionTitle.textContent = `${state.diceResult.category.name} por ${state.diceResult.stakeKm}\u00A0km`;
-      diceInstructionSub.textContent = 'Abriendo tarjeta de pregunta en pantalla y en el celular del equipo...';
+      diceInstructionSub.textContent = `Abriendo pregunta para ${activeTeam.name}...`;
     } else if (state.phase === 'question' && state.currentQuestion) {
-      populateQuestionCard(state.currentQuestion, state.selectedOption);
+      populateQuestionCard(state.currentQuestion, state.selectedOption, activeTeam);
     }
   }
 
-  function populateQuestionCard(q, selectedIdx = null) {
+  function populateQuestionCard(q, selectedIdx = null, activeTeam = null) {
+    const teamObj = activeTeam || getActiveTeamObject();
     diceStageCard.style.display = 'none';
     triviaCardSurface.style.display = 'flex';
     triviaFeedbackFooter.style.display = 'none';
@@ -534,6 +532,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const letters = ['A', 'B', 'C', 'D'];
     Array.from(triviaOptionsList.children).forEach((row, idx) => {
       row.className = 'sheet-option';
+      row.style.removeProperty('--selected-team-color');
       row.querySelector('.sheet-option-key').textContent = letters[idx];
       row.querySelector('.sheet-option-label').textContent = q.options[idx] || '';
       const tagEl = row.querySelector('.sheet-option-tag');
@@ -541,19 +540,26 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (selectedIdx === idx) {
         row.classList.add('is-team-selected');
-        tagEl.textContent = 'Seleccionada por el equipo';
+        row.style.setProperty('--selected-team-color', teamObj.color || '#d97706');
+        tagEl.textContent = `Seleccionada por ${teamObj.name}`;
       }
     });
   }
 
-  function highlightLiveTeamSelection(optionIndex, teamName) {
+  function highlightLiveTeamSelection(optionIndex, teamName, teamColor) {
+    const activeTeam = getActiveTeamObject();
+    const resolvedName = teamName || activeTeam.name;
+    const resolvedColor = teamColor || activeTeam.color || '#d97706';
+
     Array.from(triviaOptionsList.children).forEach((row, idx) => {
       row.classList.remove('is-team-selected');
       const tagEl = row.querySelector('.sheet-option-tag');
       if (idx === optionIndex) {
         row.classList.add('is-team-selected');
-        tagEl.textContent = `Seleccionada por ${teamName || 'el equipo'}`;
+        row.style.setProperty('--selected-team-color', resolvedColor);
+        tagEl.textContent = `Seleccionada por ${resolvedName}`;
       } else {
+        row.style.removeProperty('--selected-team-color');
         tagEl.textContent = '';
       }
     });
@@ -590,8 +596,9 @@ document.addEventListener('DOMContentLoaded', () => {
     diceStageCard.style.display = 'none';
     triviaCardSurface.style.display = 'flex';
 
-    const chosenIdx = res.chosenIndex !== undefined ? res.chosenIndex : res.winningOption;
+    const chosenIdx = res.chosenIndex !== undefined ? res.chosenIndex : res.chosenOption;
     const correctIdx = res.correctIndex;
+    const teamLabel = res.teamName || getActiveTeamObject().name;
 
     Array.from(triviaOptionsList.children).forEach((row, idx) => {
       row.classList.remove('is-team-selected', 'is-correct', 'is-wrong-choice');
@@ -600,10 +607,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (idx === correctIdx) {
         row.classList.add('is-correct');
-        tagEl.textContent = chosenIdx === correctIdx ? 'Respuesta del equipo · Correcta' : 'Respuesta correcta';
+        tagEl.textContent = chosenIdx === correctIdx
+          ? `Seleccionada por ${teamLabel} · Correcta`
+          : 'Respuesta correcta';
       } else if (idx === chosenIdx) {
         row.classList.add('is-wrong-choice');
-        tagEl.textContent = 'Selección incorrecta';
+        tagEl.textContent = `Seleccionada por ${teamLabel} · Incorrecta`;
       }
     });
 
@@ -611,15 +620,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (res.isCorrect) {
       window.maratonAudio.playCorrect();
-      feedbackVerdict.textContent = `Respuesta correcta · Avanza ${res.teamName || 'el equipo'}`;
+      feedbackVerdict.textContent = `Respuesta correcta · Avanza ${teamLabel}`;
       feedbackVerdict.style.color = '#15803d';
       feedbackKmDelta.textContent = `+${res.kmChange || res.kmGained || 1}\u00A0km`;
       feedbackKmDelta.style.backgroundColor = '#15803d';
     } else {
       window.maratonAudio.playWrong();
-      feedbackVerdict.textContent = 'Respuesta incorrecta · Avanza La Ignorancia';
+      feedbackVerdict.textContent = `${teamLabel} falló · Avanza La Ignorancia`;
       feedbackVerdict.style.color = '#b91c1c';
-      feedbackKmDelta.textContent = `+${res.ignoranciaGain || res.ignoranceAdvance || 1}\u00A0km Ignorancia`;
+      feedbackKmDelta.textContent = `+${res.ignoranciaGain || res.ignoranceAdvance || 1}\u00A0km La Ignorancia`;
       feedbackKmDelta.style.backgroundColor = '#b91c1c';
     }
 
@@ -640,7 +649,7 @@ document.addEventListener('DOMContentLoaded', () => {
       victorySub.textContent = 'Cruzaron la meta de los 42 kilómetros antes que La Ignorancia.';
     } else {
       victoryHeadline.textContent = 'La Ignorancia cruzó la meta primero';
-      victorySub.textContent = 'La ficha negra alcanzó el kilómetro 42. Inicia una nueva partida para la revancha.';
+      victorySub.textContent = 'La ficha negra alcanzó el kilómetro 42.';
     }
   }
 
@@ -672,6 +681,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   socket.on('dice:rolled', (data) => {
     const roll = data.diceResult || data.dice || {};
+    const activeTeam = data.activeTeam || getActiveTeamObject();
     window.maratonAudio.playDiceRoll();
 
     diceStageCard.style.display = 'flex';
@@ -686,13 +696,14 @@ document.addEventListener('DOMContentLoaded', () => {
       const stake = roll.stakeKm || roll.km || 2;
       dicePhasePill.textContent = `Cara ${roll.dieRoll || stake}`;
       diceInstructionTitle.textContent = `${catName} por ${stake}\u00A0km`;
-      diceInstructionSub.textContent = 'Abriendo pregunta en pantalla y en el celular del equipo...';
+      diceInstructionSub.textContent = `Abriendo pregunta para ${activeTeam.name}...`;
     }, 600);
   });
 
   socket.on('question:new', (payload) => {
     const q = payload.question || payload;
     if (!q) return;
+    const activeTeam = payload.activeTeam || getActiveTeamObject();
     window.maratonAudio.playQuestionReveal();
     populateQuestionCard({
       prompt: q.prompt || q.question,
@@ -700,13 +711,13 @@ document.addEventListener('DOMContentLoaded', () => {
       category: q.category || q.categoryInfo,
       stakeKm: q.stakeKm || q.kmStake || payload.kmStake || 2,
       timeLimitSec: q.timeLimitSec || q.timeLimit || 30
-    }, null);
+    }, null, activeTeam);
     startQuestionCountdown(q.timeLimitSec || q.timeLimit || 30);
   });
 
   socket.on('team:option_selected', (data) => {
     window.maratonAudio.playOptionSelect(data.optionIndex);
-    highlightLiveTeamSelection(data.optionIndex, data.teamShortName || data.teamName);
+    highlightLiveTeamSelection(data.optionIndex, data.teamName, data.teamColor);
   });
 
   socket.on('question:resolved', (res) => {
@@ -715,19 +726,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   socket.on('game:victory', (data) => {
     showVictoryBanner(data.winner);
-  });
-
-  function triggerFallbackRoll() {
-    unlockAudioFromGesture();
-    socket.emit('host:roll_dice', { roomCode });
-  }
-
-  svgDieWrapper.addEventListener('click', triggerFallbackRoll);
-  btnBoardRollFallback.addEventListener('click', triggerFallbackRoll);
-
-  btnNextTurnNow.addEventListener('click', () => {
-    unlockAudioFromGesture();
-    socket.emit('turn:next', { roomCode });
   });
 
   initSvgBoard();

@@ -106,6 +106,7 @@ class MaratonGame {
 
     if (customName && customName.trim().length > 0) {
       team.name = customName.trim().substring(0, 28);
+      team.shortName = team.name;
     }
 
     team.connected = true;
@@ -353,8 +354,11 @@ class MaratonGame {
       kmStake: stake,
       discarded: [...this.currentDiscarded],
       selectedOption: this.selectedOption,
+      selectedByTeamName: this.getActiveTeam().name,
+      selectedByTeamColor: this.getActiveTeam().color,
       activeTeam: this.getActiveTeam().id,
       activeTeamName: this.getActiveTeam().name,
+      activeTeamColor: this.getActiveTeam().color,
       activeVocero: this.getActiveCaptain(this.getActiveTeam()),
       timeLimit: this.timePerQuestion,
       timeLimitSec: this.timePerQuestion
@@ -381,6 +385,7 @@ class MaratonGame {
       success: true,
       teamId: activeTeam.id,
       teamName: activeTeam.name,
+      teamColor: activeTeam.color,
       optionIndex
     };
   }

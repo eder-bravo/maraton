@@ -311,7 +311,6 @@ body.phone-body {
 
 /* Estado B: Hoja de Pregunta */
 .phone-question-sheet {
-  flex: 1;
   display: flex;
   flex-direction: column;
   background-color: var(--paper);
@@ -324,7 +323,7 @@ body.phone-body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: var(--s-4);
+  margin-bottom: var(--s-3);
 }
 
 .phone-cat-wrap {
@@ -359,16 +358,15 @@ body.phone-body {
   font-size: 20px;
   font-weight: 700;
   color: var(--ink-dark);
-  line-height: 1.38;
-  margin-bottom: var(--s-5);
+  line-height: 1.35;
+  margin-bottom: var(--s-4);
 }
 
 .phone-options-list {
   display: flex;
   flex-direction: column;
   gap: var(--s-3);
-  margin-bottom: var(--s-5);
-  flex: 1;
+  margin-bottom: var(--s-4);
 }
 
 .phone-opt-card {

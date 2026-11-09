@@ -294,6 +294,7 @@ io.on('connection', socket => {
     io.to(`room_${currentRoomCode}`).emit('team:option_selected', {
       teamId: res.teamId,
       teamName: res.teamName,
+      teamColor: res.teamColor,
       optionIndex
     });
     broadcastState(currentRoomCode, game);

@@ -22,7 +22,7 @@
     </div>
 
     <!-- ======================================================== -->
-    <!-- BARRA SUPERIOR ÚNICA (MARCADOR UNIFICADO + CONTROLES)    -->
+    <!-- BARRA SUPERIOR ÚNICA (MARCADOR UNIFICADO + AUDIO)        -->
     <!-- ======================================================== -->
     <header class="topbar">
       <div class="topbar-brand">
@@ -30,13 +30,12 @@
         <span class="brand-name">Maratón Clásico</span>
       </div>
 
-      <!-- Marcador único de los 4 equipos y La Ignorancia (sin duplicados abajo) -->
+      <!-- Marcador único de los 4 equipos y La Ignorancia -->
       <nav class="scoreboard-ribbon" id="scoreboard-ribbon" aria-label="Posiciones en la pista">
         <!-- Renderizado por host.js -->
       </nav>
 
       <div class="topbar-utilities">
-        <a href="/play.html" target="_blank" class="join-link" id="play-url-display">maraton.ederbravo.com/play.html</a>
         <button type="button" class="btn btn-ghost" id="btn-audio-master" aria-label="Alternar audio y música">Audio activo</button>
         <button type="button" class="btn btn-ghost" id="btn-reset-game" aria-label="Reiniciar partida">Reiniciar</button>
       </div>
@@ -78,7 +77,7 @@
           <!-- Capa de las 43 casillas (Km 0 a Km 42) -->
           <g id="casillas-layer"></g>
 
-          <!-- Capa de fichas numeradas (1, 2, 3, 4 e IG) -->
+          <!-- Capa de fichas (1, 2, 3, 4 y ficha negra de La Ignorancia) -->
           <g id="pawns-layer"></g>
         </svg>
       </section>
@@ -108,13 +107,13 @@
         </header>
 
         <!-- ====================================================== -->
-        <!-- ESTADO 1: ESPERANDO TIRO DEL DADO (OCUPA TODO EL PANEL) -->
+        <!-- ESTADO 1: ESPERANDO TIRO DEL DADO DESDE EL CELULAR     -->
         <!-- ====================================================== -->
         <div class="roll-stage" id="dice-stage-card">
           <div class="roll-stage-inner">
             <span class="stage-tag" id="dice-phase-pill">Esperando lanzamiento</span>
 
-            <div class="die-figure" id="svg-die-wrapper" title="Girar el dado">
+            <div class="die-figure" id="svg-die-wrapper">
               <svg id="die-svg" viewBox="0 0 100 100" width="144" height="144" role="img" aria-label="Dado de seis caras">
                 <rect x="6" y="6" width="88" height="88" rx="20" fill="#f5f2ea" stroke="#d5cfc0" stroke-width="3"/>
                 <g id="die-pips-layer">
@@ -131,19 +130,13 @@
               Equipo Rojo tiene el turno para girar el dado
             </h2>
             <p class="roll-subline" id="dice-instruction-sub">
-              Presiona "Girar el dado" en el celular del equipo para sortear la categoría y abrir la pregunta.
+              El equipo presiona "Girar el dado" desde su celular para sortear la categoría y abrir la pregunta.
             </p>
-
-            <div class="roll-actions">
-              <button type="button" class="btn btn-secondary" id="btn-board-roll-fallback">
-                Girar dado desde pantalla
-              </button>
-            </div>
           </div>
         </div>
 
         <!-- ====================================================== -->
-        <!-- ESTADO 2: TARJETA DE PREGUNTA ACTIVA (SÓLO EN PREGUNTA) -->
+        <!-- ESTADO 2: TARJETA DE PREGUNTA ACTIVA E INTERACCIÓN     -->
         <!-- ====================================================== -->
         <article class="question-sheet" id="trivia-card-surface" style="display: none;">
           <header class="sheet-header" id="trivia-card-header">
@@ -188,17 +181,13 @@
             </div>
           </div>
 
-          <!-- Pie de resolución dentro de la tarjeta cuando se confirma respuesta -->
+          <!-- Pie de resolución automático (sin botones en el tablero) -->
           <footer class="sheet-resolution" id="trivia-feedback-footer" style="display: none;">
             <div class="resolution-top">
               <strong class="resolution-verdict" id="feedback-verdict">Respuesta correcta</strong>
               <span class="resolution-delta" id="feedback-km-delta">+2 km</span>
             </div>
             <p class="resolution-explanation" id="feedback-explanation"></p>
-            <div class="resolution-actions">
-              <span class="resolution-note">Siguiente turno automático en unos segundos</span>
-              <button type="button" class="btn btn-secondary" id="btn-next-turn-now">Siguiente turno</button>
-            </div>
           </footer>
         </article>
 
@@ -209,7 +198,6 @@
           <span class="stage-tag">Meta de 42 kilómetros alcanzada</span>
           <h2 class="victory-headline" id="victory-headline">Campeones del Maratón</h2>
           <p class="victory-sub" id="victory-sub"></p>
-          <button type="button" class="btn btn-primary" id="btn-new-match">Nueva partida</button>
         </div>
       </section>
     </main>

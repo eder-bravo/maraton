@@ -1,9 +1,7 @@
 /**
- * host.css - Diseño de Pantalla Principal de Maratón Clásico (Reglas de tasteskill.dev)
- * - Un solo sistema en 100svh con márgenes iguales (24px) y separación de 24px.
- * - Cero tarjetas triplemente anidadas alrededor del tablero.
- * - Un solo marcador en la barra superior (sin tiras duplicadas debajo del tablero).
- * - Un solo estado activo en la columna derecha (jamás mostrar cajas vacías "Opción A/B/C/D" mientras se espera el dado).
+ * host.css - Diseño de Pantalla Principal de Maratón Clásico (tasteskill.dev)
+ * Puramente de visualización: muestra el tablero de 42 km, el equipo actual,
+ * la pregunta activa y la selección en vivo con el nombre e insignia del equipo.
  */
 
 .board-shell {
@@ -17,9 +15,6 @@
   overflow: hidden;
 }
 
-/* ======================================================== */
-/* AVISO DE ACTIVACIÓN DE AUDIO                             */
-/* ======================================================== */
 .audio-notice {
   display: none;
   align-items: center;
@@ -40,14 +35,14 @@
 }
 
 /* ======================================================== */
-/* BARRA SUPERIOR ÚNICA (52px)                              */
+/* BARRA SUPERIOR ÚNICA                                     */
 /* ======================================================== */
 .topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--s-5);
-  height: 52px;
+  gap: var(--s-3);
+  min-height: 48px;
   padding-bottom: var(--s-3);
   border-bottom: 1px solid var(--hairline);
   flex-shrink: 0;
@@ -56,20 +51,20 @@
 .topbar-brand {
   display: flex;
   align-items: center;
-  gap: var(--s-3);
+  gap: var(--s-2);
   flex-shrink: 0;
 }
 
 .brand-mark {
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   border-radius: var(--r-sm);
   background-color: #0b2d18;
   border: 1.5px solid var(--accent-vermilion);
   color: var(--paper);
   font-family: Georgia, serif;
   font-weight: 900;
-  font-size: 22px;
+  font-size: 20px;
   line-height: 1;
   display: inline-flex;
   align-items: center;
@@ -77,30 +72,31 @@
 }
 
 .brand-name {
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--ink);
+  white-space: nowrap;
 }
 
-/* Marcador unificado en la barra superior */
 .scoreboard-ribbon {
   display: flex;
   align-items: center;
   gap: var(--s-2);
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
 .score-pill {
   display: inline-flex;
   align-items: center;
-  gap: var(--s-2);
-  height: 36px;
-  padding: 0 var(--s-3);
+  gap: 6px;
+  height: 34px;
+  padding: 0 10px;
   border-radius: var(--r-sm);
   background-color: var(--surface);
   border: 1px solid var(--hairline);
-  font-size: 14px;
+  font-size: 13px;
   color: var(--muted);
   transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
@@ -112,8 +108,8 @@
 }
 
 .score-pill-token {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
   font-size: 11px;
   font-weight: 800;
@@ -122,6 +118,11 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+}
+
+.score-pill-token.token-ignorancia {
+  background-color: #18181b;
+  border: 1.5px solid #ef4444;
 }
 
 .score-pill-name {
@@ -133,7 +134,6 @@
   font-family: var(--font-mono);
   font-weight: 700;
   color: var(--ink);
-  margin-left: 2px;
 }
 
 .score-conn-dot {
@@ -154,28 +154,12 @@
   flex-shrink: 0;
 }
 
-.join-link {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  color: var(--muted);
-  text-decoration: none;
-  padding: 6px 10px;
-  border-radius: var(--r-sm);
-  border: 1px solid var(--hairline);
-  transition: color 0.16s ease, border-color 0.16s ease;
-}
-
-.join-link:hover {
-  color: var(--ink);
-  border-color: var(--hairline-strong);
-}
-
 /* ======================================================== */
-/* ESCENARIO EN 2 COLUMNAS (IGUAL PESO Y ALINEACIÓN)        */
+/* ESCENARIO EN 2 COLUMNAS                                  */
 /* ======================================================== */
 .arena-grid {
   display: grid;
-  grid-template-columns: minmax(480px, calc(100svh - 92px)) minmax(460px, 1fr);
+  grid-template-columns: minmax(380px, 1.05fr) minmax(380px, 1fr);
   gap: var(--s-5);
   flex: 1;
   padding-top: var(--s-4);
@@ -183,9 +167,6 @@
   overflow: hidden;
 }
 
-/* ======================================================== */
-/* COLUMNA IZQUIERDA: TABLERO ESPIRAL SIN CAJAS ANIDADAS    */
-/* ======================================================== */
 .board-canvas-wrap {
   display: flex;
   align-items: center;
@@ -196,10 +177,10 @@
 }
 
 .board-canvas-wrap svg {
+  width: 100%;
   height: 100%;
-  width: auto;
-  max-width: 100%;
-  max-height: 100%;
+  max-width: min(100%, calc(100svh - 92px));
+  max-height: calc(100svh - 92px);
   aspect-ratio: 1 / 1;
   display: block;
   border-radius: var(--r-lg);
@@ -235,7 +216,7 @@
 }
 
 /* ======================================================== */
-/* COLUMNA DERECHA: ESCENARIO ÚNICO DE TURNO Y PREGUNTA     */
+/* COLUMNA DERECHA: EQUIPO EN TURNO Y PREGUNTA              */
 /* ======================================================== */
 .turn-stage {
   display: flex;
@@ -245,12 +226,11 @@
   height: 100%;
 }
 
-/* Cabecera del equipo en turno: un paso sobre el fondo (#101612), borde de 1px */
 .turn-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--s-5);
+  gap: var(--s-4);
   background-color: var(--surface);
   border: 1px solid var(--hairline);
   border-top: 1px solid var(--top-highlight);
@@ -262,18 +242,18 @@
 .turn-identity {
   display: flex;
   align-items: center;
-  gap: var(--s-4);
+  gap: var(--s-3);
   min-width: 0;
 }
 
 .turn-token {
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   background-color: var(--team-rojo);
   border: 2px solid var(--paper);
   color: #ffffff;
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 800;
   display: inline-flex;
   align-items: center;
@@ -294,7 +274,7 @@
 }
 
 .turn-team-name {
-  font-size: clamp(22px, 1.8vw, 28px);
+  font-size: clamp(20px, 1.6vw, 26px);
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--ink);
@@ -307,7 +287,7 @@
 .turn-stats {
   display: flex;
   align-items: center;
-  gap: var(--s-5);
+  gap: var(--s-4);
   flex-shrink: 0;
 }
 
@@ -325,7 +305,7 @@
 
 .stat-value {
   font-family: var(--font-mono);
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 700;
   color: var(--ink);
   line-height: 1.2;
@@ -336,7 +316,7 @@
 }
 
 /* ======================================================== */
-/* ESTADO 1: PANEL DE LANZAMIENTO DEL DADO (ESPACIO COMPLETO) */
+/* ESTADO 1: PANEL DE ESPERA DE DADO                        */
 /* ======================================================== */
 .roll-stage {
   flex: 1;
@@ -347,12 +327,12 @@
   border: 1px solid var(--hairline);
   border-top: 1px solid var(--top-highlight);
   border-radius: var(--r-lg);
-  padding: var(--s-7);
+  padding: var(--s-6);
   min-height: 0;
 }
 
 .roll-stage-inner {
-  max-width: 460px;
+  max-width: 440px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -367,18 +347,12 @@
   border: 1px solid rgba(229, 168, 18, 0.28);
   padding: 4px 12px;
   border-radius: 999px;
-  margin-bottom: var(--s-6);
+  margin-bottom: var(--s-5);
 }
 
 .die-figure {
-  cursor: pointer;
-  margin-bottom: var(--s-6);
+  margin-bottom: var(--s-5);
   filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.45));
-  transition: transform 0.2s ease;
-}
-
-.die-figure:hover {
-  transform: translateY(-2px);
 }
 
 .die-figure.rolling svg {
@@ -392,7 +366,7 @@
 }
 
 .roll-headline {
-  font-size: clamp(24px, 2vw, 32px);
+  font-size: clamp(22px, 1.8vw, 30px);
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--ink);
@@ -404,17 +378,11 @@
   font-size: 16px;
   color: var(--ink-secondary);
   line-height: 1.55;
-  max-width: 42ch;
-  margin-bottom: var(--s-6);
-}
-
-.roll-actions {
-  display: flex;
-  justify-content: center;
+  max-width: 40ch;
 }
 
 /* ======================================================== */
-/* ESTADO 2: TARJETA DE PREGUNTA ACTIVA (PAPEL CLÁSICO)     */
+/* ESTADO 2: HOJA DE PREGUNTA E INTERACCIÓN EN VIVO         */
 /* ======================================================== */
 .question-sheet {
   flex: 1;
@@ -424,7 +392,7 @@
   color: var(--ink-dark);
   border: 1px solid var(--paper-border);
   border-radius: var(--r-lg);
-  padding: var(--s-6);
+  padding: var(--s-5);
   min-height: 0;
   overflow: hidden;
 }
@@ -433,8 +401,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--s-4);
-  margin-bottom: var(--s-3);
+  gap: var(--s-3);
+  margin-bottom: var(--s-2);
   flex-shrink: 0;
 }
 
@@ -477,7 +445,7 @@
   font-size: 15px;
   font-weight: 700;
   color: var(--ink-dark-muted);
-  min-width: 42px;
+  min-width: 40px;
   text-align: right;
 }
 
@@ -487,7 +455,7 @@
   background-color: rgba(20, 22, 20, 0.1);
   border-radius: 999px;
   overflow: hidden;
-  margin-bottom: var(--s-6);
+  margin-bottom: var(--s-4);
   flex-shrink: 0;
 }
 
@@ -499,23 +467,22 @@
 }
 
 .sheet-question-wrap {
-  margin-bottom: var(--s-6);
+  margin-bottom: var(--s-4);
   flex-shrink: 0;
 }
 
 .sheet-question-text {
-  font-size: clamp(22px, 1.85vw, 30px);
+  font-size: clamp(20px, 1.6vw, 26px);
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--ink-dark);
-  line-height: 1.35;
+  line-height: 1.32;
 }
 
-/* Cuadrícula 2x2 de opciones con espaciado generoso (24px) */
 .sheet-options-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: var(--s-4);
+  gap: var(--s-3);
   flex: 1;
   min-height: 0;
 }
@@ -525,15 +492,15 @@
   flex-direction: column;
   justify-content: space-between;
   background-color: var(--paper-muted);
-  border: 1.5px solid rgba(20, 22, 20, 0.12);
+  border: 2px solid rgba(20, 22, 20, 0.12);
   border-radius: var(--r-md);
-  padding: var(--s-5);
+  padding: var(--s-4);
   transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
 }
 
 .sheet-option-key {
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   border-radius: var(--r-sm);
   background-color: var(--ink-dark);
   color: var(--paper);
@@ -542,47 +509,49 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: var(--s-3);
+  margin-bottom: var(--s-2);
   flex-shrink: 0;
 }
 
 .sheet-option-label {
-  font-size: clamp(17px, 1.15vw, 20px);
+  font-size: clamp(16px, 1.1vw, 19px);
   font-weight: 600;
   color: var(--ink-dark);
-  line-height: 1.4;
+  line-height: 1.35;
   flex: 1;
 }
 
 .sheet-option-tag {
   display: none;
+  align-items: center;
+  gap: 6px;
   align-self: flex-start;
-  margin-top: var(--s-3);
+  margin-top: var(--s-2);
   font-size: 13px;
-  font-weight: 600;
-  padding: 3px 10px;
+  font-weight: 700;
+  padding: 4px 12px;
   border-radius: 999px;
 }
 
-/* Selección en tiempo real desde el celular */
+/* Selección en tiempo real desde el celular del equipo */
 .sheet-option.is-team-selected {
   background-color: #fef3c7;
-  border-color: #d97706;
+  border-color: var(--selected-team-color, #d97706);
   transform: translateY(-2px);
 }
 
 .sheet-option.is-team-selected .sheet-option-key {
-  background-color: #d97706;
+  background-color: var(--selected-team-color, #d97706);
   color: #ffffff;
 }
 
 .sheet-option.is-team-selected .sheet-option-tag {
-  display: inline-block;
-  background-color: #d97706;
+  display: inline-flex;
+  background-color: var(--selected-team-color, #d97706);
   color: #ffffff;
 }
 
-/* Respuesta confirmada: Correcta / Incorrecta */
+/* Respuesta confirmada */
 .sheet-option.is-correct {
   background-color: #dcfce7;
   border-color: #15803d;
@@ -594,7 +563,7 @@
 }
 
 .sheet-option.is-correct .sheet-option-tag {
-  display: inline-block;
+  display: inline-flex;
   background-color: #15803d;
   color: #ffffff;
 }
@@ -610,15 +579,15 @@
 }
 
 .sheet-option.is-wrong-choice .sheet-option-tag {
-  display: inline-block;
+  display: inline-flex;
   background-color: #b91c1c;
   color: #ffffff;
 }
 
 /* Pie de resolución */
 .sheet-resolution {
-  margin-top: var(--s-4);
-  padding-top: var(--s-4);
+  margin-top: var(--s-3);
+  padding-top: var(--s-3);
   border-top: 1px solid var(--paper-border);
   flex-shrink: 0;
 }
@@ -627,17 +596,17 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: var(--s-2);
+  margin-bottom: var(--s-1);
 }
 
 .resolution-verdict {
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 700;
 }
 
 .resolution-delta {
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
   padding: 4px 10px;
   border-radius: 999px;
@@ -648,25 +617,9 @@
 .resolution-explanation {
   font-size: 15px;
   color: var(--ink-dark-muted);
-  line-height: 1.5;
-  margin-bottom: var(--s-3);
+  line-height: 1.45;
 }
 
-.resolution-actions {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--s-4);
-}
-
-.resolution-note {
-  font-size: 13px;
-  color: var(--ink-dark-muted);
-}
-
-/* ======================================================== */
-/* ESTADO 3: META ALCANZADA                                 */
-/* ======================================================== */
 .victory-sheet {
   flex: 1;
   display: flex;
@@ -691,24 +644,18 @@
   font-size: 18px;
   color: var(--ink-secondary);
   max-width: 44ch;
-  margin-bottom: var(--s-6);
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 820px) {
   .board-shell {
     height: auto;
     min-height: 100svh;
     overflow-y: auto;
   }
-  .topbar {
-    flex-wrap: wrap;
-    height: auto;
-    padding-bottom: var(--s-3);
-  }
   .arena-grid {
     grid-template-columns: 1fr;
   }
   .board-canvas-wrap svg {
-    max-height: 520px;
+    max-height: 480px;
   }
 }
