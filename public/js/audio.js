@@ -1,92 +1,443 @@
 /**
- * audio.js - Sintetizador Procedural con Web Audio API para Maratón
- * Cero dependencias externas, cero latencia, 100% confiable en navegadores modernos
+ * audio.js - Motor de Audio de Estudio y Música de Fondo para Maratón Clásico
+ * Incluye música instrumental continua (estilo concurso clásico) con auto-ducking
+ * y efectos sonoros para cada interacción de preguntas, respuestas y avance de fichas.
  */
 
 class MaratonAudio {
   constructor() {
     this.ctx = null;
-    this.muted = false;
-    this.volume = 0.8;
+    this.masterGain = null;
+    this.musicGain = null;
+    this.sfxGain = null;
+    this.noiseBuffer = null;
+
+    this.sfxMuted = false;
+    this.musicEnabled = false;
+    this.musicPlaying = false;
+    this.musicTimer = null;
+    this.stepIndex = 0;
+
+    this.baseMusicVolume = 0.24;
+    this.baseSfxVolume = 0.85;
   }
 
   init() {
     if (!this.ctx) {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (AudioCtx) {
-        this.ctx = new AudioCtx();
-      }
+      if (!AudioCtx) return false;
+      this.ctx = new AudioCtx();
+
+      this.masterGain = this.ctx.createGain();
+      this.masterGain.gain.setValueAtTime(1.0, this.ctx.currentTime);
+      this.masterGain.connect(this.ctx.destination);
+
+      this.musicGain = this.ctx.createGain();
+      this.musicGain.gain.setValueAtTime(this.baseMusicVolume, this.ctx.currentTime);
+      this.musicGain.connect(this.masterGain);
+
+      this.sfxGain = this.ctx.createGain();
+      this.sfxGain.gain.setValueAtTime(this.baseSfxVolume, this.ctx.currentTime);
+      this.sfxGain.connect(this.masterGain);
+
+      this._createNoiseBuffer();
     }
+
     if (this.ctx && this.ctx.state === 'suspended') {
-      this.ctx.resume();
+      this.ctx.resume().catch(() => {});
+    }
+    return Boolean(this.ctx && this.ctx.state === 'running');
+  }
+
+  isUnlocked() {
+    return Boolean(this.ctx && this.ctx.state === 'running');
+  }
+
+  _createNoiseBuffer() {
+    if (!this.ctx) return;
+    const bufferSize = this.ctx.sampleRate * 0.2;
+    const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      data[i] = Math.random() * 2 - 1;
+    }
+    this.noiseBuffer = buffer;
+  }
+
+  // Atenúa suavemente la música de fondo cuando suena un efecto importante
+  _duckMusic(durationSec = 0.8) {
+    if (!this.ctx || !this.musicGain || !this.musicEnabled) return;
+    const now = this.ctx.currentTime;
+    this.musicGain.gain.cancelScheduledValues(now);
+    this.musicGain.gain.setTargetAtTime(this.baseMusicVolume * 0.28, now, 0.04);
+    this.musicGain.gain.setTargetAtTime(this.baseMusicVolume, now + durationSec, 0.35);
+  }
+
+  // ========================================================
+  // MÚSICA DE FONDO PERMANENTE (ESTILO ESTUDIO MARATÓN)
+  // ========================================================
+  startBackgroundMusic() {
+    this.musicEnabled = true;
+    this.init();
+    if (this.musicPlaying) return;
+
+    this.musicPlaying = true;
+    if (this.ctx && this.musicGain) {
+      this.musicGain.gain.setTargetAtTime(this.baseMusicVolume, this.ctx.currentTime, 0.2);
+    }
+
+    // Secuenciador a 96 BPM (16 pasos por ciclo de 4 compases; cada paso = 312.5 ms)
+    const stepMs = 312.5;
+    const scheduleLoop = () => {
+      if (!this.musicEnabled) {
+        this.musicPlaying = false;
+        return;
+      }
+      if (this.ctx && this.ctx.state === 'running') {
+        this._playMusicStep(this.stepIndex);
+        this.stepIndex = (this.stepIndex + 1) % 32;
+      }
+      this.musicTimer = setTimeout(scheduleLoop, stepMs);
+    };
+
+    scheduleLoop();
+  }
+
+  stopBackgroundMusic() {
+    this.musicEnabled = false;
+    this.musicPlaying = false;
+    if (this.musicTimer) {
+      clearTimeout(this.musicTimer);
+      this.musicTimer = null;
+    }
+    if (this.ctx && this.musicGain) {
+      this.musicGain.gain.setTargetAtTime(0.0001, this.ctx.currentTime, 0.15);
     }
   }
 
-  toggleMute() {
-    this.muted = !this.muted;
-    return this.muted;
+  toggleBackgroundMusic() {
+    if (this.musicEnabled) {
+      this.stopBackgroundMusic();
+    } else {
+      this.startBackgroundMusic();
+    }
+    return this.musicEnabled;
   }
 
-  // Sonido de Dados Rodando
+  toggleSfx() {
+    this.sfxMuted = !this.sfxMuted;
+    if (this.ctx && this.sfxGain) {
+      this.sfxGain.gain.setTargetAtTime(this.sfxMuted ? 0 : this.baseSfxVolume, this.ctx.currentTime, 0.05);
+    }
+    return !this.sfxMuted;
+  }
+
+  // Compatibilidad con llamadas previas
+  toggle() {
+    return this.toggleSfx();
+  }
+
+  _playMusicStep(step) {
+    if (!this.ctx) return;
+    const now = this.ctx.currentTime;
+
+    // Progresión cálida de 4 acordes (Fmaj9 -> Dm9 -> Gm9 -> C13)
+    const chords = [
+      [174.61, 220.00, 261.63, 329.63, 392.00], // Fmaj9
+      [146.83, 220.00, 261.63, 329.63, 349.23], // Dm9
+      [196.00, 233.08, 293.66, 349.23, 440.00], // Gm9
+      [130.81, 220.00, 233.08, 329.63, 392.00]  // C13
+    ];
+
+    const bar = Math.floor(step / 8);
+    const beatInBar = step % 8;
+    const currentChord = chords[bar];
+
+    // 1. Acorde de Piano Eléctrico / Rhodes cálido al inicio de cada compás y sincopado suave en el paso 5
+    if (beatInBar === 0 || beatInBar === 5) {
+      const dur = beatInBar === 0 ? 1.45 : 0.75;
+      const vel = beatInBar === 0 ? 0.055 : 0.032;
+      currentChord.slice(1).forEach((freq, idx) => {
+        this._playWarmPadNote(freq, now + idx * 0.015, dur, vel);
+      });
+    }
+
+    // 2. Bajo acústico / sintético suave en tiempos principales
+    const bassNotes = [
+      [87.31, null, 110.00, null, 130.81, null, 110.00, 98.00],  // F
+      [73.42, null, 110.00, null, 146.83, null, 130.81, 110.00], // Dm
+      [98.00, null, 116.54, null, 146.83, null, 130.81, 116.54], // Gm
+      [65.41, null, 98.00,  null, 130.81, null, 146.83, 130.81]  // C
+    ];
+    const bassFreq = bassNotes[bar][beatInBar];
+    if (bassFreq) {
+      this._playBassNote(bassFreq, now, 0.28, 0.12);
+    }
+
+    // 3. Motivo melódico de vibráfono suave (ambiente de estudio de televisión)
+    const melody = {
+      0: 523.25, 2: 659.25, 4: 587.33, 6: 523.25,
+      8: 440.00, 11: 523.25, 12: 587.33,
+      16: 392.00, 18: 440.00, 20: 523.25, 22: 587.33,
+      24: 659.25, 27: 587.33, 28: 523.25, 30: 440.00
+    };
+    if (melody[step]) {
+      this._playVibeNote(melody[step], now, 0.42, 0.035);
+    }
+
+    // 4. Pulso sutil de escobillas / shaker
+    if (step % 2 === 1) {
+      this._playSoftBrush(now, 0.014);
+    }
+  }
+
+  _playWarmPadNote(freq, startTime, duration, amp) {
+    const ctx = this.ctx;
+    const osc = ctx.createOscillator();
+    const filter = ctx.createBiquadFilter();
+    const gain = ctx.createGain();
+
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(freq, startTime);
+
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(780, startTime);
+
+    gain.gain.setValueAtTime(0.0001, startTime);
+    gain.gain.linearRampToValueAtTime(amp, startTime + 0.06);
+    gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+    osc.connect(filter);
+    filter.connect(gain);
+    gain.connect(this.musicGain);
+
+    osc.start(startTime);
+    osc.stop(startTime + duration + 0.05);
+  }
+
+  _playBassNote(freq, startTime, duration, amp) {
+    const ctx = this.ctx;
+    const osc = ctx.createOscillator();
+    const filter = ctx.createBiquadFilter();
+    const gain = ctx.createGain();
+
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, startTime);
+
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(220, startTime);
+
+    gain.gain.setValueAtTime(0.0001, startTime);
+    gain.gain.linearRampToValueAtTime(amp, startTime + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+    osc.connect(filter);
+    filter.connect(gain);
+    gain.connect(this.musicGain);
+
+    osc.start(startTime);
+    osc.stop(startTime + duration + 0.03);
+  }
+
+  _playVibeNote(freq, startTime, duration, amp) {
+    const ctx = this.ctx;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, startTime);
+
+    gain.gain.setValueAtTime(0.0001, startTime);
+    gain.gain.linearRampToValueAtTime(amp, startTime + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+    osc.connect(gain);
+    gain.connect(this.musicGain);
+
+    osc.start(startTime);
+    osc.stop(startTime + duration + 0.03);
+  }
+
+  _playSoftBrush(startTime, amp) {
+    if (!this.noiseBuffer) return;
+    const ctx = this.ctx;
+    const src = ctx.createBufferSource();
+    src.buffer = this.noiseBuffer;
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(5200, startTime);
+    filter.Q.setValueAtTime(2.5, startTime);
+
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(amp, startTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.045);
+
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(this.musicGain);
+
+    src.start(startTime);
+    src.stop(startTime + 0.05);
+  }
+
+  // ========================================================
+  // EFECTOS DE SONIDO DE LAS INTERACCIONES (SFX)
+  // ========================================================
+
+  // Aviso de nuevo turno de equipo
+  playTurnChime() {
+    if (this.sfxMuted) return;
+    this.init();
+    if (!this.ctx) return;
+    this._duckMusic(0.5);
+
+    const ctx = this.ctx;
+    const now = ctx.currentTime;
+    [440, 587.33].forEach((freq, i) => {
+      const t = now + i * 0.11;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, t);
+      gain.gain.setValueAtTime(0.28, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.32);
+      osc.connect(gain);
+      gain.connect(this.sfxGain);
+      osc.start(t);
+      osc.stop(t + 0.35);
+    });
+  }
+
+  // Sonido de Dado Rodando y Cayendo
   playDiceRoll() {
-    if (this.muted) return;
+    if (this.sfxMuted) return;
+    this.init();
+    if (!this.ctx) return;
+    this._duckMusic(1.1);
+
+    const ctx = this.ctx;
+    const now = ctx.currentTime;
+
+    for (let i = 0; i < 8; i++) {
+      const burstTime = now + (i * 0.11) + (Math.random() * 0.02);
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(220 + i * 35 + Math.random() * 60, burstTime);
+      osc.frequency.exponentialRampToValueAtTime(85, burstTime + 0.075);
+
+      gain.gain.setValueAtTime(0.22 + (i * 0.02), burstTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, burstTime + 0.075);
+
+      osc.connect(gain);
+      gain.connect(this.sfxGain);
+
+      osc.start(burstTime);
+      osc.stop(burstTime + 0.085);
+    }
+
+    // Tono firme al detenerse el dado
+    const lockTime = now + 0.95;
+    const oscLock = ctx.createOscillator();
+    const gainLock = ctx.createGain();
+    oscLock.type = 'sine';
+    oscLock.frequency.setValueAtTime(523.25, lockTime);
+    oscLock.frequency.exponentialRampToValueAtTime(659.25, lockTime + 0.16);
+    gainLock.gain.setValueAtTime(0.32, lockTime);
+    gainLock.gain.exponentialRampToValueAtTime(0.001, lockTime + 0.25);
+    oscLock.connect(gainLock);
+    gainLock.connect(this.sfxGain);
+    oscLock.start(lockTime);
+    oscLock.stop(lockTime + 0.28);
+  }
+
+  // Aparición de la Tarjeta de Pregunta
+  playQuestionReveal() {
+    if (this.sfxMuted) return;
+    this.init();
+    if (!this.ctx) return;
+    this._duckMusic(0.6);
+
+    const ctx = this.ctx;
+    const now = ctx.currentTime;
+    const notes = [349.23, 440.00, 523.25, 698.46];
+    notes.forEach((freq, idx) => {
+      const t = now + idx * 0.055;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, t);
+      gain.gain.setValueAtTime(0.2, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+      osc.connect(gain);
+      gain.connect(this.sfxGain);
+      osc.start(t);
+      osc.stop(t + 0.38);
+    });
+  }
+
+  // Interacción cuando el equipo toca/selecciona una opción (A, B, C, D)
+  playOptionSelect(optionIdx = 0) {
+    if (this.sfxMuted) return;
     this.init();
     if (!this.ctx) return;
 
     const ctx = this.ctx;
     const now = ctx.currentTime;
+    const tones = [440.00, 493.88, 554.37, 659.25];
+    const freq = tones[optionIdx % 4] || 440;
 
-    for (let i = 0; i < 7; i++) {
-      const burstTime = now + (i * 0.1) + (Math.random() * 0.04);
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(freq, now);
+    osc.frequency.exponentialRampToValueAtTime(freq * 1.12, now + 0.09);
 
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(180 + Math.random() * 120, burstTime);
-      osc.frequency.exponentialRampToValueAtTime(60, burstTime + 0.08);
+    gain.gain.setValueAtTime(0.26, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
 
-      gain.gain.setValueAtTime(this.volume * (0.2 + (i / 10)), burstTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, burstTime + 0.08);
-
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-
-      osc.start(burstTime);
-      osc.stop(burstTime + 0.09);
-    }
+    osc.connect(gain);
+    gain.connect(this.sfxGain);
+    osc.start(now);
+    osc.stop(now + 0.15);
   }
 
-  // Salto / Paso de Peón avanzando en la casilla
-  playStepHop() {
-    if (this.muted) return;
+  // Salto de ficha de equipo avanzando casilla por casilla en el tablero
+  playStepHop(stepIdx = 0) {
+    if (this.sfxMuted) return;
     this.init();
     if (!this.ctx) return;
+    this._duckMusic(0.35);
 
     const ctx = this.ctx;
     const now = ctx.currentTime;
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
 
+    const baseFreq = 340 + (stepIdx * 45);
     osc.type = 'sine';
-    osc.frequency.setValueAtTime(320, now);
-    osc.frequency.exponentialRampToValueAtTime(640, now + 0.08);
-    osc.frequency.exponentialRampToValueAtTime(400, now + 0.15);
+    osc.frequency.setValueAtTime(baseFreq, now);
+    osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.65, now + 0.08);
+    osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.25, now + 0.16);
 
-    gain.gain.setValueAtTime(this.volume * 0.25, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+    gain.gain.setValueAtTime(0.32, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
 
     osc.connect(gain);
-    gain.connect(ctx.destination);
+    gain.connect(this.sfxGain);
 
     osc.start(now);
-    osc.stop(now + 0.16);
+    osc.stop(now + 0.18);
   }
 
-  // Pisada siniestra de La Ignorancia
+  // Avance pesado de La Ignorancia en el tablero
   playIgnoranceStomp() {
-    if (this.muted) return;
+    if (this.sfxMuted) return;
     this.init();
     if (!this.ctx) return;
+    this._duckMusic(0.45);
 
     const ctx = this.ctx;
     const now = ctx.currentTime;
@@ -94,22 +445,22 @@ class MaratonAudio {
     const gain = ctx.createGain();
 
     osc.type = 'sawtooth';
-    osc.frequency.setValueAtTime(110, now);
-    osc.frequency.exponentialRampToValueAtTime(45, now + 0.22);
+    osc.frequency.setValueAtTime(115, now);
+    osc.frequency.exponentialRampToValueAtTime(42, now + 0.24);
 
-    gain.gain.setValueAtTime(this.volume * 0.35, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+    gain.gain.setValueAtTime(0.38, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
 
     osc.connect(gain);
-    gain.connect(ctx.destination);
+    gain.connect(this.sfxGain);
 
     osc.start(now);
-    osc.stop(now + 0.23);
+    osc.stop(now + 0.26);
   }
 
-  // Tic-tac de reloj
+  // Tic-tac de reloj en los últimos segundos
   playTick() {
-    if (this.muted) return;
+    if (this.sfxMuted) return;
     this.init();
     if (!this.ctx) return;
 
@@ -119,161 +470,98 @@ class MaratonAudio {
     const gain = ctx.createGain();
 
     osc.type = 'sine';
-    osc.frequency.setValueAtTime(800, now);
-    osc.frequency.exponentialRampToValueAtTime(300, now + 0.04);
+    osc.frequency.setValueAtTime(840, now);
+    osc.frequency.exponentialRampToValueAtTime(320, now + 0.035);
 
-    gain.gain.setValueAtTime(this.volume * 0.15, now);
+    gain.gain.setValueAtTime(0.16, now);
     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
 
     osc.connect(gain);
-    gain.connect(ctx.destination);
+    gain.connect(this.sfxGain);
 
     osc.start(now);
-    osc.stop(now + 0.05);
+    osc.stop(now + 0.045);
   }
 
-  // Latido de corazón / Tensión (últimos 5 segundos)
-  playHeartbeat() {
-    if (this.muted) return;
-    this.init();
-    if (!this.ctx) return;
-
-    const ctx = this.ctx;
-    const now = ctx.currentTime;
-
-    const osc1 = ctx.createOscillator();
-    const gain1 = ctx.createGain();
-    osc1.type = 'sine';
-    osc1.frequency.setValueAtTime(65, now);
-    osc1.frequency.exponentialRampToValueAtTime(35, now + 0.12);
-    gain1.gain.setValueAtTime(this.volume * 0.4, now);
-    gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
-    osc1.connect(gain1);
-    gain1.connect(ctx.destination);
-    osc1.start(now);
-    osc1.stop(now + 0.13);
-
-    const osc2 = ctx.createOscillator();
-    const gain2 = ctx.createGain();
-    osc2.type = 'sine';
-    osc2.frequency.setValueAtTime(75, now + 0.18);
-    osc2.frequency.exponentialRampToValueAtTime(40, now + 0.28);
-    gain2.gain.setValueAtTime(this.volume * 0.35, now + 0.18);
-    gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
-    osc2.connect(gain2);
-    gain2.connect(ctx.destination);
-    osc2.start(now + 0.18);
-    osc2.stop(now + 0.29);
+  playClockTick() {
+    this.playTick();
   }
 
-  // Acierto: Acorde Mayor brillante y campana
+  // Respuesta Correcta
   playCorrect() {
-    if (this.muted) return;
+    if (this.sfxMuted) return;
     this.init();
     if (!this.ctx) return;
+    this._duckMusic(1.2);
 
     const ctx = this.ctx;
     const now = ctx.currentTime;
     const freqs = [523.25, 659.25, 783.99, 1046.50];
 
     freqs.forEach((freq, idx) => {
-      const startTime = now + (idx * 0.08);
+      const startTime = now + (idx * 0.075);
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
 
       osc.type = 'triangle';
       osc.frequency.setValueAtTime(freq, startTime);
 
-      gain.gain.setValueAtTime(this.volume * 0.25, startTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.6);
+      gain.gain.setValueAtTime(0.3, startTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.65);
 
       osc.connect(gain);
-      gain.connect(ctx.destination);
+      gain.connect(this.sfxGain);
 
       osc.start(startTime);
-      osc.stop(startTime + 0.65);
+      osc.stop(startTime + 0.7);
     });
   }
 
-  // Fallo: Zumbador / Buzzer de concurso
+  // Respuesta Incorrecta
   playWrong() {
-    if (this.muted) return;
+    if (this.sfxMuted) return;
     this.init();
     if (!this.ctx) return;
+    this._duckMusic(1.1);
 
     const ctx = this.ctx;
     const now = ctx.currentTime;
 
-    [130, 137].forEach(freq => {
+    [138.59, 146.83].forEach(freq => {
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
+      const filter = ctx.createBiquadFilter();
 
       osc.type = 'sawtooth';
       osc.frequency.setValueAtTime(freq, now);
+      osc.frequency.linearRampToValueAtTime(freq * 0.88, now + 0.5);
 
-      gain.gain.setValueAtTime(this.volume * 0.3, now);
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(600, now);
+
+      gain.gain.setValueAtTime(0.28, now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
 
-      osc.connect(gain);
-      gain.connect(ctx.destination);
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(this.sfxGain);
 
       osc.start(now);
       osc.stop(now + 0.6);
     });
   }
 
-  // La Ignorancia avanza: Acorde siniestro y risa malévola
+  // Motivo grave cuando avanza La Ignorancia
   playIgnoranceLaugh() {
-    if (this.muted) return;
-    this.init();
-    if (!this.ctx) return;
-
-    const ctx = this.ctx;
-    const now = ctx.currentTime;
-
-    const oscLow = ctx.createOscillator();
-    const gainLow = ctx.createGain();
-    oscLow.type = 'sawtooth';
-    oscLow.frequency.setValueAtTime(92.5, now);
-    gainLow.gain.setValueAtTime(this.volume * 0.35, now);
-    gainLow.gain.exponentialRampToValueAtTime(0.001, now + 1.2);
-    oscLow.connect(gainLow);
-    gainLow.connect(ctx.destination);
-    oscLow.start(now);
-    oscLow.stop(now + 1.3);
-
-    const laughs = [
-      { t: 0.15, f: 380 },
-      { t: 0.35, f: 340 },
-      { t: 0.55, f: 300 },
-      { t: 0.75, f: 260 }
-    ];
-
-    laughs.forEach(l => {
-      const startTime = now + l.t;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-
-      osc.type = 'sawtooth';
-      osc.frequency.setValueAtTime(l.f, startTime);
-      osc.frequency.exponentialRampToValueAtTime(l.f * 0.8, startTime + 0.14);
-
-      gain.gain.setValueAtTime(this.volume * 0.28, startTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.15);
-
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-
-      osc.start(startTime);
-      osc.stop(startTime + 0.16);
-    });
+    this.playWrong();
   }
 
-  // Fanfarria Triunfal Épica
+  // Fanfarria de Victoria en el Km 42
   playFanfare() {
-    if (this.muted) return;
+    if (this.sfxMuted) return;
     this.init();
     if (!this.ctx) return;
+    this._duckMusic(2.6);
 
     const ctx = this.ctx;
     const now = ctx.currentTime;
@@ -282,9 +570,9 @@ class MaratonAudio {
       { t: 0.0, d: 0.15, f: 392.00 },
       { t: 0.18, d: 0.15, f: 392.00 },
       { t: 0.36, d: 0.15, f: 392.00 },
-      { t: 0.54, d: 0.6, f: 523.25 },
-      { t: 1.2, d: 0.2, f: 659.25 },
-      { t: 1.45, d: 0.9, f: 783.99 }
+      { t: 0.54, d: 0.55, f: 523.25 },
+      { t: 1.15, d: 0.22, f: 659.25 },
+      { t: 1.42, d: 0.95, f: 783.99 }
     ];
 
     notes.forEach(n => {
@@ -295,11 +583,11 @@ class MaratonAudio {
       osc.type = 'triangle';
       osc.frequency.setValueAtTime(n.f, startTime);
 
-      gain.gain.setValueAtTime(this.volume * 0.3, startTime);
+      gain.gain.setValueAtTime(0.32, startTime);
       gain.gain.exponentialRampToValueAtTime(0.001, startTime + n.d);
 
       osc.connect(gain);
-      gain.connect(ctx.destination);
+      gain.connect(this.sfxGain);
 
       osc.start(startTime);
       osc.stop(startTime + n.d + 0.05);

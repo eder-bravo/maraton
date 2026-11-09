@@ -1,5 +1,5 @@
 /**
- * table.js - Lógica del Modo Mesa / Panel de Moderador
+ * table.js - Lógica del Panel Auxiliar de Moderación (Cero Emojis)
  */
 
 let socket = null;
@@ -36,18 +36,18 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   btnTableRoll.addEventListener('click', () => {
-    socket.emit('host:roll_dice');
+    socket.emit('host:roll_dice', { roomCode: currentRoomCode });
   });
 
   btnTableNext.addEventListener('click', () => {
-    socket.emit('host:next_question');
+    socket.emit('host:next_question', { roomCode: currentRoomCode });
   });
 
   btnTableCorrect.addEventListener('click', () => {
     if (currentQuestionData && currentQuestionData.correct !== undefined) {
-      socket.emit('player:confirm_answer', { optionIndex: currentQuestionData.correct });
+      socket.emit('team:confirm_answer', { optionIndex: currentQuestionData.correct });
     } else {
-      socket.emit('player:confirm_answer', { optionIndex: 0 });
+      socket.emit('team:confirm_answer', { optionIndex: 0 });
     }
   });
 
@@ -55,41 +55,28 @@ document.addEventListener('DOMContentLoaded', () => {
     socket.emit('host:resolve_timeout');
   });
 
-  // Ajuste manual de KM (exportado globalmente para los botones onclick)
   window.adjustKm = (targetId, delta) => {
     socket.emit('table:adjust_km', { targetId, delta });
   };
 
-  // --- RECEPCIÓN DE SOCKET.IO ---
-
-  socket.on('state:update', state => {
+  socket.on('state:sync', state => {
     if (!state) return;
-    renderTeamsControls(state.teams, state.activeTeam);
+    const activeId = state.activeTeam ? state.activeTeam.id : null;
+    renderTeamsControls(state.teams, activeId);
     tableKmIgnorancia.textContent = `${state.ignorancia.km} KM`;
+  });
 
-    if (state.question) {
-      displayReaderQuestion(state.question);
+  socket.on('question:new', data => {
+    if (data && data.question) {
+      displayReaderQuestion(data.question);
     }
-  });
-
-  socket.on('dice:rolled', dice => {
-    readerCat.className = `cat-badge ${dice.categoryKey}`;
-    readerCat.textContent = `${dice.category.icon} ${dice.category.name}`;
-    readerKm.textContent = `${dice.km} KM`;
-    readerQuestionText.textContent = `Dado tirado: ${dice.km} KM en juego para categoría ${dice.category.name}. Presiona "Siguiente Pregunta"`;
-    readerOptionsList.innerHTML = '';
-    readerExplanation.textContent = '';
-  });
-
-  socket.on('question:new', q => {
-    displayReaderQuestion(q);
   });
 
   socket.on('question:resolved', res => {
     readerQuestionText.textContent = res.isCorrect
-      ? `✅ ¡ACIERTO! ${res.teamName} sumó +${res.kmGained} KM`
-      : `❌ FALLO: La Ignorancia sumó +${res.ignoranceAdvance} KM`;
-    readerExplanation.textContent = res.explanation;
+      ? `ACIERTO: ${res.teamName} sumó +${res.kmGained} KM`
+      : `FALLO: La Ignorancia sumó +${res.ignoranceAdvance} KM`;
+    readerExplanation.textContent = res.explanation || '';
   });
 
   function renderTeamsControls(teams, activeTeamId) {
@@ -99,21 +86,18 @@ document.addEventListener('DOMContentLoaded', () => {
       row.className = 'team-row';
       row.style.borderLeftColor = team.color;
       if (team.id === activeTeamId) {
-        row.style.background = '#1a2744';
-        row.style.boxShadow = '0 0 10px rgba(59, 130, 246, 0.3)';
+        row.style.background = '#133e23';
       }
 
       row.innerHTML = `
         <div>
-          <strong style="color: ${team.color}; font-size: 1.15rem;">${team.icon} ${team.name}</strong>
-          <div style="color: #fbbf24; font-family: monospace; font-size: 1.2rem;">${team.km} KM</div>
-          <div style="font-size: 0.8rem; color: #94a3b8;">${team.membersCount} integrantes</div>
+          <strong style="color: ${team.color}; font-size: 1.05rem;">[${team.token || team.icon}] ${team.name}</strong>
+          <div style="color: #e5a812; font-family: monospace; font-size: 1.1rem;">${team.km} KM</div>
         </div>
         <div class="team-actions">
           <button class="btn btn-secondary btn-sm" onclick="adjustKm('${team.id}', -1)">-1</button>
           <button class="btn btn-primary btn-sm" onclick="adjustKm('${team.id}', 1)">+1</button>
           <button class="btn btn-primary btn-sm" onclick="adjustKm('${team.id}', 2)">+2</button>
-          <button class="btn btn-primary btn-sm" onclick="adjustKm('${team.id}', 3)">+3</button>
         </div>
       `;
       teamsControlsList.appendChild(row);
@@ -122,24 +106,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function displayReaderQuestion(q) {
     currentQuestionData = q;
-    readerCat.className = `cat-badge ${q.category}`;
-    readerCat.textContent = `${q.categoryInfo.icon} ${q.categoryInfo.name}`;
-    readerKm.textContent = `${q.kmStake} KM`;
-    readerQuestionText.textContent = q.question;
+    readerCat.textContent = q.category?.name || 'CULTURA GENERAL';
+    readerKm.textContent = `${q.stakeKm || 2} KM`;
+    readerQuestionText.textContent = q.prompt || q.question;
 
     readerOptionsList.innerHTML = '';
     const letters = ['A', 'B', 'C', 'D'];
-    q.options.forEach((opt, idx) => {
+    (q.options || []).forEach((opt, idx) => {
       const div = document.createElement('div');
-      const isCorrect = q.correct === idx;
-      div.className = `q-reader-opt ${isCorrect ? 'correct-answer' : ''}`;
-      div.innerHTML = `<strong>${letters[idx]})</strong> <span>${opt}</span> ${isCorrect ? '<span style="margin-left:auto; font-size:0.85rem;">(RESPUESTA CORRECTA)</span>' : ''}`;
+      div.className = 'q-reader-opt';
+      div.innerHTML = `<strong>${letters[idx]})</strong> <span>${opt}</span>`;
       readerOptionsList.appendChild(div);
     });
 
-    readerExplanation.textContent = q.explanation || '';
+    readerExplanation.textContent = '';
   }
 
-  // Conectar a sala inicial
   connectToRoom('MARA');
 });

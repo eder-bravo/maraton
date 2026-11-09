@@ -1,24 +1,24 @@
 /**
- * gameManager.js - Lógica del Videojuego Maratón Clásico para Equipos de 5
+ * gameManager.js - Motor de Juego de Maratón Clásico por Equipos
  */
 
 const fs = require('fs');
 const path = require('path');
 
 const CATEGORIES = {
-  geografia: { name: 'Geografía', color: '#2b6cb0', icon: '🌍' },
-  historia: { name: 'Historia', color: '#b7791f', icon: '📜' },
-  arte: { name: 'Arte y Literatura', color: '#c53030', icon: '🎨' },
-  ciencia: { name: 'Ciencias y Técnica', color: '#276749', icon: '🔬' },
-  deportes: { name: 'Deportes y Entretenimiento', color: '#dd6b20', icon: '⚽' },
-  cultura: { name: 'Cultura General y Retos', color: '#6b46c1', icon: '🎭' }
+  geografia: { name: 'Geografía', color: '#1d5fa7', code: 'GEO', icon: 'GEO' },
+  historia: { name: 'Historia', color: '#b86b14', code: 'HIS', icon: 'HIS' },
+  arte: { name: 'Arte y Literatura', color: '#b82929', code: 'ART', icon: 'ART' },
+  ciencia: { name: 'Ciencias y Técnica', color: '#1f7343', code: 'CIE', icon: 'CIE' },
+  deportes: { name: 'Deportes y Entretenimiento', color: '#c95118', code: 'DEP', icon: 'DEP' },
+  cultura: { name: 'Cultura General', color: '#5c3799', code: 'CUL', icon: 'CUL' }
 };
 
 const DEFAULT_TEAMS = [
-  { id: 'rojo', name: 'Los Halcones', color: '#e53e3e', icon: '🦅' },
-  { id: 'azul', name: 'Los Titanes', color: '#3182ce', icon: '⚡' },
-  { id: 'verde', name: 'Los Jaguares', color: '#38a169', icon: '🐆' },
-  { id: 'amarillo', name: 'Los Rayos', color: '#d69e2e', icon: '☀️' }
+  { id: 'rojo', name: 'Equipo Rojo — Halcones', shortName: 'Equipo Rojo', color: '#d93829', icon: '1', token: '1', code: 'E1' },
+  { id: 'azul', name: 'Equipo Azul — Titanes', shortName: 'Equipo Azul', color: '#1d63b8', icon: '2', token: '2', code: 'E2' },
+  { id: 'verde', name: 'Equipo Verde — Jaguares', shortName: 'Equipo Verde', color: '#1b8a4b', icon: '3', token: '3', code: 'E3' },
+  { id: 'amarillo', name: 'Equipo Amarillo — Rayos', shortName: 'Equipo Amarillo', color: '#d99316', icon: '4', token: '4', code: 'E4' }
 ];
 
 class MaratonGame {
@@ -26,49 +26,57 @@ class MaratonGame {
     this.roomCode = (roomCode || 'MARA').toUpperCase();
     this.targetKm = options.targetKm || 42;
     this.timePerQuestion = options.timePerQuestion || 30;
-    this.difficulty = options.difficulty || 'normal'; // normal o hard
+    this.difficulty = options.difficulty || 'normal';
     this.questionBank = Array.isArray(questionBank) && questionBank.length > 0
       ? [...questionBank]
       : this.loadDefaultQuestions();
-    
+
     this.usedQuestionIds = new Set();
-    this.phase = 'lobby'; // lobby, question, resolved, game_over
+    this.phase = 'lobby'; // lobby | turn_start | dice_rolling | question | resolved | game_over
     this.turnNumber = 0;
     this.activeTeamIndex = 0;
-    
-    // Ignorancia
+
+    // La Ignorancia
     this.ignorancia = {
       name: 'La Ignorancia',
       km: 0,
-      icon: '💀'
+      icon: 'IG',
+      token: 'IG',
+      code: 'IGN'
     };
-    
+
     // Equipos
     const teamConfigs = options.teams && options.teams.length >= 2 ? options.teams : DEFAULT_TEAMS;
-    this.teams = teamConfigs.map(t => ({
+    this.teams = teamConfigs.map((t, index) => ({
       id: t.id,
       name: t.name,
+      shortName: t.shortName || t.name.split('—')[0].trim(),
       color: t.color,
-      icon: t.icon,
+      icon: t.icon || String(index + 1),
+      token: t.token || t.icon || String(index + 1),
+      code: t.code || `E${index + 1}`,
       km: 0,
-      members: [], // { id, name, socketId, isCaptain }
+      connected: false,
+      controllerSocketId: null,
+      members: [],
       captainRotationIndex: 0,
       powerups: {
-        freno: 1,     // -2 km a la Ignorancia
-        doble: 1,     // x2 km en acierto o fallo
-        descarte: 1,  // 50/50 descarta 2 erróneas
-        cambio: 1     // Cambia pregunta
+        freno: 1,
+        doble: 1,
+        descarte: 1,
+        cambio: 1
       }
     }));
-    
-    // Turno activo
+
+    // Estado del turno activo
     this.currentQuestion = null;
     this.currentDice = null;
-    this.currentVotes = {}; // { [playerId]: optionIndex }
-    this.currentDiscarded = []; // opciones eliminadas por 50/50
+    this.selectedOption = null;
+    this.currentVotes = {};
+    this.currentDiscarded = [];
     this.doublePointsActive = false;
-    this.confirmedAnswer = null; // { optionIndex, confirmedBy, confirmedAt }
-    this.resolution = null; // { isCorrect, kmGained, teamId, winner }
+    this.confirmedAnswer = null;
+    this.resolution = null;
     this.winner = null;
     this.checkpointsTriggered = new Set();
   }
@@ -85,24 +93,60 @@ class MaratonGame {
     return [];
   }
 
-  // --- GESTIÓN DE JUGADORES Y EQUIPOS ---
+  // --- CONEXIÓN DE EQUIPOS Y JUGADORES ---
 
-  addPlayer({ socketId, playerName, teamId }) {
-    const cleanName = (playerName || 'Jugador').trim().substring(0, 20);
+  connectTeam({ socketId, teamId, customName }) {
     const team = this.teams.find(t => t.id === teamId);
     if (!team) {
       return { error: 'Equipo no válido' };
     }
 
-    // Máximo 5 integrantes por equipo
+    // Limpiar si este socket estaba en otro equipo
+    this.removePlayerBySocketId(socketId);
+
+    if (customName && customName.trim().length > 0) {
+      team.name = customName.trim().substring(0, 28);
+    }
+
+    team.connected = true;
+    team.controllerSocketId = socketId;
+
+    const player = {
+      id: `ctrl_${team.id}_${Date.now()}`,
+      socketId,
+      name: team.name,
+      teamId: team.id,
+      joinedAt: Date.now()
+    };
+
+    // En modo 1 celular por equipo, reemplazamos el controlador principal o lo añadimos
+    team.members = [player];
+
+    // Si el juego estaba en lobby, pasarlo automáticamente a turn_start listo para tirar el dado
+    if (this.phase === 'lobby') {
+      this.phase = 'turn_start';
+      this.turnNumber = 1;
+      this.activeTeamIndex = this.teams.findIndex(t => t.id === team.id);
+    } else if (this.phase === 'turn_start') {
+      this.ensureActiveTeamConnected();
+    }
+
+    return { success: true, player, team };
+  }
+
+  addPlayer({ socketId, playerName, teamId }) {
+    const cleanName = (playerName || 'Equipo').trim().substring(0, 24);
+    const team = this.teams.find(t => t.id === teamId);
+    if (!team) {
+      return { error: 'Equipo no válido' };
+    }
+
     if (team.members.length >= 5) {
       return { error: 'El equipo ya tiene 5 integrantes (cupo lleno)' };
     }
 
-    // Evitar duplicados por socketId
     this.removePlayerBySocketId(socketId);
 
-    const isFirstMember = team.members.length === 0;
     const player = {
       id: `p_${Date.now()}_${Math.random().toString(36).substr(2, 5)}`,
       socketId,
@@ -112,6 +156,9 @@ class MaratonGame {
     };
 
     team.members.push(player);
+    team.connected = true;
+    team.controllerSocketId = socketId;
+
     return { success: true, player, team };
   }
 
@@ -120,6 +167,10 @@ class MaratonGame {
       const idx = team.members.findIndex(m => m.socketId === socketId);
       if (idx !== -1) {
         const removed = team.members.splice(idx, 1)[0];
+        if (team.members.length === 0) {
+          team.connected = false;
+          team.controllerSocketId = null;
+        }
         return { team, player: removed };
       }
     }
@@ -135,13 +186,32 @@ class MaratonGame {
   }
 
   getActiveTeam() {
-    return this.teams[this.activeTeamIndex];
+    return this.teams[this.activeTeamIndex] || this.teams[0];
   }
 
   getActiveCaptain(team) {
     if (!team || team.members.length === 0) return null;
     const idx = team.captainRotationIndex % team.members.length;
     return team.members[idx];
+  }
+
+  ensureActiveTeamConnected() {
+    const anyConnected = this.teams.some(t => t.members.length > 0 || t.connected);
+    if (!anyConnected) return;
+
+    const current = this.teams[this.activeTeamIndex];
+    if (current && (current.members.length > 0 || current.connected)) {
+      return;
+    }
+
+    for (let offset = 1; offset <= this.teams.length; offset++) {
+      const candidateIdx = (this.activeTeamIndex + offset) % this.teams.length;
+      const candidate = this.teams[candidateIdx];
+      if (candidate.members.length > 0 || candidate.connected) {
+        this.activeTeamIndex = candidateIdx;
+        return;
+      }
+    }
   }
 
   // --- FLUJO DEL JUEGO ---
@@ -153,42 +223,84 @@ class MaratonGame {
     this.phase = 'turn_start';
     this.turnNumber = 1;
     this.activeTeamIndex = 0;
+    this.ensureActiveTeamConnected();
+    return { success: true, state: this.getPublicState() };
+  }
+
+  resetGame(targetKm = null) {
+    if (targetKm) this.targetKm = parseInt(targetKm, 10) || 42;
+    this.usedQuestionIds.clear();
+    this.turnNumber = 1;
+    this.activeTeamIndex = 0;
+    this.ignorancia.km = 0;
+    this.teams.forEach(t => {
+      t.km = 0;
+      t.powerups = { freno: 1, doble: 1, descarte: 1, cambio: 1 };
+    });
+    this.currentQuestion = null;
+    this.currentDice = null;
+    this.selectedOption = null;
+    this.currentVotes = {};
+    this.currentDiscarded = [];
+    this.doublePointsActive = false;
+    this.confirmedAnswer = null;
+    this.resolution = null;
+    this.winner = null;
+    this.phase = 'turn_start';
+    this.ensureActiveTeamConnected();
+    return { success: true, state: this.getPublicState() };
+  }
+
+  startNextTurn() {
+    if (this.phase === 'game_over') return { error: 'La partida ha terminado' };
+    this.phase = 'turn_start';
+    this.currentDice = null;
+    this.currentQuestion = null;
+    this.selectedOption = null;
+    this.resolution = null;
+    this.ensureActiveTeamConnected();
     return { success: true, state: this.getPublicState() };
   }
 
   rollDice() {
-    // El dado de Maratón clásico:
-    // Determina los KM en juego (1 a 3) y la categoría (1 a 6)
     const diceKm = Math.floor(Math.random() * 3) + 1; // 1, 2 o 3 KM
     const catKeys = Object.keys(CATEGORIES);
     const catIndex = Math.floor(Math.random() * catKeys.length);
     const categoryKey = catKeys[catIndex];
+    const pips = Math.floor(Math.random() * 6) + 1;
 
     this.currentDice = {
+      success: true,
       km: diceKm,
+      stakeKm: diceKm,
+      pips,
+      dieRoll: pips,
       categoryKey,
       category: CATEGORIES[categoryKey],
       rolledAt: Date.now()
     };
 
+    if (this.phase === 'lobby') {
+      this.phase = 'turn_start';
+      this.turnNumber = 1;
+    }
+
     return this.currentDice;
   }
 
   nextQuestion(forcedCategory = null) {
+    const hadExplicitDice = Boolean(this.currentDice);
     const dice = this.currentDice || this.rollDice();
     const categoryKey = forcedCategory || dice.categoryKey;
 
-    // Buscar pregunta de la categoría que no se haya usado
     let candidates = this.questionBank.filter(
       q => q.category === categoryKey && !this.usedQuestionIds.has(q.id)
     );
 
-    // Si se agotaron de esa categoría, buscar en todas no usadas
     if (candidates.length === 0) {
       candidates = this.questionBank.filter(q => !this.usedQuestionIds.has(q.id));
     }
 
-    // Si aún así no hay, reiniciar usadas
     if (candidates.length === 0) {
       this.usedQuestionIds.clear();
       candidates = this.questionBank;
@@ -196,6 +308,10 @@ class MaratonGame {
 
     const selected = candidates[Math.floor(Math.random() * candidates.length)];
     this.usedQuestionIds.add(selected.id);
+
+    const kmStake = hadExplicitDice
+      ? dice.km
+      : (selected.km || (dice ? dice.km : 2));
 
     this.currentQuestion = {
       id: selected.id,
@@ -205,10 +321,10 @@ class MaratonGame {
       options: selected.options,
       correct: selected.correct,
       explanation: selected.explanation,
-      kmStake: selected.km || (dice ? dice.km : 2)
+      kmStake
     };
 
-    // Reiniciar estado de la deliberación
+    this.selectedOption = null;
     this.currentVotes = {};
     this.currentDiscarded = [];
     this.doublePointsActive = false;
@@ -221,23 +337,53 @@ class MaratonGame {
 
   getPublicQuestion() {
     if (!this.currentQuestion) return null;
+    const stake = this.doublePointsActive
+      ? this.currentQuestion.kmStake * 2
+      : this.currentQuestion.kmStake;
     return {
+      success: true,
       id: this.currentQuestion.id,
-      category: this.currentQuestion.category,
+      category: this.currentQuestion.categoryInfo,
+      categoryKey: this.currentQuestion.category,
       categoryInfo: this.currentQuestion.categoryInfo,
+      prompt: this.currentQuestion.question,
       question: this.currentQuestion.question,
       options: this.currentQuestion.options,
-      kmStake: this.doublePointsActive
-        ? this.currentQuestion.kmStake * 2
-        : this.currentQuestion.kmStake,
+      stakeKm: stake,
+      kmStake: stake,
       discarded: [...this.currentDiscarded],
+      selectedOption: this.selectedOption,
       activeTeam: this.getActiveTeam().id,
+      activeTeamName: this.getActiveTeam().name,
       activeVocero: this.getActiveCaptain(this.getActiveTeam()),
-      timeLimit: this.timePerQuestion
+      timeLimit: this.timePerQuestion,
+      timeLimitSec: this.timePerQuestion
     };
   }
 
-  // --- VOTO Y DELIBERACIÓN DE EQUIPO ---
+  // --- SELECCIÓN Y RESPUESTA DEL EQUIPO ---
+
+  selectOption(socketId, optionIndex) {
+    if (this.phase !== 'question' || this.confirmedAnswer) {
+      return { error: 'No hay pregunta activa' };
+    }
+    const found = this.getPlayerBySocketId(socketId);
+    const activeTeam = this.getActiveTeam();
+    if (found && found.team.id !== activeTeam.id) {
+      return { error: 'No es el turno de tu equipo' };
+    }
+    if (optionIndex < 0 || optionIndex > 3 || this.currentDiscarded.includes(optionIndex)) {
+      return { error: 'Opción no válida' };
+    }
+
+    this.selectedOption = optionIndex;
+    return {
+      success: true,
+      teamId: activeTeam.id,
+      teamName: activeTeam.name,
+      optionIndex
+    };
+  }
 
   castVote(socketId, optionIndex) {
     if (this.phase !== 'question' || this.confirmedAnswer) {
@@ -255,6 +401,7 @@ class MaratonGame {
       return { error: 'Opción no válida o descartada' };
     }
 
+    this.selectedOption = optionIndex;
     this.currentVotes[player.id] = {
       playerId: player.id,
       playerName: player.name,
@@ -262,7 +409,6 @@ class MaratonGame {
       votedAt: Date.now()
     };
 
-    // Verificar si hay consenso de equipo (3 de 5 o mayoría)
     const votesByOption = {};
     Object.values(this.currentVotes).forEach(v => {
       votesByOption[v.optionIndex] = (votesByOption[v.optionIndex] || 0) + 1;
@@ -298,16 +444,14 @@ class MaratonGame {
       return { error: 'La pregunta no está activa' };
     }
     const found = this.getPlayerBySocketId(socketId);
-    if (!found) return { error: 'Jugador no encontrado' };
-
-    const { player, team } = found;
-    if (team.id !== this.getActiveTeam().id) {
+    if (found && found.team.id !== this.getActiveTeam().id) {
       return { error: 'No es el turno de tu equipo' };
     }
 
+    this.selectedOption = optionIndex;
     this.confirmedAnswer = {
       optionIndex,
-      confirmedBy: player.name,
+      confirmedBy: found ? found.player.name : this.getActiveTeam().name,
       confirmedAt: Date.now()
     };
 
@@ -334,13 +478,12 @@ class MaratonGame {
 
     let result = {};
     if (powerupType === 'freno') {
-      // Retroceder 2 km a la Ignorancia (mínimo 0)
       const prevKm = this.ignorancia.km;
       this.ignorancia.km = Math.max(0, this.ignorancia.km - 2);
       team.powerups.freno--;
       result = {
         type: 'freno',
-        message: `¡${player.name} usó Freno a la Ignorancia! La Ignorancia retrocede de Km ${prevKm} a Km ${this.ignorancia.km}.`,
+        message: `${player.name} activó Freno a la Ignorancia. La Ignorancia retrocede de Km ${prevKm} a Km ${this.ignorancia.km}.`,
         ignoranciaKm: this.ignorancia.km
       };
     } else if (powerupType === 'doble') {
@@ -351,23 +494,21 @@ class MaratonGame {
       team.powerups.doble--;
       result = {
         type: 'doble',
-        message: `¡${player.name} activó Zancada Doble! Los kilómetros en disputa se duplican a ${this.currentQuestion.kmStake * 2} KM.`,
+        message: `${player.name} activó Zancada Doble. Los kilómetros en disputa se duplican a ${this.currentQuestion.kmStake * 2} KM.`,
         kmStake: this.currentQuestion.kmStake * 2
       };
     } else if (powerupType === 'descarte') {
       if (this.currentDiscarded.length > 0) {
         return { error: 'El descarte 50/50 ya fue utilizado en esta pregunta' };
       }
-      // Eliminar 2 opciones erróneas
       const correctIdx = this.currentQuestion.correct;
       const wrongIndices = [0, 1, 2, 3].filter(i => i !== correctIdx);
-      // Mezclar y tomar 2
       wrongIndices.sort(() => Math.random() - 0.5);
       this.currentDiscarded = wrongIndices.slice(0, 2);
       team.powerups.descarte--;
       result = {
         type: 'descarte',
-        message: `¡${player.name} usó Descarte 50/50! Se eliminaron dos opciones incorrectas.`,
+        message: `${player.name} activó Descarte 50/50. Se descartaron dos opciones incorrectas.`,
         discarded: this.currentDiscarded
       };
     } else if (powerupType === 'cambio') {
@@ -375,7 +516,7 @@ class MaratonGame {
       this.nextQuestion();
       result = {
         type: 'cambio',
-        message: `¡${player.name} usó Relevo de Pregunta! Se cambió la pregunta de la ronda.`,
+        message: `${player.name} activó Relevo de Pregunta.`,
         newQuestion: this.getPublicQuestion()
       };
     } else {
@@ -401,16 +542,13 @@ class MaratonGame {
     if (isCorrect) {
       team.km = Math.min(this.targetKm, team.km + finalKm);
     } else {
-      // Si fallan, la Ignorancia avanza
       const baseIgnorance = this.difficulty === 'hard' ? 2 : 1;
       ignoranceAdvance = this.doublePointsActive ? baseIgnorance * 2 : baseIgnorance;
       this.ignorancia.km = Math.min(this.targetKm, this.ignorancia.km + ignoranceAdvance);
     }
 
-    // Rotar capitán del equipo activo para su siguiente turno
     team.captainRotationIndex++;
 
-    // Verificar ganador
     if (team.km >= this.targetKm) {
       this.winner = { type: 'team', teamId: team.id, teamName: team.name, members: team.members };
       this.phase = 'game_over';
@@ -419,7 +557,6 @@ class MaratonGame {
       this.phase = 'game_over';
     } else {
       this.phase = 'resolved';
-      // Avanzar al siguiente equipo
       this.activeTeamIndex = (this.activeTeamIndex + 1) % this.teams.length;
       this.turnNumber++;
       this.currentDice = null;
@@ -428,14 +565,22 @@ class MaratonGame {
     this.resolution = {
       isCorrect,
       chosenOption: chosenOptionIndex,
+      chosenIndex: chosenOptionIndex,
       correctOption: correctIdx,
+      correctIndex: correctIdx,
+      questionText: this.currentQuestion.question,
+      options: this.currentQuestion.options,
+      categoryInfo: this.currentQuestion.categoryInfo,
       explanation: this.currentQuestion.explanation,
       teamId: team.id,
       teamName: team.name,
+      teamColor: team.color,
       teamKm: team.km,
       kmGained: isCorrect ? finalKm : 0,
+      kmChange: isCorrect ? finalKm : 0,
       ignoranciaKm: this.ignorancia.km,
       ignoranceAdvance,
+      ignoranciaGain: ignoranceAdvance,
       winner: this.winner,
       nextTeam: this.getActiveTeam().id,
       nextVocero: this.getActiveCaptain(this.getActiveTeam())
@@ -461,7 +606,6 @@ class MaratonGame {
       newKm = team.km;
     }
 
-    // Verificar victoria si se alcanzó el target
     if (newKm >= this.targetKm) {
       if (targetId === 'ignorancia') {
         this.winner = { type: 'ignorancia', name: 'La Ignorancia' };
@@ -478,37 +622,53 @@ class MaratonGame {
   // --- ESTADO PÚBLICO COMPLETO ---
 
   getPublicState() {
+    const activeTeamObj = this.getActiveTeam();
+    const mappedTeams = this.teams.map(t => ({
+      id: t.id,
+      name: t.name,
+      shortName: t.shortName || t.name.split('—')[0].trim(),
+      color: t.color,
+      icon: t.icon,
+      token: t.token || t.icon,
+      code: t.code,
+      km: t.km,
+      connected: Boolean(t.connected || t.members.length > 0),
+      membersCount: t.members.length,
+      members: t.members.map(m => ({ id: m.id, name: m.name })),
+      activeVocero: this.getActiveCaptain(t),
+      powerups: { ...t.powerups }
+    }));
+    const activeMapped = mappedTeams[this.activeTeamIndex] || mappedTeams[0];
+    const pubQ = this.phase === 'question' ? this.getPublicQuestion() : null;
+
     return {
       roomCode: this.roomCode,
+      status: this.phase === 'game_over' ? 'finished' : 'playing',
       phase: this.phase,
       turnNumber: this.turnNumber,
+      roundNumber: this.turnNumber,
+      currentTeamIndex: this.activeTeamIndex,
       targetKm: this.targetKm,
       timePerQuestion: this.timePerQuestion,
       difficulty: this.difficulty,
       ignorancia: { ...this.ignorancia },
-      teams: this.teams.map(t => ({
-        id: t.id,
-        name: t.name,
-        color: t.color,
-        icon: t.icon,
-        km: t.km,
-        membersCount: t.members.length,
-        members: t.members.map(m => ({ id: m.id, name: m.name })),
-        activeVocero: this.getActiveCaptain(t),
-        powerups: { ...t.powerups }
-      })),
-      activeTeam: this.getActiveTeam().id,
-      activeTeamName: this.getActiveTeam().name,
-      activeVocero: this.getActiveCaptain(this.getActiveTeam()),
+      teams: mappedTeams,
+      activeTeam: activeMapped,
+      activeTeamId: activeTeamObj.id,
+      activeTeamName: activeTeamObj.name,
+      activeTeamColor: activeTeamObj.color,
+      activeVocero: this.getActiveCaptain(activeTeamObj),
       dice: this.currentDice,
-      question: this.phase === 'question' ? this.getPublicQuestion() : null,
+      diceResult: this.currentDice,
+      question: pubQ,
+      currentQuestion: pubQ,
+      selectedOption: this.selectedOption,
       resolution: this.resolution,
       winner: this.winner
     };
   }
 }
 
-// Gestor de Salas activas en memoria
 class RoomManager {
   constructor(defaultQuestions = []) {
     this.rooms = new Map();

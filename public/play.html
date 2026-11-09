@@ -3,165 +3,201 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Maratón - Control de Jugador</title>
+  <title>Maratón Clásico — Celular Oficial de Equipo</title>
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/play.css">
   <script src="/socket.io/socket.io.js"></script>
   <script src="/js/audio.js"></script>
 </head>
-<body class="player-page">
-  <div class="player-container">
-    <!-- PANTALLA 1: FORMULARIO DE INGRESO A LA SALA -->
-    <div class="join-card" id="join-view">
-      <h1 class="brand-logo" style="font-size: 2.2rem; margin-bottom: 6px;">MARATÓN</h1>
-      <h2 class="join-title">Únete a tu Escuadra</h2>
-      <p class="join-subtitle">Compite en equipo de 5 integrantes contra La Ignorancia</p>
-
-      <form id="join-form">
-        <div class="form-group">
-          <label class="form-label">Código de Sala:</label>
-          <input type="text" class="form-input" id="input-room" placeholder="MARA" maxlength="6" style="text-transform: uppercase; font-family: monospace; font-size: 1.3rem; letter-spacing: 2px; text-align: center;" required>
+<body class="team-phone-body">
+  <div class="team-phone-shell">
+    <!-- ======================================================== -->
+    <!-- VISTA 1: CONEXIÓN DEL CELULAR DEL EQUIPO                 -->
+    <!-- ======================================================== -->
+    <section class="connect-team-card" id="connect-view">
+      <div class="connect-brand-row">
+        <div class="maraton-emblem-sm" aria-hidden="true">m</div>
+        <div>
+          <h1 class="connect-brand-title">MARATÓN CLÁSICO</h1>
+          <p class="connect-brand-sub">CONTROL OFICIAL • 1 CELULAR POR EQUIPO</p>
         </div>
+      </div>
 
-        <div class="form-group">
-          <label class="form-label">Tu Nombre o Apodo:</label>
-          <input type="text" class="form-input" id="input-name" placeholder="Ej. Carlos" maxlength="18" required>
-        </div>
+      <p class="connect-instructions">
+        Selecciona el color de tu escuadra para conectar el celular de tu equipo al tablero principal.
+      </p>
 
-        <div class="form-group">
-          <label class="form-label">Elige tu Equipo (máx 5 integrantes):</label>
-          <div class="team-selector-grid" id="team-selector-grid">
-            <div class="team-option-card selected" data-team="rojo" style="border-color: #ef4444;">
-              <span style="font-size: 2rem;">🦅</span>
-              <strong style="color: #ef4444;">Halcones</strong>
-              <span class="team-members-pills" id="rojo-count">0/5</span>
-            </div>
-            <div class="team-option-card" data-team="azul" style="border-color: #3b82f6;">
-              <span style="font-size: 2rem;">⚡</span>
-              <strong style="color: #3b82f6;">Titanes</strong>
-              <span class="team-members-pills" id="azul-count">0/5</span>
-            </div>
-            <div class="team-option-card" data-team="verde" style="border-color: #10b981;">
-              <span style="font-size: 2rem;">🐆</span>
-              <strong style="color: #10b981;">Jaguares</strong>
-              <span class="team-members-pills" id="verde-count">0/5</span>
-            </div>
-            <div class="team-option-card" data-team="amarillo" style="border-color: #f59e0b;">
-              <span style="font-size: 2rem;">☀️</span>
-              <strong style="color: #f59e0b;">Rayos</strong>
-              <span class="team-members-pills" id="amarillo-count">0/5</span>
-            </div>
+      <form id="connect-team-form">
+        <div class="field-block">
+          <label class="field-label">1. ELIGE TU EQUIPO:</label>
+          <div class="team-pick-grid" id="team-pick-grid">
+            <button type="button" class="team-pick-btn selected" data-team="rojo" style="--team-color: #d93829;">
+              <span class="team-pick-token" style="background: #d93829;">1</span>
+              <span class="team-pick-name">Equipo Rojo</span>
+              <span class="team-pick-sub">Halcones</span>
+            </button>
+
+            <button type="button" class="team-pick-btn" data-team="azul" style="--team-color: #1d63b8;">
+              <span class="team-pick-token" style="background: #1d63b8;">2</span>
+              <span class="team-pick-name">Equipo Azul</span>
+              <span class="team-pick-sub">Titanes</span>
+            </button>
+
+            <button type="button" class="team-pick-btn" data-team="verde" style="--team-color: #1b8a4b;">
+              <span class="team-pick-token" style="background: #1b8a4b;">3</span>
+              <span class="team-pick-name">Equipo Verde</span>
+              <span class="team-pick-sub">Jaguares</span>
+            </button>
+
+            <button type="button" class="team-pick-btn" data-team="amarillo" style="--team-color: #d99316;">
+              <span class="team-pick-token" style="background: #d99316;">4</span>
+              <span class="team-pick-name">Equipo Amarillo</span>
+              <span class="team-pick-sub">Rayos</span>
+            </button>
           </div>
         </div>
 
-        <div id="join-error" style="color: #f87171; font-size: 0.9rem; margin-bottom: 12px; display: none;"></div>
+        <div class="field-block">
+          <label class="field-label" for="input-custom-name">2. NOMBRE DE TU ESCUADRA (OPCIONAL):</label>
+          <input
+            type="text"
+            id="input-custom-name"
+            class="field-input"
+            placeholder="Ej. Equipo Rojo — Los Halcones"
+            maxlength="28"
+          >
+        </div>
 
-        <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.25rem;">
-          🚀 ¡Entrar a la Partida!
+        <div class="connect-error-box" id="connect-error-box" style="display: none;"></div>
+
+        <button type="submit" class="btn btn-primary btn-connect-submit">
+          CONECTAR CELULAR DEL EQUIPO
         </button>
       </form>
-    </div>
+    </section>
 
-    <!-- PANTALLA 2: JUEGO ACTIVO DEL JUGADOR -->
-    <div id="active-player-view" style="display: none; flex-direction: column; flex: 1;">
-      <!-- Header del Jugador -->
-      <header class="player-header" id="player-header" style="background: #1e293b; border-left: 5px solid #3b82f6;">
-        <div class="player-team-info">
-          <span class="player-team-icon" id="my-team-icon">🦅</span>
-          <div>
-            <div class="player-team-name" id="my-team-name">Los Halcones</div>
-            <div class="player-name-badge" id="my-player-name">Jugador: Carlos</div>
+    <!-- ======================================================== -->
+    <!-- VISTA 2: MANDO ACTIVO DEL EQUIPO EN PARTIDA              -->
+    <!-- ======================================================== -->
+    <section class="controller-view" id="controller-view" style="display: none;">
+      <!-- Cabecera del Equipo Conectado -->
+      <header class="phone-team-header" id="phone-team-header">
+        <div class="phone-team-left">
+          <span class="phone-team-token" id="my-team-token">1</span>
+          <div class="phone-team-titles">
+            <span class="phone-team-kicker">CELULAR CONECTADO</span>
+            <h2 class="phone-team-name" id="my-team-name">Equipo Rojo — Halcones</h2>
           </div>
         </div>
-        <div class="player-km-badge" id="my-team-km">0 KM</div>
+        <div class="phone-team-scores">
+          <div class="phone-score-pill">
+            <span class="score-label">TU EQUIPO</span>
+            <strong class="score-val" id="my-team-km">0 KM</strong>
+          </div>
+          <div class="phone-score-pill score-pill-ig">
+            <span class="score-label">IGNORANCIA</span>
+            <strong class="score-val" id="phone-ig-km">0 KM</strong>
+          </div>
+        </div>
       </header>
 
-      <!-- Banner de Rol -->
-      <div class="role-banner deliberador" id="role-banner">
-        <span id="role-icon">💬</span>
-        <span id="role-text">Deliberador de Equipo (Vota para sugerir)</span>
-      </div>
-
-      <!-- Tarjeta de Pregunta en Móvil -->
-      <div class="mobile-question-card" id="mobile-q-card">
-        <div class="mobile-q-meta">
-          <span class="cat-badge cultura" id="mobile-cat-badge">🎭 Cultura</span>
-          <span style="font-weight: 800; color: #fbbf24; font-size: 0.95rem;" id="mobile-km-stake">2 KM</span>
-        </div>
-        <div class="mobile-q-text" id="mobile-q-text">
-          Esperando que el anfitrión lance la pregunta en el proyector...
+      <!-- Banner de Feedback de Turno (¡Ya te toca! / Esperando otro equipo) -->
+      <div class="turn-status-banner" id="turn-status-banner">
+        <div class="turn-status-indicator" id="turn-status-indicator"></div>
+        <div class="turn-status-copy">
+          <strong class="turn-status-headline" id="turn-status-headline">ES EL TURNO DE TU EQUIPO</strong>
+          <span class="turn-status-sub" id="turn-status-sub">Estás listo para presionar el botón de girar el dado</span>
         </div>
       </div>
 
-      <!-- Botones de Opciones A, B, C, D -->
-      <div class="mobile-options-list" id="mobile-options-list">
-        <button class="mobile-option-btn" data-index="0" type="button">
-          <div class="mobile-option-left">
-            <span class="mobile-option-letter">A</span>
-            <span class="mobile-option-text">Opción A</span>
-          </div>
-          <div class="teammates-votes" id="votes-0"></div>
-        </button>
+      <!-- ====================================================== -->
+      <!-- PANEL A: BOTÓN PARA GIRAR EL DADO (Cuando toca turno)  -->
+      <!-- ====================================================== -->
+      <div class="phone-roll-card" id="phone-roll-card">
+        <div class="phone-die-preview" id="phone-die-preview">
+          <svg viewBox="0 0 100 100" width="84" height="84">
+            <rect x="6" y="6" width="88" height="88" rx="18" fill="#f8f3e8" stroke="#c8bc9e" stroke-width="4"/>
+            <g id="phone-die-pips">
+              <circle cx="30" cy="30" r="8" fill="#171917"/>
+              <circle cx="70" cy="30" r="8" fill="#171917"/>
+              <circle cx="50" cy="50" r="8" fill="#dd4f19"/>
+              <circle cx="30" cy="70" r="8" fill="#171917"/>
+              <circle cx="70" cy="70" r="8" fill="#171917"/>
+            </g>
+          </svg>
+        </div>
 
-        <button class="mobile-option-btn" data-index="1" type="button">
-          <div class="mobile-option-left">
-            <span class="mobile-option-letter">B</span>
-            <span class="mobile-option-text">Opción B</span>
-          </div>
-          <div class="teammates-votes" id="votes-1"></div>
-        </button>
+        <h3 class="phone-roll-title" id="phone-roll-title">YA TE TOCA: LISTO PARA TIRAR</h3>
+        <p class="phone-roll-desc" id="phone-roll-desc">
+          Presiona el botón para girar el dado en el tablero principal y abrir la pregunta de tu equipo.
+        </p>
 
-        <button class="mobile-option-btn" data-index="2" type="button">
-          <div class="mobile-option-left">
-            <span class="mobile-option-letter">C</span>
-            <span class="mobile-option-text">Opción C</span>
-          </div>
-          <div class="teammates-votes" id="votes-2"></div>
-        </button>
-
-        <button class="mobile-option-btn" data-index="3" type="button">
-          <div class="mobile-option-left">
-            <span class="mobile-option-letter">D</span>
-            <span class="mobile-option-text">Opción D</span>
-          </div>
-          <div class="teammates-votes" id="votes-3"></div>
+        <button type="button" class="btn-giant-roll" id="btn-roll-dice">
+          GIRAR EL DADO
         </button>
       </div>
 
-      <!-- Botón de Confirmación para el Vocero -->
-      <div class="confirm-action-box" id="confirm-box" style="display: none;">
-        <button class="btn-confirm-team" id="btn-confirm-answer" disabled>
-          ✅ CONFIRMAR RESPUESTA DEL EQUIPO
-        </button>
+      <!-- ====================================================== -->
+      <!-- PANEL B: TARJETA DE PREGUNTA Y OPCIONES DE RESPUESTA   -->
+      <!-- ====================================================== -->
+      <div class="phone-question-stage" id="phone-question-stage" style="display: none;">
+        <div class="phone-trivia-card">
+          <div class="phone-trivia-header" id="phone-trivia-header">
+            <span class="phone-cat-title" id="phone-cat-title">CULTURA GENERAL</span>
+            <span class="phone-stake-badge" id="phone-stake-badge">POR 2 KM</span>
+          </div>
+
+          <div class="phone-question-body">
+            <p class="phone-question-text" id="phone-question-text">
+              Cargando pregunta...
+            </p>
+          </div>
+
+          <!-- Opciones A, B, C, D táctiles -->
+          <div class="phone-options-stack" id="phone-options-stack">
+            <button type="button" class="phone-option-btn" data-index="0">
+              <span class="phone-opt-letter">A</span>
+              <span class="phone-opt-text">Opción A</span>
+            </button>
+
+            <button type="button" class="phone-option-btn" data-index="1">
+              <span class="phone-opt-letter">B</span>
+              <span class="phone-opt-text">Opción B</span>
+            </button>
+
+            <button type="button" class="phone-option-btn" data-index="2">
+              <span class="phone-opt-letter">C</span>
+              <span class="phone-opt-text">Opción C</span>
+            </button>
+
+            <button type="button" class="phone-option-btn" data-index="3">
+              <span class="phone-opt-letter">D</span>
+              <span class="phone-opt-text">Opción D</span>
+            </button>
+          </div>
+
+          <!-- Botón de confirmación de respuesta del equipo -->
+          <div class="phone-confirm-footer" id="phone-confirm-footer">
+            <button type="button" class="btn-confirm-answer" id="btn-confirm-answer" disabled>
+              ELIGE UNA OPCIÓN PARA RESPONDER
+            </button>
+          </div>
+        </div>
       </div>
 
-      <!-- Barra Inferior de Comodines de Equipo -->
-      <div class="powerups-dock">
-        <button class="powerup-btn" id="btn-powerup-freno" title="Freno a la Ignorancia (-2 KM)">
-          <span class="powerup-icon">🛡️</span>
-          <span class="powerup-name">Freno</span>
-          <span class="powerup-qty" id="qty-freno">1</span>
-        </button>
-
-        <button class="powerup-btn" id="btn-powerup-doble" title="Zancada Doble (x2 KM)">
-          <span class="powerup-icon">⚡</span>
-          <span class="powerup-name">Doble</span>
-          <span class="powerup-qty" id="qty-doble">1</span>
-        </button>
-
-        <button class="powerup-btn" id="btn-powerup-descarte" title="Descarte 50/50">
-          <span class="powerup-icon">🎯</span>
-          <span class="powerup-name">50/50</span>
-          <span class="powerup-qty" id="qty-descarte">1</span>
-        </button>
-
-        <button class="powerup-btn" id="btn-powerup-cambio" title="Relevo de Pregunta">
-          <span class="powerup-icon">🔄</span>
-          <span class="powerup-name">Cambio</span>
-          <span class="powerup-qty" id="qty-cambio">1</span>
+      <!-- ====================================================== -->
+      <!-- PANEL C: RETROALIMENTACIÓN DE RESPUESTA                -->
+      <!-- ====================================================== -->
+      <div class="phone-result-card" id="phone-result-card" style="display: none;">
+        <div class="phone-result-kicker" id="phone-result-kicker">RESULTADO DEL TURNO</div>
+        <h3 class="phone-result-verdict" id="phone-result-verdict">RESPUESTA CORRECTA</h3>
+        <p class="phone-result-km" id="phone-result-km">+2 KM EN EL TABLERO</p>
+        <p class="phone-result-explanation" id="phone-result-explanation"></p>
+        <button type="button" class="btn btn-primary btn-next-turn-phone" id="btn-phone-next-turn">
+          SIGUIENTE TURNO
         </button>
       </div>
-    </div>
+    </section>
   </div>
 
   <script src="/js/play.js"></script>

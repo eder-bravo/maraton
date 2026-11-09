@@ -1,360 +1,595 @@
 /**
- * play.css - Estilos optimizados para Celulares (Smartphones de los Participantes)
+ * play.css - Interfaz Móvil Oficial para el Celular de cada Equipo (Maratón Clásico)
+ * Cero emojis. Diseño táctil editorial en verde bosque, cartulina marfil y bermellón.
  */
 
-body.player-page {
-  background: #090e1a;
+body.team-phone-body {
+  background: radial-gradient(circle at 50% 10%, #113f22 0%, #072112 75%, #04130a 100%);
+  color: var(--text-cream);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
 
-.player-container {
+.team-phone-shell {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 14px;
   display: flex;
   flex-direction: column;
   flex: 1;
-  padding: 12px;
-  max-width: 540px;
-  margin: 0 auto;
-  width: 100%;
+  box-sizing: border-box;
 }
 
-/* Header del Jugador */
-.player-header {
+/* ======================================================== */
+/* VISTA 1: CONECTAR CELULAR DEL EQUIPO                     */
+/* ======================================================== */
+.connect-team-card {
+  background: linear-gradient(180deg var(--in-oklab), #103a20 0%, #082313 100%);
+  border: 2px solid #285d39;
+  border-radius: var(--border-radius-lg);
+  padding: 20px 18px;
+  margin-top: 12px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+}
+
+.connect-brand-row {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding: 10px 14px;
-  border-radius: var(--border-radius-md);
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1.5px solid rgba(229, 168, 18, 0.3);
   margin-bottom: 12px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
 }
 
-.player-team-info {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.player-team-icon {
-  font-size: 1.8rem;
-}
-
-.player-team-name {
-  font-size: 1.2rem;
-  font-weight: 800;
-  line-height: 1.1;
-}
-
-.player-name-badge {
-  font-size: 0.85rem;
-  color: #e2e8f0;
-  opacity: 0.9;
-}
-
-.player-km-badge {
-  font-family: monospace;
-  font-size: 1.3rem;
+.maraton-emblem-sm {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: #072112;
+  border: 2px solid #dd4f19;
+  color: #f8f3e8;
+  font-family: 'Georgia', serif;
   font-weight: 900;
-  background: rgba(0,0,0,0.3);
-  padding: 4px 10px;
-  border-radius: 8px;
-}
-
-/* Banner de Rol: Vocero o Deliberador */
-.role-banner {
+  font-size: 1.65rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 8px 12px;
-  border-radius: var(--border-radius-sm);
-  font-size: 0.95rem;
-  font-weight: 700;
-  margin-bottom: 12px;
-  text-align: center;
+  flex-shrink: 0;
 }
 
-.role-banner.vocero {
-  background: linear-gradient(135deg, #0284c7, #0369a1);
-  color: white;
-  border: 1px solid #38bdf8;
-  box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+.connect-brand-title {
+  font-size: 1.3rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: #f8f3e8;
+  line-height: 1.1;
 }
 
-.role-banner.deliberador {
-  background: #1e293b;
-  color: #94a3b8;
-  border: 1px solid #334155;
+.connect-brand-sub {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #e5a812;
+  margin-top: 2px;
 }
 
-/* Tarjeta de Pregunta Móvil */
-.mobile-question-card {
-  background: #131d31;
-  border: 1px solid #233554;
-  border-radius: var(--border-radius-md);
-  padding: 16px;
-  margin-bottom: 12px;
+.connect-instructions {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+  margin-bottom: 16px;
 }
 
-.mobile-q-meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+.field-block {
+  margin-bottom: 16px;
+}
+
+.field-label {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #e5a812;
   margin-bottom: 8px;
 }
 
-.mobile-q-text {
-  font-size: 1.15rem;
-  font-weight: 700;
-  line-height: 1.35;
-  color: #f8fafc;
+.team-pick-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
 }
 
-/* Opciones de Respuesta Táctiles */
-.mobile-options-list {
+.team-pick-btn {
+  background: #072112;
+  border: 2px solid #1e4b2c;
+  border-radius: 12px;
+  padding: 12px 10px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-bottom: 12px;
-  flex: 1;
-}
-
-.mobile-option-btn {
-  background: #1a2744;
-  border: 2px solid #2b406e;
-  border-radius: var(--border-radius-md);
-  padding: 14px 16px;
-  display: flex;
   align-items: center;
-  justify-content: space-between;
-  text-align: left;
+  gap: 4px;
   cursor: pointer;
-  transition: all 0.15s ease;
-  min-height: 64px;
+  color: #f8f3e8;
+  transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
 }
 
-.mobile-option-btn:active {
-  transform: scale(0.98);
+.team-pick-btn.selected {
+  background: #133f24;
+  border-color: var(--team-color, #e5a812);
+  box-shadow: 0 0 0 3px rgba(229, 168, 18, 0.28);
 }
 
-.mobile-option-btn.selected {
-  border-color: #38bdf8;
-  background: #1e3a66;
-  box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
-}
-
-.mobile-option-left {
-  display: flex;
+.team-pick-token {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: #ffffff;
+  border: 2px solid #f8f3e8;
+  display: inline-flex;
   align-items: center;
+  justify-content: center;
+  margin-bottom: 2px;
+}
+
+.team-pick-name {
+  font-size: 0.95rem;
+  font-weight: 900;
+}
+
+.team-pick-sub {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.field-input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 2px solid #265936;
+  background: #061c0f;
+  color: #f8f3e8;
+  font-size: 1rem;
+  font-weight: 700;
+  box-sizing: border-box;
+}
+
+.field-input:focus {
+  outline: none;
+  border-color: #e5a812;
+}
+
+.connect-error-box {
+  background: rgba(185, 28, 28, 0.25);
+  border: 1.5px solid #ef4444;
+  color: #fecaca;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.btn-connect-submit {
+  width: 100%;
+  padding: 15px;
+  font-size: 1.05rem;
+}
+
+/* ======================================================== */
+/* VISTA 2: MANDO ACTIVO DEL EQUIPO                         */
+/* ======================================================== */
+.controller-view {
+  display: flex;
+  flex-direction: column;
   gap: 12px;
   flex: 1;
 }
 
-.mobile-option-letter {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: #0f172a;
-  color: white;
+.phone-team-header {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #092615;
+  border: 2px solid #275a37;
+  border-left: 7px solid #d93829;
+  border-radius: 12px;
+  padding: 10px 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+}
+
+.phone-team-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.phone-team-token {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #d93829;
+  border: 2.5px solid #f8f3e8;
+  color: #ffffff;
+  font-size: 1.1rem;
   font-weight: 900;
-  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
 }
 
-.mobile-option-text {
+.phone-team-titles {
+  min-width: 0;
+}
+
+.phone-team-kicker {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  color: #22c55e;
+}
+
+.phone-team-name {
   font-size: 1.05rem;
-  font-weight: 600;
-  color: #f1f5f9;
+  font-weight: 900;
+  color: #f8f3e8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.teammates-votes {
+.phone-team-scores {
   display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  justify-content: flex-end;
-  max-width: 140px;
+  gap: 6px;
+  flex-shrink: 0;
 }
 
-.teammate-pill {
-  background: #3b82f6;
-  color: white;
-  font-size: 0.7rem;
-  padding: 2px 7px;
-  border-radius: 9999px;
-  font-weight: 700;
+.phone-score-pill {
+  background: #061b0e;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  padding: 4px 8px;
+  text-align: right;
 }
 
-.mobile-option-btn.discarded {
-  opacity: 0.25;
-  pointer-events: none;
-  text-decoration: line-through;
+.score-pill-ig {
+  border-color: rgba(217, 56, 41, 0.45);
 }
 
-/* Botón de Confirmación para el Vocero */
-.confirm-action-box {
-  margin-bottom: 12px;
+.score-label {
+  display: block;
+  font-size: 0.6rem;
+  font-weight: 800;
+  color: var(--text-muted);
 }
 
-.btn-confirm-team {
-  width: 100%;
-  padding: 16px;
-  font-size: 1.25rem;
-  background: linear-gradient(135deg, #10b981, #059669);
-  color: white;
-  border-radius: var(--border-radius-md);
-  border: none;
-  font-family: var(--font-title);
-  letter-spacing: 0.5px;
-  cursor: pointer;
-  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
-  animation: pulseGlow 1.5s infinite;
+.score-val {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.95rem;
+  font-weight: 900;
+  color: #e5a812;
 }
 
-.btn-confirm-team:disabled {
-  background: #334155;
+.score-pill-ig .score-val {
+  color: #f87171;
+}
+
+/* Banner de Estado del Turno */
+.turn-status-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: linear-gradient(135deg var(--in-oklab), #b45309 0%, #92400e 100%);
+  border: 2px solid #f59e0b;
+  color: #ffffff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+.turn-status-banner.is-waiting {
+  background: #0b2b17;
+  border-color: #235333;
+  color: var(--text-muted);
+}
+
+.turn-status-indicator {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fde047;
+  box-shadow: 0 0 10px #fde047;
+  flex-shrink: 0;
+}
+
+.turn-status-banner.is-waiting .turn-status-indicator {
+  background: #64748b;
   box-shadow: none;
-  animation: none;
-  opacity: 0.6;
-  cursor: not-allowed;
 }
 
-/* Barra de Comodines */
-.powerups-dock {
-  background: #111c2e;
-  border: 1px solid #1e293b;
-  border-radius: var(--border-radius-md);
-  padding: 10px;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-}
-
-.powerup-btn {
-  background: #1e293b;
-  border: 1px solid #334155;
-  border-radius: 10px;
-  padding: 8px 4px;
+.turn-status-copy {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
+}
+
+.turn-status-headline {
+  font-size: 0.96rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.turn-status-sub {
+  font-size: 0.8rem;
+  opacity: 0.92;
+}
+
+/* Panel de Girar el Dado */
+.phone-roll-card {
+  background: var(--card-ivory);
+  color: var(--text-ink);
+  border: 3px solid var(--card-ivory-border);
+  border-radius: var(--border-radius-lg);
+  padding: 22px 18px;
+  text-align: center;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+.phone-die-preview {
+  display: inline-flex;
+  margin-bottom: 12px;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.28));
+}
+
+.phone-die-preview.rolling svg {
+  animation: phoneDieSpin 0.55s infinite linear;
+}
+
+@keyframes phoneDieSpin {
+  0% { transform: rotate(0deg) scale(0.95); }
+  50% { transform: rotate(180deg) scale(1.06); }
+  100% { transform: rotate(360deg) scale(0.95); }
+}
+
+.phone-roll-title {
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: #171917;
+  margin-bottom: 6px;
+}
+
+.phone-roll-desc {
+  font-size: 0.9rem;
+  color: #4a4f4a;
+  line-height: 1.4;
+  margin-bottom: 18px;
+}
+
+.btn-giant-roll {
+  width: 100%;
+  padding: 18px 20px;
+  border-radius: 12px;
+  border: 2px solid #9a2e08;
+  background: linear-gradient(180deg var(--in-oklab), #ea580c 0%, #c2410c 100%);
+  color: #ffffff;
+  font-size: 1.25rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   cursor: pointer;
-  transition: all 0.15s;
+  box-shadow: 0 8px 22px rgba(194, 65, 12, 0.45);
+  transition: transform 0.12s ease, opacity 0.2s ease;
 }
 
-.powerup-btn:active:not(:disabled) {
-  transform: translateY(2px);
+.btn-giant-roll:active:not(:disabled) {
+  transform: scale(0.98);
 }
 
-.powerup-btn:disabled {
-  opacity: 0.3;
+.btn-giant-roll:disabled {
+  background: #9ca3af;
+  border-color: #6b7280;
+  box-shadow: none;
   cursor: not-allowed;
 }
 
-.powerup-icon {
-  font-size: 1.3rem;
+/* Tarjeta de Pregunta y Opciones en el Celular */
+.phone-trivia-card {
+  background: var(--card-ivory);
+  color: var(--text-ink);
+  border: 3px solid var(--card-ivory-border);
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
 }
 
-.powerup-name {
-  font-size: 0.7rem;
-  font-weight: 700;
+.phone-trivia-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: #dd4f19;
+  color: #ffffff;
+}
+
+.phone-cat-title {
+  font-size: 0.85rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #cbd5e1;
 }
 
-.powerup-qty {
-  font-size: 0.75rem;
-  background: #0f172a;
-  color: #fbbf24;
-  padding: 1px 6px;
-  border-radius: 9999px;
+.phone-stake-badge {
+  background: #171917;
+  color: #e5a812;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 0.78rem;
   font-weight: 900;
 }
 
-/* Formulario de Entrada (Lobby Móvil) */
-.join-card {
-  background: #131d31;
-  border: 2px solid #233554;
-  border-radius: var(--border-radius-lg);
-  padding: 24px;
-  text-align: center;
-  margin-top: 30px;
+.phone-question-body {
+  padding: 14px 16px 10px 16px;
 }
 
-.join-title {
-  font-size: 1.8rem;
-  margin-bottom: 8px;
-  color: #f8fafc;
+.phone-question-text {
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: #141614;
+  line-height: 1.35;
 }
 
-.join-subtitle {
-  color: #94a3b8;
-  font-size: 0.95rem;
-  margin-bottom: 20px;
-}
-
-.form-group {
-  margin-bottom: 16px;
-  text-align: left;
-}
-
-.form-label {
-  display: block;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: #cbd5e1;
-  margin-bottom: 6px;
-  text-transform: uppercase;
-}
-
-.form-input {
-  width: 100%;
-  padding: 14px 16px;
-  background: #0b1120;
-  border: 1px solid #334155;
-  border-radius: var(--border-radius-md);
-  color: white;
-  font-size: 1.1rem;
-}
-
-.form-input:focus {
-  outline: none;
-  border-color: #3b82f6;
-  box-shadow: 0 0 10px rgba(59, 130, 246, 0.4);
-}
-
-.team-selector-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-
-.team-option-card {
-  border: 2px solid #334155;
-  border-radius: var(--border-radius-md);
-  padding: 12px;
-  cursor: pointer;
+.phone-options-stack {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  background: #0f172a;
-  transition: all 0.2s;
+  gap: 10px;
+  padding: 6px 14px 14px 14px;
 }
 
-.team-option-card.selected {
-  border-color: #38bdf8;
-  box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
-}
-
-.team-members-pills {
+.phone-option-btn {
+  width: 100%;
   display: flex;
-  gap: 4px;
-  font-size: 0.75rem;
-  color: #94a3b8;
+  align-items: center;
+  gap: 12px;
+  background: #efe7d6;
+  border: 2.5px solid #cfc3aa;
+  border-radius: 10px;
+  padding: 13px 14px;
+  text-align: left;
+  cursor: pointer;
+  color: #171917;
+  transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.phone-option-btn:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.phone-opt-letter {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #171917;
+  color: #f8f3e8;
+  font-size: 0.95rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.phone-opt-text {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.28;
+  flex: 1;
+}
+
+.phone-option-btn.is-selected {
+  background: #fff8e1;
+  border-color: #d97706;
+  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.26);
+}
+
+.phone-option-btn.is-selected .phone-opt-letter {
+  background: #d97706;
+  color: #ffffff;
+}
+
+.phone-option-btn.is-correct {
+  background: #dcfce7;
+  border-color: #15803d;
+}
+
+.phone-option-btn.is-correct .phone-opt-letter {
+  background: #15803d;
+  color: #ffffff;
+}
+
+.phone-option-btn.is-wrong {
+  background: #fee2e2;
+  border-color: #b91c1c;
+}
+
+.phone-option-btn.is-wrong .phone-opt-letter {
+  background: #b91c1c;
+  color: #ffffff;
+}
+
+.phone-confirm-footer {
+  padding: 0 14px 16px 14px;
+}
+
+.btn-confirm-answer {
+  width: 100%;
+  padding: 16px;
+  border-radius: 10px;
+  border: none;
+  background: #15803d;
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(21, 128, 61, 0.38);
+}
+
+.btn-confirm-answer:disabled {
+  background: #9ca3af;
+  color: #f3f4f6;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* Tarjeta de Resultado en el Celular */
+.phone-result-card {
+  background: var(--card-ivory);
+  color: var(--text-ink);
+  border: 3px solid var(--card-ivory-border);
+  border-radius: var(--border-radius-lg);
+  padding: 20px 18px;
+  text-align: center;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+.phone-result-kicker {
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  color: #525852;
+  margin-bottom: 4px;
+}
+
+.phone-result-verdict {
+  font-size: 1.4rem;
+  font-weight: 900;
+  margin-bottom: 6px;
+}
+
+.phone-result-km {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 1.05rem;
+  font-weight: 900;
+  margin-bottom: 10px;
+}
+
+.phone-result-explanation {
+  font-size: 0.92rem;
+  color: #2c302c;
+  line-height: 1.4;
+  margin-bottom: 16px;
+}
+
+.btn-next-turn-phone {
+  width: 100%;
+  padding: 14px;
 }

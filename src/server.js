@@ -1,5 +1,5 @@
 /**
- * server.js - Servidor HTTP y WebSockets para Videojuego Maratón
+ * server.js - Servidor HTTP y WebSockets para Maratón Clásico
  */
 
 const express = require('express');
@@ -16,9 +16,32 @@ const io = new Server(server, {
 
 const PORT = process.env.PORT || 3000;
 const roomManager = new RoomManager();
+const roomTimers = new Map();
 
 app.use(express.json());
 app.use(express.static(path.join(__dirname, '../public')));
+
+function clearRoomTimers(code) {
+  const timers = roomTimers.get(code);
+  if (timers) {
+    if (timers.diceTimer) clearTimeout(timers.diceTimer);
+    if (timers.nextTurnTimer) clearTimeout(timers.nextTurnTimer);
+    roomTimers.delete(code);
+  }
+}
+
+function setRoomTimer(code, key, timerId) {
+  const timers = roomTimers.get(code) || {};
+  if (timers[key]) clearTimeout(timers[key]);
+  timers[key] = timerId;
+  roomTimers.set(code, timers);
+}
+
+function broadcastState(code, game) {
+  const state = game.getPublicState();
+  io.to(`room_${code}`).emit('state:update', state);
+  io.to(`room_${code}`).emit('state:sync', state);
+}
 
 // --- RUTAS DE SALUD Y API REST ---
 
@@ -57,6 +80,7 @@ app.post('/api/rooms', (req, res) => {
     difficulty: difficulty || 'normal',
     teams
   });
+  game.startGame();
   res.json({ success: true, roomCode: game.roomCode, state: game.getPublicState() });
 });
 
@@ -74,28 +98,36 @@ io.on('connection', socket => {
   let currentRoomCode = null;
   let playerRole = null; // 'host' | 'player' | 'table'
 
-  // El host se conecta a la sala (Pantalla Principal Proyector/TV)
-  socket.on('host:join', ({ roomCode }) => {
-    const code = (roomCode || 'MARA').toUpperCase();
+  function ensureRoom(rawCode) {
+    const code = (rawCode || 'MARA').toUpperCase();
     let game = roomManager.getRoom(code);
     if (!game) {
       game = roomManager.createRoom(code);
+      game.startGame();
+    } else if (game.phase === 'lobby') {
+      game.startGame();
     }
+    return { code, game };
+  }
+
+  // Pantalla del Tablero (/host.html)
+  socket.on('host:join', (payload = {}, callback) => {
+    const { code, game } = ensureRoom(payload.roomCode);
     currentRoomCode = code;
     playerRole = 'host';
     socket.join(`room_${code}`);
     socket.join(`host_${code}`);
 
-    socket.emit('state:update', game.getPublicState());
+    const state = game.getPublicState();
+    if (typeof callback === 'function') {
+      callback({ success: true, state });
+    }
+    socket.emit('state:update', state);
   });
 
-  // Modo Mesa / Respaldo se conecta a la sala
-  socket.on('table:join', ({ roomCode }) => {
-    const code = (roomCode || 'MARA').toUpperCase();
-    let game = roomManager.getRoom(code);
-    if (!game) {
-      game = roomManager.createRoom(code);
-    }
+  // Modo Mesa (/table.html)
+  socket.on('table:join', (payload = {}) => {
+    const { code, game } = ensureRoom(payload.roomCode);
     currentRoomCode = code;
     playerRole = 'table';
     socket.join(`room_${code}`);
@@ -104,16 +136,15 @@ io.on('connection', socket => {
     socket.emit('state:update', game.getPublicState());
   });
 
-  // Un jugador se une desde su celular
-  socket.on('player:join', ({ roomCode, playerName, teamId }, callback) => {
-    const code = (roomCode || '').toUpperCase();
-    const game = roomManager.getRoom(code);
-    if (!game) {
-      if (typeof callback === 'function') callback({ error: 'La sala no existe' });
-      return;
-    }
+  // Conexión de un Equipo desde su celular (/play.html)
+  function handleTeamJoin({ roomCode, playerName, customName, teamId }, callback) {
+    const { code, game } = ensureRoom(roomCode);
+    const result = game.connectTeam({
+      socketId: socket.id,
+      teamId: teamId || 'rojo',
+      customName: customName || playerName || ''
+    });
 
-    const result = game.addPlayer({ socketId: socket.id, playerName, teamId });
     if (result.error) {
       if (typeof callback === 'function') callback({ error: result.error });
       return;
@@ -122,96 +153,221 @@ io.on('connection', socket => {
     currentRoomCode = code;
     playerRole = 'player';
     socket.join(`room_${code}`);
-    socket.join(`team_${code}_${teamId}`);
+    socket.join(`team_${code}_${result.team.id}`);
 
+    const state = game.getPublicState();
     if (typeof callback === 'function') {
       callback({
         success: true,
         player: result.player,
         team: result.team,
-        state: game.getPublicState()
+        state
       });
     }
 
-    // Notificar al host y a la sala que un jugador entró
-    io.to(`room_${code}`).emit('state:update', game.getPublicState());
-  });
+    broadcastState(code, game);
+  }
 
-  // Host inicia la partida
-  socket.on('host:start_game', () => {
-    if (!currentRoomCode) return;
-    const game = roomManager.getRoom(currentRoomCode);
+  socket.on('team:connect', handleTeamJoin);
+  socket.on('player:join', handleTeamJoin);
+
+  // Reiniciar o iniciar partida
+  function handleStartOrReset(payload = {}, callback) {
+    const code = (payload.roomCode || currentRoomCode || 'MARA').toUpperCase();
+    const { game } = ensureRoom(code);
+    clearRoomTimers(code);
+    game.resetGame(payload.targetKm || 42);
+    const state = game.getPublicState();
+    if (typeof callback === 'function') callback({ success: true, state });
+    broadcastState(code, game);
+    io.to(`room_${code}`).emit('turn:started', {
+      activeTeam: state.activeTeam,
+      activeTeamName: state.activeTeamName
+    });
+  }
+
+  socket.on('host:start_game', handleStartOrReset);
+  socket.on('host:reset_game', handleStartOrReset);
+  socket.on('game:start', handleStartOrReset);
+  socket.on('game:reset', handleStartOrReset);
+
+  // Girar el Dado (desde el celular del equipo en turno o desde el tablero)
+  function handleRollDice(payload = {}, callback) {
+    const code = (payload.roomCode || currentRoomCode || 'MARA').toUpperCase();
+    const game = roomManager.getRoom(code);
     if (!game) return;
 
-    const res = game.startGame();
-    if (res.success) {
-      io.to(`room_${currentRoomCode}`).emit('state:update', game.getPublicState());
-      io.to(`room_${currentRoomCode}`).emit('game:started', { activeTeam: game.getActiveTeam() });
+    // Si estaba en resolved, pasar primero al turno activo
+    if (game.phase === 'resolved') {
+      game.startNextTurn();
     }
-  });
 
-  // Host tira el dado
-  socket.on('host:roll_dice', () => {
-    if (!currentRoomCode) return;
-    const game = roomManager.getRoom(currentRoomCode);
-    if (!game) return;
-
-    const dice = game.rollDice();
-    io.to(`room_${currentRoomCode}`).emit('dice:rolled', dice);
-    io.to(`room_${currentRoomCode}`).emit('state:update', game.getPublicState());
-  });
-
-  // Host lanza la siguiente pregunta
-  socket.on('host:next_question', ({ category } = {}) => {
-    if (!currentRoomCode) return;
-    const game = roomManager.getRoom(currentRoomCode);
-    if (!game) return;
-
-    const q = game.nextQuestion(category);
-    io.to(`room_${currentRoomCode}`).emit('question:new', q);
-    io.to(`room_${currentRoomCode}`).emit('state:update', game.getPublicState());
-  });
-
-  // Un integrante del equipo emite o cambia su voto
-  socket.on('player:vote', ({ optionIndex }) => {
-    if (!currentRoomCode) return;
-    const game = roomManager.getRoom(currentRoomCode);
-    if (!game) return;
-
-    const res = game.castVote(socket.id, optionIndex);
-    if (res.success) {
+    // Si es un jugador, verificar que sea el equipo activo
+    if (playerRole === 'player') {
       const found = game.getPlayerBySocketId(socket.id);
-      if (found) {
-        // Enviar votos en tiempo real a los compañeros de ese equipo
-        io.to(`team_${currentRoomCode}_${found.team.id}`).emit('team:votes_updated', {
-          votes: res.votes,
-          consensusOption: res.consensusOption
-        });
-        // Notificar al host que el equipo está deliberando
-        io.to(`host_${currentRoomCode}`).emit('team:deliberating', {
-          teamId: found.team.id,
-          votesCount: res.votes.length,
-          consensusOption: res.consensusOption
-        });
+      if (found && found.team.id !== game.getActiveTeam().id) {
+        if (typeof callback === 'function') {
+          callback({ error: 'Espera el turno de tu equipo para girar el dado' });
+        }
+        return;
       }
     }
-  });
 
-  // El vocero / capitán confirma la respuesta final del equipo
-  socket.on('player:confirm_answer', ({ optionIndex }) => {
+    clearRoomTimers(code);
+    const dice = game.rollDice();
+    game.phase = 'dice_rolling';
+
+    if (typeof callback === 'function') {
+      callback({ success: true, dice });
+    }
+
+    io.to(`room_${code}`).emit('dice:rolled', {
+      dice,
+      km: dice.km,
+      category: dice.category,
+      categoryKey: dice.categoryKey,
+      activeTeam: game.getActiveTeam()
+    });
+    broadcastState(code, game);
+
+    // Tras la animación del dado (1.3s), lanzar automáticamente la pregunta
+    const timerId = setTimeout(() => {
+      const q = game.nextQuestion(dice.categoryKey);
+      const qPayload = {
+        ...q,
+        question: q,
+        activeTeam: game.getPublicState().activeTeam,
+        vocero: game.getActiveCaptain(game.getActiveTeam()),
+        kmStake: q.kmStake
+      };
+      io.to(`room_${code}`).emit('question:new', qPayload);
+      io.to(`room_${code}`).emit('question:show', qPayload);
+      broadcastState(code, game);
+    }, 1300);
+
+    setRoomTimer(code, 'diceTimer', timerId);
+  }
+
+  socket.on('team:roll_dice', handleRollDice);
+  socket.on('host:roll_dice', handleRollDice);
+  socket.on('game:roll-dice', handleRollDice);
+
+  // Lanzar pregunta directamente (respaldo manual)
+  function handleNextQuestion(payload = {}) {
+    const code = (payload.roomCode || currentRoomCode || 'MARA').toUpperCase();
+    const game = roomManager.getRoom(code);
+    if (!game) return;
+
+    clearRoomTimers(code);
+    const q = game.nextQuestion(payload.category);
+    const qPayload = {
+      ...q,
+      question: q,
+      activeTeam: game.getPublicState().activeTeam,
+      vocero: game.getActiveCaptain(game.getActiveTeam()),
+      kmStake: q.kmStake
+    };
+    io.to(`room_${code}`).emit('question:new', qPayload);
+    io.to(`room_${code}`).emit('question:show', qPayload);
+    broadcastState(code, game);
+  }
+
+  socket.on('host:next_question', handleNextQuestion);
+  socket.on('game:reveal-question', handleNextQuestion);
+
+  // El equipo selecciona/marca una opción en su celular (se refleja en vivo en el tablero)
+  function handleSelectOption({ optionIndex } = {}, callback) {
     if (!currentRoomCode) return;
     const game = roomManager.getRoom(currentRoomCode);
     if (!game) return;
 
-    const res = game.confirmAnswer(socket.id, optionIndex);
-    if (res.success) {
-      io.to(`room_${currentRoomCode}`).emit('question:resolved', res.resolution);
-      io.to(`room_${currentRoomCode}`).emit('state:update', game.getPublicState());
+    const res = game.selectOption(socket.id, optionIndex);
+    if (res.error) {
+      if (typeof callback === 'function') callback({ error: res.error });
+      return;
     }
-  });
 
-  // Un integrante usa un comodín de equipo
-  socket.on('player:use_powerup', ({ powerupType }, callback) => {
+    game.castVote(socket.id, optionIndex);
+
+    if (typeof callback === 'function') callback({ success: true, optionIndex });
+
+    io.to(`room_${currentRoomCode}`).emit('team:option_selected', {
+      teamId: res.teamId,
+      teamName: res.teamName,
+      optionIndex
+    });
+    broadcastState(currentRoomCode, game);
+  }
+
+  socket.on('team:select_option', handleSelectOption);
+  socket.on('player:vote', handleSelectOption);
+
+  // El equipo confirma su respuesta definitiva
+  function handleConfirmAnswer({ optionIndex } = {}, callback) {
+    if (!currentRoomCode) return;
+    const game = roomManager.getRoom(currentRoomCode);
+    if (!game || game.phase !== 'question') return;
+
+    clearRoomTimers(currentRoomCode);
+    const res = game.confirmAnswer(socket.id, optionIndex);
+    if (res.error) {
+      if (typeof callback === 'function') callback({ error: res.error });
+      return;
+    }
+
+    game.ensureActiveTeamConnected();
+    res.resolution.nextTeam = game.getActiveTeam().id;
+    res.resolution.nextTeamName = game.getActiveTeam().name;
+
+    if (typeof callback === 'function') callback({ success: true, resolution: res.resolution });
+
+    io.to(`room_${currentRoomCode}`).emit('question:resolved', res.resolution);
+    io.to(`room_${currentRoomCode}`).emit('question:result', res.resolution);
+    broadcastState(currentRoomCode, game);
+
+    if (game.phase === 'game_over' && game.winner) {
+      io.to(`room_${currentRoomCode}`).emit('game:victory', { winner: game.winner });
+    } else {
+      // Avanzar automáticamente al siguiente turno después de mostrar la resolución y el avance de ficha
+      const code = currentRoomCode;
+      const nextTimer = setTimeout(() => {
+        const g = roomManager.getRoom(code);
+        if (g && g.phase === 'resolved') {
+          g.startNextTurn();
+          broadcastState(code, g);
+          io.to(`room_${code}`).emit('turn:started', {
+            activeTeam: g.getActiveTeam().id,
+            activeTeamName: g.getActiveTeam().name
+          });
+        }
+      }, 6500);
+      setRoomTimer(code, 'nextTurnTimer', nextTimer);
+    }
+  }
+
+  socket.on('team:confirm_answer', handleConfirmAnswer);
+  socket.on('player:confirm_answer', handleConfirmAnswer);
+
+  // Pasar al siguiente turno inmediatamente
+  function handleNextTurn(payload = {}) {
+    const code = (payload.roomCode || currentRoomCode || 'MARA').toUpperCase();
+    const game = roomManager.getRoom(code);
+    if (!game) return;
+
+    clearRoomTimers(code);
+    game.startNextTurn();
+    broadcastState(code, game);
+    io.to(`room_${code}`).emit('turn:started', {
+      activeTeam: game.getActiveTeam().id,
+      activeTeamName: game.getActiveTeam().name
+    });
+  }
+
+  socket.on('turn:next', handleNextTurn);
+  socket.on('host:next_turn', handleNextTurn);
+
+  // Comodines de equipo
+  socket.on('player:use_powerup', ({ powerupType } = {}, callback) => {
     if (!currentRoomCode) return;
     const game = roomManager.getRoom(currentRoomCode);
     if (!game) return;
@@ -221,26 +377,50 @@ io.on('connection', socket => {
 
     if (res.success) {
       io.to(`room_${currentRoomCode}`).emit('powerup:used', res);
-      io.to(`room_${currentRoomCode}`).emit('state:update', game.getPublicState());
+      broadcastState(currentRoomCode, game);
     }
   });
 
-  // Host o temporizador resuelve la pregunta por tiempo agotado o forzado
+  // Tiempo agotado
   socket.on('host:resolve_timeout', () => {
     if (!currentRoomCode) return;
     const game = roomManager.getRoom(currentRoomCode);
     if (!game || game.phase !== 'question') return;
 
-    // Resuelve como fallo por tiempo
-    const res = game.resolveQuestion(null);
+    clearRoomTimers(currentRoomCode);
+    const chosen = game.selectedOption !== null ? game.selectedOption : null;
+    const res = game.resolveQuestion(chosen);
     if (res.success) {
+      game.ensureActiveTeamConnected();
+      res.resolution.nextTeam = game.getActiveTeam().id;
+      res.resolution.nextTeamName = game.getActiveTeam().name;
+
       io.to(`room_${currentRoomCode}`).emit('question:resolved', res.resolution);
-      io.to(`room_${currentRoomCode}`).emit('state:update', game.getPublicState());
+      io.to(`room_${currentRoomCode}`).emit('question:result', res.resolution);
+      broadcastState(currentRoomCode, game);
+
+      if (game.phase === 'game_over' && game.winner) {
+        io.to(`room_${currentRoomCode}`).emit('game:victory', { winner: game.winner });
+      } else {
+        const code = currentRoomCode;
+        const nextTimer = setTimeout(() => {
+          const g = roomManager.getRoom(code);
+          if (g && g.phase === 'resolved') {
+            g.startNextTurn();
+            broadcastState(code, g);
+            io.to(`room_${code}`).emit('turn:started', {
+              activeTeam: g.getActiveTeam().id,
+              activeTeamName: g.getActiveTeam().name
+            });
+          }
+        }, 6500);
+        setRoomTimer(code, 'nextTurnTimer', nextTimer);
+      }
     }
   });
 
   // Modo Mesa: Ajuste manual de kilometraje
-  socket.on('table:adjust_km', ({ targetId, delta }) => {
+  socket.on('table:adjust_km', ({ targetId, delta } = {}) => {
     if (!currentRoomCode) return;
     const game = roomManager.getRoom(currentRoomCode);
     if (!game) return;
@@ -248,18 +428,19 @@ io.on('connection', socket => {
     const res = game.adjustKm(targetId, delta);
     if (res.success) {
       io.to(`room_${currentRoomCode}`).emit('km:adjusted', res);
-      io.to(`room_${currentRoomCode}`).emit('state:update', game.getPublicState());
+      broadcastState(currentRoomCode, game);
     }
   });
 
-  // Desconexión de socket
+  // Desconexión
   socket.on('disconnect', () => {
     if (currentRoomCode && playerRole === 'player') {
       const game = roomManager.getRoom(currentRoomCode);
       if (game) {
         const removed = game.removePlayerBySocketId(socket.id);
         if (removed) {
-          io.to(`room_${currentRoomCode}`).emit('state:update', game.getPublicState());
+          game.ensureActiveTeamConnected();
+          broadcastState(currentRoomCode, game);
         }
       }
     }

@@ -1,10 +1,10 @@
 /**
- * gameManager.test.js - Pruebas unitarias de la lógica del Maratón por equipos
+ * gameManager.test.js - Pruebas unitarias de la lógica de Maratón Clásico
  */
 
 const assert = require('assert');
 const test = require('node:test');
-const { MaratonGame, RoomManager, CATEGORIES } = require('../src/gameManager');
+const { MaratonGame, RoomManager } = require('../src/gameManager');
 
 const sampleQuestions = [
   { id: 1, category: 'geografia', question: '¿Río más largo de México?', options: ['Bravo', 'Lerma', 'Balsas', 'Yaqui'], correct: 0, km: 2, explanation: 'Bravo' },
@@ -13,13 +13,42 @@ const sampleQuestions = [
   { id: 4, category: 'ciencia', question: '¿Símbolo del oro?', options: ['Ag', 'Au', 'Fe', 'Cu'], correct: 1, km: 1, explanation: 'Au' }
 ];
 
-test('Inicialización de partida y equipos', () => {
+test('Inicialización de partida y equipos sin emojis', () => {
   const game = new MaratonGame('TEST', { targetKm: 42 }, sampleQuestions);
   assert.strictEqual(game.roomCode, 'TEST');
   assert.strictEqual(game.targetKm, 42);
   assert.strictEqual(game.teams.length, 4);
   assert.strictEqual(game.ignorancia.km, 0);
+  assert.strictEqual(game.ignorancia.token, 'IG');
   assert.strictEqual(game.phase, 'lobby');
+});
+
+test('Conexión de 1 celular por equipo y rotación entre equipos conectados', () => {
+  const game = new MaratonGame('TEST', { targetKm: 42 }, sampleQuestions);
+  game.startGame();
+
+  // Conectar solo el equipo Verde (índice 2)
+  const conn = game.connectTeam({ socketId: 'sock_verde', teamId: 'verde', customName: 'Escuadra Verde' });
+  assert.strictEqual(conn.success, true);
+  assert.strictEqual(conn.team.connected, true);
+
+  // El turno debe asignarse automáticamente al equipo conectado (Verde)
+  assert.strictEqual(game.getActiveTeam().id, 'verde');
+
+  // El equipo Verde gira el dado, abre pregunta, selecciona opción y confirma
+  const roll = game.rollDice();
+  assert.strictEqual(roll.success, true);
+
+  const qRes = game.nextQuestion('geografia');
+  assert.strictEqual(qRes.success, true);
+
+  const sel = game.selectOption('sock_verde', 0);
+  assert.strictEqual(sel.success, true);
+  assert.strictEqual(sel.optionIndex, 0);
+
+  const resolved = game.resolveQuestion(0);
+  assert.strictEqual(resolved.success, true);
+  assert.strictEqual(resolved.resolution.isCorrect, true);
 });
 
 test('Límite de 5 integrantes por equipo', () => {
@@ -28,80 +57,15 @@ test('Límite de 5 integrantes por equipo', () => {
     const res = game.addPlayer({ socketId: `s_${i}`, playerName: `Jugador ${i}`, teamId: 'rojo' });
     assert.strictEqual(res.success, true);
   }
-  // El 6to jugador debe ser rechazado
   const excess = game.addPlayer({ socketId: 's_6', playerName: 'Sexto Jugador', teamId: 'rojo' });
   assert.strictEqual(excess.error, 'El equipo ya tiene 5 integrantes (cupo lleno)');
   assert.strictEqual(game.teams[0].members.length, 5);
 });
 
-test('Rotación automática de vocero / capitán por turno', () => {
-  const game = new MaratonGame('TEST', {}, sampleQuestions);
-  game.addPlayer({ socketId: 's1', playerName: 'Ana', teamId: 'rojo' });
-  game.addPlayer({ socketId: 's2', playerName: 'Beto', teamId: 'rojo' });
-  game.addPlayer({ socketId: 's3', playerName: 'Carlos', teamId: 'rojo' });
-  game.addPlayer({ socketId: 's4', playerName: 'Diana', teamId: 'rojo' });
-  game.addPlayer({ socketId: 's5', playerName: 'Elena', teamId: 'rojo' });
-
-  game.startGame();
-  assert.strictEqual(game.getActiveCaptain(game.teams[0]).name, 'Ana');
-
-  // Ronda 1: contestan y se resuelve
-  game.nextQuestion('geografia');
-  game.resolveQuestion(0); // acierto
-
-  // El turno pasó al siguiente equipo (azul), pero el rotation index del rojo ya avanzó
-  assert.strictEqual(game.teams[0].captainRotationIndex, 1);
-  assert.strictEqual(game.getActiveCaptain(game.teams[0]).name, 'Beto');
-});
-
-test('Voto en vivo y cálculo de consenso de equipo', () => {
-  const game = new MaratonGame('TEST', {}, sampleQuestions);
-  game.addPlayer({ socketId: 's1', playerName: 'Ana', teamId: 'rojo' });
-  game.addPlayer({ socketId: 's2', playerName: 'Beto', teamId: 'rojo' });
-  game.addPlayer({ socketId: 's3', playerName: 'Carlos', teamId: 'rojo' });
-
-  game.startGame();
-  game.nextQuestion('geografia');
-
-  // Ana vota opción 0
-  const v1 = game.castVote('s1', 0);
-  assert.strictEqual(v1.success, true);
-  assert.strictEqual(v1.consensusOption, null); // 1 de 3 aún no es mayoría
-
-  // Beto vota opción 0
-  const v2 = game.castVote('s2', 0);
-  assert.strictEqual(v2.success, true);
-  assert.strictEqual(v2.consensusOption, 0); // 2 de 3 es mayoría (consenso)
-});
-
-test('Uso de Comodín Freno a la Ignorancia', () => {
-  const game = new MaratonGame('TEST', {}, sampleQuestions);
-  game.addPlayer({ socketId: 's1', playerName: 'Ana', teamId: 'rojo' });
-  game.startGame();
-  game.ignorancia.km = 6;
-
-  game.nextQuestion('geografia');
-  const res = game.usePowerup('s1', 'freno');
-  assert.strictEqual(res.success, true);
-  assert.strictEqual(game.ignorancia.km, 4); // retrocedió 2 km
-  assert.strictEqual(game.teams[0].powerups.freno, 0); // agotado
-});
-
-test('Uso de Comodín Descarte 50/50', () => {
-  const game = new MaratonGame('TEST', {}, sampleQuestions);
-  game.addPlayer({ socketId: 's1', playerName: 'Ana', teamId: 'rojo' });
-  game.startGame();
-  game.nextQuestion('geografia'); // correct es 0
-
-  const res = game.usePowerup('s1', 'descarte');
-  assert.strictEqual(res.success, true);
-  assert.strictEqual(res.discarded.length, 2);
-  assert.ok(!res.discarded.includes(0)); // nunca descarta la correcta
-});
-
 test('Acierto avanza equipo y fallo avanza Ignorancia', () => {
   const game = new MaratonGame('TEST', { targetKm: 10 }, sampleQuestions);
   game.addPlayer({ socketId: 's1', playerName: 'Ana', teamId: 'rojo' });
+  game.addPlayer({ socketId: 's2', playerName: 'Beto', teamId: 'azul' });
   game.startGame();
 
   // Pregunta 1: Rojo acierta
@@ -116,28 +80,26 @@ test('Acierto avanza equipo y fallo avanza Ignorancia', () => {
   const r2 = game.resolveQuestion(1); // incorrecto
   assert.strictEqual(r2.resolution.isCorrect, false);
   assert.strictEqual(game.teams[1].km, 0);
-  assert.strictEqual(game.ignorancia.km, 1); // Ignorancia avanza
+  assert.strictEqual(game.ignorancia.km, 1);
 });
 
 test('Condición de victoria de equipo y de la Ignorancia', () => {
-  // Test victoria de equipo
   const game1 = new MaratonGame('TEST1', { targetKm: 5 }, sampleQuestions);
   game1.addPlayer({ socketId: 's1', playerName: 'Ana', teamId: 'rojo' });
   game1.startGame();
   game1.teams[0].km = 4;
   game1.nextQuestion('geografia');
-  game1.resolveQuestion(0); // suma 2 km -> 6 >= 5
+  game1.resolveQuestion(0);
   assert.strictEqual(game1.phase, 'game_over');
   assert.strictEqual(game1.winner.type, 'team');
   assert.strictEqual(game1.winner.teamId, 'rojo');
 
-  // Test victoria de la Ignorancia
   const game2 = new MaratonGame('TEST2', { targetKm: 2 }, sampleQuestions);
   game2.addPlayer({ socketId: 's1', playerName: 'Ana', teamId: 'rojo' });
   game2.startGame();
   game2.ignorancia.km = 1;
   game2.nextQuestion('geografia');
-  game2.resolveQuestion(3); // falla -> Ignorancia suma 1 -> 2 >= 2
+  game2.resolveQuestion(3);
   assert.strictEqual(game2.phase, 'game_over');
   assert.strictEqual(game2.winner.type, 'ignorancia');
 });
