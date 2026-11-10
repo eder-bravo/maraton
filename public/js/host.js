@@ -121,8 +121,6 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   // Referencias DOM
-  const audioUnlockBanner = document.getElementById('audio-unlock-banner');
-  const btnUnlockAudio = document.getElementById('btn-unlock-audio');
   const scoreboardRibbon = document.getElementById('scoreboard-ribbon');
   const btnAudioMaster = document.getElementById('btn-audio-master');
   const btnResetGame = document.getElementById('btn-reset-game');
@@ -139,7 +137,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const ignoranceKm = document.getElementById('ignorance-km');
 
   const diceStageCard = document.getElementById('dice-stage-card');
-  const dicePhasePill = document.getElementById('dice-phase-pill');
   const svgDieWrapper = document.getElementById('svg-die-wrapper');
   const diePipsLayer = document.getElementById('die-pips-layer');
   const diceInstructionTitle = document.getElementById('dice-instruction-title');
@@ -167,18 +164,10 @@ document.addEventListener('DOMContentLoaded', () => {
   // ========================================================
   function attemptStartStudioAudio() {
     window.maratonAudio.startBackgroundMusic();
-    setTimeout(() => {
-      if (!window.maratonAudio.isAudioUnlocked()) {
-        audioUnlockBanner.classList.add('visible');
-      } else {
-        audioUnlockBanner.classList.remove('visible');
-      }
-    }, 250);
   }
 
   function unlockAudioFromGesture() {
     window.maratonAudio.unlockAndStartMusic();
-    audioUnlockBanner.classList.remove('visible');
   }
 
   document.addEventListener('pointerdown', () => {
@@ -187,12 +176,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }, { passive: true });
 
-  btnUnlockAudio.addEventListener('click', unlockAudioFromGesture);
-
-  btnAudioMaster.addEventListener('click', () => {
-    unlockAudioFromGesture();
-    masterAudioEnabled = window.maratonAudio.toggle();
-    btnAudioMaster.textContent = masterAudioEnabled ? 'Audio activo' : 'Audio silenciado';
+  btnAudioMaster.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isActive = window.maratonAudio.toggleAudio();
+    masterAudioEnabled = isActive;
+    btnAudioMaster.textContent = isActive ? 'Audio activo' : 'Audio silenciado';
+    btnAudioMaster.classList.toggle('is-muted', !isActive);
   });
 
   btnResetGame.addEventListener('click', () => {
@@ -515,18 +504,16 @@ document.addEventListener('DOMContentLoaded', () => {
       svgDieWrapper.classList.remove('rolling');
       renderDiePips(5);
 
-      dicePhasePill.textContent = 'Listo para tirar el dado';
-      diceInstructionTitle.textContent = `${activeTeam.name} lanza el dado`;
+      diceInstructionTitle.textContent = `Turno de ${activeTeam.name}`;
       diceInstructionSub.textContent = activeTeam.connected
-        ? `${activeTeam.name} elige 1 km o 2 km desde su celular y presiona "Girar el dado" para sortear la categoría.`
-        : `Conecta el celular de ${activeTeam.name} en ${window.location.host}/play.html para iniciar su turno.`;
+        ? 'Elige 1 km o 2 km y tira el dado desde el celular.'
+        : 'Conecta el celular del equipo para tirar.';
     } else if (state.phase === 'dice_rolling' && state.diceResult) {
       diceStageCard.style.display = 'flex';
       triviaCardSurface.style.display = 'none';
       renderDiePips(state.diceResult.dieRoll || 6);
-      dicePhasePill.textContent = `Cara ${state.diceResult.dieRoll || state.diceResult.stakeKm}`;
-      diceInstructionTitle.textContent = `${state.diceResult.category.name} por ${state.diceResult.stakeKm}\u00A0km`;
-      diceInstructionSub.textContent = `Abriendo pregunta para ${activeTeam.name}...`;
+      diceInstructionTitle.textContent = `${state.diceResult.category.name} · ${state.diceResult.stakeKm}\u00A0km`;
+      diceInstructionSub.textContent = `Abriendo tarjeta para ${activeTeam.name}...`;
     } else if (state.phase === 'question' && state.currentQuestion) {
       populateQuestionCard(state.currentQuestion, state.selectedOption, activeTeam);
     }
@@ -705,16 +692,14 @@ document.addEventListener('DOMContentLoaded', () => {
     diceStageCard.style.display = 'flex';
     triviaCardSurface.style.display = 'none';
     svgDieWrapper.classList.add('rolling');
-    dicePhasePill.textContent = 'Girando el dado...';
 
     setTimeout(() => {
       svgDieWrapper.classList.remove('rolling');
       renderDiePips(roll.dieRoll || 6);
       const catName = roll.category?.name || roll.category || 'Cultura General';
       const stake = roll.stakeKm || roll.km || 2;
-      dicePhasePill.textContent = `Cara ${roll.dieRoll || stake}`;
-      diceInstructionTitle.textContent = `${catName} por ${stake}\u00A0km`;
-      diceInstructionSub.textContent = `Abriendo pregunta para ${activeTeam.name}...`;
+      diceInstructionTitle.textContent = `${catName} · ${stake}\u00A0km`;
+      diceInstructionSub.textContent = `Abriendo tarjeta para ${activeTeam.name}...`;
     }, 600);
   });
 

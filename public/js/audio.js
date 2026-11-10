@@ -18,7 +18,7 @@ class MaratonAudio {
     this.musicTimer = null;
     this.stepIndex = 0;
 
-    this.baseMusicVolume = 0.24;
+    this.baseMusicVolume = 0.22;
     this.baseSfxVolume = 0.85;
   }
 
@@ -60,12 +60,48 @@ class MaratonAudio {
   unlockAndStartMusic() {
     this.init();
     if (this.ctx && this.ctx.state === 'suspended') {
-      this.ctx.resume().then(() => {
+      return this.ctx.resume().then(() => {
         this.startBackgroundMusic();
-      }).catch(() => {});
-    } else {
-      this.startBackgroundMusic();
+        return true;
+      }).catch(() => false);
     }
+    this.startBackgroundMusic();
+    return Promise.resolve(true);
+  }
+
+  toggleAudio() {
+    this.init();
+    if (this.ctx && this.ctx.state === 'suspended') {
+      this.ctx.resume().then(() => {
+        if (!this.musicEnabled) {
+          this.startBackgroundMusic();
+        }
+      }).catch(() => {});
+    }
+
+    if (this.masterGain && this.ctx) {
+      const now = this.ctx.currentTime;
+      if (this.masterMuted) {
+        this.masterMuted = false;
+        this.masterGain.gain.cancelScheduledValues(now);
+        this.masterGain.gain.setTargetAtTime(1.0, now, 0.05);
+        if (!this.musicEnabled || !this.musicPlaying) {
+          this.startBackgroundMusic();
+        }
+        return true;
+      } else {
+        this.masterMuted = true;
+        this.masterGain.gain.cancelScheduledValues(now);
+        this.masterGain.gain.setTargetAtTime(0.0001, now, 0.05);
+        return false;
+      }
+    }
+
+    return !this.masterMuted;
+  }
+
+  toggle() {
+    return this.toggleAudio();
   }
 
   _createNoiseBuffer() {

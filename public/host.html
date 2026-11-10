@@ -15,12 +15,6 @@
 </head>
 <body>
   <div class="board-shell">
-    <!-- Aviso discreto sólo si el navegador bloqueó el inicio automático de Web Audio -->
-    <div class="audio-notice" id="audio-unlock-banner" role="status">
-      <span>Haz clic en cualquier lugar para activar la música de fondo y el audio del tablero.</span>
-      <button type="button" class="btn btn-primary" id="btn-unlock-audio">Activar audio</button>
-    </div>
-
     <!-- ======================================================== -->
     <!-- BARRA SUPERIOR ÚNICA (EN UNA SOLA LÍNEA)                 -->
     <!-- ======================================================== -->
@@ -113,7 +107,7 @@
           <div class="roll-stage" id="dice-stage-card">
             <div class="roll-stage-top">
               <div class="die-figure" id="svg-die-wrapper">
-                <svg id="die-svg" viewBox="0 0 100 100" width="116" height="116" role="img" aria-label="Dado de seis caras">
+                <svg id="die-svg" viewBox="0 0 100 100" width="104" height="104" role="img" aria-label="Dado de seis caras">
                   <rect x="6" y="6" width="88" height="88" rx="20" fill="#f5f2ea" stroke="#d5cfc0" stroke-width="3"/>
                   <g id="die-pips-layer">
                     <circle cx="30" cy="30" r="8" fill="#141614"/>
@@ -126,51 +120,16 @@
               </div>
 
               <div class="roll-copy-wrap">
-                <span class="stage-tag" id="dice-phase-pill">Listo para tirar el dado</span>
                 <h2 class="roll-headline" id="dice-instruction-title">
-                  Equipo Rojo lanza el dado
+                  Turno de Equipo Rojo
                 </h2>
                 <p class="roll-subline" id="dice-instruction-sub">
-                  El equipo elige en su celular si juega por 1 km o 2 km y presiona "Girar el dado".
+                  Elige 1 km o 2 km y gira el dado desde tu celular.
                 </p>
                 <div class="roll-manual-actions" id="roll-manual-actions">
-                  <button type="button" class="btn btn-secondary btn-sm" id="btn-host-roll-1km">Tirar por 1 km</button>
-                  <button type="button" class="btn btn-primary btn-sm" id="btn-host-roll-2km">Tirar por 2 km</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-host-roll-1km">Tirar 1 km</button>
+                  <button type="button" class="btn btn-primary btn-sm" id="btn-host-roll-2km">Tirar 2 km</button>
                 </div>
-              </div>
-            </div>
-
-            <!-- Leyenda oficial de las 6 caras del dado de Maratón Clásico -->
-            <div class="categories-legend" aria-label="Categorías del dado de 6 caras">
-              <div class="cat-legend-item">
-                <span class="cat-legend-face">1</span>
-                <span class="cat-legend-dot" style="background-color: #1d5fa7;"></span>
-                <span class="cat-legend-label">Geografía</span>
-              </div>
-              <div class="cat-legend-item">
-                <span class="cat-legend-face">2</span>
-                <span class="cat-legend-dot" style="background-color: #b86b14;"></span>
-                <span class="cat-legend-label">Historia</span>
-              </div>
-              <div class="cat-legend-item">
-                <span class="cat-legend-face">3</span>
-                <span class="cat-legend-dot" style="background-color: #b82929;"></span>
-                <span class="cat-legend-label">Arte y Literatura</span>
-              </div>
-              <div class="cat-legend-item">
-                <span class="cat-legend-face">4</span>
-                <span class="cat-legend-dot" style="background-color: #1f7343;"></span>
-                <span class="cat-legend-label">Ciencias y Técnica</span>
-              </div>
-              <div class="cat-legend-item">
-                <span class="cat-legend-face">5</span>
-                <span class="cat-legend-dot" style="background-color: #c95118;"></span>
-                <span class="cat-legend-label">Deportes</span>
-              </div>
-              <div class="cat-legend-item">
-                <span class="cat-legend-face">6</span>
-                <span class="cat-legend-dot" style="background-color: #5c3799;"></span>
-                <span class="cat-legend-label">Cultura General</span>
               </div>
             </div>
           </div>

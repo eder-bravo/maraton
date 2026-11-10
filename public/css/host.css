@@ -16,25 +16,6 @@
   overflow: hidden;
 }
 
-.audio-notice {
-  display: none;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--s-4);
-  background-color: var(--surface-elevated);
-  border: 1px solid var(--accent-ochre);
-  border-radius: var(--r-md);
-  padding: var(--s-2) var(--s-4);
-  margin-bottom: var(--s-3);
-  font-size: 14px;
-  color: var(--ink);
-  flex-shrink: 0;
-}
-
-.audio-notice.visible {
-  display: flex;
-}
-
 /* ======================================================== */
 /* BARRA SUPERIOR ÚNICA (1 SOLA FILA)                       */
 /* ======================================================== */
@@ -387,30 +368,19 @@
   min-width: 0;
 }
 
-.stage-tag {
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--accent-ochre);
-  background-color: rgba(229, 168, 18, 0.14);
-  border: 1px solid rgba(229, 168, 18, 0.3);
-  padding: 3px 11px;
-  border-radius: 999px;
-  margin-bottom: var(--s-2);
-}
-
 .roll-headline {
   font-size: clamp(20px, 1.6vw, 26px);
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--ink);
   line-height: 1.22;
-  margin-bottom: var(--s-2);
+  margin-bottom: 4px;
 }
 
 .roll-subline {
-  font-size: 15px;
+  font-size: 14.5px;
   color: var(--ink-secondary);
-  line-height: 1.48;
+  line-height: 1.45;
 }
 
 .roll-manual-actions {
@@ -418,55 +388,6 @@
   align-items: center;
   gap: var(--s-2);
   margin-top: var(--s-3);
-}
-
-.categories-legend {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--s-2);
-  padding-top: var(--s-3);
-  border-top: 1px solid rgba(244, 242, 237, 0.09);
-}
-
-.cat-legend-item {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  background-color: rgba(0, 0, 0, 0.28);
-  border: 1px solid rgba(244, 242, 237, 0.08);
-  border-radius: var(--r-sm);
-  padding: 7px 10px;
-}
-
-.cat-legend-face {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--paper);
-  background-color: rgba(255, 255, 255, 0.12);
-  width: 20px;
-  height: 20px;
-  border-radius: 4px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.cat-legend-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.cat-legend-label {
-  font-size: 12.5px;
-  font-weight: 500;
-  color: var(--ink-secondary);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 /* ======================================================== */
