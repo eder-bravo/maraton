@@ -232,6 +232,7 @@ document.addEventListener('DOMContentLoaded', () => {
   btnResetGame.addEventListener('click', () => {
     unlockAudioFromGesture();
     if (!confirm('¿Deseas reiniciar la partida y liberar todos los equipos registrados para comenzar desde cero?')) return;
+    window.maratonAudio.stopLocutora();
     socket.emit('host:reset_game', { roomCode, toLobby: true }, (res) => {
       if (res && res.success) {
         gameState = res.state;
@@ -259,17 +260,8 @@ document.addEventListener('DOMContentLoaded', () => {
   if (btnHostRollDice) {
     btnHostRollDice.addEventListener('click', () => {
       unlockAudioFromGesture();
-      window.maratonAudio.playDiceRoll();
-
-      const phrases = [
-        '¡A girar el dado! Todos listos en sus teléfonos.',
-        '¡Que ruede el dado! Veamos qué reto les espera.',
-        '¡Suerte a todos los equipos! El dado decide la categoría.',
-        '¡Atención competidores! Sorteando la materia en juego.'
-      ];
-      const phrase = phrases[Math.floor(Math.random() * phrases.length)];
-      window.maratonAudio.speakLocutora(phrase);
-
+      btnHostRollDice.disabled = true;
+      setTimeout(() => { btnHostRollDice.disabled = false; }, 1500);
       socket.emit('host:roll_dice', { roomCode });
     });
   }
@@ -894,14 +886,16 @@ document.addEventListener('DOMContentLoaded', () => {
       feedbackVerdict.style.color = '#15803d';
       feedbackKmDelta.textContent = `+${stakeKm} km`;
       feedbackKmDelta.style.backgroundColor = '#15803d';
-      window.maratonAudio.speakLocutora('correct');
+      // Secuencia limpia: el acorde de acierto suena primero y la voz entra tras 680 ms
+      window.maratonAudio.speakLocutora('correct', null, 680);
     } else {
       window.maratonAudio.playWrong();
       feedbackVerdict.textContent = '¡Nadie acertó en esta ronda!';
       feedbackVerdict.style.color = '#b91c1c';
       feedbackKmDelta.textContent = '+0 km';
       feedbackKmDelta.style.backgroundColor = '#64748b';
-      window.maratonAudio.speakLocutora('wrong');
+      // Secuencia limpia: el acorde de fallo suena primero y la voz entra tras 550 ms
+      window.maratonAudio.speakLocutora('wrong', null, 550);
     }
 
     feedbackExplanation.textContent = res.explanation || '';
@@ -919,7 +913,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const winnerName = (winner && (winner.name || winner.teamName)) || 'El equipo ganador';
     victoryHeadline.textContent = `${winnerName} gana el Maratón`;
     victorySub.textContent = '¡Felicidades! Completaron la carrera de los 42 kilómetros.';
-    window.maratonAudio.speakLocutora('win-team');
+    // Fanfarria suena primero y la felicitación entra tras 1.4s
+    window.maratonAudio.speakLocutora('win-team', null, 1400);
   }
 
   // ========================================================
@@ -957,7 +952,7 @@ document.addEventListener('DOMContentLoaded', () => {
       renderStageFromState(gameState);
     }
     window.maratonAudio.playTurnChime();
-    window.maratonAudio.speakLocutora('roll');
+    window.maratonAudio.speakLocutora('roll', null, 360);
   });
 
   socket.on('dice:rolled', (data) => {
@@ -1025,7 +1020,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     startQuestionCountdown(q.timeLimit || q.timeLimitSec || 10);
-    window.maratonAudio.speakLocutora('question');
+    // El chime de revelación de pregunta suena primero y la voz entra tras 380 ms
+    window.maratonAudio.speakLocutora('question', null, 380);
   });
 
   socket.on('team:answered', (data) => {

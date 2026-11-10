@@ -22,6 +22,11 @@ class MaratonAudio {
     this.masterVolume = 1.0;
     this.baseMusicVolume = 0.35;
     this.baseSfxVolume = 0.85;
+
+    this.currentVoiceAudio = null;
+    this.voiceRestoreTimer = null;
+    this.voiceQueueTimeout = null;
+    this.lastOptionSelectTime = 0;
   }
 
   init() {
@@ -229,58 +234,92 @@ class MaratonAudio {
   // ========================================================
   // LOCUTORA DEL JUEGO (VOZ COQUETA / ANIMADORA DE MARATÓN)
   // Audio neural estudio (es-MX-DaliaNeural) con modulación y presencia humana
+  // Canal único garantizado sin empalmes entre clips de voz ni con SFX
   // ========================================================
-  playLocutora(category, onComplete) {
+  stopLocutora() {
+    if (this.voiceQueueTimeout) {
+      clearTimeout(this.voiceQueueTimeout);
+      this.voiceQueueTimeout = null;
+    }
+    if (this.voiceRestoreTimer) {
+      clearTimeout(this.voiceRestoreTimer);
+      this.voiceRestoreTimer = null;
+    }
+    if (this.currentVoiceAudio) {
+      try {
+        this.currentVoiceAudio.pause();
+        this.currentVoiceAudio.currentTime = 0;
+      } catch (_) {}
+      this.currentVoiceAudio = null;
+    }
+  }
+
+  playLocutora(category, onComplete, delayMs = 0) {
     if (this.masterMuted || this.sfxMuted) {
       if (typeof onComplete === 'function') onComplete();
       return;
     }
     this.init();
 
-    const voiceClips = {
-      'roll': ['/audio/locutora/roll-1.mp3', '/audio/locutora/roll-2.mp3', '/audio/locutora/roll-3.mp3', '/audio/locutora/roll-4.mp3'],
-      'question': ['/audio/locutora/question-1.mp3', '/audio/locutora/question-2.mp3'],
-      'correct': ['/audio/locutora/correct-1.mp3', '/audio/locutora/correct-2.mp3'],
-      'wrong': ['/audio/locutora/wrong-1.mp3', '/audio/locutora/wrong-2.mp3'],
-      'win-team': ['/audio/locutora/win-team.mp3'],
-      'win-ig': ['/audio/locutora/win-team.mp3']
-    };
+    // Detener cualquier locución previa inmediatamente
+    this.stopLocutora();
 
-    const list = voiceClips[category] || voiceClips['roll'];
-    const chosenUrl = list[Math.floor(Math.random() * list.length)];
+    const startPlayback = () => {
+      const voiceClips = {
+        'roll': ['/audio/locutora/roll-1.mp3', '/audio/locutora/roll-2.mp3', '/audio/locutora/roll-3.mp3', '/audio/locutora/roll-4.mp3'],
+        'question': ['/audio/locutora/question-1.mp3', '/audio/locutora/question-2.mp3'],
+        'correct': ['/audio/locutora/correct-1.mp3', '/audio/locutora/correct-2.mp3'],
+        'wrong': ['/audio/locutora/wrong-1.mp3', '/audio/locutora/wrong-2.mp3'],
+        'win-team': ['/audio/locutora/win-team.mp3'],
+        'win-ig': ['/audio/locutora/win-team.mp3']
+      };
 
-    const audio = new Audio(chosenUrl);
-    audio.volume = 1.0;
+      const list = voiceClips[category] || voiceClips['roll'];
+      const chosenUrl = list[Math.floor(Math.random() * list.length)];
 
-    let restored = false;
-    const restoreMusic = () => {
-      if (restored) return;
-      restored = true;
+      const audio = new Audio(chosenUrl);
+      audio.volume = 1.0;
+      this.currentVoiceAudio = audio;
+
+      let restored = false;
+      const restoreMusic = () => {
+        if (restored) return;
+        restored = true;
+        if (this.currentVoiceAudio === audio) {
+          this.currentVoiceAudio = null;
+        }
+        if (this.musicGain && this.ctx && this.musicEnabled) {
+          const t = this.ctx.currentTime;
+          this.musicGain.gain.cancelScheduledValues(t);
+          this.musicGain.gain.setTargetAtTime(this.baseMusicVolume, t, 0.35);
+        }
+        if (typeof onComplete === 'function') onComplete();
+      };
+
+      // Poner música en segundo plano tenue (8%) para primer plano nítido de la locutora
       if (this.musicGain && this.ctx && this.musicEnabled) {
-        const t = this.ctx.currentTime;
-        this.musicGain.gain.cancelScheduledValues(t);
-        this.musicGain.gain.setTargetAtTime(this.baseMusicVolume, t, 0.35);
+        const now = this.ctx.currentTime;
+        this.musicGain.gain.cancelScheduledValues(now);
+        this.musicGain.gain.setTargetAtTime(this.baseMusicVolume * 0.08, now, 0.05);
       }
-      if (typeof onComplete === 'function') onComplete();
+
+      audio.onended = restoreMusic;
+      audio.onerror = restoreMusic;
+      this.voiceRestoreTimer = setTimeout(restoreMusic, 6000);
+
+      audio.play().catch(() => {
+        restoreMusic();
+      });
     };
 
-    // Poner música en segundo plano tenue (8%) para primer plano nítido de la locutora
-    if (this.musicGain && this.ctx && this.musicEnabled) {
-      const now = this.ctx.currentTime;
-      this.musicGain.gain.cancelScheduledValues(now);
-      this.musicGain.gain.setTargetAtTime(this.baseMusicVolume * 0.08, now, 0.05);
+    if (delayMs > 0) {
+      this.voiceQueueTimeout = setTimeout(startPlayback, delayMs);
+    } else {
+      startPlayback();
     }
-
-    audio.onended = restoreMusic;
-    audio.onerror = restoreMusic;
-    setTimeout(restoreMusic, 6000);
-
-    audio.play().catch(() => {
-      restoreMusic();
-    });
   }
 
-  speakLocutora(categoryOrText, onComplete) {
+  speakLocutora(categoryOrText, onComplete, delayMs = 0) {
     const text = String(categoryOrText || '').toLowerCase();
     let cat = 'roll';
     if (text.includes('dado') || text === 'roll') {
@@ -294,9 +333,9 @@ class MaratonAudio {
     } else if (text.includes('felicidades') || text.includes('ganador') || text === 'win-team') {
       cat = 'win-team';
     } else if (text.includes('meta primero') || text === 'win-ig') {
-      cat = 'win-ig';
+      cat = 'win-team';
     }
-    this.playLocutora(cat, onComplete);
+    this.playLocutora(cat, onComplete, delayMs);
   }
 
   // Compatibilidad con llamadas previas
@@ -548,6 +587,11 @@ class MaratonAudio {
   // Interacción cuando el equipo toca/selecciona una opción (A, B, C, D)
   playOptionSelect(optionIdx = 0) {
     if (this.sfxMuted) return;
+    const nowMs = Date.now();
+    // Evitar saturación o empalmes si varios equipos votan al mismo milisegundo
+    if (nowMs - this.lastOptionSelectTime < 120) return;
+    this.lastOptionSelectTime = nowMs;
+
     this.init();
     if (!this.ctx) return;
 
