@@ -53,6 +53,21 @@ class MaratonAudio {
     return Boolean(this.ctx && this.ctx.state === 'running');
   }
 
+  isAudioUnlocked() {
+    return Boolean(this.ctx && this.ctx.state === 'running');
+  }
+
+  unlockAndStartMusic() {
+    this.init();
+    if (this.ctx && this.ctx.state === 'suspended') {
+      this.ctx.resume().then(() => {
+        this.startBackgroundMusic();
+      }).catch(() => {});
+    } else {
+      this.startBackgroundMusic();
+    }
+  }
+
   _createNoiseBuffer() {
     if (!this.ctx) return;
     const bufferSize = this.ctx.sampleRate * 0.2;

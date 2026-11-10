@@ -385,12 +385,12 @@ io.on('connection', socket => {
   });
 
   // Tiempo agotado
-  socket.on('host:resolve_timeout', () => {
-    if (!currentRoomCode) return;
-    const game = roomManager.getRoom(currentRoomCode);
+  function handleTimeout(payload = {}) {
+    const code = (payload.roomCode || currentRoomCode || 'MARA').toUpperCase();
+    const game = roomManager.getRoom(code);
     if (!game || game.phase !== 'question') return;
 
-    clearRoomTimers(currentRoomCode);
+    clearRoomTimers(code);
     const chosen = game.selectedOption !== null ? game.selectedOption : null;
     const res = game.resolveQuestion(chosen);
     if (res.success) {
@@ -398,14 +398,13 @@ io.on('connection', socket => {
       res.resolution.nextTeam = game.getActiveTeam().id;
       res.resolution.nextTeamName = game.getActiveTeam().name;
 
-      io.to(`room_${currentRoomCode}`).emit('question:resolved', res.resolution);
-      io.to(`room_${currentRoomCode}`).emit('question:result', res.resolution);
-      broadcastState(currentRoomCode, game);
+      io.to(`room_${code}`).emit('question:resolved', res.resolution);
+      io.to(`room_${code}`).emit('question:result', res.resolution);
+      broadcastState(code, game);
 
       if (game.phase === 'game_over' && game.winner) {
-        io.to(`room_${currentRoomCode}`).emit('game:victory', { winner: game.winner });
+        io.to(`room_${code}`).emit('game:victory', { winner: game.winner });
       } else {
-        const code = currentRoomCode;
         const nextTimer = setTimeout(() => {
           const g = roomManager.getRoom(code);
           if (g && g.phase === 'resolved') {
@@ -416,11 +415,13 @@ io.on('connection', socket => {
               activeTeamName: g.getActiveTeam().name
             });
           }
-        }, 6500);
+        }, 14000);
         setRoomTimer(code, 'nextTurnTimer', nextTimer);
       }
     }
-  });
+  }
+
+  socket.on('host:resolve_timeout', handleTimeout);
 
   // Modo Mesa: Ajuste manual de kilometraje
   socket.on('table:adjust_km', ({ targetId, delta } = {}) => {

@@ -126,6 +126,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const scoreboardRibbon = document.getElementById('scoreboard-ribbon');
   const btnAudioMaster = document.getElementById('btn-audio-master');
   const btnResetGame = document.getElementById('btn-reset-game');
+  const btnHostRoll1km = document.getElementById('btn-host-roll-1km');
+  const btnHostRoll2km = document.getElementById('btn-host-roll-2km');
 
   const casillasLayer = document.getElementById('casillas-layer');
   const pawnsLayer = document.getElementById('pawns-layer');
@@ -196,6 +198,20 @@ document.addEventListener('DOMContentLoaded', () => {
   btnResetGame.addEventListener('click', () => {
     socket.emit('host:reset_game', { roomCode });
   });
+
+  if (btnHostRoll1km) {
+    btnHostRoll1km.addEventListener('click', () => {
+      unlockAudioFromGesture();
+      socket.emit('host:roll_dice', { roomCode, stakeKm: 1 });
+    });
+  }
+
+  if (btnHostRoll2km) {
+    btnHostRoll2km.addEventListener('click', () => {
+      unlockAudioFromGesture();
+      socket.emit('host:roll_dice', { roomCode, stakeKm: 2 });
+    });
+  }
 
   // ========================================================
   // 2. TABLERO ESPIRAL DE 42 KM
@@ -587,6 +603,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (remainingSeconds <= 0) {
         clearInterval(timerInterval);
+        socket.emit('host:resolve_timeout', { roomCode });
       }
     }, 1000);
   }

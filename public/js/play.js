@@ -257,6 +257,8 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
+    setupOptionButtons();
+
     phoneConfirmFooter.style.display = 'block';
     if (currentSelectedOption !== null && currentSelectedOption !== undefined) {
       selectedOptionIndex = currentSelectedOption;
@@ -336,24 +338,28 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  phoneOptionsStack.querySelectorAll('.phone-opt-card').forEach(btn => {
-    btn.addEventListener('click', () => {
-      if (btn.disabled) return;
-      const idx = parseInt(btn.dataset.index, 10);
-      selectedOptionIndex = idx;
+  function setupOptionButtons() {
+    phoneOptionsStack.querySelectorAll('.phone-opt-card').forEach(btn => {
+      btn.onclick = () => {
+        if (btn.disabled) return;
+        const idx = parseInt(btn.dataset.index, 10);
+        selectedOptionIndex = idx;
 
-      if (navigator.vibrate) navigator.vibrate(25);
+        if (navigator.vibrate) navigator.vibrate(25);
 
-      phoneOptionsStack.querySelectorAll('.phone-opt-card').forEach(b => b.classList.remove('is-selected'));
-      btn.classList.add('is-selected');
+        phoneOptionsStack.querySelectorAll('.phone-opt-card').forEach(b => b.classList.remove('is-selected'));
+        btn.classList.add('is-selected');
 
-      const letter = ['A', 'B', 'C', 'D'][idx];
-      btnConfirmAnswer.disabled = false;
-      btnConfirmAnswer.textContent = `Confirmar respuesta (${letter})`;
+        const letter = ['A', 'B', 'C', 'D'][idx];
+        btnConfirmAnswer.disabled = false;
+        btnConfirmAnswer.textContent = `Confirmar respuesta (${letter})`;
 
-      socket.emit('team:select_option', { optionIndex: idx });
+        socket.emit('team:select_option', { optionIndex: idx });
+      };
     });
-  });
+  }
+
+  setupOptionButtons();
 
   btnConfirmAnswer.addEventListener('click', () => {
     if (btnConfirmAnswer.disabled || selectedOptionIndex === null) return;

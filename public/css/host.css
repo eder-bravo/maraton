@@ -413,6 +413,13 @@
   line-height: 1.48;
 }
 
+.roll-manual-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin-top: var(--s-3);
+}
+
 .categories-legend {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
