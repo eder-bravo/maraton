@@ -38,21 +38,26 @@
             autocomplete="organization"
             placeholder="Ej. Los Halcones, Mesa 4, Familia Pérez"
             maxlength="28"
+            required
+            autofocus
           >
+          <span class="field-hint">Escribe el nombre con el que jugará tu grupo en el tablero.</span>
         </div>
 
         <div class="field-group">
-          <span class="field-label" id="team-pick-label">Elige tu ficha (1 al 15)</span>
-          <div class="team-grid-15" id="team-pick-grid" role="radiogroup" aria-labelledby="team-pick-label">
-            <!-- Renderizado dinámicamente con los 15 slots de fichas -->
+          <div class="field-label-row">
+            <span class="field-label" id="team-pick-label">Color de tu ficha</span>
+            <span class="slot-selection-hint" id="slot-selection-hint">Ficha #1 · Rojo</span>
           </div>
-          <p class="slot-selection-hint" id="slot-selection-hint">Ficha seleccionada: #1 - Equipo Rojo</p>
+          <div class="swatches-container" id="team-pick-grid" role="radiogroup" aria-labelledby="team-pick-label">
+            <!-- Renderizado dinámicamente con círculos de color limpios -->
+          </div>
         </div>
 
         <p class="form-error" id="connect-error-box" role="alert" style="display: none;"></p>
 
-        <button type="submit" class="btn btn-primary btn-block" id="btn-connect-team">
-          Conectar equipo
+        <button type="submit" class="btn btn-primary btn-block btn-join" id="btn-connect-team">
+          Unirse a la partida
         </button>
       </form>
     </section>

@@ -61,27 +61,23 @@ test('Conexión de 1 celular por equipo y control del anfitrión para iniciar', 
   assert.strictEqual(resolved.resolution.isCorrect, true);
 });
 
-test('Crecimiento dinámico de hasta 15 equipos en la sala', () => {
+test('Crecimiento dinámico y flexible de equipos sin límite artificial', () => {
   const game = new MaratonGame('TEST', {}, sampleQuestions);
-  const slots = game.getAvailableSlots();
-  assert.strictEqual(slots.length, 15);
+  const initialSlots = game.getAvailableSlots();
+  assert.strictEqual(initialSlots.length, 15);
 
-  // Conectar 15 equipos distintos
-  for (let i = 0; i < 15; i++) {
-    const slot = slots[i];
+  // Conectar 20 equipos distintos (superando los 15 de la paleta básica)
+  for (let i = 1; i <= 20; i++) {
     const res = game.connectTeam({
-      socketId: `sock_${slot.id}`,
-      teamId: slot.id,
-      customName: `Equipo Dinámico ${i + 1}`
+      socketId: `sock_${i}`,
+      teamId: null,
+      customName: `Equipo Dinámico ${i}`
     });
     assert.strictEqual(res.success, true);
-    assert.strictEqual(game.teams.length, i + 1);
+    assert.strictEqual(game.teams.length, i);
   }
 
-  // Intentar conectar un 16º equipo debe dar error de límite
-  const excess = game.connectTeam({ socketId: 'sock_extra', teamId: null, customName: 'Extra' });
-  assert.strictEqual(excess.success, undefined);
-  assert.match(excess.error, /Límite máximo de 15 equipos/);
+  assert.strictEqual(game.teams.length, 20);
 });
 
 test('Bloqueo de equipo ya apartado por otro celular', () => {

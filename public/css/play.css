@@ -87,161 +87,96 @@ body.phone-body {
   color: var(--ink-secondary);
 }
 
-.team-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--s-3);
-}
-
-.team-grid-15 {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 6px;
-}
-
-.team-slot-btn {
-  background-color: var(--surface);
-  border: 1.5px solid var(--hairline);
-  border-radius: var(--r-md);
-  padding: 8px 3px;
+.field-label-row {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-  cursor: pointer;
-  color: var(--ink);
-  transition: all 0.16s ease;
-  min-height: 56px;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s-2);
 }
 
-.team-slot-btn:hover:not(:disabled) {
-  border-color: var(--slot-color, var(--accent-ochre));
-  background-color: var(--surface-subtle);
-}
-
-.team-slot-btn.selected {
-  background-color: var(--surface-subtle);
-  border-color: var(--slot-color, var(--accent-ochre));
-  box-shadow: 0 0 0 2px var(--slot-color, var(--accent-ochre));
-}
-
-.team-slot-btn.is-taken {
-  opacity: 0.35;
-  cursor: not-allowed;
-  border-style: dashed;
-  border-color: var(--hairline-strong);
-  pointer-events: none;
-}
-
-.team-slot-btn .slot-token-badge {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  color: #ffffff;
-  font-weight: 800;
-  font-size: 13px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
-}
-
-.team-slot-btn .slot-name-label {
-  font-size: 10px;
-  font-weight: 600;
-  color: var(--ink-secondary);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 100%;
-}
-
-.team-slot-btn .slot-taken-tag {
-  display: none;
-  font-size: 8.5px;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: #dc2626;
-}
-
-.team-slot-btn.is-taken .slot-taken-tag {
-  display: block;
+.field-hint {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.4;
 }
 
 .slot-selection-hint {
   font-size: 13px;
   font-weight: 600;
-  color: var(--accent-ochre);
-  margin-top: var(--s-2);
-}
-
-.team-tile {
-  background-color: var(--bg);
-  border: 1px solid var(--hairline);
-  border-radius: var(--r-md);
-  padding: var(--s-4) var(--s-3);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--s-2);
-  cursor: pointer;
-  color: var(--ink);
-  transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
-}
-
-.team-tile.selected {
-  background-color: var(--surface-elevated);
-  border-color: var(--t-color, var(--accent-ochre));
-  box-shadow: inset 0 0 0 1px var(--t-color, var(--accent-ochre));
-}
-
-.team-tile.is-taken {
-  opacity: 0.44;
-  cursor: not-allowed;
-  background-color: var(--surface-subtle);
-  border-style: dashed;
-  border-color: var(--hairline-strong);
-  box-shadow: none !important;
-}
-
-.team-tile.is-taken .team-tile-token {
-  filter: grayscale(0.65);
-}
-
-.team-tile.is-taken .team-tile-name {
   color: var(--ink-secondary);
 }
 
-.team-tile-status {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  color: #c2410c;
-  background-color: #fef3c7;
-  border: 1px solid #fde68a;
-  padding: 2px 6px;
-  border-radius: var(--r-sm);
-  margin-top: 2px;
+.swatches-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  padding: 4px 0;
 }
 
-.team-tile-token {
-  width: 36px;
-  height: 36px;
+.swatch-btn {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  min-height: 42px;
   border-radius: 50%;
-  font-size: 16px;
-  font-weight: 800;
+  border: none;
+  background-color: var(--swatch-color, #d93829);
   color: #ffffff;
-  border: 2px solid var(--paper);
+  font-size: 14px;
+  font-weight: 750;
+  font-family: inherit;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+  padding: 0;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.team-tile-name {
-  font-size: 15px;
-  font-weight: 600;
+.swatch-btn:hover:not(:disabled):not(.is-taken) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.swatch-btn:active:not(:disabled):not(.is-taken) {
+  transform: scale(0.95);
+}
+
+.swatch-btn.selected {
+  box-shadow: 0 0 0 3px var(--surface), 0 0 0 5.5px var(--swatch-color, var(--ink));
+  transform: scale(1.08);
+}
+
+.swatch-btn.is-taken {
+  opacity: 0.28;
+  cursor: not-allowed;
+  filter: grayscale(0.5);
+  box-shadow: none;
+  pointer-events: none;
+}
+
+.swatch-btn.is-taken::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 18%;
+  right: 18%;
+  height: 2px;
+  background-color: #ffffff;
+  transform: rotate(45deg);
+  border-radius: 1px;
+}
+
+.btn-join {
+  min-height: 52px;
+  font-size: 16px;
+  font-weight: 700;
+  margin-top: var(--s-2);
 }
 
 .text-field {

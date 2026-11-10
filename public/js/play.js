@@ -97,33 +97,41 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!teamPickGrid) return;
     const slots = (Array.isArray(slotsData) && slotsData.length > 0) ? slotsData : DEFAULT_SLOTS;
     teamPickGrid.innerHTML = '';
-    let freeCount = 0;
+
+    const currentValid = slots.find(s => s.id === selectedTeamId && !s.isTaken);
+    if (!currentValid) {
+      const firstFree = slots.find(s => !s.isTaken);
+      if (firstFree) {
+        selectedTeamId = firstFree.id;
+      }
+    }
 
     slots.forEach(slot => {
       const isTaken = Boolean(slot.isTaken);
-      if (!isTaken) freeCount++;
 
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = `team-slot-btn ${slot.id === selectedTeamId && !isTaken ? 'selected' : ''} ${isTaken ? 'is-taken' : ''}`;
+      btn.className = `swatch-btn ${slot.id === selectedTeamId && !isTaken ? 'selected' : ''} ${isTaken ? 'is-taken' : ''}`;
       btn.dataset.team = slot.id;
-      btn.style.setProperty('--slot-color', slot.color);
+      btn.style.setProperty('--swatch-color', slot.color);
+      btn.setAttribute('role', 'radio');
+      btn.setAttribute('aria-checked', slot.id === selectedTeamId && !isTaken ? 'true' : 'false');
+      btn.setAttribute('aria-label', `Ficha #${slot.token} ${slot.defaultName}`);
       btn.setAttribute('aria-disabled', isTaken ? 'true' : 'false');
       btn.title = isTaken ? `Apartado (${slot.teamName || 'Equipo'})` : `Ficha #${slot.token} ${slot.defaultName}`;
-
-      btn.innerHTML = `
-        <span class="slot-token-badge" style="background-color: ${slot.color};">${slot.token}</span>
-        <span class="slot-name-label">${slot.defaultName}</span>
-        <span class="slot-taken-tag">Ocupado</span>
-      `;
+      btn.textContent = slot.token;
 
       btn.addEventListener('click', () => {
         if (isTaken) return;
         selectedTeamId = slot.id;
-        teamPickGrid.querySelectorAll('.team-slot-btn').forEach(b => b.classList.remove('selected'));
+        teamPickGrid.querySelectorAll('.swatch-btn').forEach(b => {
+          b.classList.remove('selected');
+          b.setAttribute('aria-checked', 'false');
+        });
         btn.classList.add('selected');
+        btn.setAttribute('aria-checked', 'true');
         if (slotSelectionHint) {
-          slotSelectionHint.textContent = `Ficha seleccionada: #${slot.token} - ${slot.defaultName}`;
+          slotSelectionHint.textContent = `Ficha #${slot.token} · ${slot.defaultName}`;
         }
       });
 
@@ -131,35 +139,17 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     if (slotSelectionHint) {
-      const activeSlot = slots.find(s => s.id === selectedTeamId);
-      if (activeSlot && !activeSlot.isTaken) {
-        slotSelectionHint.textContent = `Ficha seleccionada: #${activeSlot.token} - ${activeSlot.defaultName}`;
+      const active = slots.find(s => s.id === selectedTeamId);
+      if (active) {
+        slotSelectionHint.textContent = `Ficha #${active.token} · ${active.defaultName}`;
       } else {
-        const firstFree = slots.find(s => !s.isTaken);
-        if (firstFree) {
-          selectedTeamId = firstFree.id;
-          slotSelectionHint.textContent = `Ficha seleccionada: #${firstFree.token} - ${firstFree.defaultName}`;
-          const matchBtn = teamPickGrid.querySelector(`[data-team="${selectedTeamId}"]`);
-          if (matchBtn) matchBtn.classList.add('selected');
-        } else {
-          slotSelectionHint.textContent = 'Todos los 15 lugares están apartados.';
-        }
+        slotSelectionHint.textContent = 'Ficha libre asignada';
       }
     }
 
     if (btnConnectTeam) {
-      if (freeCount === 0) {
-        btnConnectTeam.disabled = true;
-        btnConnectTeam.textContent = 'Lugares agotados (15/15)';
-        connectErrorBox.textContent = 'Se ha alcanzado el límite máximo de 15 equipos.';
-        connectErrorBox.style.display = 'block';
-      } else {
-        btnConnectTeam.disabled = false;
-        btnConnectTeam.textContent = 'Conectar equipo';
-        if (connectErrorBox.textContent === 'Se ha alcanzado el límite máximo de 15 equipos.') {
-          connectErrorBox.style.display = 'none';
-        }
-      }
+      btnConnectTeam.disabled = false;
+      btnConnectTeam.textContent = 'Unirse a la partida';
     }
   }
 

@@ -104,7 +104,7 @@ class MaratonGame {
   // --- CONEXIÓN DE EQUIPOS Y JUGADORES ---
 
   getAvailableSlots() {
-    return TEAM_PALETTES.map(p => {
+    const slots = TEAM_PALETTES.map(p => {
       const takenTeam = this.teams.find(t => t.id === p.id);
       return {
         id: p.id,
@@ -115,6 +115,32 @@ class MaratonGame {
         teamName: takenTeam ? takenTeam.name : null
       };
     });
+
+    if (this.teams.length >= TEAM_PALETTES.length) {
+      for (let i = TEAM_PALETTES.length; i < this.teams.length; i++) {
+        const t = this.teams[i];
+        slots.push({
+          id: t.id,
+          token: t.token,
+          color: t.color,
+          defaultName: t.name,
+          isTaken: Boolean(t.connected || t.members.length > 0),
+          teamName: t.name
+        });
+      }
+      const nextNum = Math.max(slots.length + 1, this.teams.length + 1);
+      const hue = Math.round((nextNum * 137.5) % 360);
+      slots.push({
+        id: `equipo_${nextNum}`,
+        token: String(nextNum),
+        color: `hsl(${hue}, 70%, 42%)`,
+        defaultName: `Equipo ${nextNum}`,
+        isTaken: false,
+        teamName: null
+      });
+    }
+
+    return slots;
   }
 
   getOrCreateTeamSlot(requestedId, customName = null) {
@@ -148,8 +174,18 @@ class MaratonGame {
       palette = TEAM_PALETTES.find(p => !this.teams.some(t => t.id === p.id));
     }
 
+    // Si todos los slots predefinidos están ocupados, generar un nuevo slot dinámico
     if (!palette) {
-      return null; // Límite de 15 equipos superado
+      const nextNum = this.teams.length + 1;
+      const hue = Math.round((nextNum * 137.5) % 360);
+      palette = {
+        id: `equipo_${nextNum}`,
+        defaultName: `Equipo ${nextNum}`,
+        shortName: `E${nextNum}`,
+        color: `hsl(${hue}, 70%, 42%)`,
+        token: String(nextNum),
+        code: `E${nextNum}`
+      };
     }
 
     const assignedName = (customName && customName.trim().length > 0)
@@ -182,7 +218,7 @@ class MaratonGame {
     // Obtener o crear el slot para el equipo
     const team = this.getOrCreateTeamSlot(teamId, customName);
     if (!team) {
-      return { error: 'Límite máximo de 15 equipos alcanzado o equipo no disponible' };
+      return { error: 'No fue posible registrar el equipo.' };
     }
 
     // Si el equipo ya fue apartado por otro celular activo

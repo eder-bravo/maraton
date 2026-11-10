@@ -372,13 +372,16 @@ document.addEventListener('DOMContentLoaded', () => {
         scale: 0.75
       };
     }
-    // De 11 a 16 fichas (ej. Salida con 15 equipos + Ignorancia):
-    const col = (indexInTile % 4) - 1.5;
-    const row = Math.floor(indexInTile / 4) - 1.5;
+    // Para 11 o más fichas: cuadrícula dinámica proporcional
+    const cols = Math.ceil(Math.sqrt(totalInTile));
+    const col = (indexInTile % cols) - (cols - 1) / 2;
+    const row = Math.floor(indexInTile / cols) - (cols - 1) / 2;
+    const spacing = Math.max(12, Math.floor(70 / cols));
+    const scale = Math.max(0.46, Math.min(0.72, 2.3 / cols));
     return {
-      dx: Math.round(col * 19),
-      dy: Math.round(row * 19),
-      scale: 0.68
+      dx: Math.round(col * spacing),
+      dy: Math.round(row * spacing),
+      scale
     };
   }
 
