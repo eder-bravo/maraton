@@ -334,14 +334,16 @@ body.phone-body {
 }
 
 .phone-topbar {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
   gap: var(--s-3);
   background-color: var(--surface);
   border: 1px solid var(--hairline);
   border-radius: var(--r-lg);
   padding: var(--s-3) var(--s-4);
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .phone-team-id {
@@ -349,6 +351,13 @@ body.phone-body {
   align-items: center;
   gap: var(--s-3);
   min-width: 0;
+  overflow: hidden;
+}
+
+.phone-team-text {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
 }
 
 .phone-token {
@@ -366,26 +375,34 @@ body.phone-body {
   flex-shrink: 0;
 }
 
+.phone-token svg {
+  width: 20px;
+  height: 20px;
+}
+
 .phone-status-line {
   display: block;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--accent-ochre);
+  white-space: nowrap;
 }
 
 .phone-team-title {
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 700;
   color: var(--ink);
-  line-height: 1.2;
+  line-height: 1.25;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  max-width: 100%;
 }
 
 .phone-scores {
   display: flex;
-  gap: var(--s-4);
+  align-items: center;
+  gap: var(--s-3);
   flex-shrink: 0;
 }
 
@@ -396,19 +413,21 @@ body.phone-body {
 }
 
 .phone-stat-label {
-  font-size: 12px;
+  font-size: 11px;
   color: var(--muted);
+  white-space: nowrap;
 }
 
 .phone-stat-val {
   font-family: var(--font-mono);
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 700;
   color: var(--ink);
+  white-space: nowrap;
 }
 
 .phone-stat-ig {
-  color: #f87171;
+  color: #ef4444;
 }
 
 /* ======================================================== */
@@ -679,8 +698,10 @@ body.phone-body {
   padding: var(--s-4);
   border-radius: var(--r-md);
   background-color: var(--surface-subtle);
-  border: 2px solid var(--wait-team-color, #d93829);
+  border: 1px solid var(--hairline);
+  border-left: 4px solid var(--wait-team-color, var(--accent-ochre));
   text-align: left;
+  box-sizing: border-box;
 }
 
 .wait-active-token {
@@ -846,19 +867,27 @@ body.phone-body {
   flex: 1;
 }
 
-.phone-opt-card.is-selected {
+.phone-opt-card.is-selected,
+.phone-opt-card.selected {
   background-color: #fef3c7;
   border-color: #d97706;
+  box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.25);
 }
 
-.phone-opt-card.is-selected .phone-opt-key {
+.phone-opt-card.is-selected .phone-opt-key,
+.phone-opt-card.selected .phone-opt-key {
   background-color: #d97706;
   color: #ffffff;
+}
+
+.phone-opt-card:disabled {
+  cursor: default;
 }
 
 .phone-opt-card.is-correct {
   background-color: #dcfce7;
   border-color: #15803d;
+  box-shadow: 0 0 0 2px rgba(21, 128, 61, 0.25);
 }
 
 .phone-opt-card.is-correct .phone-opt-key {
@@ -869,6 +898,7 @@ body.phone-body {
 .phone-opt-card.is-wrong {
   background-color: #fee2e2;
   border-color: #b91c1c;
+  box-shadow: 0 0 0 2px rgba(185, 28, 28, 0.25);
 }
 
 .phone-opt-card.is-wrong .phone-opt-key {
@@ -892,41 +922,44 @@ body.phone-body {
 /* ESTADO D: RESULTADO Y RELEVO ("¡ME TOCA!")               */
 /* ======================================================== */
 .phone-result-sheet {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--s-3);
   background-color: var(--paper);
   color: var(--ink-dark);
   border: 1px solid var(--hairline);
-  box-shadow: 0 8px 24px rgba(20, 23, 21, 0.05);
+  box-shadow: 0 6px 20px rgba(20, 23, 21, 0.08);
   border-radius: var(--r-lg);
-  padding: var(--s-6) var(--s-5);
+  padding: var(--s-5) var(--s-4);
   text-align: center;
+  box-sizing: border-box;
+  width: 100%;
 }
 
 .phone-result-tag {
-  display: inline-block;
+  display: block;
   font-size: 13px;
   font-weight: 600;
   color: var(--ink-dark-muted);
-  margin-bottom: var(--s-2);
 }
 
 .phone-result-title {
-  font-size: 23px;
+  font-size: 22px;
   font-weight: 700;
-  margin-bottom: var(--s-1);
+  line-height: 1.25;
 }
 
 .phone-result-delta {
   font-family: var(--font-mono);
   font-size: 16px;
   font-weight: 700;
-  margin-bottom: var(--s-3);
 }
 
 .phone-result-copy {
-  font-size: 15px;
+  font-size: 14.5px;
   color: var(--ink-dark-muted);
-  line-height: 1.5;
-  margin-bottom: var(--s-5);
+  line-height: 1.45;
 }
 
 .phone-handoff-notice {

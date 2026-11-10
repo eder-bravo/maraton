@@ -354,9 +354,11 @@ io.on('connection', socket => {
     });
     broadcastState(currentRoomCode, game);
 
-    // Si todos los equipos conectados ya respondieron, resolver sin esperar los 10 segundos
+    // Si todos los equipos conectados ya respondieron, dar 1.2s para que el último usuario vea su voto registrado antes de revelar
     if (rec.allDone) {
-      triggerSimultaneousResolution(currentRoomCode);
+      setTimeout(() => {
+        triggerSimultaneousResolution(currentRoomCode);
+      }, 1200);
     }
   }
 

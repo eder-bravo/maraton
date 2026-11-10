@@ -48,6 +48,8 @@ document.addEventListener('DOMContentLoaded', () => {
   let gameState = null;
   let selectedOptionIndex = null;
   let timerInterval = null;
+  let activeQuestionKey = null;
+  let isQuestionActive = false;
 
   // Elementos del DOM
   const connectView = document.getElementById('connect-view');
@@ -328,11 +330,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 3. Estado Question (responder simultáneamente)
     if (state.phase === 'question' && state.currentQuestion) {
-      showQuestionOnPhone(state.currentQuestion);
+      const qKey = state.currentQuestion.prompt || state.currentQuestion.question || '';
+      if (!isQuestionActive || activeQuestionKey !== qKey) {
+        showQuestionOnPhone(state.currentQuestion);
+      }
       return;
     }
 
     // 4. Estado de espera (dados o inicio de ronda)
+    isQuestionActive = false;
+    activeQuestionKey = null;
     stopQuestionTimer();
     phoneQuestionStage.style.display = 'none';
     phoneResultCard.style.display = 'none';
@@ -360,11 +367,14 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function showQuestionOnPhone(q) {
+    isQuestionActive = true;
+    activeQuestionKey = q.prompt || q.question || '';
+    selectedOptionIndex = null;
+
     phoneWaitCard.style.display = 'none';
     phoneResultCard.style.display = 'none';
     phoneQuestionStage.style.display = 'flex';
 
-    selectedOptionIndex = null;
     if (phoneVoteStatus) phoneVoteStatus.style.display = 'none';
 
     const cat = q.category || q.categoryInfo || {};
@@ -375,7 +385,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const optButtons = phoneOptionsStack ? phoneOptionsStack.querySelectorAll('.phone-opt-card') : [];
     optButtons.forEach((btn, idx) => {
-      btn.classList.remove('selected', 'is-correct', 'is-wrong');
+      btn.classList.remove('selected', 'is-selected', 'is-correct', 'is-wrong');
       btn.disabled = false;
       const textEl = btn.querySelector('.phone-opt-text');
       if (textEl && q.options && q.options[idx]) {
@@ -387,8 +397,24 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function renderResolutionOnPhone(res) {
+    isQuestionActive = false;
     stopQuestionTimer();
-    phoneQuestionStage.style.display = 'none';
+
+    // Revelar sobre las opciones la respuesta correcta y la seleccionada
+    const optButtons = phoneOptionsStack ? phoneOptionsStack.querySelectorAll('.phone-opt-card') : [];
+    optButtons.forEach((btn, idx) => {
+      btn.disabled = true;
+      btn.classList.remove('selected', 'is-selected');
+      if (idx === res.correctIndex) {
+        btn.classList.add('is-correct');
+      } else if (idx === selectedOptionIndex) {
+        btn.classList.add('is-wrong');
+      }
+    });
+
+    if (phoneVoteStatus) phoneVoteStatus.style.display = 'none';
+
+    // Mostrar el desglose de resultados limpio y vertical
     phoneWaitCard.style.display = 'none';
     phoneResultCard.style.display = 'flex';
 
@@ -407,7 +433,7 @@ document.addEventListener('DOMContentLoaded', () => {
       } else {
         const igAdv = res.ignoranceAdvance || res.ignoranciaGain || 0;
         phoneResultKm.textContent = `+0 km ${igAdv > 0 ? '· La Ignorancia avanzó ' + igAdv + ' km' : ''}`;
-        phoneResultKm.style.color = '#6b7280';
+        phoneResultKm.style.color = '#b91c1c';
       }
     }
 
@@ -427,14 +453,20 @@ document.addEventListener('DOMContentLoaded', () => {
         selectedOptionIndex = idx;
         if (navigator.vibrate) navigator.vibrate(35);
 
-        phoneOptionsStack.querySelectorAll('.phone-opt-card').forEach(b => b.classList.remove('selected'));
-        btn.classList.add('selected');
+        // Bloquear todos los botones para que no se altere el voto
+        phoneOptionsStack.querySelectorAll('.phone-opt-card').forEach(b => {
+          b.classList.remove('selected', 'is-selected');
+          b.disabled = true;
+        });
+        btn.classList.add('is-selected', 'selected');
 
         if (phoneVoteStatus) {
           phoneVoteStatus.style.display = 'block';
           const voteText = phoneVoteStatus.querySelector('.vote-status-text');
           const optLetter = ['A', 'B', 'C', 'D'][idx];
-          if (voteText) voteText.textContent = `¡Respuesta (${optLetter}) registrada! Esperando al tablero...`;
+          if (voteText) {
+            voteText.textContent = `¡Opción (${optLetter}) registrada! Esperando cierre de ronda...`;
+          }
         }
 
         socket.emit('team:submit_answer', { optionIndex: idx });

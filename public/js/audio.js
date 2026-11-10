@@ -64,26 +64,6 @@ class MaratonAudio {
         this.bgmSource = this.ctx.createMediaElementSource(this.bgmAudio);
         this.bgmSource.connect(this.musicGain);
       }
-
-      // Transición suave en bucle
-      this.bgmAudio.addEventListener('timeupdate', () => {
-        if (!this.bgmAudio || !this.musicEnabled) return;
-        const dur = this.bgmAudio.duration;
-        const cur = this.bgmAudio.currentTime;
-        if (dur > 6 && cur > dur - 1.5) {
-          // Atenuar suave al final para evitar corte brusco antes de loopear
-          const remaining = Math.max(0, dur - cur);
-          const ratio = remaining / 1.5;
-          if (this.musicGain && this.ctx) {
-            this.musicGain.gain.setTargetAtTime(this.baseMusicVolume * Math.max(0.15, ratio), this.ctx.currentTime, 0.2);
-          }
-        } else if (cur < 1.5 && this.musicPlaying) {
-          // Subir suavemente al reiniciar el bucle
-          if (this.musicGain && this.ctx) {
-            this.musicGain.gain.setTargetAtTime(this.baseMusicVolume, this.ctx.currentTime, 0.4);
-          }
-        }
-      });
     } catch (_) {}
   }
 
@@ -248,41 +228,65 @@ class MaratonAudio {
 
   // ========================================================
   // LOCUTORA DEL JUEGO (VOZ COQUETA / ANIMADORA DE MARATÓN)
+  // Audio neural estudio (es-MX-DaliaNeural) con modulación y presencia humana
   // ========================================================
-  speakLocutora(text, onComplete) {
-    if (!('speechSynthesis' in window)) {
+  playLocutora(category, onComplete) {
+    if (this.masterMuted || this.sfxMuted) {
       if (typeof onComplete === 'function') onComplete();
       return;
     }
+    this.init();
 
-    window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = 'es-MX';
-    utter.pitch = 1.15; // Tono vivaz y coqueta
-    utter.rate = 1.05;  // Ritmo ágil de concurso
+    const voiceClips = {
+      'roll': ['/audio/locutora/roll-1.mp3', '/audio/locutora/roll-2.mp3', '/audio/locutora/roll-3.mp3', '/audio/locutora/roll-4.mp3'],
+      'question': ['/audio/locutora/question-1.mp3', '/audio/locutora/question-2.mp3'],
+      'correct': ['/audio/locutora/correct-1.mp3', '/audio/locutora/correct-2.mp3'],
+      'wrong': ['/audio/locutora/wrong-1.mp3', '/audio/locutora/wrong-2.mp3'],
+      'win-team': ['/audio/locutora/win-team.mp3'],
+      'win-ig': ['/audio/locutora/win-ig.mp3']
+    };
 
-    const voices = window.speechSynthesis.getVoices();
-    const spanishFemale = voices.find(v =>
-      v.lang.startsWith('es') && (
-        v.name.toLowerCase().includes('paulina') ||
-        v.name.toLowerCase().includes('monica') ||
-        v.name.toLowerCase().includes('sabina') ||
-        v.name.toLowerCase().includes('female') ||
-        v.name.toLowerCase().includes('lucia') ||
-        v.name.toLowerCase().includes('angelica') ||
-        v.name.toLowerCase().includes('mexico')
-      )
-    ) || voices.find(v => v.lang.startsWith('es'));
+    const list = voiceClips[category] || voiceClips['roll'];
+    const chosenUrl = list[Math.floor(Math.random() * list.length)];
 
-    if (spanishFemale) utter.voice = spanishFemale;
+    const audio = new Audio(chosenUrl);
+    this._duckMusic(3.2, 0.16);
 
-    const estDurationSec = Math.max(2.4, (text.length * 0.068));
-    this._duckMusic(estDurationSec, 0.16);
+    try {
+      if (this.ctx && this.sfxGain) {
+        const src = this.ctx.createMediaElementSource(audio);
+        src.connect(this.sfxGain);
+      }
+    } catch (_) {}
 
-    utter.onend = () => { if (typeof onComplete === 'function') onComplete(); };
-    utter.onerror = () => { if (typeof onComplete === 'function') onComplete(); };
+    audio.onended = () => {
+      if (typeof onComplete === 'function') onComplete();
+    };
+    audio.onerror = () => {
+      if (typeof onComplete === 'function') onComplete();
+    };
+    audio.play().catch(() => {
+      if (typeof onComplete === 'function') onComplete();
+    });
+  }
 
-    window.speechSynthesis.speak(utter);
+  speakLocutora(categoryOrText, onComplete) {
+    const text = String(categoryOrText || '').toLowerCase();
+    let cat = 'roll';
+    if (text.includes('dado') || text === 'roll') {
+      cat = 'roll';
+    } else if (text.includes('segundo') || text.includes('tiempo') || text.includes('respondan') || text === 'question') {
+      cat = 'question';
+    } else if (text.includes('bien') || text.includes('acert') || text.includes('excelente') || text === 'correct') {
+      cat = 'correct';
+    } else if (text.includes('pena') || text.includes('nadie') || text.includes('cuidado') || text === 'wrong') {
+      cat = 'wrong';
+    } else if (text.includes('felicidades') || text.includes('ganador') || text === 'win-team') {
+      cat = 'win-team';
+    } else if (text.includes('meta primero') || text === 'win-ig') {
+      cat = 'win-ig';
+    }
+    this.playLocutora(cat, onComplete);
   }
 
   // Compatibilidad con llamadas previas
