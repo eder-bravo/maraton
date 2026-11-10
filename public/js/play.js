@@ -67,6 +67,90 @@ document.addEventListener('DOMContentLoaded', () => {
   const phoneHandoffMine = document.getElementById('phone-handoff-mine');
   const btnPhoneNextTurn = document.getElementById('btn-phone-next-turn');
 
+  const btnConnectTeam = document.getElementById('btn-connect-team');
+
+  function updateTeamPicker(teams) {
+    if (!teams || !Array.isArray(teams)) return;
+    const tiles = teamPickGrid.querySelectorAll('.team-tile');
+    let availableCount = 0;
+    let selectedTileTaken = false;
+
+    tiles.forEach(tile => {
+      const teamId = tile.dataset.team;
+      const teamData = teams.find(t => t.id === teamId);
+      const isTaken = Boolean(teamData && teamData.connected);
+      const statusEl = tile.querySelector('.team-tile-status');
+      const nameEl = tile.querySelector('.team-tile-name');
+
+      tile.classList.toggle('is-taken', isTaken);
+      tile.setAttribute('aria-disabled', isTaken ? 'true' : 'false');
+
+      if (isTaken) {
+        if (statusEl) {
+          const custom = teamData.name && !teamData.name.startsWith('Equipo ');
+          statusEl.textContent = custom ? `Apartado (${teamData.name})` : 'Apartado';
+          statusEl.style.display = 'inline-block';
+        }
+        if (nameEl && teamData && teamData.name) {
+          nameEl.textContent = teamData.name;
+        }
+        if (tile.classList.contains('selected')) {
+          selectedTileTaken = true;
+          tile.classList.remove('selected');
+        }
+      } else {
+        availableCount++;
+        if (statusEl) {
+          statusEl.style.display = 'none';
+        }
+        if (nameEl) {
+          nameEl.textContent = `Equipo ${capitalize(teamId)}`;
+        }
+      }
+    });
+
+    // Si el equipo que estaba seleccionado ya fue apartado, mover selección al primer libre
+    const currentIsTaken = tilesAreTaken(selectedTeamId, teams);
+    if (selectedTileTaken || currentIsTaken) {
+      const firstFree = teams.find(t => !t.connected);
+      if (firstFree) {
+        selectedTeamId = firstFree.id;
+        tiles.forEach(tile => {
+          if (tile.dataset.team === selectedTeamId) {
+            tile.classList.add('selected');
+          } else {
+            tile.classList.remove('selected');
+          }
+        });
+      }
+    }
+
+    if (btnConnectTeam) {
+      if (availableCount === 0) {
+        btnConnectTeam.disabled = true;
+        btnConnectTeam.textContent = 'Lugares agotados en la ronda';
+        connectErrorBox.textContent = 'Todos los equipos ya han sido apartados para esta ronda.';
+        connectErrorBox.style.display = 'block';
+      } else {
+        btnConnectTeam.disabled = false;
+        btnConnectTeam.textContent = 'Conectar equipo';
+        if (connectErrorBox.textContent === 'Todos los equipos ya han sido apartados para esta ronda.') {
+          connectErrorBox.style.display = 'none';
+        }
+      }
+    }
+  }
+
+  function tilesAreTaken(teamId, teams) {
+    const t = teams.find(item => item.id === teamId);
+    return Boolean(t && t.connected);
+  }
+
+  function capitalize(str) {
+    if (!str) return '';
+    return str.charAt(0).toUpperCase() + str.slice(1);
+  }
+
   // Selección de equipo al conectarse
   teamPickGrid.querySelectorAll('.team-tile').forEach(btn => {
     if (btn.dataset.team === selectedTeamId) {
@@ -74,11 +158,43 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.classList.add('selected');
     }
     btn.addEventListener('click', () => {
+      if (btn.classList.contains('is-taken') || btn.getAttribute('aria-disabled') === 'true') {
+        return;
+      }
       teamPickGrid.querySelectorAll('.team-tile').forEach(b => b.classList.remove('selected'));
       btn.classList.add('selected');
       selectedTeamId = btn.dataset.team;
     });
   });
+
+  // Consultar estado previo de la sala para saber equipos apartados
+  socket.emit('lobby:preview', { roomCode }, res => {
+    if (res && res.state && res.state.teams) {
+      gameState = res.state;
+      updateTeamPicker(res.state.teams);
+    }
+  });
+
+  // Re-conexión automática si este celular ya tenía apartado su lugar en esta sesión
+  try {
+    const savedTeamId = sessionStorage.getItem('maraton_team_id');
+    const savedCustomName = sessionStorage.getItem('maraton_custom_name') || '';
+    if (savedTeamId) {
+      socket.emit('team:connect', {
+        roomCode,
+        teamId: savedTeamId,
+        customName: savedCustomName
+      }, res => {
+        if (res && res.success) {
+          myTeam = res.team;
+          gameState = res.state;
+          connectView.style.display = 'none';
+          controllerView.style.display = 'flex';
+          renderControllerState(gameState);
+        }
+      });
+    }
+  } catch (_) {}
 
   connectTeamForm.addEventListener('submit', e => {
     e.preventDefault();
@@ -92,13 +208,21 @@ document.addEventListener('DOMContentLoaded', () => {
       customName
     }, res => {
       if (!res || res.error) {
-        connectErrorBox.textContent = (res && res.error) ? res.error : 'No fue posible conectar con el servidor.';
+        connectErrorBox.textContent = (res && res.error) ? res.error : 'No fue posible apartar el equipo.';
         connectErrorBox.style.display = 'block';
+        if (res && res.state && res.state.teams) {
+          updateTeamPicker(res.state.teams);
+        }
         return;
       }
 
       myTeam = res.team;
       gameState = res.state;
+
+      try {
+        sessionStorage.setItem('maraton_team_id', myTeam.id);
+        sessionStorage.setItem('maraton_custom_name', myTeam.name);
+      } catch (_) {}
 
       connectView.style.display = 'none';
       controllerView.style.display = 'flex';
@@ -362,6 +486,8 @@ document.addEventListener('DOMContentLoaded', () => {
     gameState = state;
     if (myTeam) {
       renderControllerState(state);
+    } else if (state && state.teams) {
+      updateTeamPicker(state.teams);
     }
   });
 

@@ -113,6 +113,36 @@ body.phone-body {
   box-shadow: inset 0 0 0 1px var(--t-color, var(--accent-ochre));
 }
 
+.team-tile.is-taken {
+  opacity: 0.44;
+  cursor: not-allowed;
+  background-color: var(--surface-subtle);
+  border-style: dashed;
+  border-color: var(--hairline-strong);
+  box-shadow: none !important;
+}
+
+.team-tile.is-taken .team-tile-token {
+  filter: grayscale(0.65);
+}
+
+.team-tile.is-taken .team-tile-name {
+  color: var(--ink-secondary);
+}
+
+.team-tile-status {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #c2410c;
+  background-color: #fef3c7;
+  border: 1px solid #fde68a;
+  padding: 2px 6px;
+  border-radius: var(--r-sm);
+  margin-top: 2px;
+}
+
 .team-tile-token {
   width: 36px;
   height: 36px;

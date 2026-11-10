@@ -93,6 +93,11 @@ class MaratonGame {
       return { error: 'Equipo no válido' };
     }
 
+    // Si el equipo ya fue apartado por otro celular activo
+    if (team.connected && team.controllerSocketId && team.controllerSocketId !== socketId) {
+      return { error: `El ${team.name} ya fue apartado por otro celular.` };
+    }
+
     // Limpiar si este socket estaba en otro equipo
     this.removePlayerBySocketId(socketId);
 

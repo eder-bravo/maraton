@@ -136,6 +136,19 @@ io.on('connection', socket => {
     socket.emit('state:update', game.getPublicState());
   });
 
+  // Vista previa de equipos apartados en la sala antes de conectar (/play.html)
+  socket.on('lobby:preview', (payload = {}, callback) => {
+    const code = (payload.roomCode || 'MARA').toUpperCase();
+    const { game } = ensureRoom(code);
+    currentRoomCode = code;
+    socket.join(`room_${code}`);
+    const state = game.getPublicState();
+    if (typeof callback === 'function') {
+      callback({ success: true, state });
+    }
+    socket.emit('state:sync', state);
+  });
+
   // Conexión de un Equipo desde su celular (/play.html)
   function handleTeamJoin({ roomCode, playerName, customName, teamId }, callback) {
     const { code, game } = ensureRoom(roomCode);

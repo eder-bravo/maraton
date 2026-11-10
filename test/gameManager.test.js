@@ -51,6 +51,21 @@ test('Conexión de 1 celular por equipo y rotación entre equipos conectados', (
   assert.strictEqual(resolved.resolution.isCorrect, true);
 });
 
+test('Bloqueo de equipo ya apartado por otro celular', () => {
+  const game = new MaratonGame('TEST', {}, sampleQuestions);
+  const conn1 = game.connectTeam({ socketId: 'cel_1', teamId: 'rojo', customName: 'Halcones' });
+  assert.strictEqual(conn1.success, true);
+
+  // Otro celular intenta apartar el mismo equipo Rojo
+  const conn2 = game.connectTeam({ socketId: 'cel_2', teamId: 'rojo', customName: 'Intruso' });
+  assert.strictEqual(conn2.success, undefined);
+  assert.match(conn2.error, /ya fue apartado/);
+
+  // El mismo celular puede reconectar sin error
+  const reconn = game.connectTeam({ socketId: 'cel_1', teamId: 'rojo' });
+  assert.strictEqual(reconn.success, true);
+});
+
 test('Límite de 5 integrantes por equipo', () => {
   const game = new MaratonGame('TEST', {}, sampleQuestions);
   for (let i = 1; i <= 5; i++) {
