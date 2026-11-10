@@ -214,8 +214,7 @@ io.on('connection', socket => {
     }
 
     clearRoomTimers(code);
-    const preferredKm = payload.stakeKm ? parseInt(payload.stakeKm, 10) : null;
-    const dice = game.rollDice(preferredKm);
+    const dice = game.rollDice();
     game.phase = 'dice_rolling';
 
     if (typeof callback === 'function') {
@@ -224,17 +223,17 @@ io.on('connection', socket => {
 
     io.to(`room_${code}`).emit('dice:rolled', {
       dice,
-      km: dice.km,
-      stakeKm: dice.stakeKm,
+      dieRoll: dice.dieRoll,
+      pips: dice.pips,
       category: dice.category,
       categoryKey: dice.categoryKey,
       activeTeam: game.getActiveTeam()
     });
     broadcastState(code, game);
 
-    // Tras la animación del dado (1.3s), lanzar automáticamente la pregunta
+    // Tras la animación del dado (1.3s), abrir la tarjeta oficial de la materia sorteada
     const timerId = setTimeout(() => {
-      const q = game.nextQuestion(dice.categoryKey, dice.km);
+      const q = game.nextQuestion(dice.categoryKey);
       const qPayload = {
         ...q,
         question: q,
@@ -368,21 +367,6 @@ io.on('connection', socket => {
 
   socket.on('turn:next', handleNextTurn);
   socket.on('host:next_turn', handleNextTurn);
-
-  // Comodines de equipo
-  socket.on('player:use_powerup', ({ powerupType } = {}, callback) => {
-    if (!currentRoomCode) return;
-    const game = roomManager.getRoom(currentRoomCode);
-    if (!game) return;
-
-    const res = game.usePowerup(socket.id, powerupType);
-    if (typeof callback === 'function') callback(res);
-
-    if (res.success) {
-      io.to(`room_${currentRoomCode}`).emit('powerup:used', res);
-      broadcastState(currentRoomCode, game);
-    }
-  });
 
   // Tiempo agotado
   function handleTimeout(payload = {}) {

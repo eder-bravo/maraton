@@ -124,8 +124,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const scoreboardRibbon = document.getElementById('scoreboard-ribbon');
   const btnAudioMaster = document.getElementById('btn-audio-master');
   const btnResetGame = document.getElementById('btn-reset-game');
-  const btnHostRoll1km = document.getElementById('btn-host-roll-1km');
-  const btnHostRoll2km = document.getElementById('btn-host-roll-2km');
+  const btnHostRollDice = document.getElementById('btn-host-roll-dice');
 
   const casillasLayer = document.getElementById('casillas-layer');
   const pawnsLayer = document.getElementById('pawns-layer');
@@ -188,17 +187,10 @@ document.addEventListener('DOMContentLoaded', () => {
     socket.emit('host:reset_game', { roomCode });
   });
 
-  if (btnHostRoll1km) {
-    btnHostRoll1km.addEventListener('click', () => {
+  if (btnHostRollDice) {
+    btnHostRollDice.addEventListener('click', () => {
       unlockAudioFromGesture();
-      socket.emit('host:roll_dice', { roomCode, stakeKm: 1 });
-    });
-  }
-
-  if (btnHostRoll2km) {
-    btnHostRoll2km.addEventListener('click', () => {
-      unlockAudioFromGesture();
-      socket.emit('host:roll_dice', { roomCode, stakeKm: 2 });
+      socket.emit('host:roll_dice', { roomCode });
     });
   }
 
@@ -697,8 +689,7 @@ document.addEventListener('DOMContentLoaded', () => {
       svgDieWrapper.classList.remove('rolling');
       renderDiePips(roll.dieRoll || 6);
       const catName = roll.category?.name || roll.category || 'Cultura General';
-      const stake = roll.stakeKm || roll.km || 2;
-      diceInstructionTitle.textContent = `${catName} · ${stake}\u00A0km`;
+      diceInstructionTitle.textContent = `${catName}`;
       diceInstructionSub.textContent = `Abriendo tarjeta para ${activeTeam.name}...`;
     }, 600);
   });

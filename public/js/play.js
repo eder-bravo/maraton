@@ -17,7 +17,6 @@ document.addEventListener('DOMContentLoaded', () => {
   let myTeam = null;
   let gameState = null;
   let selectedOptionIndex = null;
-  let selectedStakeKm = 2;
   let lastTurnNotifiedKey = '';
 
   const connectView = document.getElementById('connect-view');
@@ -40,7 +39,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const phoneDiePips = document.getElementById('phone-die-pips');
   const phoneRollTitle = document.getElementById('phone-roll-title');
   const phoneRollDesc = document.getElementById('phone-roll-desc');
-  const stakeSelectorGroup = document.getElementById('stake-selector-group');
   const btnRollDice = document.getElementById('btn-roll-dice');
 
   const phoneWaitCard = document.getElementById('phone-wait-card');
@@ -79,18 +77,6 @@ document.addEventListener('DOMContentLoaded', () => {
       teamPickGrid.querySelectorAll('.team-tile').forEach(b => b.classList.remove('selected'));
       btn.classList.add('selected');
       selectedTeamId = btn.dataset.team;
-    });
-  });
-
-  // Selector de 1 km o 2 km antes de tirar el dado
-  stakeSelectorGroup.querySelectorAll('.stake-option').forEach(btn => {
-    btn.addEventListener('click', () => {
-      stakeSelectorGroup.querySelectorAll('.stake-option').forEach(b => b.classList.remove('is-selected'));
-      btn.classList.add('is-selected');
-      selectedStakeKm = parseInt(btn.dataset.km, 10) || 2;
-      if (!btnRollDice.disabled) {
-        btnRollDice.textContent = `Girar el dado por ${selectedStakeKm}\u00A0km`;
-      }
     });
   });
 
@@ -212,13 +198,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
           phoneDiePreview.classList.remove('rolling');
           renderDiePipsOnPhone(5);
-          phoneRollTitle.textContent = 'Elige tu distancia y tira';
-          phoneRollDesc.textContent = 'El dado de 6 caras sorteará la categoría en el tablero principal.';
-          stakeSelectorGroup.style.display = 'grid';
+          phoneRollTitle.textContent = 'Es el turno de tu equipo';
+          phoneRollDesc.textContent = 'Gira el dado para sortear la materia en el tablero principal.';
           btnRollDice.disabled = false;
-          btnRollDice.textContent = `Girar el dado por ${selectedStakeKm}\u00A0km`;
+          btnRollDice.textContent = 'Girar el dado';
         } else {
-          stakeSelectorGroup.style.display = 'none';
           btnRollDice.disabled = true;
           btnRollDice.textContent = 'Girando el dado...';
         }
@@ -325,15 +309,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     btnRollDice.disabled = true;
     btnRollDice.textContent = 'Girando el dado...';
-    stakeSelectorGroup.style.display = 'none';
     phoneDiePreview.classList.add('rolling');
 
-    socket.emit('team:roll_dice', { roomCode, stakeKm: selectedStakeKm }, res => {
+    socket.emit('team:roll_dice', { roomCode }, res => {
       if (res && res.error) {
         phoneDiePreview.classList.remove('rolling');
-        stakeSelectorGroup.style.display = 'grid';
         btnRollDice.disabled = false;
-        btnRollDice.textContent = `Girar el dado por ${selectedStakeKm}\u00A0km`;
+        btnRollDice.textContent = 'Girar el dado';
       }
     });
   });
@@ -395,9 +377,8 @@ document.addEventListener('DOMContentLoaded', () => {
       phoneDiePreview.classList.remove('rolling');
       renderDiePipsOnPhone(roll.dieRoll || 6);
       const catName = roll.category?.name || 'Cultura General';
-      const stake = roll.stakeKm || selectedStakeKm;
-      phoneRollTitle.textContent = `${catName} por ${stake}\u00A0km`;
-      phoneRollDesc.textContent = 'Abriendo pregunta en tu pantalla...';
+      phoneRollTitle.textContent = `${catName}`;
+      phoneRollDesc.textContent = 'Abriendo tarjeta oficial de pregunta...';
     }, 550);
   });
 
