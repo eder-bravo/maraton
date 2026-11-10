@@ -13,12 +13,14 @@ class MaratonAudio {
     this.noiseBuffer = null;
 
     this.sfxMuted = false;
+    this.masterMuted = false;
     this.musicEnabled = false;
     this.musicPlaying = false;
-    this.musicTimer = null;
-    this.stepIndex = 0;
+    this.bgmAudio = null;
+    this.bgmSource = null;
 
-    this.baseMusicVolume = 0.22;
+    this.masterVolume = 1.0;
+    this.baseMusicVolume = 0.35;
     this.baseSfxVolume = 0.85;
   }
 
@@ -29,7 +31,7 @@ class MaratonAudio {
       this.ctx = new AudioCtx();
 
       this.masterGain = this.ctx.createGain();
-      this.masterGain.gain.setValueAtTime(1.0, this.ctx.currentTime);
+      this.masterGain.gain.setValueAtTime(this.masterVolume, this.ctx.currentTime);
       this.masterGain.connect(this.ctx.destination);
 
       this.musicGain = this.ctx.createGain();
@@ -46,7 +48,43 @@ class MaratonAudio {
     if (this.ctx && this.ctx.state === 'suspended') {
       this.ctx.resume().catch(() => {});
     }
+
+    this._ensureBgmElement();
     return Boolean(this.ctx && this.ctx.state === 'running');
+  }
+
+  _ensureBgmElement() {
+    if (this.bgmAudio) return;
+    try {
+      this.bgmAudio = new Audio('/audio/bgm-maraton.mp3');
+      this.bgmAudio.loop = true;
+      this.bgmAudio.preload = 'auto';
+
+      if (this.ctx && !this.bgmSource) {
+        this.bgmSource = this.ctx.createMediaElementSource(this.bgmAudio);
+        this.bgmSource.connect(this.musicGain);
+      }
+
+      // Transición suave en bucle
+      this.bgmAudio.addEventListener('timeupdate', () => {
+        if (!this.bgmAudio || !this.musicEnabled) return;
+        const dur = this.bgmAudio.duration;
+        const cur = this.bgmAudio.currentTime;
+        if (dur > 6 && cur > dur - 1.5) {
+          // Atenuar suave al final para evitar corte brusco antes de loopear
+          const remaining = Math.max(0, dur - cur);
+          const ratio = remaining / 1.5;
+          if (this.musicGain && this.ctx) {
+            this.musicGain.gain.setTargetAtTime(this.baseMusicVolume * Math.max(0.15, ratio), this.ctx.currentTime, 0.2);
+          }
+        } else if (cur < 1.5 && this.musicPlaying) {
+          // Subir suavemente al reiniciar el bucle
+          if (this.musicGain && this.ctx) {
+            this.musicGain.gain.setTargetAtTime(this.baseMusicVolume, this.ctx.currentTime, 0.4);
+          }
+        }
+      });
+    } catch (_) {}
   }
 
   isUnlocked() {
@@ -69,6 +107,26 @@ class MaratonAudio {
     return Promise.resolve(true);
   }
 
+  setMasterVolume(val) {
+    const v = Math.max(0, Math.min(1, parseFloat(val)));
+    this.masterVolume = v;
+    if (this.masterGain && this.ctx) {
+      this.masterGain.gain.setTargetAtTime(v, this.ctx.currentTime, 0.05);
+    }
+  }
+
+  setMusicVolume(val) {
+    const v = Math.max(0, Math.min(1, parseFloat(val)));
+    this.baseMusicVolume = v * 0.45;
+    if (this.musicGain && this.ctx) {
+      this.musicGain.gain.setTargetAtTime(this.baseMusicVolume, this.ctx.currentTime, 0.05);
+    }
+  }
+
+  getMusicVolume() {
+    return this.baseMusicVolume / 0.45;
+  }
+
   toggleAudio() {
     this.init();
     if (this.ctx && this.ctx.state === 'suspended') {
@@ -84,7 +142,7 @@ class MaratonAudio {
       if (this.masterMuted) {
         this.masterMuted = false;
         this.masterGain.gain.cancelScheduledValues(now);
-        this.masterGain.gain.setTargetAtTime(1.0, now, 0.05);
+        this.masterGain.gain.setTargetAtTime(this.masterVolume, now, 0.05);
         if (!this.musicEnabled || !this.musicPlaying) {
           this.startBackgroundMusic();
         }
@@ -115,51 +173,56 @@ class MaratonAudio {
     this.noiseBuffer = buffer;
   }
 
-  // Atenúa suavemente la música de fondo cuando suena un efecto importante
-  _duckMusic(durationSec = 0.8) {
+  // Atenúa suavemente la música de fondo cuando suena un efecto o la voz
+  _duckMusic(durationSec = 2.5, duckRatio = 0.2) {
     if (!this.ctx || !this.musicGain || !this.musicEnabled) return;
     const now = this.ctx.currentTime;
     this.musicGain.gain.cancelScheduledValues(now);
-    this.musicGain.gain.setTargetAtTime(this.baseMusicVolume * 0.28, now, 0.04);
-    this.musicGain.gain.setTargetAtTime(this.baseMusicVolume, now + durationSec, 0.35);
+    this.musicGain.gain.setTargetAtTime(this.baseMusicVolume * duckRatio, now, 0.08);
+    setTimeout(() => {
+      if (!this.musicGain || !this.ctx || !this.musicEnabled) return;
+      const t = this.ctx.currentTime;
+      this.musicGain.gain.cancelScheduledValues(t);
+      this.musicGain.gain.setTargetAtTime(this.baseMusicVolume, t, 0.45);
+    }, durationSec * 1000);
+  }
+
+  duckMusic(durationSec = 2.5, duckRatio = 0.2) {
+    this._duckMusic(durationSec, duckRatio);
   }
 
   // ========================================================
-  // MÚSICA DE FONDO PERMANENTE (ESTILO ESTUDIO MARATÓN)
+  // MÚSICA DE FONDO OFICIAL (PISTA INSTRUMENTAL MARATÓN)
   // ========================================================
   startBackgroundMusic() {
     this.musicEnabled = true;
     this.init();
-    if (this.musicPlaying) return;
+    if (this.musicPlaying && this.bgmAudio && !this.bgmAudio.paused) return;
 
     this.musicPlaying = true;
+    this._ensureBgmElement();
+
     if (this.ctx && this.musicGain) {
-      this.musicGain.gain.setTargetAtTime(this.baseMusicVolume, this.ctx.currentTime, 0.2);
+      const now = this.ctx.currentTime;
+      this.musicGain.gain.setValueAtTime(0.0001, now);
+      this.musicGain.gain.linearRampToValueAtTime(this.baseMusicVolume, now + 1.8);
     }
 
-    // Secuenciador a 96 BPM (16 pasos por ciclo de 4 compases; cada paso = 312.5 ms)
-    const stepMs = 312.5;
-    const scheduleLoop = () => {
-      if (!this.musicEnabled) {
-        this.musicPlaying = false;
-        return;
+    if (this.bgmAudio) {
+      const p = this.bgmAudio.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => {
+          this.musicPlaying = false;
+        });
       }
-      if (this.ctx && this.ctx.state === 'running') {
-        this._playMusicStep(this.stepIndex);
-        this.stepIndex = (this.stepIndex + 1) % 32;
-      }
-      this.musicTimer = setTimeout(scheduleLoop, stepMs);
-    };
-
-    scheduleLoop();
+    }
   }
 
   stopBackgroundMusic() {
     this.musicEnabled = false;
     this.musicPlaying = false;
-    if (this.musicTimer) {
-      clearTimeout(this.musicTimer);
-      this.musicTimer = null;
+    if (this.bgmAudio) {
+      this.bgmAudio.pause();
     }
     if (this.ctx && this.musicGain) {
       this.musicGain.gain.setTargetAtTime(0.0001, this.ctx.currentTime, 0.15);
@@ -181,6 +244,45 @@ class MaratonAudio {
       this.sfxGain.gain.setTargetAtTime(this.sfxMuted ? 0 : this.baseSfxVolume, this.ctx.currentTime, 0.05);
     }
     return !this.sfxMuted;
+  }
+
+  // ========================================================
+  // LOCUTORA DEL JUEGO (VOZ COQUETA / ANIMADORA DE MARATÓN)
+  // ========================================================
+  speakLocutora(text, onComplete) {
+    if (!('speechSynthesis' in window)) {
+      if (typeof onComplete === 'function') onComplete();
+      return;
+    }
+
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'es-MX';
+    utter.pitch = 1.15; // Tono vivaz y coqueta
+    utter.rate = 1.05;  // Ritmo ágil de concurso
+
+    const voices = window.speechSynthesis.getVoices();
+    const spanishFemale = voices.find(v =>
+      v.lang.startsWith('es') && (
+        v.name.toLowerCase().includes('paulina') ||
+        v.name.toLowerCase().includes('monica') ||
+        v.name.toLowerCase().includes('sabina') ||
+        v.name.toLowerCase().includes('female') ||
+        v.name.toLowerCase().includes('lucia') ||
+        v.name.toLowerCase().includes('angelica') ||
+        v.name.toLowerCase().includes('mexico')
+      )
+    ) || voices.find(v => v.lang.startsWith('es'));
+
+    if (spanishFemale) utter.voice = spanishFemale;
+
+    const estDurationSec = Math.max(2.4, (text.length * 0.068));
+    this._duckMusic(estDurationSec, 0.16);
+
+    utter.onend = () => { if (typeof onComplete === 'function') onComplete(); };
+    utter.onerror = () => { if (typeof onComplete === 'function') onComplete(); };
+
+    window.speechSynthesis.speak(utter);
   }
 
   // Compatibilidad con llamadas previas

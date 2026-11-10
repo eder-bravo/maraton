@@ -38,7 +38,7 @@ class MaratonGame {
   constructor(roomCode, options = {}, questionBank = []) {
     this.roomCode = (roomCode || 'MARA').toUpperCase();
     this.targetKm = options.targetKm || 42;
-    this.timePerQuestion = options.timePerQuestion || 30;
+    this.timePerQuestion = options.timePerQuestion || 10; // 10 segundos simultáneos para todos
     this.difficulty = options.difficulty || 'normal';
     this.questionBank = Array.isArray(questionBank) && questionBank.length > 0
       ? [...questionBank]
@@ -65,7 +65,8 @@ class MaratonGame {
         name: t.name || `Equipo ${index + 1}`,
         shortName: t.shortName || (t.name || `Equipo ${index + 1}`).split('—')[0].trim(),
         color: t.color || TEAM_PALETTES[index % TEAM_PALETTES.length].color,
-        icon: t.icon || String(index + 1),
+        avatar: t.avatar || 'rayo',
+        icon: t.avatar || t.icon || String(index + 1),
         token: t.token || t.icon || String(index + 1),
         code: t.code || `E${index + 1}`,
         km: 0,
@@ -78,11 +79,11 @@ class MaratonGame {
       this.teams = [];
     }
 
-    // Estado del turno activo
+    // Estado de la ronda activa
     this.currentQuestion = null;
     this.currentDice = null;
     this.selectedOption = null;
-    this.currentVotes = {};
+    this.currentVotes = {}; // { [teamId]: optionIndex }
     this.confirmedAnswer = null;
     this.resolution = null;
     this.winner = null;
@@ -143,7 +144,7 @@ class MaratonGame {
     return slots;
   }
 
-  getOrCreateTeamSlot(requestedId, customName = null) {
+  getOrCreateTeamSlot(requestedId, customName = null, customAvatar = null, customColor = null) {
     let cleanId = requestedId ? String(requestedId).trim().toLowerCase() : null;
 
     if (cleanId) {
@@ -163,43 +164,41 @@ class MaratonGame {
     // Buscar si ya existe en this.teams
     let team = cleanId ? this.teams.find(t => t.id === cleanId) : null;
     if (team) {
+      if (customAvatar) {
+        team.avatar = customAvatar;
+        team.icon = customAvatar;
+      }
+      if (customColor) team.color = customColor;
+      if (customName && customName.trim().length > 0) {
+        team.name = customName.trim().substring(0, 28);
+        team.shortName = team.name;
+      }
       return team;
     }
 
-    // Buscar en la paleta de 15 slots
+    // Buscar en la paleta de slots o generar uno dinámico
     let palette = cleanId ? TEAM_PALETTES.find(p => p.id === cleanId) : null;
-
-    // Si no se pasó ID o no existe en la paleta, tomar el primer slot libre
-    if (!palette) {
+    if (!palette && !customColor) {
       palette = TEAM_PALETTES.find(p => !this.teams.some(t => t.id === p.id));
     }
 
-    // Si todos los slots predefinidos están ocupados, generar un nuevo slot dinámico
-    if (!palette) {
-      const nextNum = this.teams.length + 1;
-      const hue = Math.round((nextNum * 137.5) % 360);
-      palette = {
-        id: `equipo_${nextNum}`,
-        defaultName: `Equipo ${nextNum}`,
-        shortName: `E${nextNum}`,
-        color: `hsl(${hue}, 70%, 42%)`,
-        token: String(nextNum),
-        code: `E${nextNum}`
-      };
-    }
-
+    const nextNum = this.teams.length + 1;
+    const assignedId = cleanId || `equipo_${Date.now()}_${nextNum}`;
     const assignedName = (customName && customName.trim().length > 0)
       ? customName.trim().substring(0, 28)
-      : palette.defaultName;
+      : (palette ? palette.defaultName : `Equipo ${nextNum}`);
+    const assignedColor = customColor || (palette ? palette.color : `hsl(${Math.round((nextNum * 137.5) % 360)}, 70%, 42%)`);
+    const assignedAvatar = customAvatar || 'rayo';
 
     team = {
-      id: palette.id,
+      id: assignedId,
       name: assignedName,
       shortName: assignedName,
-      color: palette.color,
-      icon: palette.token,
-      token: palette.token,
-      code: palette.code,
+      color: assignedColor,
+      avatar: assignedAvatar,
+      icon: assignedAvatar,
+      token: String(nextNum),
+      code: `E${nextNum}`,
       km: 0,
       connected: false,
       controllerSocketId: null,
@@ -211,12 +210,12 @@ class MaratonGame {
     return team;
   }
 
-  connectTeam({ socketId, teamId, customName }) {
+  connectTeam({ socketId, teamId, customName, avatar, color }) {
     // Limpiar si este socket estaba controlando otro equipo
     this.removePlayerBySocketId(socketId);
 
-    // Obtener o crear el slot para el equipo
-    const team = this.getOrCreateTeamSlot(teamId, customName);
+    // Obtener o crear el slot para el equipo con avatar y color personalizables
+    const team = this.getOrCreateTeamSlot(teamId, customName, avatar, color);
     if (!team) {
       return { error: 'No fue posible registrar el equipo.' };
     }
@@ -230,6 +229,13 @@ class MaratonGame {
       team.name = customName.trim().substring(0, 28);
       team.shortName = team.name;
     }
+    if (avatar) {
+      team.avatar = avatar;
+      team.icon = avatar;
+    }
+    if (color) {
+      team.color = color;
+    }
 
     team.connected = true;
     team.controllerSocketId = socketId;
@@ -239,6 +245,8 @@ class MaratonGame {
       socketId,
       name: team.name,
       teamId: team.id,
+      avatar: team.avatar,
+      color: team.color,
       joinedAt: Date.now()
     };
 
@@ -396,6 +404,8 @@ class MaratonGame {
     this.currentDice = null;
     this.currentQuestion = null;
     this.selectedOption = null;
+    this.currentVotes = {};
+    this.confirmedAnswer = null;
     this.resolution = null;
     this.ensureActiveTeamConnected();
     return { success: true, state: this.getPublicState() };
@@ -491,171 +501,218 @@ class MaratonGame {
     };
   }
 
-  // --- SELECCIÓN Y RESPUESTA DEL EQUIPO ---
+  // --- SELECCIÓN Y RESPUESTA DEL EQUIPO (SIMULTÁNEO Y COMPATIBILIDAD) ---
+
+  getConnectedTeams() {
+    return this.teams.filter(t => t.connected || (t.members && t.members.length > 0));
+  }
+
+  recordTeamAnswer(socketId, optionIndex) {
+    if (this.phase !== 'question') {
+      return { error: 'No hay pregunta activa en este momento' };
+    }
+    const found = this.getPlayerBySocketId(socketId);
+    if (!found) {
+      return { error: 'Equipo no reconocido en la sala' };
+    }
+    if (optionIndex < 0 || optionIndex > 3) {
+      return { error: 'Opción no válida' };
+    }
+
+    const { team } = found;
+    this.currentVotes[team.id] = optionIndex;
+
+    const connectedTeams = this.getConnectedTeams();
+    const answeredCount = Object.keys(this.currentVotes).length;
+    const totalCount = connectedTeams.length;
+    const allDone = totalCount > 0 && answeredCount >= totalCount;
+
+    return {
+      success: true,
+      teamId: team.id,
+      teamName: team.name,
+      teamAvatar: team.avatar || 'rayo',
+      teamColor: team.color,
+      optionIndex,
+      answeredCount,
+      totalCount,
+      allDone
+    };
+  }
+
+  haveAllConnectedTeamsAnswered() {
+    const connectedTeams = this.getConnectedTeams();
+    if (connectedTeams.length === 0) return false;
+    return connectedTeams.every(t => this.currentVotes[t.id] !== undefined);
+  }
 
   selectOption(socketId, optionIndex) {
     if (this.phase !== 'question' || this.confirmedAnswer) {
       return { error: 'No hay pregunta activa' };
     }
     const found = this.getPlayerBySocketId(socketId);
-    const activeTeam = this.getActiveTeam();
-    if (found && found.team.id !== activeTeam.id) {
-      return { error: 'No es el turno de tu equipo' };
-    }
+    if (!found) return { error: 'Equipo no reconocido' };
     if (optionIndex < 0 || optionIndex > 3) {
       return { error: 'Opción no válida' };
     }
 
     this.selectedOption = optionIndex;
-    return {
-      success: true,
-      teamId: activeTeam.id,
-      teamName: activeTeam.name,
-      teamColor: activeTeam.color,
-      optionIndex
-    };
+    return this.recordTeamAnswer(socketId, optionIndex);
   }
 
   castVote(socketId, optionIndex) {
-    if (this.phase !== 'question' || this.confirmedAnswer) {
-      return { error: 'No es momento de votar' };
-    }
-    const found = this.getPlayerBySocketId(socketId);
-    if (!found) return { error: 'Jugador no encontrado' };
-
-    const { player, team } = found;
-    if (team.id !== this.getActiveTeam().id) {
-      return { error: 'No es el turno de tu equipo' };
-    }
-
-    if (optionIndex < 0 || optionIndex > 3) {
-      return { error: 'Opción no válida' };
-    }
-
-    this.selectedOption = optionIndex;
-    this.currentVotes[player.id] = {
-      playerId: player.id,
-      playerName: player.name,
-      optionIndex,
-      votedAt: Date.now()
-    };
-
-    const votesByOption = {};
-    Object.values(this.currentVotes).forEach(v => {
-      votesByOption[v.optionIndex] = (votesByOption[v.optionIndex] || 0) + 1;
-    });
-
-    const teamSize = Math.max(team.members.length, 1);
-    const threshold = Math.ceil(teamSize / 2);
-    let consensusOption = null;
-    for (const [opt, count] of Object.entries(votesByOption)) {
-      if (count >= threshold) {
-        consensusOption = parseInt(opt, 10);
-        break;
-      }
-    }
-
-    return {
-      success: true,
-      votes: this.getTeamVotes(team.id),
-      consensusOption
-    };
-  }
-
-  getTeamVotes(teamId) {
-    const team = this.teams.find(t => t.id === teamId);
-    if (!team) return [];
-    return Object.values(this.currentVotes).filter(v =>
-      team.members.some(m => m.id === v.playerId)
-    );
+    return this.recordTeamAnswer(socketId, optionIndex);
   }
 
   confirmAnswer(socketId, optionIndex) {
     if (this.phase !== 'question') {
       return { error: 'La pregunta no está activa' };
     }
-    const found = this.getPlayerBySocketId(socketId);
-    if (found && found.team.id !== this.getActiveTeam().id) {
-      return { error: 'No es el turno de tu equipo' };
+    const rec = this.recordTeamAnswer(socketId, optionIndex);
+    if (rec.error) return rec;
+
+    // Si todos los equipos conectados ya respondieron, resolvemos inmediatamente
+    if (this.haveAllConnectedTeamsAnswered()) {
+      return this.resolveSimultaneousQuestion();
     }
-
-    this.selectedOption = optionIndex;
-    this.confirmedAnswer = {
-      optionIndex,
-      confirmedBy: found ? found.player.name : this.getActiveTeam().name,
-      confirmedAt: Date.now()
-    };
-
-    return this.resolveQuestion(optionIndex);
+    return { success: true, pendingOthers: true, answeredCount: rec.answeredCount, totalCount: rec.totalCount };
   }
 
-  // --- RESOLUCIÓN Y VERIFICACIÓN DE VICTORIA SEGÚN REGLAS OFICIALES DE MARATÓN CLÁSICO ---
+  // --- RESOLUCIÓN SIMULTÁNEA SEGÚN REGLAS DE MARATÓN CLÁSICO ---
+
+  resolveSimultaneousQuestion() {
+    if (this.phase !== 'question' || !this.currentQuestion) {
+      return { error: 'No hay pregunta activa por resolver' };
+    }
+
+    const q = this.currentQuestion;
+    const correctIdx = q.correct;
+    const kmStake = q.kmStake || 2;
+    const connectedTeams = this.getConnectedTeams();
+
+    const distribution = { 0: [], 1: [], 2: [], 3: [] };
+    const resultsByTeam = {};
+    let correctCount = 0;
+    let failCount = 0;
+
+    connectedTeams.forEach(team => {
+      const vote = this.currentVotes[team.id];
+      const hasAnswered = vote !== undefined && vote !== null;
+      const isCorrect = hasAnswered && vote === correctIdx;
+
+      if (hasAnswered && distribution[vote]) {
+        distribution[vote].push({
+          id: team.id,
+          name: team.name,
+          avatar: team.avatar || 'rayo',
+          color: team.color
+        });
+      }
+
+      if (isCorrect) {
+        team.km = Math.min(this.targetKm, team.km + kmStake);
+        correctCount++;
+        resultsByTeam[team.id] = {
+          answered: true,
+          optionIndex: vote,
+          isCorrect: true,
+          kmDelta: kmStake,
+          currentKm: team.km
+        };
+      } else {
+        failCount++;
+        resultsByTeam[team.id] = {
+          answered: hasAnswered,
+          optionIndex: hasAnswered ? vote : -1,
+          isCorrect: false,
+          kmDelta: 0,
+          currentKm: team.km
+        };
+      }
+    });
+
+    // En Maratón Clásico (Todos contra La Ignorancia):
+    // Si ningún equipo contesta correctamente o se agota el tiempo, La Ignorancia avanza 1 km.
+    let ignoranceAdvance = 0;
+    if (correctCount === 0) {
+      ignoranceAdvance = 1;
+      this.ignorancia.km = Math.min(this.targetKm, this.ignorancia.km + ignoranceAdvance);
+    }
+
+    this.turnNumber++;
+    this.currentDice = null;
+
+    // Verificar victoria
+    const winningTeams = this.teams.filter(t => t.km >= this.targetKm);
+    let isGameOver = false;
+    let winner = null;
+
+    if (winningTeams.length > 0) {
+      winningTeams.sort((a, b) => b.km - a.km);
+      this.phase = 'game_over';
+      isGameOver = true;
+      winner = {
+        type: 'team',
+        teamId: winningTeams[0].id,
+        teamName: winningTeams[0].name,
+        avatar: winningTeams[0].avatar || 'rayo',
+        color: winningTeams[0].color,
+        km: winningTeams[0].km
+      };
+      this.winner = winner;
+    } else if (this.ignorancia.km >= this.targetKm) {
+      this.phase = 'game_over';
+      isGameOver = true;
+      winner = {
+        type: 'ignorancia',
+        name: 'La Ignorancia',
+        km: this.ignorancia.km
+      };
+      this.winner = winner;
+    } else {
+      this.phase = 'resolved';
+    }
+
+    const activeTeam = this.getActiveTeam();
+    const activeRes = activeTeam ? resultsByTeam[activeTeam.id] : null;
+    const isCorrectActive = activeRes ? activeRes.isCorrect : (correctCount > 0);
+
+    const resolution = {
+      isCorrect: isCorrectActive,
+      correctOption: correctIdx,
+      correctIndex: correctIdx,
+      correctText: q.options[correctIdx],
+      questionText: q.question,
+      options: q.options,
+      categoryInfo: q.categoryInfo,
+      explanation: q.explanation || '',
+      kmStake,
+      kmGained: isCorrectActive ? kmStake : 0,
+      distribution,
+      resultsByTeam,
+      correctCount,
+      failCount,
+      totalTeams: connectedTeams.length,
+      ignoranceAdvance,
+      ignoranciaKm: this.ignorancia.km,
+      ignoranciaGain: ignoranceAdvance,
+      isGameOver,
+      winner
+    };
+
+    this.resolution = resolution;
+    return { success: true, resolution };
+  }
 
   resolveQuestion(chosenOptionIndex = null) {
     if (this.phase !== 'question') {
       return { error: 'No hay pregunta por resolver' };
     }
     const team = this.getActiveTeam();
-    const correctIdx = this.currentQuestion.correct;
-    const isCorrect = chosenOptionIndex === correctIdx;
-    const kmGained = this.currentQuestion.kmStake;
-
-    let ignoranceAdvance = 0;
-    if (isCorrect) {
-      team.km = Math.min(this.targetKm, team.km + kmGained);
-    } else {
-      // Regla oficial de Maratón Clásico:
-      // Si el equipo falla o agota el tiempo, La Ignorancia avanza 1 km
-      ignoranceAdvance = 1;
-      this.ignorancia.km = Math.min(this.targetKm, this.ignorancia.km + ignoranceAdvance);
+    if (team && chosenOptionIndex !== null) {
+      this.currentVotes[team.id] = chosenOptionIndex;
     }
-
-    team.captainRotationIndex++;
-
-    if (team.km >= this.targetKm) {
-      this.winner = { type: 'team', teamId: team.id, teamName: team.name, members: team.members };
-      this.phase = 'game_over';
-    } else if (this.ignorancia.km >= this.targetKm) {
-      this.winner = { type: 'ignorancia', name: 'La Ignorancia' };
-      this.phase = 'game_over';
-    } else {
-      this.phase = 'resolved';
-      this.activeTeamIndex = (this.activeTeamIndex + 1) % this.teams.length;
-      this.ensureActiveTeamConnected();
-      this.turnNumber++;
-      this.currentDice = null;
-    }
-
-    const nextActiveTeam = this.getActiveTeam();
-
-    this.resolution = {
-      isCorrect,
-      chosenOption: chosenOptionIndex,
-      chosenIndex: chosenOptionIndex,
-      correctOption: correctIdx,
-      correctIndex: correctIdx,
-      questionText: this.currentQuestion.question,
-      options: this.currentQuestion.options,
-      categoryInfo: this.currentQuestion.categoryInfo,
-      explanation: this.currentQuestion.explanation,
-      teamId: team.id,
-      teamName: team.name,
-      teamColor: team.color,
-      teamKm: team.km,
-      kmGained: isCorrect ? kmGained : 0,
-      kmChange: isCorrect ? kmGained : 0,
-      ignoranciaKm: this.ignorancia.km,
-      ignoranceAdvance,
-      ignoranciaGain: ignoranceAdvance,
-      winner: this.winner,
-      nextTeam: nextActiveTeam.id,
-      nextTeamName: nextActiveTeam.name,
-      nextTeamColor: nextActiveTeam.color,
-      nextTeamToken: nextActiveTeam.token || nextActiveTeam.icon || '1',
-      nextVocero: this.getActiveCaptain(nextActiveTeam)
-    };
-
-    return { success: true, resolution: this.resolution };
+    return this.resolveSimultaneousQuestion();
   }
 
   // --- MODO MESA / CONTROL MANUAL ---
@@ -697,11 +754,13 @@ class MaratonGame {
       name: t.name,
       shortName: t.shortName || t.name.split('—')[0].trim(),
       color: t.color,
-      icon: t.icon,
+      avatar: t.avatar || 'rayo',
+      icon: t.avatar || t.icon || 'rayo',
       token: t.token || t.icon,
       code: t.code,
       km: t.km,
       connected: Boolean(t.connected || t.members.length > 0),
+      hasAnswered: this.currentVotes[t.id] !== undefined,
       membersCount: t.members.length,
       members: t.members.map(m => ({ id: m.id, name: m.name })),
       activeVocero: this.getActiveCaptain(t)
@@ -722,6 +781,8 @@ class MaratonGame {
       ignorancia: { ...this.ignorancia },
       teams: mappedTeams,
       teamsCount: mappedTeams.length,
+      answeredCount: Object.keys(this.currentVotes).length,
+      totalTeams: this.getConnectedTeams().length,
       availableSlots: this.getAvailableSlots(),
       activeTeam: activeMapped,
       activeTeamId: activeTeamObj ? activeTeamObj.id : null,

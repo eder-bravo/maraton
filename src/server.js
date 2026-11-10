@@ -147,12 +147,14 @@ io.on('connection', socket => {
   });
 
   // Conexión de un Equipo desde su celular (/play.html)
-  function handleTeamJoin({ roomCode, playerName, customName, teamId }, callback) {
+  function handleTeamJoin({ roomCode, playerName, customName, teamId, avatar, color }, callback) {
     const { code, game } = ensureRoom(roomCode);
     const result = game.connectTeam({
       socketId: socket.id,
-      teamId: teamId || 'rojo',
-      customName: customName || playerName || ''
+      teamId: teamId || null,
+      customName: customName || playerName || '',
+      avatar: avatar || 'rayo',
+      color: color || '#d93829'
     });
 
     if (result.error) {
@@ -227,26 +229,30 @@ io.on('connection', socket => {
   socket.on('host:reset_game', handleResetGame);
   socket.on('game:reset', handleResetGame);
 
-  // Girar el Dado (desde el celular del equipo en turno o desde el tablero)
+  function triggerSimultaneousResolution(code) {
+    const g = roomManager.getRoom(code);
+    if (!g || g.phase !== 'question') return;
+    clearRoomTimers(code);
+    const res = g.resolveSimultaneousQuestion();
+    if (res && res.resolution) {
+      io.to(`room_${code}`).emit('question:resolved', res.resolution);
+      io.to(`room_${code}`).emit('question:result', res.resolution);
+      broadcastState(code, g);
+      if (g.phase === 'game_over' && g.winner) {
+        io.to(`room_${code}`).emit('game:victory', { winner: g.winner });
+      }
+    }
+  }
+
+  // Girar el Dado (inicia la ronda para todos los equipos)
   function handleRollDice(payload = {}, callback) {
     const code = (payload.roomCode || currentRoomCode || 'MARA').toUpperCase();
     const game = roomManager.getRoom(code);
     if (!game) return;
 
-    // Si estaba en resolved, pasar primero al turno activo
-    if (game.phase === 'resolved') {
+    // Si estaba en resolved o lobby, preparar inicio de ronda
+    if (game.phase === 'resolved' || game.phase === 'lobby') {
       game.startNextTurn();
-    }
-
-    // Si es un jugador, verificar que sea el equipo activo
-    if (playerRole === 'player') {
-      const found = game.getPlayerBySocketId(socket.id);
-      if (found && found.team.id !== game.getActiveTeam().id) {
-        if (typeof callback === 'function') {
-          callback({ error: 'Espera el turno de tu equipo para girar el dado' });
-        }
-        return;
-      }
     }
 
     clearRoomTimers(code);
@@ -267,20 +273,25 @@ io.on('connection', socket => {
     });
     broadcastState(code, game);
 
-    // Tras la animación del dado (1.3s), abrir la tarjeta oficial de la materia sorteada
+    // Tras la animación del dado y locución (1.5s), abrir la pregunta con 10 segundos para todos
     const timerId = setTimeout(() => {
       const q = game.nextQuestion(dice.categoryKey);
       const qPayload = {
         ...q,
         question: q,
-        activeTeam: game.getPublicState().activeTeam,
-        vocero: game.getActiveCaptain(game.getActiveTeam()),
-        kmStake: q.kmStake
+        timeLimit: 10,
+        kmStake: q.kmStake || 2
       };
       io.to(`room_${code}`).emit('question:new', qPayload);
       io.to(`room_${code}`).emit('question:show', qPayload);
       broadcastState(code, game);
-    }, 1300);
+
+      // Temporizador de 10.5 segundos para la resolución simultánea
+      const qTimer = setTimeout(() => {
+        triggerSimultaneousResolution(code);
+      }, 10500);
+      setRoomTimer(code, 'questionTimer', qTimer);
+    }, 1500);
 
     setRoomTimer(code, 'diceTimer', timerId);
   }
@@ -300,93 +311,61 @@ io.on('connection', socket => {
     const qPayload = {
       ...q,
       question: q,
-      activeTeam: game.getPublicState().activeTeam,
-      vocero: game.getActiveCaptain(game.getActiveTeam()),
-      kmStake: q.kmStake
+      timeLimit: 10,
+      kmStake: q.kmStake || 2
     };
     io.to(`room_${code}`).emit('question:new', qPayload);
     io.to(`room_${code}`).emit('question:show', qPayload);
     broadcastState(code, game);
+
+    const qTimer = setTimeout(() => {
+      triggerSimultaneousResolution(code);
+    }, 10500);
+    setRoomTimer(code, 'questionTimer', qTimer);
   }
 
   socket.on('host:next_question', handleNextQuestion);
   socket.on('game:reveal-question', handleNextQuestion);
 
-  // El equipo selecciona/marca una opción en su celular (se refleja en vivo en el tablero)
-  function handleSelectOption({ optionIndex } = {}, callback) {
+  // Respuesta de un equipo (simultánea durante los 10 segundos)
+  function handleTeamAnswer({ optionIndex } = {}, callback) {
     if (!currentRoomCode) return;
     const game = roomManager.getRoom(currentRoomCode);
-    if (!game) return;
-
-    const res = game.selectOption(socket.id, optionIndex);
-    if (res.error) {
-      if (typeof callback === 'function') callback({ error: res.error });
+    if (!game || game.phase !== 'question') {
+      if (typeof callback === 'function') callback({ error: 'No hay pregunta activa' });
       return;
     }
 
-    game.castVote(socket.id, optionIndex);
+    const rec = game.recordTeamAnswer(socket.id, optionIndex);
+    if (rec.error) {
+      if (typeof callback === 'function') callback({ error: rec.error });
+      return;
+    }
 
-    if (typeof callback === 'function') callback({ success: true, optionIndex });
+    if (typeof callback === 'function') callback({ success: true, ...rec });
 
-    io.to(`room_${currentRoomCode}`).emit('team:option_selected', {
-      teamId: res.teamId,
-      teamName: res.teamName,
-      teamColor: res.teamColor,
-      optionIndex
+    io.to(`room_${currentRoomCode}`).emit('team:answered', {
+      teamId: rec.teamId,
+      teamName: rec.teamName,
+      teamAvatar: rec.teamAvatar,
+      teamColor: rec.teamColor,
+      answeredCount: rec.answeredCount,
+      totalCount: rec.totalCount
     });
     broadcastState(currentRoomCode, game);
-  }
 
-  socket.on('team:select_option', handleSelectOption);
-  socket.on('player:vote', handleSelectOption);
-
-  // El equipo confirma su respuesta definitiva
-  function handleConfirmAnswer({ optionIndex } = {}, callback) {
-    if (!currentRoomCode) return;
-    const game = roomManager.getRoom(currentRoomCode);
-    if (!game || game.phase !== 'question') return;
-
-    clearRoomTimers(currentRoomCode);
-    const res = game.confirmAnswer(socket.id, optionIndex);
-    if (res.error) {
-      if (typeof callback === 'function') callback({ error: res.error });
-      return;
-    }
-
-    game.ensureActiveTeamConnected();
-    res.resolution.nextTeam = game.getActiveTeam().id;
-    res.resolution.nextTeamName = game.getActiveTeam().name;
-
-    if (typeof callback === 'function') callback({ success: true, resolution: res.resolution });
-
-    io.to(`room_${currentRoomCode}`).emit('question:resolved', res.resolution);
-    io.to(`room_${currentRoomCode}`).emit('question:result', res.resolution);
-    broadcastState(currentRoomCode, game);
-
-    if (game.phase === 'game_over' && game.winner) {
-      io.to(`room_${currentRoomCode}`).emit('game:victory', { winner: game.winner });
-    } else {
-      // Avanzar automáticamente al siguiente turno si el equipo entrante no presiona "¡Me toca!" en 14s
-      const code = currentRoomCode;
-      const nextTimer = setTimeout(() => {
-        const g = roomManager.getRoom(code);
-        if (g && g.phase === 'resolved') {
-          g.startNextTurn();
-          broadcastState(code, g);
-          io.to(`room_${code}`).emit('turn:started', {
-            activeTeam: g.getActiveTeam().id,
-            activeTeamName: g.getActiveTeam().name
-          });
-        }
-      }, 14000);
-      setRoomTimer(code, 'nextTurnTimer', nextTimer);
+    // Si todos los equipos conectados ya respondieron, resolver sin esperar los 10 segundos
+    if (rec.allDone) {
+      triggerSimultaneousResolution(currentRoomCode);
     }
   }
 
-  socket.on('team:confirm_answer', handleConfirmAnswer);
-  socket.on('player:confirm_answer', handleConfirmAnswer);
+  socket.on('team:submit_answer', handleTeamAnswer);
+  socket.on('team:confirm_answer', handleTeamAnswer);
+  socket.on('team:select_option', handleTeamAnswer);
+  socket.on('player:vote', handleTeamAnswer);
 
-  // Pasar al siguiente turno inmediatamente
+  // Avanzar a la siguiente pregunta / ronda
   function handleNextTurn(payload = {}) {
     const code = (payload.roomCode || currentRoomCode || 'MARA').toUpperCase();
     const game = roomManager.getRoom(code);
@@ -396,52 +375,25 @@ io.on('connection', socket => {
     game.startNextTurn();
     broadcastState(code, game);
     io.to(`room_${code}`).emit('turn:started', {
+      phase: game.phase,
+      turnNumber: game.turnNumber,
       activeTeam: game.getActiveTeam().id,
       activeTeamName: game.getActiveTeam().name
     });
   }
 
-  socket.on('turn:next', handleNextTurn);
   socket.on('host:next_turn', handleNextTurn);
+  socket.on('host:next_round', handleNextTurn);
+  socket.on('turn:next', handleNextTurn);
 
-  // Tiempo agotado
+  // Tiempo agotado (resuelve de forma simultánea)
   function handleTimeout(payload = {}) {
     const code = (payload.roomCode || currentRoomCode || 'MARA').toUpperCase();
-    const game = roomManager.getRoom(code);
-    if (!game || game.phase !== 'question') return;
-
-    clearRoomTimers(code);
-    const chosen = game.selectedOption !== null ? game.selectedOption : null;
-    const res = game.resolveQuestion(chosen);
-    if (res.success) {
-      game.ensureActiveTeamConnected();
-      res.resolution.nextTeam = game.getActiveTeam().id;
-      res.resolution.nextTeamName = game.getActiveTeam().name;
-
-      io.to(`room_${code}`).emit('question:resolved', res.resolution);
-      io.to(`room_${code}`).emit('question:result', res.resolution);
-      broadcastState(code, game);
-
-      if (game.phase === 'game_over' && game.winner) {
-        io.to(`room_${code}`).emit('game:victory', { winner: game.winner });
-      } else {
-        const nextTimer = setTimeout(() => {
-          const g = roomManager.getRoom(code);
-          if (g && g.phase === 'resolved') {
-            g.startNextTurn();
-            broadcastState(code, g);
-            io.to(`room_${code}`).emit('turn:started', {
-              activeTeam: g.getActiveTeam().id,
-              activeTeamName: g.getActiveTeam().name
-            });
-          }
-        }, 14000);
-        setRoomTimer(code, 'nextTurnTimer', nextTimer);
-      }
-    }
+    triggerSimultaneousResolution(code);
   }
 
   socket.on('host:resolve_timeout', handleTimeout);
+  socket.on('question:timeout', handleTimeout);
 
   // Modo Mesa: Ajuste manual de kilometraje
   socket.on('table:adjust_km', ({ targetId, delta } = {}) => {

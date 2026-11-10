@@ -156,3 +156,47 @@ test('RoomManager genera y recupera salas', () => {
   assert.strictEqual(manager.deleteRoom('MARA'), true);
   assert.strictEqual(manager.getRoom('MARA'), null);
 });
+
+test('Ronda simultánea con avatares, colores personalizados y distribución de respuestas', () => {
+  const game = new MaratonGame('PARTY', { targetKm: 42, timePerQuestion: 10 }, sampleQuestions);
+  
+  // Registrar 3 equipos con avatar y color libre
+  const t1 = game.connectTeam({ socketId: 's_halcon', teamId: null, customName: 'Halcones', avatar: 'rayo', color: '#d93829' });
+  const t2 = game.connectTeam({ socketId: 's_puma', teamId: null, customName: 'Pumas', avatar: 'aguila', color: '#1d63b8' });
+  const t3 = game.connectTeam({ socketId: 's_titan', teamId: null, customName: 'Titanes', avatar: 'fuego', color: '#ea580c' });
+
+  assert.strictEqual(t1.success, true);
+  assert.strictEqual(t1.team.avatar, 'rayo');
+  assert.strictEqual(t2.team.avatar, 'aguila');
+  assert.strictEqual(t3.team.avatar, 'fuego');
+
+  game.startGame();
+  assert.strictEqual(game.timePerQuestion, 10);
+
+  // Nueva pregunta simultánea: correcta opción 0 (Bravo, 2 km)
+  game.nextQuestion('geografia');
+
+  // Cada equipo vota desde su celular simultáneamente
+  game.recordTeamAnswer('s_halcon', 0); // Correcto
+  game.recordTeamAnswer('s_puma', 0);   // Correcto
+  game.recordTeamAnswer('s_titan', 1);  // Incorrecto
+
+  assert.strictEqual(game.haveAllConnectedTeamsAnswered(), true);
+
+  const res = game.resolveSimultaneousQuestion();
+  assert.strictEqual(res.success, true);
+
+  // Distribución
+  assert.strictEqual(res.resolution.distribution[0].length, 2);
+  assert.strictEqual(res.resolution.distribution[1].length, 1);
+  assert.strictEqual(res.resolution.distribution[2].length, 0);
+  assert.strictEqual(res.resolution.distribution[3].length, 0);
+
+  // Halcones y Pumas avanzan 2 km, Titanes 0 km
+  const halcones = game.teams.find(t => t.name === 'Halcones');
+  const pumas = game.teams.find(t => t.name === 'Pumas');
+  const titanes = game.teams.find(t => t.name === 'Titanes');
+  assert.strictEqual(halcones.km, 2);
+  assert.strictEqual(pumas.km, 2);
+  assert.strictEqual(titanes.km, 0);
+});

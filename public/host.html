@@ -32,7 +32,18 @@
       </nav>
 
       <div class="topbar-utilities">
-        <button type="button" class="btn btn-ghost btn-sm" id="btn-audio-master" aria-label="Alternar audio y música">Audio activo</button>
+        <div class="volume-control-wrap" id="volume-control-wrap">
+          <button type="button" class="btn btn-ghost btn-sm btn-icon" id="btn-audio-master" aria-label="Alternar audio y música" title="Música y efectos">
+            <svg class="vol-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+              <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+            </svg>
+            <span id="audio-status-label">Música activa</span>
+          </button>
+          <div class="volume-slider-bar">
+            <input type="range" id="volume-slider" min="0" max="100" value="70" aria-label="Volumen de música">
+            <span class="volume-percent" id="volume-percent-label">70%</span>
+          </div>
+        </div>
         <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-game" aria-label="Reiniciar partida">Reiniciar</button>
       </div>
     </header>
@@ -164,13 +175,15 @@
 
               <div class="roll-copy-wrap">
                 <h2 class="roll-headline" id="dice-instruction-title">
-                  Turno de Equipo Rojo
+                  ¡Hacer girar el dado!
                 </h2>
                 <p class="roll-subline" id="dice-instruction-sub">
-                  Gira el dado desde el celular para sortear la materia.
+                  Sortea la materia en la pista. Todos los equipos responderán simultáneamente durante 10 segundos.
                 </p>
                 <div class="roll-manual-actions" id="roll-manual-actions">
-                  <button type="button" class="btn btn-secondary btn-sm" id="btn-host-roll-dice">Girar dado</button>
+                  <button type="button" class="btn btn-primary btn-lg btn-roll-dice-host" id="btn-host-roll-dice">
+                    ¡Hacer girar el dado!
+                  </button>
                 </div>
               </div>
             </div>
@@ -187,7 +200,7 @@
               </div>
               <div class="sheet-meta-right">
                 <span class="sheet-stake" id="q-stake-pill">Por 2 km</span>
-                <span class="sheet-timer-text" id="trivia-timer-seconds">30 s</span>
+                <span class="sheet-timer-text" id="trivia-timer-seconds">10 s</span>
               </div>
             </header>
 
@@ -199,36 +212,53 @@
               <h2 class="sheet-question-text" id="q-text"></h2>
             </div>
 
+            <!-- Contador de respuestas en vivo -->
+            <div class="simul-status-bar" id="simul-status-bar">
+              <span class="simul-counter-label" id="simul-counter-label">Respuestas: 0 de 0 equipos</span>
+              <div class="simul-team-dots" id="simul-team-dots"></div>
+            </div>
+
             <div class="sheet-options-grid" id="trivia-options-list">
               <div class="sheet-option" data-index="0">
-                <span class="sheet-option-key">A</span>
-                <span class="sheet-option-label"></span>
-                <span class="sheet-option-tag"></span>
+                <div class="option-header-row">
+                  <span class="sheet-option-key">A</span>
+                  <span class="sheet-option-label"></span>
+                </div>
+                <div class="option-team-distribution" id="opt-dist-0"></div>
               </div>
               <div class="sheet-option" data-index="1">
-                <span class="sheet-option-key">B</span>
-                <span class="sheet-option-label"></span>
-                <span class="sheet-option-tag"></span>
+                <div class="option-header-row">
+                  <span class="sheet-option-key">B</span>
+                  <span class="sheet-option-label"></span>
+                </div>
+                <div class="option-team-distribution" id="opt-dist-1"></div>
               </div>
               <div class="sheet-option" data-index="2">
-                <span class="sheet-option-key">C</span>
-                <span class="sheet-option-label"></span>
-                <span class="sheet-option-tag"></span>
+                <div class="option-header-row">
+                  <span class="sheet-option-key">C</span>
+                  <span class="sheet-option-label"></span>
+                </div>
+                <div class="option-team-distribution" id="opt-dist-2"></div>
               </div>
               <div class="sheet-option" data-index="3">
-                <span class="sheet-option-key">D</span>
-                <span class="sheet-option-label"></span>
-                <span class="sheet-option-tag"></span>
+                <div class="option-header-row">
+                  <span class="sheet-option-key">D</span>
+                  <span class="sheet-option-label"></span>
+                </div>
+                <div class="option-team-distribution" id="opt-dist-3"></div>
               </div>
             </div>
 
-            <!-- Pie de resolución automático (sin botones en el tablero) -->
+            <!-- Pie de resolución con distribución y avance -->
             <footer class="sheet-resolution" id="trivia-feedback-footer" style="display: none;">
               <div class="resolution-top">
                 <strong class="resolution-verdict" id="feedback-verdict">Respuesta correcta</strong>
                 <span class="resolution-delta" id="feedback-km-delta">+2 km</span>
               </div>
               <p class="resolution-explanation" id="feedback-explanation"></p>
+              <div class="resolution-action-bar">
+                <button type="button" class="btn btn-primary btn-md" id="btn-host-next-round">Siguiente pregunta</button>
+              </div>
             </footer>
           </article>
 

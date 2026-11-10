@@ -146,8 +146,63 @@
 .topbar-utilities {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   flex-shrink: 0;
+}
+
+.volume-control-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--hairline);
+  padding: 2px 8px;
+  border-radius: var(--r-md);
+}
+
+.volume-slider-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#volume-slider {
+  width: 70px;
+  height: 4px;
+  accent-color: var(--accent-vermilion);
+  cursor: pointer;
+}
+
+.volume-percent {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+  min-width: 26px;
+}
+
+.btn-roll-dice-host {
+  min-height: 50px;
+  padding: 0 24px;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  background-color: var(--accent-vermilion);
+  color: #ffffff;
+  border-radius: var(--r-md);
+  border: none;
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+  box-shadow: 0 4px 12px rgba(221, 79, 25, 0.35);
+}
+
+.btn-roll-dice-host:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(221, 79, 25, 0.45);
+}
+
+.btn-roll-dice-host:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 .btn-sm {
@@ -702,7 +757,51 @@
   line-height: 1.34;
 }
 
-/* Lista vertical de 4 barras horizontales compactas (cero espacio muerto) */
+.simul-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-sm);
+  margin-bottom: 12px;
+}
+
+.simul-counter-label {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.simul-team-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.team-dot-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background-color: var(--chip-color, #d93829);
+  color: #ffffff;
+  opacity: 0.35;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.team-dot-chip.has-voted {
+  opacity: 1;
+  transform: scale(1.04);
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 3.5px var(--chip-color);
+}
+
+/* Lista vertical de opciones */
 .sheet-options-grid {
   display: flex;
   flex-direction: column;
@@ -711,15 +810,54 @@
 
 .sheet-option {
   display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 14px;
-  min-height: 54px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  min-height: 56px;
   background-color: var(--paper-muted);
   border: 2px solid rgba(20, 22, 20, 0.12);
   border-radius: var(--r-md);
-  padding: 12px 16px;
+  padding: 10px 14px;
   transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.option-header-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.option-team-distribution {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-left: 44px;
+}
+
+.team-dist-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 750;
+  background-color: var(--team-chip-color, #d93829);
+  color: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+.team-dist-chip svg {
+  width: 13px;
+  height: 13px;
+  fill: currentColor;
+}
+
+.resolution-action-bar {
+  margin-top: 14px;
+  display: flex;
+  justify-content: flex-end;
 }
 
 .sheet-option-key {
@@ -755,24 +893,6 @@
   border-radius: 999px;
   white-space: nowrap;
   flex-shrink: 0;
-}
-
-/* Selección en tiempo real desde el celular del equipo */
-.sheet-option.is-team-selected {
-  background-color: #fef3c7;
-  border-color: var(--selected-team-color, #d97706);
-  transform: translateX(3px);
-}
-
-.sheet-option.is-team-selected .sheet-option-key {
-  background-color: var(--selected-team-color, #d97706);
-  color: #ffffff;
-}
-
-.sheet-option.is-team-selected .sheet-option-tag {
-  display: inline-flex;
-  background-color: var(--selected-team-color, #d97706);
-  color: #ffffff;
 }
 
 /* Respuesta confirmada */
