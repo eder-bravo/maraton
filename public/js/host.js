@@ -126,6 +126,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const btnResetGame = document.getElementById('btn-reset-game');
   const btnHostRollDice = document.getElementById('btn-host-roll-dice');
 
+  const lobbyStageCard = document.getElementById('lobby-stage-card');
+  const turnConsoleStage = document.getElementById('turn-console-stage');
+  const lobbyQrFrame = document.getElementById('lobby-qr-frame');
+  const lobbyJoinUrl = document.getElementById('lobby-join-url');
+  const lobbyTeamsCount = document.getElementById('lobby-teams-count');
+  const lobbyTeamsList = document.getElementById('lobby-teams-list');
+  const btnHostStartGame = document.getElementById('btn-host-start-game');
+  const lobbyActionHint = document.getElementById('lobby-action-hint');
+
   const casillasLayer = document.getElementById('casillas-layer');
   const pawnsLayer = document.getElementById('pawns-layer');
 
@@ -184,8 +193,42 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   btnResetGame.addEventListener('click', () => {
-    socket.emit('host:reset_game', { roomCode });
+    unlockAudioFromGesture();
+    const shouldGoToLobby = confirm('¿Deseas volver a la sala de espera (lobby) para cambiar o agregar equipos?\n\n- Aceptar: Volver al Lobby\n- Cancelar: Reiniciar la carrera a 0 km con los equipos actuales');
+    socket.emit('host:reset_game', { roomCode, toLobby: shouldGoToLobby });
   });
+
+  if (btnHostStartGame) {
+    btnHostStartGame.addEventListener('click', () => {
+      unlockAudioFromGesture();
+      socket.emit('host:start_game', { roomCode }, (res) => {
+        if (res && res.error) {
+          alert(res.error);
+        }
+      });
+    });
+  }
+
+  function initLobbyQR() {
+    if (!lobbyQrFrame || typeof QRCode === 'undefined') return;
+    const playUrl = `${window.location.origin}/play.html`;
+    if (lobbyJoinUrl) {
+      lobbyJoinUrl.textContent = `${window.location.host}/play.html`;
+    }
+    lobbyQrFrame.innerHTML = '';
+    try {
+      new QRCode(lobbyQrFrame, {
+        text: playUrl,
+        width: 126,
+        height: 126,
+        colorDark: '#141715',
+        colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.M
+      });
+    } catch (err) {
+      console.warn('No se pudo generar código QR en vivo:', err);
+    }
+  }
 
   if (btnHostRollDice) {
     btnHostRollDice.addEventListener('click', () => {
@@ -253,20 +296,11 @@ document.addEventListener('DOMContentLoaded', () => {
     initPawnsLayer();
   }
 
-  function initPawnsLayer() {
-    pawnsLayer.innerHTML = '';
-
-    const pawnConfigs = [
-      { id: 'rojo', color: '#d93829', token: '1' },
-      { id: 'azul', color: '#1d63b8', token: '2' },
-      { id: 'verde', color: '#1b8a4b', token: '3' },
-      { id: 'amarillo', color: '#d99316', token: '4' },
-      { id: 'ignorancia', color: '#18181b', isIgnorance: true }
-    ];
-
-    pawnConfigs.forEach(cfg => {
-      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-      g.setAttribute('id', `pawn-${cfg.id}`);
+  function ensurePawnElement(p) {
+    let g = document.getElementById(`pawn-${p.id}`);
+    if (!g) {
+      g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      g.setAttribute('id', `pawn-${p.id}`);
       g.setAttribute('class', 'board-pawn');
 
       const coord = CASILLAS_COORDS[0];
@@ -274,8 +308,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const cy = coord.row * 100 + 56;
       g.setAttribute('transform', `translate(${cx}, ${cy})`);
 
-      if (cfg.isIgnorance) {
-        // Ficha Negra de La Ignorancia (anillo concéntrico clásico sin siglas confusas)
+      if (p.isIgnorance) {
         g.innerHTML = `
           <title>Ficha Negra: La Ignorancia</title>
           <circle r="18" fill="rgba(0,0,0,0.55)" filter="url(#pawn-drop-shadow)" cy="3"/>
@@ -284,37 +317,76 @@ document.addEventListener('DOMContentLoaded', () => {
           <circle r="4.5" fill="#ef4444"/>
         `;
       } else {
+        const fontSize = String(p.token).length > 1 ? '11' : '13.5';
         g.innerHTML = `
+          <title>Ficha ${p.token}: ${p.name || 'Equipo'}</title>
           <circle r="18" fill="rgba(0,0,0,0.55)" filter="url(#pawn-drop-shadow)" cy="3"/>
           <circle r="16.5" fill="#f8f3e8" stroke="#262626" stroke-width="1.5"/>
-          <circle r="13.5" fill="${cfg.color}" stroke="#ffffff" stroke-width="1.5"/>
-          <text y="5" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="13.5" font-weight="900" fill="#ffffff">${cfg.token}</text>
+          <circle r="13.5" fill="${p.color}" stroke="#ffffff" stroke-width="1.5"/>
+          <text y="5" text-anchor="middle" font-family="'Arial Black', Impact, sans-serif" font-size="${fontSize}" font-weight="900" fill="#ffffff">${p.token}</text>
         `;
       }
 
       pawnsLayer.appendChild(g);
+    }
+    return g;
+  }
+
+  function initPawnsLayer() {
+    pawnsLayer.innerHTML = '';
+    ensurePawnElement({
+      id: 'ignorancia',
+      color: '#18181b',
+      token: '',
+      isIgnorance: true
     });
   }
 
   function getPawnOffsets(indexInTile, totalInTile) {
-    if (totalInTile <= 1) return { dx: 0, dy: 0 };
-    if (totalInTile === 2) return [{ dx: -17, dy: 0 }, { dx: 17, dy: 0 }][indexInTile];
-    if (totalInTile === 3) return [{ dx: -16, dy: -12 }, { dx: 16, dy: -12 }, { dx: 0, dy: 15 }][indexInTile];
-    if (totalInTile === 4) return [{ dx: -17, dy: -16 }, { dx: 17, dy: -16 }, { dx: -17, dy: 16 }, { dx: 17, dy: 16 }][indexInTile];
-    return [
-      { dx: -20, dy: -13 },
-      { dx: 20, dy: -13 },
-      { dx: -20, dy: 16 },
-      { dx: 20, dy: 16 },
-      { dx: 0, dy: 2 }
-    ][indexInTile];
+    if (totalInTile <= 1) return { dx: 0, dy: 0, scale: 1 };
+    if (totalInTile === 2) {
+      return indexInTile === 0 ? { dx: -16, dy: 0, scale: 0.95 } : { dx: 16, dy: 0, scale: 0.95 };
+    }
+    if (totalInTile === 3) {
+      const pts = [{ dx: -15, dy: -11 }, { dx: 15, dy: -11 }, { dx: 0, dy: 14 }];
+      return { ...pts[indexInTile], scale: 0.9 };
+    }
+    if (totalInTile === 4) {
+      const pts = [{ dx: -16, dy: -15 }, { dx: 16, dy: -15 }, { dx: -16, dy: 15 }, { dx: 16, dy: 15 }];
+      return { ...pts[indexInTile], scale: 0.88 };
+    }
+    if (totalInTile <= 7) {
+      if (indexInTile === 0) return { dx: 0, dy: 0, scale: 0.82 };
+      const angle = (2 * Math.PI * (indexInTile - 1)) / (totalInTile - 1);
+      return {
+        dx: Math.round(23 * Math.cos(angle)),
+        dy: Math.round(23 * Math.sin(angle)),
+        scale: 0.82
+      };
+    }
+    if (totalInTile <= 10) {
+      const angle = (2 * Math.PI * indexInTile) / totalInTile;
+      return {
+        dx: Math.round(26 * Math.cos(angle)),
+        dy: Math.round(26 * Math.sin(angle)),
+        scale: 0.75
+      };
+    }
+    // De 11 a 16 fichas (ej. Salida con 15 equipos + Ignorancia):
+    const col = (indexInTile % 4) - 1.5;
+    const row = Math.floor(indexInTile / 4) - 1.5;
+    return {
+      dx: Math.round(col * 19),
+      dy: Math.round(row * 19),
+      scale: 0.68
+    };
   }
 
   async function updatePawnsAndStandings(shouldAnimate = false) {
     if (!gameState) return;
 
     const pawnsData = [
-      ...gameState.teams.map(t => ({
+      ...(gameState.teams || []).map(t => ({
         id: t.id,
         km: Math.min(t.km, 42),
         token: t.token || t.icon || '1',
@@ -326,7 +398,7 @@ document.addEventListener('DOMContentLoaded', () => {
       })),
       {
         id: 'ignorancia',
-        km: Math.min(gameState.ignorancia.km, 42),
+        km: Math.min(gameState.ignorancia ? gameState.ignorancia.km : 0, 42),
         token: '',
         name: 'La Ignorancia',
         shortName: 'La Ignorancia',
@@ -335,6 +407,15 @@ document.addEventListener('DOMContentLoaded', () => {
         isIgnorance: true
       }
     ];
+
+    // Asegurar elementos SVG para todas las fichas activas
+    pawnsData.forEach(p => ensurePawnElement(p));
+
+    // Remover fichas de equipos eliminados o que no participan
+    const validIds = new Set(pawnsData.map(p => `pawn-${p.id}`));
+    Array.from(pawnsLayer.querySelectorAll('.board-pawn')).forEach(el => {
+      if (!validIds.has(el.id)) el.remove();
+    });
 
     if (shouldAnimate) {
       for (const p of pawnsData) {
@@ -371,7 +452,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const offset = getPawnOffsets(idx, group.length);
         const pawnEl = document.getElementById(`pawn-${pawnId}`);
         if (pawnEl) {
-          pawnEl.setAttribute('transform', `translate(${baseCx + offset.dx}, ${baseCy + offset.dy})`);
+          pawnEl.setAttribute('transform', `translate(${baseCx + offset.dx}, ${baseCy + offset.dy}) scale(${offset.scale})`);
         }
       });
     });
@@ -411,10 +492,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function renderUnifiedScoreboard(pawnsData) {
     scoreboardRibbon.innerHTML = '';
-    const activeTeamId = gameState.activeTeam ? gameState.activeTeam.id : gameState.teams[gameState.currentTeamIndex]?.id;
+    const activeTeamId = gameState.activeTeam ? gameState.activeTeam.id : (gameState.teams && gameState.teams[gameState.currentTeamIndex]?.id);
 
     pawnsData.forEach(p => {
-      const isTurn = !p.isIgnorance && p.id === activeTeamId;
+      const isTurn = !p.isIgnorance && p.id === activeTeamId && gameState.phase !== 'lobby';
       const pill = document.createElement('div');
       pill.className = `score-pill ${isTurn ? 'is-active' : ''} ${p.connected && !p.isIgnorance ? 'is-connected' : ''}`;
 
@@ -459,18 +540,60 @@ document.addEventListener('DOMContentLoaded', () => {
   // ========================================================
   function getActiveTeamObject() {
     if (!gameState) return { name: 'Equipo Rojo', color: '#d93829', token: '1' };
-    return gameState.activeTeam || gameState.teams[gameState.currentTeamIndex] || gameState.teams[0];
+    return gameState.activeTeam || (gameState.teams ? gameState.teams[gameState.currentTeamIndex] : null) || (gameState.teams ? gameState.teams[0] : null) || { name: 'Equipo Rojo', color: '#d93829', token: '1' };
   }
 
   function renderStageFromState(state) {
-    const activeTeam = state.activeTeam || state.teams[state.currentTeamIndex];
+    if (state.phase === 'lobby') {
+      if (lobbyStageCard) lobbyStageCard.style.display = 'flex';
+      if (turnConsoleStage) turnConsoleStage.style.display = 'none';
+
+      const connectedTeams = (state.teams || []).filter(t => t.connected || t.membersCount > 0);
+      if (lobbyTeamsCount) {
+        lobbyTeamsCount.textContent = `${connectedTeams.length} ${connectedTeams.length === 1 ? 'equipo' : 'equipos'}`;
+      }
+
+      if (lobbyTeamsList) {
+        if (connectedTeams.length === 0) {
+          lobbyTeamsList.innerHTML = '<p class="lobby-empty-text">Aún no hay equipos conectados. Escanea el código QR o ingresa al enlace para unirte.</p>';
+        } else {
+          lobbyTeamsList.innerHTML = connectedTeams.map(t => `
+            <div class="lobby-team-chip" style="--team-col: ${t.color};">
+              <span class="lobby-team-token" style="background-color: ${t.color};">${t.token}</span>
+              <span class="lobby-team-name">${t.name}</span>
+              <span class="lobby-team-status">Listo</span>
+            </div>
+          `).join('');
+        }
+      }
+
+      if (btnHostStartGame) {
+        btnHostStartGame.disabled = connectedTeams.length === 0;
+        btnHostStartGame.textContent = connectedTeams.length === 0
+          ? 'Comenzar partida'
+          : `Comenzar partida (${connectedTeams.length} ${connectedTeams.length === 1 ? 'equipo' : 'equipos'})`;
+      }
+
+      if (lobbyActionHint) {
+        lobbyActionHint.textContent = connectedTeams.length === 0
+          ? 'Conecta al menos 1 equipo desde su celular para comenzar.'
+          : 'Haz clic para comenzar en cuanto todos los equipos estén listos.';
+      }
+      return;
+    }
+
+    // Fuera de lobby, mostrar la consola de turnos
+    if (lobbyStageCard) lobbyStageCard.style.display = 'none';
+    if (turnConsoleStage) turnConsoleStage.style.display = 'flex';
+
+    const activeTeam = state.activeTeam || (state.teams ? state.teams[state.currentTeamIndex] : null);
     if (!activeTeam) return;
 
     activeTeamToken.style.backgroundColor = activeTeam.color;
     activeTeamToken.textContent = activeTeam.token || activeTeam.icon || '1';
     activeTeamName.textContent = activeTeam.name;
     activeTeamKm.textContent = `${activeTeam.km}\u00A0km`;
-    ignoranceKm.textContent = `${state.ignorancia.km}\u00A0km`;
+    ignoranceKm.textContent = `${state.ignorancia ? state.ignorancia.km : 0}\u00A0km`;
 
     activeTurnKicker.textContent = activeTeam.connected
       ? 'Equipo en turno · Celular conectado'
@@ -657,6 +780,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (res && res.success && res.state) {
       gameState = res.state;
       initSvgBoard();
+      initLobbyQR();
       updatePawnsAndStandings(false);
       renderStageFromState(gameState);
     }
@@ -667,6 +791,7 @@ document.addEventListener('DOMContentLoaded', () => {
     gameState = state;
     if (isFirstLoad) {
       initSvgBoard();
+      initLobbyQR();
       updatePawnsAndStandings(false);
     } else {
       updatePawnsAndStandings(true);
@@ -674,6 +799,15 @@ document.addEventListener('DOMContentLoaded', () => {
     if (state.phase !== 'resolved') {
       renderStageFromState(state);
     }
+  });
+
+  socket.on('game:started', (data) => {
+    if (data && data.state) {
+      gameState = data.state;
+      updatePawnsAndStandings(true);
+      renderStageFromState(gameState);
+    }
+    window.maratonAudio.playTurnChime();
   });
 
   socket.on('dice:rolled', (data) => {
@@ -723,5 +857,6 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   initSvgBoard();
+  initLobbyQR();
   attemptStartStudioAudio();
 });

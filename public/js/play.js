@@ -22,6 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const connectView = document.getElementById('connect-view');
   const connectTeamForm = document.getElementById('connect-team-form');
   const teamPickGrid = document.getElementById('team-pick-grid');
+  const slotSelectionHint = document.getElementById('slot-selection-hint');
   const inputCustomName = document.getElementById('input-custom-name');
   const connectErrorBox = document.getElementById('connect-error-box');
 
@@ -33,6 +34,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const turnStatusHeadline = document.getElementById('turn-status-headline');
   const turnStatusSub = document.getElementById('turn-status-sub');
+
+  const phoneLobbyWait = document.getElementById('phone-lobby-wait');
+  const phoneLobbyToken = document.getElementById('phone-lobby-token');
+  const phoneLobbyName = document.getElementById('phone-lobby-name');
+  const phoneLobbyChips = document.getElementById('phone-lobby-chips');
 
   const phoneRollCard = document.getElementById('phone-roll-card');
   const phoneDiePreview = document.getElementById('phone-die-preview');
@@ -69,109 +75,104 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const btnConnectTeam = document.getElementById('btn-connect-team');
 
-  function updateTeamPicker(teams) {
-    if (!teams || !Array.isArray(teams)) return;
-    const tiles = teamPickGrid.querySelectorAll('.team-tile');
-    let availableCount = 0;
-    let selectedTileTaken = false;
+  const DEFAULT_SLOTS = [
+    { id: 'rojo', token: '1', color: '#d93829', defaultName: 'Rojo' },
+    { id: 'azul', token: '2', color: '#1d63b8', defaultName: 'Azul' },
+    { id: 'verde', token: '3', color: '#1b8a4b', defaultName: 'Verde' },
+    { id: 'amarillo', token: '4', color: '#d97706', defaultName: 'Amarillo' },
+    { id: 'morado', token: '5', color: '#7c3aed', defaultName: 'Morado' },
+    { id: 'naranja', token: '6', color: '#ea580c', defaultName: 'Naranja' },
+    { id: 'cian', token: '7', color: '#0891b2', defaultName: 'Cian' },
+    { id: 'rosa', token: '8', color: '#db2777', defaultName: 'Rosa' },
+    { id: 'lima', token: '9', color: '#65a30d', defaultName: 'Lima' },
+    { id: 'indigo', token: '10', color: '#4338ca', defaultName: 'Índigo' },
+    { id: 'esmeralda', token: '11', color: '#059669', defaultName: 'Esmeralda' },
+    { id: 'terracota', token: '12', color: '#c2410c', defaultName: 'Terracota' },
+    { id: 'fucsia', token: '13', color: '#86198f', defaultName: 'Fucsia' },
+    { id: 'bronce', token: '14', color: '#a16207', defaultName: 'Bronce' },
+    { id: 'grafito', token: '15', color: '#334155', defaultName: 'Grafito' }
+  ];
 
-    tiles.forEach(tile => {
-      const teamId = tile.dataset.team;
-      const teamData = teams.find(t => t.id === teamId);
-      const isTaken = Boolean(teamData && teamData.connected);
-      const statusEl = tile.querySelector('.team-tile-status');
-      const nameEl = tile.querySelector('.team-tile-name');
+  function renderSlotsGrid(slotsData) {
+    if (!teamPickGrid) return;
+    const slots = (Array.isArray(slotsData) && slotsData.length > 0) ? slotsData : DEFAULT_SLOTS;
+    teamPickGrid.innerHTML = '';
+    let freeCount = 0;
 
-      tile.classList.toggle('is-taken', isTaken);
-      tile.setAttribute('aria-disabled', isTaken ? 'true' : 'false');
+    slots.forEach(slot => {
+      const isTaken = Boolean(slot.isTaken);
+      if (!isTaken) freeCount++;
 
-      if (isTaken) {
-        if (statusEl) {
-          const custom = teamData.name && !teamData.name.startsWith('Equipo ');
-          statusEl.textContent = custom ? `Apartado (${teamData.name})` : 'Apartado';
-          statusEl.style.display = 'inline-block';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `team-slot-btn ${slot.id === selectedTeamId && !isTaken ? 'selected' : ''} ${isTaken ? 'is-taken' : ''}`;
+      btn.dataset.team = slot.id;
+      btn.style.setProperty('--slot-color', slot.color);
+      btn.setAttribute('aria-disabled', isTaken ? 'true' : 'false');
+      btn.title = isTaken ? `Apartado (${slot.teamName || 'Equipo'})` : `Ficha #${slot.token} ${slot.defaultName}`;
+
+      btn.innerHTML = `
+        <span class="slot-token-badge" style="background-color: ${slot.color};">${slot.token}</span>
+        <span class="slot-name-label">${slot.defaultName}</span>
+        <span class="slot-taken-tag">Ocupado</span>
+      `;
+
+      btn.addEventListener('click', () => {
+        if (isTaken) return;
+        selectedTeamId = slot.id;
+        teamPickGrid.querySelectorAll('.team-slot-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        if (slotSelectionHint) {
+          slotSelectionHint.textContent = `Ficha seleccionada: #${slot.token} - ${slot.defaultName}`;
         }
-        if (nameEl && teamData && teamData.name) {
-          nameEl.textContent = teamData.name;
-        }
-        if (tile.classList.contains('selected')) {
-          selectedTileTaken = true;
-          tile.classList.remove('selected');
-        }
-      } else {
-        availableCount++;
-        if (statusEl) {
-          statusEl.style.display = 'none';
-        }
-        if (nameEl) {
-          nameEl.textContent = `Equipo ${capitalize(teamId)}`;
-        }
-      }
+      });
+
+      teamPickGrid.appendChild(btn);
     });
 
-    // Si el equipo que estaba seleccionado ya fue apartado, mover selección al primer libre
-    const currentIsTaken = tilesAreTaken(selectedTeamId, teams);
-    if (selectedTileTaken || currentIsTaken) {
-      const firstFree = teams.find(t => !t.connected);
-      if (firstFree) {
-        selectedTeamId = firstFree.id;
-        tiles.forEach(tile => {
-          if (tile.dataset.team === selectedTeamId) {
-            tile.classList.add('selected');
-          } else {
-            tile.classList.remove('selected');
-          }
-        });
+    if (slotSelectionHint) {
+      const activeSlot = slots.find(s => s.id === selectedTeamId);
+      if (activeSlot && !activeSlot.isTaken) {
+        slotSelectionHint.textContent = `Ficha seleccionada: #${activeSlot.token} - ${activeSlot.defaultName}`;
+      } else {
+        const firstFree = slots.find(s => !s.isTaken);
+        if (firstFree) {
+          selectedTeamId = firstFree.id;
+          slotSelectionHint.textContent = `Ficha seleccionada: #${firstFree.token} - ${firstFree.defaultName}`;
+          const matchBtn = teamPickGrid.querySelector(`[data-team="${selectedTeamId}"]`);
+          if (matchBtn) matchBtn.classList.add('selected');
+        } else {
+          slotSelectionHint.textContent = 'Todos los 15 lugares están apartados.';
+        }
       }
     }
 
     if (btnConnectTeam) {
-      if (availableCount === 0) {
+      if (freeCount === 0) {
         btnConnectTeam.disabled = true;
-        btnConnectTeam.textContent = 'Lugares agotados en la ronda';
-        connectErrorBox.textContent = 'Todos los equipos ya han sido apartados para esta ronda.';
+        btnConnectTeam.textContent = 'Lugares agotados (15/15)';
+        connectErrorBox.textContent = 'Se ha alcanzado el límite máximo de 15 equipos.';
         connectErrorBox.style.display = 'block';
       } else {
         btnConnectTeam.disabled = false;
         btnConnectTeam.textContent = 'Conectar equipo';
-        if (connectErrorBox.textContent === 'Todos los equipos ya han sido apartados para esta ronda.') {
+        if (connectErrorBox.textContent === 'Se ha alcanzado el límite máximo de 15 equipos.') {
           connectErrorBox.style.display = 'none';
         }
       }
     }
   }
 
-  function tilesAreTaken(teamId, teams) {
-    const t = teams.find(item => item.id === teamId);
-    return Boolean(t && t.connected);
-  }
-
-  function capitalize(str) {
-    if (!str) return '';
-    return str.charAt(0).toUpperCase() + str.slice(1);
-  }
-
-  // Selección de equipo al conectarse
-  teamPickGrid.querySelectorAll('.team-tile').forEach(btn => {
-    if (btn.dataset.team === selectedTeamId) {
-      teamPickGrid.querySelectorAll('.team-tile').forEach(b => b.classList.remove('selected'));
-      btn.classList.add('selected');
-    }
-    btn.addEventListener('click', () => {
-      if (btn.classList.contains('is-taken') || btn.getAttribute('aria-disabled') === 'true') {
-        return;
-      }
-      teamPickGrid.querySelectorAll('.team-tile').forEach(b => b.classList.remove('selected'));
-      btn.classList.add('selected');
-      selectedTeamId = btn.dataset.team;
-    });
-  });
+  // Render inicial de slots
+  renderSlotsGrid(DEFAULT_SLOTS);
 
   // Consultar estado previo de la sala para saber equipos apartados
   socket.emit('lobby:preview', { roomCode }, res => {
-    if (res && res.state && res.state.teams) {
+    if (res && res.state) {
       gameState = res.state;
-      updateTeamPicker(res.state.teams);
+      if (res.state.availableSlots) {
+        renderSlotsGrid(res.state.availableSlots);
+      }
     }
   });
 
@@ -291,7 +292,39 @@ document.addEventListener('DOMContentLoaded', () => {
     myTeamToken.textContent = myTeam.token || myTeam.icon || '1';
     myTeamName.textContent = myTeam.name;
     myTeamKm.textContent = `${myTeam.km}\u00A0km`;
-    phoneIgKm.textContent = `${state.ignorancia.km}\u00A0km`;
+    phoneIgKm.textContent = `${state.ignorancia ? state.ignorancia.km : 0}\u00A0km`;
+
+    // Si la partida está en sala de espera (lobby), mostrar pantalla de espera hasta que el anfitrión comience
+    if (state.phase === 'lobby') {
+      phoneRollCard.style.display = 'none';
+      phoneWaitCard.style.display = 'none';
+      phoneQuestionStage.style.display = 'none';
+      phoneResultCard.style.display = 'none';
+      if (phoneLobbyWait) {
+        phoneLobbyWait.style.display = 'flex';
+        if (phoneLobbyToken) {
+          phoneLobbyToken.textContent = myTeam.token || '1';
+          phoneLobbyToken.style.backgroundColor = myTeam.color || '#d93829';
+        }
+        if (phoneLobbyName) {
+          phoneLobbyName.textContent = myTeam.name;
+        }
+        if (phoneLobbyChips) {
+          const connectedTeams = (state.teams || []).filter(t => t.connected);
+          phoneLobbyChips.innerHTML = connectedTeams.map(t => `
+            <span class="phone-roster-chip">
+              <span class="phone-roster-chip-token" style="background-color: ${t.color};">${t.token}</span>
+              <span>${t.name}</span>
+            </span>
+          `).join('');
+        }
+      }
+      turnStatusHeadline.textContent = 'Sala de espera';
+      turnStatusHeadline.style.color = '#b45309';
+      return;
+    }
+
+    if (phoneLobbyWait) phoneLobbyWait.style.display = 'none';
 
     if (state.phase === 'resolved' && state.resolution) {
       renderResolutionOnPhone(state.resolution);
@@ -486,8 +519,26 @@ document.addEventListener('DOMContentLoaded', () => {
     gameState = state;
     if (myTeam) {
       renderControllerState(state);
-    } else if (state && state.teams) {
-      updateTeamPicker(state.teams);
+    } else if (state && state.availableSlots) {
+      renderSlotsGrid(state.availableSlots);
+    }
+  });
+
+  socket.on('state:update', state => {
+    gameState = state;
+    if (myTeam) {
+      renderControllerState(state);
+    } else if (state && state.availableSlots) {
+      renderSlotsGrid(state.availableSlots);
+    }
+  });
+
+  socket.on('game:started', data => {
+    if (data && data.state) {
+      gameState = data.state;
+      if (myTeam) {
+        renderControllerState(gameState);
+      }
     }
   });
 

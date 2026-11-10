@@ -30,44 +30,23 @@
 
       <form id="connect-team-form" class="connect-form">
         <div class="field-group">
-          <span class="field-label" id="team-pick-label">Elige tu equipo</span>
-          <div class="team-grid" id="team-pick-grid" role="radiogroup" aria-labelledby="team-pick-label">
-            <button type="button" class="team-tile selected" data-team="rojo" style="--t-color: #d93829;">
-              <span class="team-tile-token" style="background-color: #d93829;">1</span>
-              <span class="team-tile-name">Equipo Rojo</span>
-              <span class="team-tile-status" style="display: none;">Apartado</span>
-            </button>
-
-            <button type="button" class="team-tile" data-team="azul" style="--t-color: #1d63b8;">
-              <span class="team-tile-token" style="background-color: #1d63b8;">2</span>
-              <span class="team-tile-name">Equipo Azul</span>
-              <span class="team-tile-status" style="display: none;">Apartado</span>
-            </button>
-
-            <button type="button" class="team-tile" data-team="verde" style="--t-color: #1b8a4b;">
-              <span class="team-tile-token" style="background-color: #1b8a4b;">3</span>
-              <span class="team-tile-name">Equipo Verde</span>
-              <span class="team-tile-status" style="display: none;">Apartado</span>
-            </button>
-
-            <button type="button" class="team-tile" data-team="amarillo" style="--t-color: #d99316;">
-              <span class="team-tile-token" style="background-color: #d99316;">4</span>
-              <span class="team-tile-name">Equipo Amarillo</span>
-              <span class="team-tile-status" style="display: none;">Apartado</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="field-group">
-          <label class="field-label" for="input-custom-name">Nombre personalizado (opcional)</label>
+          <label class="field-label" for="input-custom-name">Nombre de tu equipo</label>
           <input
             type="text"
             id="input-custom-name"
             class="text-field"
             autocomplete="organization"
-            placeholder="Ej. Los Halcones"
+            placeholder="Ej. Los Halcones, Mesa 4, Familia Pérez"
             maxlength="28"
           >
+        </div>
+
+        <div class="field-group">
+          <span class="field-label" id="team-pick-label">Elige tu ficha (1 al 15)</span>
+          <div class="team-grid-15" id="team-pick-grid" role="radiogroup" aria-labelledby="team-pick-label">
+            <!-- Renderizado dinámicamente con los 15 slots de fichas -->
+          </div>
+          <p class="slot-selection-hint" id="slot-selection-hint">Ficha seleccionada: #1 - Equipo Rojo</p>
         </div>
 
         <p class="form-error" id="connect-error-box" role="alert" style="display: none;"></p>
@@ -103,6 +82,29 @@
           </div>
         </div>
       </header>
+
+      <!-- ====================================================== -->
+      <!-- ESTADO 0: ESPERA EN LOBBY HASTA QUE EL ANFITRIÓN INICIE -->
+      <!-- ====================================================== -->
+      <div class="phone-lobby-stage" id="phone-lobby-wait" style="display: none;">
+        <span class="phone-lobby-badge">Equipo registrado</span>
+        <div class="phone-lobby-hero">
+          <span class="phone-lobby-pawn" id="phone-lobby-token">1</span>
+          <h3 class="phone-lobby-name" id="phone-lobby-name">Equipo Rojo</h3>
+        </div>
+
+        <div class="phone-lobby-msgbox">
+          <strong class="phone-lobby-msg-title">Conectado a la partida</strong>
+          <p class="phone-lobby-msg-desc">
+            Esperando a que el anfitrión comience la carrera en el tablero...
+          </p>
+        </div>
+
+        <div class="phone-lobby-roster-box">
+          <span class="phone-roster-label">Equipos en la sala:</span>
+          <div class="phone-roster-chips" id="phone-lobby-chips"></div>
+        </div>
+      </div>
 
       <!-- ====================================================== -->
       <!-- ESTADO A: ES MI TURNO · ELEGIR 1 O 2 KM Y GIRAR DADO   -->

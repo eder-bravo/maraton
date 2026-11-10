@@ -14,12 +14,25 @@ const CATEGORIES = {
   cultura: { name: 'Cultura General', color: '#5c3799', code: 'CUL', icon: 'CUL' }
 };
 
-const DEFAULT_TEAMS = [
-  { id: 'rojo', name: 'Equipo Rojo', shortName: 'Equipo Rojo', color: '#d93829', icon: '1', token: '1', code: 'E1' },
-  { id: 'azul', name: 'Equipo Azul', shortName: 'Equipo Azul', color: '#1d63b8', icon: '2', token: '2', code: 'E2' },
-  { id: 'verde', name: 'Equipo Verde', shortName: 'Equipo Verde', color: '#1b8a4b', icon: '3', token: '3', code: 'E3' },
-  { id: 'amarillo', name: 'Equipo Amarillo', shortName: 'Equipo Amarillo', color: '#d99316', icon: '4', token: '4', code: 'E4' }
+const TEAM_PALETTES = [
+  { id: 'rojo', defaultName: 'Equipo Rojo', shortName: 'Rojo', color: '#d93829', token: '1', code: 'E1' },
+  { id: 'azul', defaultName: 'Equipo Azul', shortName: 'Azul', color: '#1d63b8', token: '2', code: 'E2' },
+  { id: 'verde', defaultName: 'Equipo Verde', shortName: 'Verde', color: '#1b8a4b', token: '3', code: 'E3' },
+  { id: 'amarillo', defaultName: 'Equipo Amarillo', shortName: 'Amarillo', color: '#d97706', token: '4', code: 'E4' },
+  { id: 'morado', defaultName: 'Equipo Morado', shortName: 'Morado', color: '#7c3aed', token: '5', code: 'E5' },
+  { id: 'naranja', defaultName: 'Equipo Naranja', shortName: 'Naranja', color: '#ea580c', token: '6', code: 'E6' },
+  { id: 'cian', defaultName: 'Equipo Cian', shortName: 'Cian', color: '#0891b2', token: '7', code: 'E7' },
+  { id: 'rosa', defaultName: 'Equipo Rosa', shortName: 'Rosa', color: '#db2777', token: '8', code: 'E8' },
+  { id: 'lima', defaultName: 'Equipo Lima', shortName: 'Lima', color: '#65a30d', token: '9', code: 'E9' },
+  { id: 'indigo', defaultName: 'Equipo Índigo', shortName: 'Índigo', color: '#4338ca', token: '10', code: 'E10' },
+  { id: 'esmeralda', defaultName: 'Equipo Esmeralda', shortName: 'Esmeralda', color: '#059669', token: '11', code: 'E11' },
+  { id: 'terracota', defaultName: 'Equipo Terracota', shortName: 'Terracota', color: '#c2410c', token: '12', code: 'E12' },
+  { id: 'fucsia', defaultName: 'Equipo Fucsia', shortName: 'Fucsia', color: '#86198f', token: '13', code: 'E13' },
+  { id: 'bronce', defaultName: 'Equipo Bronce', shortName: 'Bronce', color: '#a16207', token: '14', code: 'E14' },
+  { id: 'grafito', defaultName: 'Equipo Grafito', shortName: 'Grafito', color: '#334155', token: '15', code: 'E15' }
 ];
+
+const DEFAULT_TEAMS = TEAM_PALETTES.slice(0, 4);
 
 class MaratonGame {
   constructor(roomCode, options = {}, questionBank = []) {
@@ -45,22 +58,25 @@ class MaratonGame {
       code: 'IGN'
     };
 
-    // Equipos
-    const teamConfigs = options.teams && options.teams.length >= 2 ? options.teams : DEFAULT_TEAMS;
-    this.teams = teamConfigs.map((t, index) => ({
-      id: t.id,
-      name: t.name,
-      shortName: t.shortName || t.name.split('—')[0].trim(),
-      color: t.color,
-      icon: t.icon || String(index + 1),
-      token: t.token || t.icon || String(index + 1),
-      code: t.code || `E${index + 1}`,
-      km: 0,
-      connected: false,
-      controllerSocketId: null,
-      members: [],
-      captainRotationIndex: 0
-    }));
+    // Equipos dinámicos y flexibles (crecen conforme ingresan)
+    if (Array.isArray(options.teams) && options.teams.length >= 1) {
+      this.teams = options.teams.map((t, index) => ({
+        id: t.id || `team_${index + 1}`,
+        name: t.name || `Equipo ${index + 1}`,
+        shortName: t.shortName || (t.name || `Equipo ${index + 1}`).split('—')[0].trim(),
+        color: t.color || TEAM_PALETTES[index % TEAM_PALETTES.length].color,
+        icon: t.icon || String(index + 1),
+        token: t.token || t.icon || String(index + 1),
+        code: t.code || `E${index + 1}`,
+        km: 0,
+        connected: Boolean(t.connected),
+        controllerSocketId: t.controllerSocketId || null,
+        members: t.members || [],
+        captainRotationIndex: 0
+      }));
+    } else {
+      this.teams = [];
+    }
 
     // Estado del turno activo
     this.currentQuestion = null;
@@ -87,19 +103,92 @@ class MaratonGame {
 
   // --- CONEXIÓN DE EQUIPOS Y JUGADORES ---
 
+  getAvailableSlots() {
+    return TEAM_PALETTES.map(p => {
+      const takenTeam = this.teams.find(t => t.id === p.id);
+      return {
+        id: p.id,
+        token: p.token,
+        color: p.color,
+        defaultName: p.defaultName,
+        isTaken: Boolean(takenTeam && (takenTeam.connected || takenTeam.members.length > 0)),
+        teamName: takenTeam ? takenTeam.name : null
+      };
+    });
+  }
+
+  getOrCreateTeamSlot(requestedId, customName = null) {
+    let cleanId = requestedId ? String(requestedId).trim().toLowerCase() : null;
+
+    if (cleanId) {
+      if (cleanId.startsWith('t') && !isNaN(cleanId.slice(1))) {
+        const num = parseInt(cleanId.slice(1), 10);
+        if (num >= 1 && num <= TEAM_PALETTES.length) {
+          cleanId = TEAM_PALETTES[num - 1].id;
+        }
+      } else if (!isNaN(cleanId)) {
+        const num = parseInt(cleanId, 10);
+        if (num >= 1 && num <= TEAM_PALETTES.length) {
+          cleanId = TEAM_PALETTES[num - 1].id;
+        }
+      }
+    }
+
+    // Buscar si ya existe en this.teams
+    let team = cleanId ? this.teams.find(t => t.id === cleanId) : null;
+    if (team) {
+      return team;
+    }
+
+    // Buscar en la paleta de 15 slots
+    let palette = cleanId ? TEAM_PALETTES.find(p => p.id === cleanId) : null;
+
+    // Si no se pasó ID o no existe en la paleta, tomar el primer slot libre
+    if (!palette) {
+      palette = TEAM_PALETTES.find(p => !this.teams.some(t => t.id === p.id));
+    }
+
+    if (!palette) {
+      return null; // Límite de 15 equipos superado
+    }
+
+    const assignedName = (customName && customName.trim().length > 0)
+      ? customName.trim().substring(0, 28)
+      : palette.defaultName;
+
+    team = {
+      id: palette.id,
+      name: assignedName,
+      shortName: assignedName,
+      color: palette.color,
+      icon: palette.token,
+      token: palette.token,
+      code: palette.code,
+      km: 0,
+      connected: false,
+      controllerSocketId: null,
+      members: [],
+      captainRotationIndex: 0
+    };
+
+    this.teams.push(team);
+    return team;
+  }
+
   connectTeam({ socketId, teamId, customName }) {
-    const team = this.teams.find(t => t.id === teamId);
+    // Limpiar si este socket estaba controlando otro equipo
+    this.removePlayerBySocketId(socketId);
+
+    // Obtener o crear el slot para el equipo
+    const team = this.getOrCreateTeamSlot(teamId, customName);
     if (!team) {
-      return { error: 'Equipo no válido' };
+      return { error: 'Límite máximo de 15 equipos alcanzado o equipo no disponible' };
     }
 
     // Si el equipo ya fue apartado por otro celular activo
     if (team.connected && team.controllerSocketId && team.controllerSocketId !== socketId) {
       return { error: `El ${team.name} ya fue apartado por otro celular.` };
     }
-
-    // Limpiar si este socket estaba en otro equipo
-    this.removePlayerBySocketId(socketId);
 
     if (customName && customName.trim().length > 0) {
       team.name = customName.trim().substring(0, 28);
@@ -117,26 +206,22 @@ class MaratonGame {
       joinedAt: Date.now()
     };
 
-    // En modo 1 celular por equipo, reemplazamos el controlador principal o lo añadimos
+    // En modo 1 celular por equipo, asignamos el controlador principal
     team.members = [player];
 
-    // Si el juego estaba en lobby, pasarlo automáticamente a turn_start listo para tirar el dado
-    if (this.phase === 'lobby') {
-      this.phase = 'turn_start';
-      this.turnNumber = 1;
-      this.activeTeamIndex = this.teams.findIndex(t => t.id === team.id);
-    } else if (this.phase === 'turn_start') {
+    // En fase turn_start, asegurarse de que el turno actual apunte a un equipo conectado
+    if (this.phase === 'turn_start') {
       this.ensureActiveTeamConnected();
     }
 
-    return { success: true, player, team };
+    return { success: true, player, team, teamsCount: this.teams.length };
   }
 
   addPlayer({ socketId, playerName, teamId }) {
     const cleanName = (playerName || 'Equipo').trim().substring(0, 24);
-    const team = this.teams.find(t => t.id === teamId);
+    const team = this.getOrCreateTeamSlot(teamId, cleanName);
     if (!team) {
-      return { error: 'Equipo no válido' };
+      return { error: 'Equipo no válido o cupo lleno' };
     }
 
     if (team.members.length >= 5) {
@@ -184,7 +269,7 @@ class MaratonGame {
   }
 
   getActiveTeam() {
-    return this.teams[this.activeTeamIndex] || this.teams[0];
+    return this.teams[this.activeTeamIndex] || this.teams[0] || null;
   }
 
   getActiveCaptain(team) {
@@ -218,6 +303,10 @@ class MaratonGame {
     if (this.phase !== 'lobby') {
       return { error: 'El juego ya ha comenzado' };
     }
+    const connectedTeams = this.teams.filter(t => t.connected || t.members.length > 0);
+    if (connectedTeams.length === 0) {
+      return { error: 'No hay equipos conectados. Conecta al menos 1 equipo desde su celular para comenzar.' };
+    }
     this.phase = 'turn_start';
     this.turnNumber = 1;
     this.activeTeamIndex = 0;
@@ -243,6 +332,25 @@ class MaratonGame {
     this.winner = null;
     this.phase = 'turn_start';
     this.ensureActiveTeamConnected();
+    return { success: true, state: this.getPublicState() };
+  }
+
+  resetToLobby() {
+    this.usedQuestionIds.clear();
+    this.turnNumber = 0;
+    this.activeTeamIndex = 0;
+    this.ignorancia.km = 0;
+    this.teams.forEach(t => {
+      t.km = 0;
+    });
+    this.currentQuestion = null;
+    this.currentDice = null;
+    this.selectedOption = null;
+    this.currentVotes = {};
+    this.confirmedAnswer = null;
+    this.resolution = null;
+    this.winner = null;
+    this.phase = 'lobby';
     return { success: true, state: this.getPublicState() };
   }
 
@@ -562,12 +670,12 @@ class MaratonGame {
       members: t.members.map(m => ({ id: m.id, name: m.name })),
       activeVocero: this.getActiveCaptain(t)
     }));
-    const activeMapped = mappedTeams[this.activeTeamIndex] || mappedTeams[0];
+    const activeMapped = mappedTeams[this.activeTeamIndex] || mappedTeams[0] || null;
     const pubQ = this.phase === 'question' ? this.getPublicQuestion() : null;
 
     return {
       roomCode: this.roomCode,
-      status: this.phase === 'game_over' ? 'finished' : 'playing',
+      status: this.phase === 'game_over' ? 'finished' : (this.phase === 'lobby' ? 'lobby' : 'playing'),
       phase: this.phase,
       turnNumber: this.turnNumber,
       roundNumber: this.turnNumber,
@@ -577,11 +685,13 @@ class MaratonGame {
       difficulty: this.difficulty,
       ignorancia: { ...this.ignorancia },
       teams: mappedTeams,
+      teamsCount: mappedTeams.length,
+      availableSlots: this.getAvailableSlots(),
       activeTeam: activeMapped,
-      activeTeamId: activeTeamObj.id,
-      activeTeamName: activeTeamObj.name,
-      activeTeamColor: activeTeamObj.color,
-      activeVocero: this.getActiveCaptain(activeTeamObj),
+      activeTeamId: activeTeamObj ? activeTeamObj.id : null,
+      activeTeamName: activeTeamObj ? activeTeamObj.name : '',
+      activeTeamColor: activeTeamObj ? activeTeamObj.color : '',
+      activeVocero: activeTeamObj ? this.getActiveCaptain(activeTeamObj) : null,
       dice: this.currentDice,
       diceResult: this.currentDice,
       question: pubQ,
@@ -629,5 +739,6 @@ module.exports = {
   MaratonGame,
   RoomManager,
   CATEGORIES,
-  DEFAULT_TEAMS
+  DEFAULT_TEAMS,
+  TEAM_PALETTES
 };

@@ -17,22 +17,32 @@ test('Inicialización de partida y equipos sin emojis', () => {
   const game = new MaratonGame('TEST', { targetKm: 42 }, sampleQuestions);
   assert.strictEqual(game.roomCode, 'TEST');
   assert.strictEqual(game.targetKm, 42);
-  assert.strictEqual(game.teams.length, 4);
+  assert.strictEqual(game.teams.length, 0);
+  assert.strictEqual(game.getAvailableSlots().length, 15);
   assert.strictEqual(game.ignorancia.km, 0);
   assert.strictEqual(game.ignorancia.token, 'IG');
   assert.strictEqual(game.phase, 'lobby');
 });
 
-test('Conexión de 1 celular por equipo y rotación entre equipos conectados', () => {
+test('Conexión de 1 celular por equipo y control del anfitrión para iniciar', () => {
   const game = new MaratonGame('TEST', { targetKm: 42 }, sampleQuestions);
-  game.startGame();
 
-  // Conectar solo el equipo Verde (índice 2)
+  // Intentar iniciar sin equipos debe fallar
+  const startEmpty = game.startGame();
+  assert.strictEqual(startEmpty.success, undefined);
+  assert.match(startEmpty.error, /No hay equipos conectados/);
+
+  // Conectar el equipo Verde
   const conn = game.connectTeam({ socketId: 'sock_verde', teamId: 'verde', customName: 'Escuadra Verde' });
   assert.strictEqual(conn.success, true);
   assert.strictEqual(conn.team.connected, true);
+  assert.strictEqual(game.teams.length, 1);
+  assert.strictEqual(game.phase, 'lobby'); // Sigue en lobby esperando al anfitrión
 
-  // El turno debe asignarse automáticamente al equipo conectado (Verde)
+  // El anfitrión comienza la partida
+  const started = game.startGame();
+  assert.strictEqual(started.success, true);
+  assert.strictEqual(game.phase, 'turn_start');
   assert.strictEqual(game.getActiveTeam().id, 'verde');
 
   // El equipo Verde gira el dado, abre pregunta, selecciona opción y confirma
@@ -49,6 +59,29 @@ test('Conexión de 1 celular por equipo y rotación entre equipos conectados', (
   const resolved = game.resolveQuestion(0);
   assert.strictEqual(resolved.success, true);
   assert.strictEqual(resolved.resolution.isCorrect, true);
+});
+
+test('Crecimiento dinámico de hasta 15 equipos en la sala', () => {
+  const game = new MaratonGame('TEST', {}, sampleQuestions);
+  const slots = game.getAvailableSlots();
+  assert.strictEqual(slots.length, 15);
+
+  // Conectar 15 equipos distintos
+  for (let i = 0; i < 15; i++) {
+    const slot = slots[i];
+    const res = game.connectTeam({
+      socketId: `sock_${slot.id}`,
+      teamId: slot.id,
+      customName: `Equipo Dinámico ${i + 1}`
+    });
+    assert.strictEqual(res.success, true);
+    assert.strictEqual(game.teams.length, i + 1);
+  }
+
+  // Intentar conectar un 16º equipo debe dar error de límite
+  const excess = game.connectTeam({ socketId: 'sock_extra', teamId: null, customName: 'Extra' });
+  assert.strictEqual(excess.success, undefined);
+  assert.match(excess.error, /Límite máximo de 15 equipos/);
 });
 
 test('Bloqueo de equipo ya apartado por otro celular', () => {

@@ -103,9 +103,6 @@ io.on('connection', socket => {
     let game = roomManager.getRoom(code);
     if (!game) {
       game = roomManager.createRoom(code);
-      game.startGame();
-    } else if (game.phase === 'lobby') {
-      game.startGame();
     }
     return { code, game };
   }
@@ -184,25 +181,51 @@ io.on('connection', socket => {
   socket.on('team:connect', handleTeamJoin);
   socket.on('player:join', handleTeamJoin);
 
-  // Reiniciar o iniciar partida
-  function handleStartOrReset(payload = {}, callback) {
+  // Iniciar partida desde el anfitrión en el tablero
+  function handleStartGame(payload = {}, callback) {
     const code = (payload.roomCode || currentRoomCode || 'MARA').toUpperCase();
     const { game } = ensureRoom(code);
     clearRoomTimers(code);
-    game.resetGame(payload.targetKm || 42);
+    const res = game.startGame();
+    if (res.error) {
+      if (typeof callback === 'function') callback({ error: res.error });
+      return;
+    }
     const state = game.getPublicState();
     if (typeof callback === 'function') callback({ success: true, state });
     broadcastState(code, game);
+    io.to(`room_${code}`).emit('game:started', { state });
     io.to(`room_${code}`).emit('turn:started', {
-      activeTeam: state.activeTeam,
-      activeTeamName: state.activeTeamName
+      activeTeam: state.activeTeam ? state.activeTeam.id : null,
+      activeTeamName: state.activeTeam ? state.activeTeam.name : null
     });
   }
 
-  socket.on('host:start_game', handleStartOrReset);
-  socket.on('host:reset_game', handleStartOrReset);
-  socket.on('game:start', handleStartOrReset);
-  socket.on('game:reset', handleStartOrReset);
+  // Reiniciar partida o volver a sala de espera
+  function handleResetGame(payload = {}, callback) {
+    const code = (payload.roomCode || currentRoomCode || 'MARA').toUpperCase();
+    const { game } = ensureRoom(code);
+    clearRoomTimers(code);
+    if (payload.toLobby) {
+      game.resetToLobby();
+    } else {
+      game.resetGame(payload.targetKm || 42);
+    }
+    const state = game.getPublicState();
+    if (typeof callback === 'function') callback({ success: true, state });
+    broadcastState(code, game);
+    if (state.phase === 'turn_start') {
+      io.to(`room_${code}`).emit('turn:started', {
+        activeTeam: state.activeTeam ? state.activeTeam.id : null,
+        activeTeamName: state.activeTeam ? state.activeTeam.name : null
+      });
+    }
+  }
+
+  socket.on('host:start_game', handleStartGame);
+  socket.on('game:start', handleStartGame);
+  socket.on('host:reset_game', handleResetGame);
+  socket.on('game:reset', handleResetGame);
 
   // Girar el Dado (desde el celular del equipo en turno o desde el tablero)
   function handleRollDice(payload = {}, callback) {

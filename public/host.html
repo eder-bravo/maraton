@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/host.css">
   <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/qrcode.min.js"></script>
   <script src="/js/audio.js"></script>
 </head>
 <body>
@@ -77,9 +78,50 @@
         </svg>
       </section>
 
-      <!-- COLUMNA DERECHA: CONSOLA UNIFICADA DEL TURNO Y PREGUNTA ACTIVA -->
-      <section class="turn-stage" aria-label="Turno actual y pregunta en juego">
-        <div class="turn-console">
+      <!-- COLUMNA DERECHA: SALA DE ESPERA O CONSOLA DE TURNO -->
+      <section class="turn-stage" aria-label="Sala de espera y consola de juego">
+        <!-- ESTADO LOBBY: SALA DE ESPERA ANTES DE INICIAR -->
+        <div class="lobby-card" id="lobby-stage-card">
+          <header class="lobby-header">
+            <span class="lobby-badge">Sala de espera</span>
+            <h1 class="lobby-title">Reúne a tus equipos</h1>
+            <p class="lobby-subtitle">
+              Conéctense desde el celular para registrar su equipo y participar en el tablero.
+            </p>
+          </header>
+
+          <div class="lobby-join-box">
+            <div class="lobby-qr-frame" id="lobby-qr-frame" aria-label="Código QR para unirse"></div>
+            <div class="lobby-join-info">
+              <span class="lobby-join-label">Ingresa desde tu celular</span>
+              <strong class="lobby-join-url" id="lobby-join-url">maraton.ederbravo.com/play.html</strong>
+              <span class="lobby-join-hint">Equipos ilimitados y flexibles (hasta 15 en pista)</span>
+            </div>
+          </div>
+
+          <div class="lobby-roster-section">
+            <div class="lobby-roster-head">
+              <span class="lobby-roster-title">Equipos conectados</span>
+              <span class="lobby-roster-count" id="lobby-teams-count">0 equipos</span>
+            </div>
+
+            <div class="lobby-roster-grid" id="lobby-teams-list">
+              <p class="lobby-empty-text">Aún no hay equipos conectados. Escanea el código QR o ingresa al enlace para unirte.</p>
+            </div>
+          </div>
+
+          <div class="lobby-action-box">
+            <button type="button" class="btn btn-primary btn-block btn-lg" id="btn-host-start-game" disabled>
+              Comenzar partida
+            </button>
+            <p class="lobby-action-hint" id="lobby-action-hint">
+              Conecta al menos 1 equipo desde su celular para comenzar.
+            </p>
+          </div>
+        </div>
+
+        <!-- ESTADO DE JUEGO: CONSOLA UNIFICADA DEL TURNO Y PREGUNTA ACTIVA -->
+        <div class="turn-console" id="turn-console-stage" style="display: none;">
           <!-- Cabecera integrada del equipo en turno -->
           <header class="turn-header" id="turn-header">
             <div class="turn-identity">

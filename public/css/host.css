@@ -231,6 +231,219 @@
   width: 100%;
 }
 
+/* ======================================================== */
+/* ESTADO LOBBY: SALA DE ESPERA EN EL TABLERO               */
+/* ======================================================== */
+.lobby-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  background-color: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-lg);
+  padding: var(--s-5);
+  box-shadow: 0 10px 30px rgba(20, 23, 21, 0.06);
+  max-height: 100%;
+  overflow-y: auto;
+}
+
+.lobby-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+
+.lobby-badge {
+  align-self: flex-start;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-ochre);
+  background-color: #fef3c7;
+  border: 1px solid #fde68a;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.lobby-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.lobby-subtitle {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.4;
+  margin: 0;
+}
+
+.lobby-join-box {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  padding: var(--s-3) var(--s-4);
+}
+
+.lobby-qr-frame {
+  flex-shrink: 0;
+  width: 130px;
+  height: 130px;
+  background-color: #ffffff;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(20, 23, 21, 0.04);
+}
+
+.lobby-qr-frame canvas,
+.lobby-qr-frame img,
+.lobby-qr-frame svg {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.lobby-join-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  min-width: 0;
+}
+
+.lobby-join-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.lobby-join-url {
+  font-size: 17px;
+  font-weight: 700;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--accent-vermilion);
+  word-break: break-all;
+}
+
+.lobby-join-hint {
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+.lobby-roster-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  min-height: 0;
+}
+
+.lobby-roster-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.lobby-roster-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.lobby-roster-count {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-ochre);
+}
+
+.lobby-roster-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  min-height: 48px;
+  align-content: flex-start;
+}
+
+.lobby-empty-text {
+  font-size: 13.5px;
+  color: var(--muted);
+  font-style: italic;
+  margin: var(--s-2) 0;
+}
+
+.lobby-team-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 999px;
+  padding: 4px 12px 4px 5px;
+  box-shadow: 0 1px 3px rgba(20, 23, 21, 0.04);
+}
+
+.lobby-team-token {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+.lobby-team-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.lobby-team-status {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #16a34a;
+  background-color: #dcfce7;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.lobby-action-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  margin-top: auto;
+  padding-top: var(--s-2);
+}
+
+.btn-lg {
+  height: 48px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.lobby-action-hint {
+  font-size: 12.5px;
+  color: var(--muted);
+  text-align: center;
+  margin: 0;
+}
+
 .turn-console {
   display: flex;
   flex-direction: column;

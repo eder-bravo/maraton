@@ -93,6 +93,89 @@ body.phone-body {
   gap: var(--s-3);
 }
 
+.team-grid-15 {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.team-slot-btn {
+  background-color: var(--surface);
+  border: 1.5px solid var(--hairline);
+  border-radius: var(--r-md);
+  padding: 8px 3px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  cursor: pointer;
+  color: var(--ink);
+  transition: all 0.16s ease;
+  min-height: 56px;
+}
+
+.team-slot-btn:hover:not(:disabled) {
+  border-color: var(--slot-color, var(--accent-ochre));
+  background-color: var(--surface-subtle);
+}
+
+.team-slot-btn.selected {
+  background-color: var(--surface-subtle);
+  border-color: var(--slot-color, var(--accent-ochre));
+  box-shadow: 0 0 0 2px var(--slot-color, var(--accent-ochre));
+}
+
+.team-slot-btn.is-taken {
+  opacity: 0.35;
+  cursor: not-allowed;
+  border-style: dashed;
+  border-color: var(--hairline-strong);
+  pointer-events: none;
+}
+
+.team-slot-btn .slot-token-badge {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+
+.team-slot-btn .slot-name-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.team-slot-btn .slot-taken-tag {
+  display: none;
+  font-size: 8.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #dc2626;
+}
+
+.team-slot-btn.is-taken .slot-taken-tag {
+  display: block;
+}
+
+.slot-selection-hint {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-ochre);
+  margin-top: var(--s-2);
+}
+
 .team-tile {
   background-color: var(--bg);
   border: 1px solid var(--hairline);
@@ -381,6 +464,133 @@ body.phone-body {
   min-height: 54px;
   font-size: 17px;
   font-weight: 700;
+}
+
+/* ======================================================== */
+/* ESTADO 0: ESPERA EN LOBBY ANTES DE INICIAR               */
+/* ======================================================== */
+.phone-lobby-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background-color: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-lg);
+  padding: var(--s-6) var(--s-5);
+  gap: var(--s-4);
+  box-shadow: 0 8px 24px rgba(20, 23, 21, 0.05);
+}
+
+.phone-lobby-badge {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #15803d;
+  background-color: #dcfce7;
+  border: 1px solid #bbf7d0;
+  padding: 3px 12px;
+  border-radius: 999px;
+}
+
+.phone-lobby-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.phone-lobby-pawn {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(20, 23, 21, 0.15);
+}
+
+.phone-lobby-name {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--ink);
+  margin: 0;
+  text-align: center;
+}
+
+.phone-lobby-msgbox {
+  width: 100%;
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  padding: var(--s-4);
+  text-align: center;
+}
+
+.phone-lobby-msg-title {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.phone-lobby-msg-desc {
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.4;
+  margin: 0;
+}
+
+.phone-lobby-roster-box {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  text-align: left;
+}
+
+.phone-roster-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+.phone-roster-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.phone-roster-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px 3px 4px;
+  border-radius: 999px;
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--hairline);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.phone-roster-chip-token {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* ======================================================== */
