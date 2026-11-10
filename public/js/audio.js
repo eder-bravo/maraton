@@ -243,30 +243,40 @@ class MaratonAudio {
       'correct': ['/audio/locutora/correct-1.mp3', '/audio/locutora/correct-2.mp3'],
       'wrong': ['/audio/locutora/wrong-1.mp3', '/audio/locutora/wrong-2.mp3'],
       'win-team': ['/audio/locutora/win-team.mp3'],
-      'win-ig': ['/audio/locutora/win-ig.mp3']
+      'win-ig': ['/audio/locutora/win-team.mp3']
     };
 
     const list = voiceClips[category] || voiceClips['roll'];
     const chosenUrl = list[Math.floor(Math.random() * list.length)];
 
     const audio = new Audio(chosenUrl);
-    this._duckMusic(3.2, 0.16);
+    audio.volume = 1.0;
 
-    try {
-      if (this.ctx && this.sfxGain) {
-        const src = this.ctx.createMediaElementSource(audio);
-        src.connect(this.sfxGain);
+    let restored = false;
+    const restoreMusic = () => {
+      if (restored) return;
+      restored = true;
+      if (this.musicGain && this.ctx && this.musicEnabled) {
+        const t = this.ctx.currentTime;
+        this.musicGain.gain.cancelScheduledValues(t);
+        this.musicGain.gain.setTargetAtTime(this.baseMusicVolume, t, 0.35);
       }
-    } catch (_) {}
+      if (typeof onComplete === 'function') onComplete();
+    };
 
-    audio.onended = () => {
-      if (typeof onComplete === 'function') onComplete();
-    };
-    audio.onerror = () => {
-      if (typeof onComplete === 'function') onComplete();
-    };
+    // Poner música en segundo plano tenue (8%) para primer plano nítido de la locutora
+    if (this.musicGain && this.ctx && this.musicEnabled) {
+      const now = this.ctx.currentTime;
+      this.musicGain.gain.cancelScheduledValues(now);
+      this.musicGain.gain.setTargetAtTime(this.baseMusicVolume * 0.08, now, 0.05);
+    }
+
+    audio.onended = restoreMusic;
+    audio.onerror = restoreMusic;
+    setTimeout(restoreMusic, 6000);
+
     audio.play().catch(() => {
-      if (typeof onComplete === 'function') onComplete();
+      restoreMusic();
     });
   }
 

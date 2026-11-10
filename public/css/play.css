@@ -762,6 +762,98 @@ body.phone-body {
 }
 
 /* ======================================================== */
+/* ESTADO 1.5: ANUNCIO DE MATERIA SORTEADA POR EL DADO      */
+/* ======================================================== */
+.phone-topic-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background-color: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-lg);
+  padding: var(--s-6) var(--s-5);
+  gap: var(--s-4);
+  box-shadow: 0 8px 24px rgba(20, 23, 21, 0.05);
+  animation: topicPopIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.phone-topic-kicker {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--hairline);
+  padding: 3px 12px;
+  border-radius: 999px;
+}
+
+.phone-topic-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.phone-topic-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: var(--accent-vermilion);
+  flex-shrink: 0;
+  box-shadow: 0 0 12px currentColor;
+}
+
+.phone-topic-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--ink);
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.phone-topic-stake {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 700;
+  color: #15803d;
+  background-color: rgba(22, 163, 74, 0.1);
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(22, 163, 74, 0.2);
+}
+
+.phone-topic-hint {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.phone-topic-progress {
+  width: 100%;
+  max-width: 260px;
+  height: 4px;
+  background-color: rgba(0, 0, 0, 0.08);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.phone-topic-bar {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #dd4f19, #f59e0b);
+  animation: phoneTopicProgress 2.6s linear forwards;
+}
+
+@keyframes phoneTopicProgress {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+/* ======================================================== */
 /* ESTADO C: ES MI TURNO · HOJA DE PREGUNTA                 */
 /* ======================================================== */
 .phone-question-sheet {

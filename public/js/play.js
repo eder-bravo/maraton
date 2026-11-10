@@ -69,7 +69,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const myTeamToken = document.getElementById('my-team-token');
   const myTeamName = document.getElementById('my-team-name');
   const myTeamKm = document.getElementById('my-team-km');
-  const phoneIgKm = document.getElementById('phone-ig-km');
+  const phoneTargetKm = document.getElementById('phone-target-km');
+
+  const phoneTopicStage = document.getElementById('phone-topic-stage');
+  const phoneTopicDot = document.getElementById('phone-topic-dot');
+  const phoneTopicTitle = document.getElementById('phone-topic-title');
+  const phoneTopicStake = document.getElementById('phone-topic-stake');
+  const phoneTopicBar = document.getElementById('phone-topic-bar');
 
   const phoneLobbyWait = document.getElementById('phone-lobby-wait');
   const phoneLobbyToken = document.getElementById('phone-lobby-token');
@@ -293,10 +299,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (myTeamName) myTeamName.textContent = myTeam.name;
     if (myTeamKm) myTeamKm.textContent = `${myTeam.km} km`;
-    if (phoneIgKm) phoneIgKm.textContent = `${state.ignorancia ? state.ignorancia.km : 0} km`;
+    if (phoneTargetKm) phoneTargetKm.textContent = `${state.targetKm || 42} km`;
 
     // 1. Estado Lobby
     if (state.phase === 'lobby') {
+      if (phoneTopicStage) phoneTopicStage.style.display = 'none';
       phoneWaitCard.style.display = 'none';
       phoneQuestionStage.style.display = 'none';
       phoneResultCard.style.display = 'none';
@@ -372,6 +379,7 @@ document.addEventListener('DOMContentLoaded', () => {
     selectedOptionIndex = null;
 
     phoneWaitCard.style.display = 'none';
+    if (phoneTopicStage) phoneTopicStage.style.display = 'none';
     phoneResultCard.style.display = 'none';
     phoneQuestionStage.style.display = 'flex';
 
@@ -416,6 +424,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Mostrar el desglose de resultados limpio y vertical
     phoneWaitCard.style.display = 'none';
+    if (phoneTopicStage) phoneTopicStage.style.display = 'none';
     phoneResultCard.style.display = 'flex';
 
     const teamResult = (res.resultsByTeam && myTeam) ? res.resultsByTeam[myTeam.id] : null;
@@ -431,8 +440,7 @@ document.addEventListener('DOMContentLoaded', () => {
         phoneResultKm.textContent = `+${res.kmStake || 2} km en el tablero`;
         phoneResultKm.style.color = '#15803d';
       } else {
-        const igAdv = res.ignoranceAdvance || res.ignoranciaGain || 0;
-        phoneResultKm.textContent = `+0 km ${igAdv > 0 ? '· La Ignorancia avanzó ' + igAdv + ' km' : ''}`;
+        phoneResultKm.textContent = '+0 km en la ronda';
         phoneResultKm.style.color = '#b91c1c';
       }
     }
@@ -501,13 +509,49 @@ document.addEventListener('DOMContentLoaded', () => {
     renderControllerState(gameState);
   });
 
-  socket.on('dice:rolled', () => {
+  socket.on('dice:rolled', (data) => {
     if (!myTeam) return;
-    phoneWaitCard.style.display = 'flex';
+    const roll = (data && (data.diceResult || data.dice || data)) || {};
+    const catName = data.categoryName || roll.categoryName || (roll.category && roll.category.name) || 'Cultura General';
+    const catColor = data.categoryColor || roll.categoryColor || (roll.category && roll.category.color) || '#dd4f19';
+    const stakeKm = data.stakeKm || roll.stakeKm || 2;
+
+    phoneWaitCard.style.display = 'none';
     phoneQuestionStage.style.display = 'none';
     phoneResultCard.style.display = 'none';
-    if (waitActiveName) waitActiveName.textContent = '¡El dado está girando!';
-    if (waitPhaseTitle) waitPhaseTitle.textContent = 'Sorteando materia en el tablero';
-    if (waitPhaseDesc) waitPhaseDesc.textContent = 'Preparen a su equipo: en cuanto caiga el dado tendrán 10 segundos.';
+
+    if (phoneTopicStage) {
+      phoneTopicStage.style.display = 'flex';
+      if (phoneTopicTitle) phoneTopicTitle.textContent = catName;
+      if (phoneTopicDot) {
+        phoneTopicDot.style.backgroundColor = catColor;
+        phoneTopicDot.style.boxShadow = `0 0 12px ${catColor}`;
+      }
+      if (phoneTopicStake) phoneTopicStake.textContent = `Por ${stakeKm} km de avance`;
+      if (phoneTopicBar) {
+        phoneTopicBar.style.animation = 'none';
+        void phoneTopicBar.offsetWidth;
+        phoneTopicBar.style.animation = 'phoneTopicProgress 2.6s linear forwards';
+      }
+    }
+  });
+
+  socket.on('game:reset_to_lobby', () => {
+    myTeam = null;
+    currentQuestion = null;
+    selectedOptionIndex = null;
+    isQuestionActive = false;
+    sessionStorage.removeItem('maraton_team_id');
+    sessionStorage.removeItem('maraton_team_token');
+    sessionStorage.removeItem('maraton_team_name');
+    sessionStorage.removeItem('maraton_team_avatar');
+    sessionStorage.removeItem('maraton_team_color');
+    if (phoneTopicStage) phoneTopicStage.style.display = 'none';
+    controllerView.style.display = 'none';
+    connectView.style.display = 'block';
+    if (connectErrorBox) connectErrorBox.style.display = 'none';
+    socket.emit('lobby:get_available_slots', {}, res => {
+      if (res && res.slots) renderSlotSelector(res.slots);
+    });
   });
 });

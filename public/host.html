@@ -149,8 +149,8 @@
                 <strong class="stat-value" id="active-team-km">0 km</strong>
               </div>
               <div class="stat-item">
-                <span class="stat-label">La Ignorancia</span>
-                <strong class="stat-value stat-value-ig" id="ignorance-km">0 km</strong>
+                <span class="stat-label">Meta</span>
+                <strong class="stat-value" id="active-team-meta">42 km</strong>
               </div>
             </div>
           </header>
@@ -186,6 +186,24 @@
                   </button>
                 </div>
               </div>
+            </div>
+          </div>
+
+          <!-- ====================================================== -->
+          <!-- ESTADO 1.5: ANUNCIO DE MATERIA SORTEADA POR EL DADO   -->
+          <!-- ====================================================== -->
+          <div class="topic-announcement-card" id="topic-stage-card" style="display: none;">
+            <span class="topic-badge" id="topic-badge">Materia sorteada en pista</span>
+            <div class="topic-category-display">
+              <span class="topic-cat-dot" id="topic-cat-dot"></span>
+              <h2 class="topic-title" id="topic-title">Cultura General</h2>
+            </div>
+            <div class="topic-meta-row">
+              <span class="topic-stake" id="topic-stake">Por 2 km de avance simultáneo</span>
+            </div>
+            <p class="topic-subline">¡Atención en sus dispositivos! La pregunta comienza en breve...</p>
+            <div class="topic-pulse-track">
+              <div class="topic-pulse-fill" id="topic-pulse-fill"></div>
             </div>
           </div>
 
@@ -271,6 +289,20 @@
             <p class="victory-sub" id="victory-sub"></p>
           </div>
         </div>
+
+        <!-- TABLA DE POSICIONES EN VIVO -->
+        <section class="live-leaderboard-card" id="live-leaderboard-card" style="display: none;">
+          <header class="leaderboard-header">
+            <div class="leaderboard-title-group">
+              <span class="leaderboard-tag">Clasificación en vivo</span>
+              <h3 class="leaderboard-heading">Tabla de posiciones</h3>
+            </div>
+            <span class="leaderboard-target">Meta: 42 km</span>
+          </header>
+          <div class="leaderboard-list" id="leaderboard-list">
+            <!-- Renderizado dinámicamente con animaciones FLIP por host.js -->
+          </div>
+        </section>
       </section>
     </main>
   </div>

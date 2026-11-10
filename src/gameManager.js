@@ -49,14 +49,7 @@ class MaratonGame {
     this.turnNumber = 0;
     this.activeTeamIndex = 0;
 
-    // La Ignorancia
-    this.ignorancia = {
-      name: 'La Ignorancia',
-      km: 0,
-      icon: 'IG',
-      token: 'IG',
-      code: 'IGN'
-    };
+    // Equipos iniciales por defecto (si se pasan en options) o inicio dinámico vacío
 
     // Equipos dinámicos y flexibles (crecen conforme ingresan)
     if (Array.isArray(options.teams) && options.teams.length >= 1) {
@@ -363,7 +356,6 @@ class MaratonGame {
     this.usedQuestionIds.clear();
     this.turnNumber = 1;
     this.activeTeamIndex = 0;
-    this.ignorancia.km = 0;
     this.teams.forEach(t => {
       t.km = 0;
     });
@@ -383,10 +375,7 @@ class MaratonGame {
     this.usedQuestionIds.clear();
     this.turnNumber = 0;
     this.activeTeamIndex = 0;
-    this.ignorancia.km = 0;
-    this.teams.forEach(t => {
-      t.km = 0;
-    });
+    this.teams = [];
     this.currentQuestion = null;
     this.currentDice = null;
     this.selectedOption = null;
@@ -415,13 +404,18 @@ class MaratonGame {
     const catKeys = Object.keys(CATEGORIES);
     const pips = Math.floor(Math.random() * 6) + 1; // Cara 1 a 6 corresponde a las 6 materias de Maratón Clásico
     const categoryKey = catKeys[(pips - 1) % catKeys.length];
+    const catObj = CATEGORIES[categoryKey];
 
     this.currentDice = {
       success: true,
       pips,
       dieRoll: pips,
       categoryKey,
-      category: CATEGORIES[categoryKey],
+      category: catObj,
+      categoryName: catObj.name,
+      categoryColor: catObj.color,
+      stakeKm: 2,
+      kmStake: 2,
       rolledAt: Date.now()
     };
 
@@ -631,18 +625,10 @@ class MaratonGame {
       }
     });
 
-    // En Maratón Clásico (Todos contra La Ignorancia):
-    // Si ningún equipo contesta correctamente o se agota el tiempo, La Ignorancia avanza 1 km.
-    let ignoranceAdvance = 0;
-    if (correctCount === 0) {
-      ignoranceAdvance = 1;
-      this.ignorancia.km = Math.min(this.targetKm, this.ignorancia.km + ignoranceAdvance);
-    }
-
     this.turnNumber++;
     this.currentDice = null;
 
-    // Verificar victoria
+    // Verificar victoria (primer equipo que alcance los 42 km)
     const winningTeams = this.teams.filter(t => t.km >= this.targetKm);
     let isGameOver = false;
     let winner = null;
@@ -658,15 +644,6 @@ class MaratonGame {
         avatar: winningTeams[0].avatar || 'rayo',
         color: winningTeams[0].color,
         km: winningTeams[0].km
-      };
-      this.winner = winner;
-    } else if (this.ignorancia.km >= this.targetKm) {
-      this.phase = 'game_over';
-      isGameOver = true;
-      winner = {
-        type: 'ignorancia',
-        name: 'La Ignorancia',
-        km: this.ignorancia.km
       };
       this.winner = winner;
     } else {
@@ -693,9 +670,9 @@ class MaratonGame {
       correctCount,
       failCount,
       totalTeams: connectedTeams.length,
-      ignoranceAdvance,
-      ignoranciaKm: this.ignorancia.km,
-      ignoranciaGain: ignoranceAdvance,
+      ignoranceAdvance: 0,
+      ignoranciaKm: 0,
+      ignoranciaGain: 0,
       isGameOver,
       winner
     };
@@ -718,27 +695,14 @@ class MaratonGame {
   // --- MODO MESA / CONTROL MANUAL ---
 
   adjustKm(targetId, delta) {
-    let targetName = '';
-    let newKm = 0;
-    if (targetId === 'ignorancia') {
-      this.ignorancia.km = Math.max(0, Math.min(this.targetKm, this.ignorancia.km + delta));
-      targetName = 'La Ignorancia';
-      newKm = this.ignorancia.km;
-    } else {
-      const team = this.teams.find(t => t.id === targetId);
-      if (!team) return { error: 'Equipo no encontrado' };
-      team.km = Math.max(0, Math.min(this.targetKm, team.km + delta));
-      targetName = team.name;
-      newKm = team.km;
-    }
+    const team = this.teams.find(t => t.id === targetId);
+    if (!team) return { error: 'Equipo no encontrado' };
+    team.km = Math.max(0, Math.min(this.targetKm, team.km + delta));
+    const targetName = team.name;
+    const newKm = team.km;
 
     if (newKm >= this.targetKm) {
-      if (targetId === 'ignorancia') {
-        this.winner = { type: 'ignorancia', name: 'La Ignorancia' };
-      } else {
-        const team = this.teams.find(t => t.id === targetId);
-        this.winner = { type: 'team', teamId: team.id, teamName: team.name, members: team.members };
-      }
+      this.winner = { type: 'team', teamId: team.id, teamName: team.name, members: team.members };
       this.phase = 'game_over';
     }
 
@@ -778,7 +742,7 @@ class MaratonGame {
       targetKm: this.targetKm,
       timePerQuestion: this.timePerQuestion,
       difficulty: this.difficulty,
-      ignorancia: { ...this.ignorancia },
+      ignorancia: null,
       teams: mappedTeams,
       teamsCount: mappedTeams.length,
       answeredCount: Object.keys(this.currentVotes).length,

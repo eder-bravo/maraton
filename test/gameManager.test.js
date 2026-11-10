@@ -19,8 +19,7 @@ test('Inicialización de partida y equipos sin emojis', () => {
   assert.strictEqual(game.targetKm, 42);
   assert.strictEqual(game.teams.length, 0);
   assert.strictEqual(game.getAvailableSlots().length, 15);
-  assert.strictEqual(game.ignorancia.km, 0);
-  assert.strictEqual(game.ignorancia.token, 'IG');
+  assert.strictEqual(game.ignorancia, undefined);
   assert.strictEqual(game.phase, 'lobby');
 });
 
@@ -106,7 +105,7 @@ test('Límite de 5 integrantes por equipo', () => {
   assert.strictEqual(game.teams[0].members.length, 5);
 });
 
-test('Acierto avanza equipo y fallo avanza Ignorancia', () => {
+test('Acierto avanza equipo y fallo no suma kilómetros', () => {
   const game = new MaratonGame('TEST', { targetKm: 10 }, sampleQuestions);
   game.addPlayer({ socketId: 's1', playerName: 'Ana', teamId: 'rojo' });
   game.addPlayer({ socketId: 's2', playerName: 'Beto', teamId: 'azul' });
@@ -117,17 +116,15 @@ test('Acierto avanza equipo y fallo avanza Ignorancia', () => {
   const r1 = game.resolveQuestion(0);
   assert.strictEqual(r1.resolution.isCorrect, true);
   assert.strictEqual(game.teams[0].km, 2);
-  assert.strictEqual(game.ignorancia.km, 0);
 
   // Pregunta 2: Turno del equipo Azul (falla)
   game.nextQuestion('historia');
   const r2 = game.resolveQuestion(1); // incorrecto
   assert.strictEqual(r2.resolution.isCorrect, false);
   assert.strictEqual(game.teams[1].km, 0);
-  assert.strictEqual(game.ignorancia.km, 1);
 });
 
-test('Condición de victoria de equipo y de la Ignorancia', () => {
+test('Condición de victoria de equipo y reinicio limpio al lobby', () => {
   const game1 = new MaratonGame('TEST1', { targetKm: 5 }, sampleQuestions);
   game1.addPlayer({ socketId: 's1', playerName: 'Ana', teamId: 'rojo' });
   game1.startGame();
@@ -138,14 +135,12 @@ test('Condición de victoria de equipo y de la Ignorancia', () => {
   assert.strictEqual(game1.winner.type, 'team');
   assert.strictEqual(game1.winner.teamId, 'rojo');
 
-  const game2 = new MaratonGame('TEST2', { targetKm: 2 }, sampleQuestions);
-  game2.addPlayer({ socketId: 's1', playerName: 'Ana', teamId: 'rojo' });
-  game2.startGame();
-  game2.ignorancia.km = 1;
-  game2.nextQuestion('geografia');
-  game2.resolveQuestion(3);
-  assert.strictEqual(game2.phase, 'game_over');
-  assert.strictEqual(game2.winner.type, 'ignorancia');
+  // Reinicio al lobby limpia todos los equipos registrados
+  const resetRes = game1.resetToLobby();
+  assert.strictEqual(resetRes.success, true);
+  assert.strictEqual(game1.phase, 'lobby');
+  assert.strictEqual(game1.teams.length, 0);
+  assert.strictEqual(game1.winner, null);
 });
 
 test('RoomManager genera y recupera salas', () => {

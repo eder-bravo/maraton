@@ -210,6 +210,7 @@ io.on('connection', socket => {
     clearRoomTimers(code);
     if (payload.toLobby) {
       game.resetToLobby();
+      io.to(`room_${code}`).emit('game:reset_to_lobby');
     } else {
       game.resetGame(payload.targetKm || 42);
     }
@@ -269,11 +270,14 @@ io.on('connection', socket => {
       pips: dice.pips,
       category: dice.category,
       categoryKey: dice.categoryKey,
+      categoryName: dice.categoryName || (dice.category && dice.category.name) || 'Cultura General',
+      categoryColor: dice.categoryColor || (dice.category && dice.category.color) || '#d93829',
+      stakeKm: dice.stakeKm || 2,
       activeTeam: game.getActiveTeam()
     });
     broadcastState(code, game);
 
-    // Tras la animación del dado y locución (1.5s), abrir la pregunta con 10 segundos para todos
+    // Presentar primero el tema/materia sorteada (~2.6s) antes de abrir la pregunta
     const timerId = setTimeout(() => {
       const q = game.nextQuestion(dice.categoryKey);
       const qPayload = {
@@ -291,7 +295,7 @@ io.on('connection', socket => {
         triggerSimultaneousResolution(code);
       }, 10500);
       setRoomTimer(code, 'questionTimer', qTimer);
-    }, 1500);
+    }, 2600);
 
     setRoomTimer(code, 'diceTimer', timerId);
   }
