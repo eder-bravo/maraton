@@ -115,6 +115,12 @@
   border: 1.5px solid #ef4444;
 }
 
+.score-pill.is-active {
+  background-color: #fef3c7;
+  border-color: #d97706;
+  color: #78350f;
+}
+
 .score-pill-name {
   font-weight: 500;
   white-space: nowrap;
@@ -130,11 +136,11 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background-color: rgba(255, 255, 255, 0.18);
+  background-color: rgba(20, 23, 21, 0.2);
 }
 
 .score-pill.is-connected .score-conn-dot {
-  background-color: #22c55e;
+  background-color: #16a34a;
 }
 
 .topbar-utilities {
@@ -181,6 +187,7 @@
   aspect-ratio: 1 / 1;
   display: block;
   border-radius: var(--r-lg);
+  box-shadow: 0 14px 34px rgba(20, 23, 21, 0.12);
 }
 
 .board-casilla rect {
@@ -228,12 +235,11 @@
   display: flex;
   flex-direction: column;
   gap: var(--s-3);
-  background-color: #0b1911;
-  border: 1px solid rgba(244, 242, 237, 0.14);
-  border-top: 1px solid rgba(244, 242, 237, 0.22);
+  background-color: var(--surface);
+  border: 1px solid var(--hairline);
   border-radius: var(--r-lg);
   padding: var(--s-4);
-  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42);
+  box-shadow: 0 10px 30px rgba(20, 23, 21, 0.06);
   max-height: 100%;
   overflow-y: auto;
 }
@@ -243,8 +249,8 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--s-3);
-  background-color: rgba(255, 255, 255, 0.035);
-  border: 1px solid rgba(244, 242, 237, 0.1);
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--hairline);
   border-radius: var(--r-md);
   padding: var(--s-3) var(--s-4);
   flex-shrink: 0;
@@ -333,8 +339,8 @@
   display: flex;
   flex-direction: column;
   gap: var(--s-4);
-  background-color: rgba(255, 255, 255, 0.025);
-  border: 1px solid rgba(244, 242, 237, 0.09);
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--hairline);
   border-radius: var(--r-md);
   padding: var(--s-5);
 }
@@ -347,7 +353,7 @@
 
 .die-figure {
   flex-shrink: 0;
-  filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.45));
+  filter: drop-shadow(0 8px 18px rgba(20, 23, 21, 0.16));
 }
 
 .die-figure.rolling svg {
@@ -437,8 +443,9 @@
 }
 
 .sheet-stake {
-  background-color: var(--ink-dark);
-  color: var(--paper);
+  background-color: var(--surface-subtle);
+  color: var(--ink-dark);
+  border: 1px solid var(--hairline-strong);
   font-size: 13px;
   font-weight: 600;
   padding: 3px 11px;
@@ -631,7 +638,7 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  background-color: rgba(255, 255, 255, 0.03);
+  background-color: var(--surface-subtle);
   border: 1px solid var(--accent-ochre);
   border-radius: var(--r-md);
   padding: var(--s-6);

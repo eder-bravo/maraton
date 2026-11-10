@@ -167,7 +167,7 @@ body.phone-body {
   padding: 0 var(--s-4);
   border-radius: var(--r-md);
   border: 1px solid var(--hairline-strong);
-  background-color: var(--bg);
+  background-color: var(--surface);
   color: var(--ink);
   font-size: 16px;
 }
@@ -179,7 +179,7 @@ body.phone-body {
 
 .form-error {
   font-size: 14px;
-  color: #f87171;
+  color: #dc2626;
 }
 
 .btn-block {
@@ -294,9 +294,9 @@ body.phone-body {
 .phone-pill {
   font-size: 13px;
   font-weight: 600;
-  color: var(--accent-ochre);
-  background-color: rgba(229, 168, 18, 0.14);
-  border: 1px solid rgba(229, 168, 18, 0.32);
+  color: #92400e;
+  background-color: #fef3c7;
+  border: 1px solid #fde68a;
   padding: 4px 14px;
   border-radius: 999px;
   margin-bottom: var(--s-4);
@@ -304,7 +304,7 @@ body.phone-body {
 
 .phone-die-box {
   margin-bottom: var(--s-4);
-  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
+  filter: drop-shadow(0 8px 18px rgba(20, 23, 21, 0.16));
 }
 
 .phone-die-box.rolling svg {
@@ -357,8 +357,8 @@ body.phone-body {
 }
 
 .stake-option.is-selected {
-  background-color: rgba(229, 168, 18, 0.14);
-  border-color: var(--accent-ochre);
+  background-color: #fef3c7;
+  border-color: #d97706;
   color: var(--ink);
 }
 
@@ -373,7 +373,7 @@ body.phone-body {
 }
 
 .stake-option.is-selected .stake-option-desc {
-  color: var(--accent-ochre);
+  color: #92400e;
 }
 
 .btn-roll-action {
@@ -396,13 +396,14 @@ body.phone-body {
   border-radius: var(--r-lg);
   padding: var(--s-6) var(--s-5);
   gap: var(--s-4);
+  box-shadow: 0 8px 24px rgba(20, 23, 21, 0.05);
 }
 
 .wait-kicker {
   font-size: 13px;
   font-weight: 600;
   color: var(--muted);
-  background-color: rgba(255, 255, 255, 0.05);
+  background-color: var(--surface-subtle);
   border: 1px solid var(--hairline);
   padding: 4px 14px;
   border-radius: 999px;
@@ -415,7 +416,7 @@ body.phone-body {
   gap: var(--s-4);
   padding: var(--s-4);
   border-radius: var(--r-md);
-  background-color: var(--bg);
+  background-color: var(--surface-subtle);
   border: 2px solid var(--wait-team-color, #d93829);
   text-align: left;
 }
@@ -457,7 +458,7 @@ body.phone-body {
 
 .wait-phase-box {
   width: 100%;
-  background-color: rgba(255, 255, 255, 0.03);
+  background-color: var(--surface-subtle);
   border: 1px solid var(--hairline);
   border-radius: var(--r-md);
   padding: var(--s-4);
@@ -485,6 +486,8 @@ body.phone-body {
   flex-direction: column;
   background-color: var(--paper);
   color: var(--ink-dark);
+  border: 1px solid var(--hairline);
+  box-shadow: 0 8px 24px rgba(20, 23, 21, 0.05);
   border-radius: var(--r-lg);
   padding: var(--s-5);
 }
@@ -516,8 +519,9 @@ body.phone-body {
 }
 
 .phone-stake-pill {
-  background-color: var(--ink-dark);
-  color: var(--paper);
+  background-color: var(--surface-subtle);
+  color: var(--ink-dark);
+  border: 1px solid var(--hairline-strong);
   font-size: 13px;
   font-weight: 600;
   padding: 3px 10px;
@@ -628,6 +632,8 @@ body.phone-body {
 .phone-result-sheet {
   background-color: var(--paper);
   color: var(--ink-dark);
+  border: 1px solid var(--hairline);
+  box-shadow: 0 8px 24px rgba(20, 23, 21, 0.05);
   border-radius: var(--r-lg);
   padding: var(--s-6) var(--s-5);
   text-align: center;

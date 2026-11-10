@@ -11,34 +11,38 @@
 }
 
 :root {
-  /* Paleta base neutra (90-95% neutral interface; el color proviene del tablero y del equipo activo) */
-  --bg: #080b09;
-  --surface: #101612;
-  --surface-elevated: #161f19;
-  --paper: #f5f2ea;
-  --paper-muted: #eae5d7;
-  --paper-border: rgba(20, 22, 20, 0.12);
+  /* Declaración explícita de color-scheme light (modern-web-guidance) */
+  color-scheme: light;
+
+  /* Paleta base neutra en MODO CLARO (tasteskill: fondos limpios, cálidos, estilo editorial) */
+  --bg: #f6f5f0;
+  --surface: #ffffff;
+  --surface-elevated: #ffffff;
+  --surface-subtle: #eeece4;
+  --paper: #ffffff;
+  --paper-muted: #f4f2ea;
+  --paper-border: rgba(20, 23, 21, 0.12);
 
   /* Tinta y jerarquía de lectura (>= 7:1 para lectura principal, >= 4.5:1 para etiquetas) */
-  --ink: #f4f2ed;
-  --ink-secondary: rgba(244, 242, 237, 0.84);
-  --muted: #9aa39c;
-  --ink-dark: #141614;
-  --ink-dark-muted: #525752;
+  --ink: #141715;
+  --ink-secondary: #3b423d;
+  --muted: #647067;
+  --ink-dark: #141715;
+  --ink-dark-muted: #525a53;
 
-  /* Líneas divisorias de 1px (8 a 14% de tinta, nunca bordes gruesos múltiples) */
-  --hairline: rgba(244, 242, 237, 0.11);
-  --hairline-strong: rgba(244, 242, 237, 0.2);
-  --top-highlight: rgba(255, 255, 255, 0.06);
+  /* Líneas divisorias de 1px (10 a 14% de tinta en modo claro) */
+  --hairline: rgba(20, 23, 21, 0.12);
+  --hairline-strong: rgba(20, 23, 21, 0.22);
+  --top-highlight: rgba(255, 255, 255, 0.9);
 
-  /* Colores auténticos del tablero Maratón y equipos */
+  /* Colores auténticos del tablero Maratón y equipos con contraste accesible en fondo claro */
   --accent-vermilion: #dd4f19;
-  --accent-ochre: #e5a812;
-  --accent-olive: #6e8522;
+  --accent-ochre: #b45309;
+  --accent-olive: #4d6318;
   --team-rojo: #d93829;
   --team-azul: #1d63b8;
   --team-verde: #1b8a4b;
-  --team-amarillo: #d99316;
+  --team-amarillo: #b45309;
 
   /* Escala de espaciado estricta (tasteskill system.md) */
   --s-1: 4px;
@@ -120,21 +124,21 @@ html, body {
 .btn-primary {
   background-color: var(--accent-vermilion);
   color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(20, 23, 21, 0.08);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background-color: #ea5a22;
+  background-color: #c94413;
 }
 
 .btn-secondary {
-  background-color: var(--surface-elevated);
+  background-color: var(--surface);
   color: var(--ink);
   border-color: var(--hairline-strong);
 }
 
 .btn-secondary:hover:not(:disabled) {
-  background-color: #1f2b23;
+  background-color: var(--surface-subtle);
 }
 
 .btn-ghost {
@@ -150,5 +154,5 @@ html, body {
 .btn-ghost:hover:not(:disabled) {
   color: var(--ink);
   border-color: var(--hairline-strong);
-  background-color: rgba(255, 255, 255, 0.04);
+  background-color: rgba(20, 23, 21, 0.05);
 }
