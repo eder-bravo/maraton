@@ -221,6 +221,12 @@ io.on('connection', socket => {
     }
     const state = game.getPublicState();
     if (typeof callback === 'function') callback({ success: true, state });
+
+    // Asegurar síntesis de todos los equipos al iniciar
+    (game.teams || []).forEach(t => {
+      voiceService.prepareTeamClips(t.name).catch(() => {});
+    });
+
     broadcastState(code, game);
     io.to(`room_${code}`).emit('game:started', { state });
     io.to(`room_${code}`).emit('turn:started', {
@@ -242,6 +248,12 @@ io.on('connection', socket => {
     }
     const state = game.getPublicState();
     if (typeof callback === 'function') callback({ success: true, state });
+
+    // Asegurar síntesis de todos los equipos al iniciar
+    (game.teams || []).forEach(t => {
+      voiceService.prepareTeamClips(t.name).catch(() => {});
+    });
+
     broadcastState(code, game);
     if (state.phase === 'turn_start') {
       io.to(`room_${code}`).emit('turn:started', {
@@ -263,10 +275,17 @@ io.on('connection', socket => {
     const res = g.resolveSimultaneousQuestion();
     if (res && res.resolution) {
       const resolution = res.resolution;
-      // Si exactamente 1 equipo acertó, usar clip de voz con el nombre del equipo
+      // Si exactamente 1 equipo acertó, anunciar "¡Punto para [Equipo]!"
       if (resolution.correctCount === 1 && resolution.correctTeams && resolution.correctTeams[0]) {
         const teamName = resolution.correctTeams[0].name;
         const voiceUrl = voiceService.getTeamCorrectUrl(teamName);
+        if (voiceUrl) {
+          resolution.customVoiceUrl = voiceUrl;
+        }
+      } else if (resolution.correctCount > 1 && resolution.firstCorrectTeam) {
+        // Cuando varios contestan correcto, reconocer al primero: "¡Ven, fuiste primero, [Equipo]!"
+        const firstName = resolution.firstCorrectTeam.name;
+        const voiceUrl = voiceService.getTeamFirstUrl(firstName);
         if (voiceUrl) {
           resolution.customVoiceUrl = voiceUrl;
         }

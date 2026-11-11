@@ -77,6 +77,7 @@ class MaratonGame {
     this.currentDice = null;
     this.selectedOption = null;
     this.currentVotes = {}; // { [teamId]: optionIndex }
+    this.voteOrder = []; // [{ teamId, teamName, optionIndex, timestamp }]
     this.confirmedAnswer = null;
     this.resolution = null;
     this.winner = null;
@@ -363,6 +364,7 @@ class MaratonGame {
     this.currentDice = null;
     this.selectedOption = null;
     this.currentVotes = {};
+    this.voteOrder = [];
     this.confirmedAnswer = null;
     this.resolution = null;
     this.winner = null;
@@ -380,6 +382,7 @@ class MaratonGame {
     this.currentDice = null;
     this.selectedOption = null;
     this.currentVotes = {};
+    this.voteOrder = [];
     this.confirmedAnswer = null;
     this.resolution = null;
     this.winner = null;
@@ -394,6 +397,7 @@ class MaratonGame {
     this.currentQuestion = null;
     this.selectedOption = null;
     this.currentVotes = {};
+    this.voteOrder = [];
     this.confirmedAnswer = null;
     this.resolution = null;
     this.ensureActiveTeamConnected();
@@ -462,6 +466,7 @@ class MaratonGame {
 
     this.selectedOption = null;
     this.currentVotes = {};
+    this.voteOrder = [];
     this.confirmedAnswer = null;
     this.resolution = null;
     this.phase = 'question';
@@ -514,7 +519,16 @@ class MaratonGame {
     }
 
     const { team } = found;
-    this.currentVotes[team.id] = optionIndex;
+    if (this.currentVotes[team.id] === undefined) {
+      this.currentVotes[team.id] = optionIndex;
+      if (!Array.isArray(this.voteOrder)) this.voteOrder = [];
+      this.voteOrder.push({
+        teamId: team.id,
+        teamName: team.name,
+        optionIndex,
+        timestamp: Date.now()
+      });
+    }
 
     const connectedTeams = this.getConnectedTeams();
     const answeredCount = Object.keys(this.currentVotes).length;
@@ -661,6 +675,18 @@ class MaratonGame {
     const activeRes = activeTeam ? resultsByTeam[activeTeam.id] : null;
     const isCorrectActive = activeRes ? activeRes.isCorrect : (correctCount > 0);
 
+    // Identificar el primer equipo en contestar correctamente
+    let firstCorrectTeam = null;
+    if (Array.isArray(this.voteOrder) && this.voteOrder.length > 0) {
+      const firstHit = this.voteOrder.find(v => v.optionIndex === correctIdx);
+      if (firstHit) {
+        firstCorrectTeam = {
+          id: firstHit.teamId,
+          name: firstHit.teamName
+        };
+      }
+    }
+
     const resolution = {
       isCorrect: isCorrectActive,
       correctOption: correctIdx,
@@ -676,6 +702,7 @@ class MaratonGame {
       resultsByTeam,
       correctTeams,
       correctCount,
+      firstCorrectTeam,
       failCount,
       totalTeams: connectedTeams.length,
       isGameOver,

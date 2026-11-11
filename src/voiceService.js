@@ -110,19 +110,23 @@ class VoiceService {
     const slug = getSlug(clean);
 
     const correctFilename = `team_${slug}_correct.mp3`;
+    const firstFilename = `team_${slug}_first.mp3`;
     const winFilename = `team_${slug}_win.mp3`;
 
     const correctPhrase = `¡Punto para ${clean}!`;
+    const firstPhrase = `¡Ven, fuiste primero, ${clean}!`;
     const winPhrase = `¡Felicidades a ${clean}, campeones del Maratón!`;
 
     // Lanzar en background sin bloquear
     const correctPromise = this.synthesize(correctPhrase, correctFilename);
+    const firstPromise = this.synthesize(firstPhrase, firstFilename);
     const winPromise = this.synthesize(winPhrase, winFilename);
 
     return {
       correctUrl: `/audio/cache/${correctFilename}`,
+      firstUrl: `/audio/cache/${firstFilename}`,
       winUrl: `/audio/cache/${winFilename}`,
-      promises: Promise.all([correctPromise, winPromise])
+      promises: Promise.all([correctPromise, firstPromise, winPromise])
     };
   }
 
@@ -130,6 +134,17 @@ class VoiceService {
     const clean = cleanTeamName(teamName);
     const slug = getSlug(clean);
     const filename = `team_${slug}_correct.mp3`;
+    const filePath = path.join(CACHE_DIR, filename);
+    if (fs.existsSync(filePath) && fs.statSync(filePath).size > 1500) {
+      return `/audio/cache/${filename}`;
+    }
+    return null;
+  }
+
+  getTeamFirstUrl(teamName) {
+    const clean = cleanTeamName(teamName);
+    const slug = getSlug(clean);
+    const filename = `team_${slug}_first.mp3`;
     const filePath = path.join(CACHE_DIR, filename);
     if (fs.existsSync(filePath) && fs.statSync(filePath).size > 1500) {
       return `/audio/cache/${filename}`;

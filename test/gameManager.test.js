@@ -186,6 +186,9 @@ test('Ronda simultánea con avatares, colores personalizados y distribución de 
   assert.strictEqual(res.resolution.distribution[1].length, 1);
   assert.strictEqual(res.resolution.distribution[2].length, 0);
   assert.strictEqual(res.resolution.distribution[3].length, 0);
+  assert.strictEqual(res.resolution.correctCount, 2);
+  assert.ok(res.resolution.firstCorrectTeam);
+  assert.strictEqual(res.resolution.firstCorrectTeam.name, 'Halcones');
 
   // Halcones y Pumas avanzan 2 km, Titanes 0 km
   const halcones = game.teams.find(t => t.name === 'Halcones');
