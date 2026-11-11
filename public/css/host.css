@@ -217,7 +217,7 @@
 .arena-grid {
   display: grid;
   grid-template-columns: minmax(360px, 1.04fr) minmax(380px, 0.96fr);
-  align-items: center;
+  align-items: stretch;
   gap: var(--s-5);
   flex: 1;
   padding-top: var(--s-3);
@@ -283,9 +283,11 @@
   justify-content: flex-start;
   gap: var(--s-3);
   min-height: 0;
-  max-height: calc(100svh - 80px);
+  height: 100%;
+  max-height: 100%;
   width: 100%;
-  overflow-y: auto;
+  overflow: hidden;
+  margin-top: 0;
 }
 
 /* ======================================================== */
@@ -504,14 +506,17 @@
 .turn-console {
   display: flex;
   flex-direction: column;
-  gap: var(--s-3);
   background-color: var(--surface);
   border: 1px solid var(--hairline);
   border-radius: var(--r-lg);
-  padding: var(--s-4);
+  padding: 16px 20px;
   box-shadow: 0 10px 30px rgba(20, 23, 21, 0.06);
-  min-height: 480px;
+  flex: 0 0 460px;
+  height: 460px;
+  max-height: 460px;
+  min-height: 460px;
   box-sizing: border-box;
+  overflow: hidden;
 }
 
 .turn-header {
@@ -603,7 +608,7 @@
 }
 
 /* ======================================================== */
-/* ESTADO 1: PANEL DE DADO + LEYENDA DE 6 CATEGORÍAS        */
+/* ESTADO 1: PANEL DE DADO                                  */
 /* ======================================================== */
 .roll-stage {
   display: flex;
@@ -615,7 +620,8 @@
   border: 1px solid var(--hairline);
   border-radius: var(--r-md);
   padding: var(--s-5);
-  min-height: 380px;
+  height: 100%;
+  min-height: 0;
   box-sizing: border-box;
 }
 
@@ -687,7 +693,8 @@
   border: 1px solid var(--hairline);
   border-radius: var(--r-md);
   padding: var(--s-5);
-  min-height: 380px;
+  height: 100%;
+  min-height: 0;
   box-sizing: border-box;
   text-align: center;
   animation: topicPopIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
@@ -783,6 +790,8 @@
 /* TABLA DE POSICIONES EN VIVO (DEBAJO DE LA CONSOLA)       */
 /* ======================================================== */
 .live-leaderboard-card {
+  flex: 1 1 0;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   background-color: var(--surface);
@@ -790,7 +799,9 @@
   border-radius: var(--r-lg);
   padding: 12px 16px;
   box-shadow: 0 4px 16px rgba(20, 23, 21, 0.04);
-  gap: 10px;
+  gap: 8px;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
 .leaderboard-header {
@@ -799,6 +810,7 @@
   justify-content: space-between;
   border-bottom: 1px solid var(--hairline);
   padding-bottom: 8px;
+  flex-shrink: 0;
 }
 
 .leaderboard-title-group {
@@ -833,12 +845,14 @@
 }
 
 .leaderboard-list {
+  flex: 1 1 0;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   gap: 6px;
-  max-height: 190px;
   overflow-y: auto;
   position: relative;
+  padding-right: 4px;
 }
 
 .leaderboard-empty {
@@ -938,7 +952,11 @@
   color: var(--ink-dark);
   border: 1px solid var(--paper-border);
   border-radius: var(--r-md);
-  padding: var(--s-5);
+  padding: 16px 20px;
+  height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+  overflow-y: auto;
 }
 
 .sheet-header {

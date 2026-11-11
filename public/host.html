@@ -133,30 +133,8 @@
 
         <!-- ESTADO DE JUEGO: CONSOLA UNIFICADA DEL TURNO Y PREGUNTA ACTIVA -->
         <div class="turn-console" id="turn-console-stage" style="display: none;">
-          <!-- Cabecera integrada del equipo en turno -->
-          <header class="turn-header" id="turn-header">
-            <div class="turn-identity">
-              <span class="turn-token" id="active-team-token">1</span>
-              <div class="turn-titles">
-                <span class="turn-meta" id="active-turn-kicker">Equipo en turno</span>
-                <h1 class="turn-team-name" id="active-team-name">Equipo Rojo</h1>
-              </div>
-            </div>
-
-            <div class="turn-stats">
-              <div class="stat-item">
-                <span class="stat-label">Avance</span>
-                <strong class="stat-value" id="active-team-km">0 km</strong>
-              </div>
-              <div class="stat-item">
-                <span class="stat-label">Meta</span>
-                <strong class="stat-value" id="active-team-meta">42 km</strong>
-              </div>
-            </div>
-          </header>
-
           <!-- ====================================================== -->
-          <!-- ESTADO 1: ESPERANDO TIRO DEL DADO DESDE EL CELULAR     -->
+          <!-- ESTADO 1: ESPERANDO TIRO DEL DADO                      -->
           <!-- ====================================================== -->
           <div class="roll-stage" id="dice-stage-card">
             <div class="roll-stage-top">
@@ -175,14 +153,14 @@
 
               <div class="roll-copy-wrap">
                 <h2 class="roll-headline" id="dice-instruction-title">
-                  ¡Hacer girar el dado!
+                  Girar el dado
                 </h2>
                 <p class="roll-subline" id="dice-instruction-sub">
-                  Sortea la materia en la pista. Todos los equipos responderán simultáneamente durante 10 segundos.
+                  Sortea la materia para la ronda simultánea.
                 </p>
                 <div class="roll-manual-actions" id="roll-manual-actions">
                   <button type="button" class="btn btn-primary btn-lg btn-roll-dice-host" id="btn-host-roll-dice">
-                    ¡Hacer girar el dado!
+                    Hacer girar el dado
                   </button>
                 </div>
               </div>
@@ -293,10 +271,7 @@
         <!-- TABLA DE POSICIONES EN VIVO -->
         <section class="live-leaderboard-card" id="live-leaderboard-card" style="display: none;">
           <header class="leaderboard-header">
-            <div class="leaderboard-title-group">
-              <span class="leaderboard-tag">Clasificación en vivo</span>
-              <h3 class="leaderboard-heading">Tabla de posiciones</h3>
-            </div>
+            <h3 class="leaderboard-heading">Tabla de posiciones</h3>
             <span class="leaderboard-target">Meta: 42 km</span>
           </header>
           <div class="leaderboard-list" id="leaderboard-list">

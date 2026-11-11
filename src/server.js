@@ -354,7 +354,8 @@ io.on('connection', socket => {
       teamAvatar: rec.teamAvatar,
       teamColor: rec.teamColor,
       answeredCount: rec.answeredCount,
-      totalCount: rec.totalCount
+      totalCount: rec.totalCount,
+      totalTeams: rec.totalCount
     });
     broadcastState(currentRoomCode, game);
 

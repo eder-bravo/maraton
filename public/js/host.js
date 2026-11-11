@@ -684,8 +684,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function markTeamVoteDot(teamId, answeredCount, totalTeams) {
+    const total = totalTeams || (gameState && gameState.teams ? gameState.teams.filter(t => t.connected || t.membersCount > 0).length : 1);
     if (simulCounterLabel) {
-      simulCounterLabel.textContent = `Respuestas: ${answeredCount} de ${totalTeams} equipos`;
+      simulCounterLabel.textContent = `Respuestas: ${answeredCount} de ${total} equipos`;
     }
     const dot = document.getElementById(`vote-dot-${teamId}`);
     if (dot) {
@@ -742,21 +743,19 @@ document.addEventListener('DOMContentLoaded', () => {
     if (turnConsoleStage) turnConsoleStage.style.display = 'flex';
 
     const activeTeam = state.activeTeam || (state.teams ? state.teams[state.currentTeamIndex] : null) || (state.teams ? state.teams[0] : null);
-    if (!activeTeam) return;
-
-    const avatarPath = AVATAR_PATHS[activeTeam.avatar];
-    activeTeamToken.style.backgroundColor = activeTeam.color;
-    if (avatarPath) {
-      activeTeamToken.innerHTML = `<svg viewBox="0 0 24 24" width="16" height="16" fill="#ffffff"><path d="${avatarPath}"/></svg>`;
-    } else {
-      activeTeamToken.textContent = activeTeam.token || '1';
+    if (activeTeam && activeTeamToken) {
+      const avatarPath = AVATAR_PATHS[activeTeam.avatar];
+      activeTeamToken.style.backgroundColor = activeTeam.color;
+      if (avatarPath) {
+        activeTeamToken.innerHTML = `<svg viewBox="0 0 24 24" width="16" height="16" fill="#ffffff"><path d="${avatarPath}"/></svg>`;
+      } else {
+        activeTeamToken.textContent = activeTeam.token || '1';
+      }
+      if (activeTeamName) activeTeamName.textContent = activeTeam.name;
+      if (activeTeamKm) activeTeamKm.textContent = `${activeTeam.km}\u00A0km`;
+      if (activeTeamMeta) activeTeamMeta.textContent = `${state.targetKm || 42}\u00A0km`;
+      if (activeTurnKicker) activeTurnKicker.textContent = 'Ronda simultánea · Todos los equipos';
     }
-
-    activeTeamName.textContent = activeTeam.name;
-    activeTeamKm.textContent = `${activeTeam.km}\u00A0km`;
-    if (activeTeamMeta) activeTeamMeta.textContent = `${state.targetKm || 42}\u00A0km`;
-
-    activeTurnKicker.textContent = 'Ronda simultánea · Todos los equipos';
 
     if (liveLeaderboardCard && state.phase !== 'lobby') {
       liveLeaderboardCard.style.display = 'flex';
@@ -778,8 +777,8 @@ document.addEventListener('DOMContentLoaded', () => {
       svgDieWrapper.classList.remove('rolling');
       renderDiePips(5);
 
-      diceInstructionTitle.textContent = '¡Hacer girar el dado!';
-      diceInstructionSub.textContent = 'Sortea la materia en la pista. Todos los equipos responderán simultáneamente durante 10 segundos.';
+      if (diceInstructionTitle) diceInstructionTitle.textContent = 'Girar el dado';
+      if (diceInstructionSub) diceInstructionSub.textContent = 'Sortea la materia para la ronda simultánea.';
     } else if (state.phase === 'dice_rolling') {
       // socket dice:rolled gestiona la animación y la transición de tema
     } else if (state.phase === 'question' && state.currentQuestion) {
@@ -1026,7 +1025,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   socket.on('team:answered', (data) => {
     window.maratonAudio.playOptionSelect(data.optionIndex !== undefined ? data.optionIndex : 0);
-    markTeamVoteDot(data.teamId, data.answeredCount, data.totalTeams);
+    const total = data.totalTeams || data.totalCount || (gameState && gameState.teams ? gameState.teams.filter(t => t.connected || t.membersCount > 0).length : 1);
+    markTeamVoteDot(data.teamId, data.answeredCount, total);
   });
 
   socket.on('question:resolved', (res) => {

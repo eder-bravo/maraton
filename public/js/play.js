@@ -344,10 +344,34 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    // 4. Estado de espera (dados o inicio de ronda)
+    // 3.5 Estado Dice Rolling (el dado está sorteando materia)
+    if (state.phase === 'dice_rolling') {
+      isQuestionActive = false;
+      stopQuestionTimer();
+      phoneWaitCard.style.display = 'none';
+      phoneQuestionStage.style.display = 'none';
+      phoneResultCard.style.display = 'none';
+      if (phoneTopicStage) {
+        phoneTopicStage.style.display = 'flex';
+        const dice = state.diceResult || state.dice || {};
+        const catName = dice.categoryName || (dice.category && dice.category.name) || 'Cultura General';
+        const catColor = dice.categoryColor || (dice.category && dice.category.color) || '#dd4f19';
+        const stakeKm = dice.stakeKm || 2;
+        if (phoneTopicTitle) phoneTopicTitle.textContent = catName;
+        if (phoneTopicDot) {
+          phoneTopicDot.style.backgroundColor = catColor;
+          phoneTopicDot.style.boxShadow = `0 0 12px ${catColor}`;
+        }
+        if (phoneTopicStake) phoneTopicStake.textContent = `Por ${stakeKm} km de avance`;
+      }
+      return;
+    }
+
+    // 4. Estado de espera (inicio de ronda)
     isQuestionActive = false;
     activeQuestionKey = null;
     stopQuestionTimer();
+    if (phoneTopicStage) phoneTopicStage.style.display = 'none';
     phoneQuestionStage.style.display = 'none';
     phoneResultCard.style.display = 'none';
     phoneWaitCard.style.display = 'flex';
@@ -357,19 +381,13 @@ document.addEventListener('DOMContentLoaded', () => {
       waitActiveToken.innerHTML = getAvatarSvg(myTeam.avatar || 'rayo');
     }
     if (waitActiveName) {
-      waitActiveName.textContent = state.phase === 'dice_rolling'
-        ? '¡El dado está girando en el tablero!'
-        : '¡Listos para la siguiente pregunta!';
+      waitActiveName.textContent = '¡Listos para la siguiente pregunta!';
     }
     if (waitPhaseTitle) {
-      waitPhaseTitle.textContent = state.phase === 'dice_rolling'
-        ? 'Sorteando materia...'
-        : 'Esperando al anfitrión';
+      waitPhaseTitle.textContent = 'Esperando al anfitrión';
     }
     if (waitPhaseDesc) {
-      waitPhaseDesc.textContent = state.phase === 'dice_rolling'
-        ? 'Atentos a la pantalla principal. En segundos inicia el tiempo para responder.'
-        : 'El anfitrión hará girar el dado en el tablero para comenzar la ronda de 10 segundos.';
+      waitPhaseDesc.textContent = 'El anfitrión hará girar el dado en el tablero para comenzar la ronda de 10 segundos.';
     }
   }
 
@@ -430,25 +448,23 @@ document.addEventListener('DOMContentLoaded', () => {
     const teamResult = (res.resultsByTeam && myTeam) ? res.resultsByTeam[myTeam.id] : null;
     const isCorrect = teamResult ? Boolean(teamResult.isCorrect) : false;
 
+    const badgeEl = document.getElementById('phone-result-badge');
+    if (badgeEl) {
+      badgeEl.className = `phone-result-badge ${isCorrect ? 'is-correct' : 'is-wrong'}`;
+    }
+
     if (phoneResultVerdict) {
-      phoneResultVerdict.textContent = isCorrect ? '¡Respuesta correcta!' : 'Respuesta incorrecta';
-      phoneResultVerdict.style.color = isCorrect ? '#15803d' : '#b91c1c';
+      phoneResultVerdict.textContent = isCorrect ? '¡Correcto!' : 'Incorrecto';
     }
 
     if (phoneResultKm) {
-      if (isCorrect) {
-        phoneResultKm.textContent = `+${res.kmStake || 2} km en el tablero`;
-        phoneResultKm.style.color = '#15803d';
-      } else {
-        phoneResultKm.textContent = '+0 km en la ronda';
-        phoneResultKm.style.color = '#b91c1c';
-      }
+      phoneResultKm.textContent = isCorrect ? `+${res.kmStake || 2} km` : '+0 km';
     }
 
     if (phoneResultExplanation) {
       phoneResultExplanation.textContent = res.explanation
         ? `${res.explanation}`
-        : `Respuesta correcta: ${res.correctText || ''}`;
+        : (res.correctText ? `Respuesta correcta: ${res.correctText}` : '');
     }
   }
 

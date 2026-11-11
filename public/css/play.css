@@ -1011,69 +1011,61 @@ body.phone-body {
 }
 
 /* ======================================================== */
-/* ESTADO D: RESULTADO Y RELEVO ("¡ME TOCA!")               */
+/* ESTADO D: RESULTADO DE LA RONDA                          */
 /* ======================================================== */
 .phone-result-sheet {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: var(--s-3);
+  gap: 12px;
   background-color: var(--paper);
   color: var(--ink-dark);
   border: 1px solid var(--hairline);
-  box-shadow: 0 6px 20px rgba(20, 23, 21, 0.08);
+  box-shadow: 0 4px 16px rgba(20, 23, 21, 0.06);
   border-radius: var(--r-lg);
-  padding: var(--s-5) var(--s-4);
+  padding: 16px;
   text-align: center;
   box-sizing: border-box;
   width: 100%;
 }
 
-.phone-result-tag {
-  display: block;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--ink-dark-muted);
+.phone-result-badge-wrap {
+  display: flex;
+  justify-content: center;
 }
 
-.phone-result-title {
-  font-size: 22px;
+.phone-result-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 999px;
   font-weight: 700;
-  line-height: 1.25;
+  font-size: 15px;
 }
 
-.phone-result-delta {
+.phone-result-badge.is-correct {
+  background-color: #dcfce7;
+  color: #15803d;
+  border: 1px solid #86efac;
+}
+
+.phone-result-badge.is-wrong {
+  background-color: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fca5a5;
+}
+
+.phone-result-badge-km {
   font-family: var(--font-mono);
-  font-size: 16px;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .phone-result-copy {
-  font-size: 14.5px;
+  font-size: 14px;
   color: var(--ink-dark-muted);
   line-height: 1.45;
-}
-
-.phone-handoff-notice {
-  background-color: var(--paper-muted);
-  border: 1px solid rgba(20, 22, 20, 0.14);
-  border-radius: var(--r-md);
-  padding: var(--s-3) var(--s-4);
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.handoff-wait-label {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--ink-dark-muted);
-}
-
-.handoff-wait-team {
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--ink-dark);
+  margin: 0;
 }
 
 .phone-handoff-cta {
