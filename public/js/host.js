@@ -25,6 +25,44 @@ document.addEventListener('DOMContentLoaded', () => {
     'corona', 'diamante', 'estrella', 'rayo', 'trofeo'
   ];
 
+  const APPLE_GRADIENTS = {
+    '#d93829': 'linear-gradient(135deg, #ff7b72 0%, #d93829 100%)',
+    '#1d63b8': 'linear-gradient(135deg, #60a5fa 0%, #1d63b8 100%)',
+    '#1b8a4b': 'linear-gradient(135deg, #4ade80 0%, #1b8a4b 100%)',
+    '#d97706': 'linear-gradient(135deg, #fcd34d 0%, #d97706 100%)',
+    '#7c3aed': 'linear-gradient(135deg, #c084fc 0%, #7c3aed 100%)',
+    '#ea580c': 'linear-gradient(135deg, #fb923c 0%, #ea580c 100%)',
+    '#0891b2': 'linear-gradient(135deg, #38bdf8 0%, #0891b2 100%)',
+    '#db2777': 'linear-gradient(135deg, #f472b6 0%, #db2777 100%)',
+    '#059669': 'linear-gradient(135deg, #34d399 0%, #059669 100%)',
+    '#c2410c': 'linear-gradient(135deg, #fb923c 0%, #c2410c 100%)'
+  };
+
+  const APPLE_COLOR_STOPS = {
+    '#d93829': { light: '#ff8a80', dark: '#d93829' },
+    '#1d63b8': { light: '#82b1ff', dark: '#1d63b8' },
+    '#1b8a4b': { light: '#69f0ae', dark: '#1b8a4b' },
+    '#d97706': { light: '#ffe57f', dark: '#d97706' },
+    '#7c3aed': { light: '#ea80fc', dark: '#7c3aed' },
+    '#ea580c': { light: '#ffab40', dark: '#ea580c' },
+    '#0891b2': { light: '#80d8ff', dark: '#0891b2' },
+    '#db2777': { light: '#ff80ab', dark: '#db2777' },
+    '#059669': { light: '#69f0ae', dark: '#059669' },
+    '#c2410c': { light: '#ff9e80', dark: '#c2410c' }
+  };
+
+  function getAppleGradient(hex) {
+    if (!hex) return 'linear-gradient(135deg, #ff7b72 0%, #d93829 100%)';
+    const lower = hex.toLowerCase();
+    return APPLE_GRADIENTS[lower] || `linear-gradient(135deg, ${hex}cc 0%, ${hex} 100%)`;
+  }
+
+  function getAppleGradientStops(hex) {
+    if (!hex) return { light: '#ff8a80', dark: '#d93829' };
+    const lower = hex.toLowerCase();
+    return APPLE_COLOR_STOPS[lower] || { light: '#ffffff', dark: hex };
+  }
+
   function getAvatarImgSrc(avatarId) {
     const id = AVATAR_KEYS.includes(avatarId) ? avatarId : 'zorro';
     return `/img/avatars/${id}.png`;
@@ -376,11 +414,19 @@ document.addEventListener('DOMContentLoaded', () => {
       `;
     } else {
       const avatarSrc = getAvatarImgSrc(p.avatar);
+      const stops = getAppleGradientStops(p.color);
+      const gradId = `pawn-grad-${String(p.id).replace(/[^a-zA-Z0-9-_]/g, '')}`;
       g.innerHTML = `
+        <defs>
+          <radialGradient id="${gradId}" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.45"/>
+            <stop offset="28%" stop-color="${stops.light}"/>
+            <stop offset="100%" stop-color="${stops.dark}"/>
+          </radialGradient>
+        </defs>
         <title>${p.name || 'Equipo'}</title>
-        <circle r="19" fill="rgba(0,0,0,0.55)" filter="url(#pawn-drop-shadow)" cy="3"/>
-        <circle r="17.5" fill="#ffffff" stroke="${p.color || '#262626'}" stroke-width="2.5"/>
-        <circle r="14.5" fill="${p.color || '#f8f3e8'}" fill-opacity="0.15"/>
+        <circle r="19" fill="rgba(0,0,0,0.4)" filter="url(#pawn-drop-shadow)" cy="3"/>
+        <circle r="17.5" fill="url(#${gradId})" stroke="#ffffff" stroke-width="2"/>
         <image href="${avatarSrc}" x="-12.5" y="-12.5" width="25" height="25" preserveAspectRatio="xMidYMid meet"/>
       `;
     }
@@ -529,7 +575,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       item.innerHTML = `
         <span class="leaderboard-rank rank-${rank}">${rankLabel}</span>
-        <div class="leaderboard-avatar-wrap" style="border: 2px solid ${team.color || '#d93829'}; background-color: #ffffff;">
+        <div class="leaderboard-avatar-wrap" style="background: ${getAppleGradient(team.color)};">
           <img src="${avatarSrc}" class="leaderboard-avatar-img" alt="${team.name}">
         </div>
         <div class="leaderboard-info">
@@ -608,7 +654,7 @@ document.addEventListener('DOMContentLoaded', () => {
       } else {
         const avatarSrc = getAvatarImgSrc(p.avatar);
         tokenHtml = `
-          <span class="score-pill-token" style="border: 1.5px solid ${p.color}; background-color: #ffffff;">
+          <span class="score-pill-token" style="background: ${getAppleGradient(p.color)};">
             <img src="${avatarSrc}" class="score-pill-avatar-img" alt="${p.name}">
           </span>
         `;
@@ -660,7 +706,7 @@ document.addEventListener('DOMContentLoaded', () => {
     simulCounterLabel.textContent = `Respuestas: 0 de ${teams.length} equipos`;
     simulTeamDots.innerHTML = teams.map(t => {
       const avatarSrc = getAvatarImgSrc(t.avatar);
-      return `<div class="team-dot-chip" id="vote-dot-${t.id}" style="--team-col: ${t.color};" title="${t.name}">
+      return `<div class="team-dot-chip" id="vote-dot-${t.id}" style="background: ${getAppleGradient(t.color)};" title="${t.name}">
         <img src="${avatarSrc}" alt="${t.name}">
       </div>`;
     }).join('');
@@ -695,7 +741,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const avatarSrc = getAvatarImgSrc(t.avatar);
             return `
               <div class="lobby-team-chip" style="--team-col: ${t.color};">
-                <span class="lobby-team-token" style="border: 2px solid ${t.color}; background-color: #ffffff;">
+                <span class="lobby-team-token" style="background: ${getAppleGradient(t.color)};">
                   <img src="${avatarSrc}" class="lobby-team-avatar-img" alt="${t.name}">
                 </span>
                 <span class="lobby-team-name">${t.name}</span>
@@ -836,7 +882,7 @@ document.addEventListener('DOMContentLoaded', () => {
         distContainer.innerHTML = teamsVoted.map(t => {
           const avatarSrc = getAvatarImgSrc(t.avatar);
           return `
-            <span class="team-dist-chip" style="--chip-col: ${t.color};" title="${t.name}">
+            <span class="team-dist-chip" style="background: ${getAppleGradient(t.color)};" title="${t.name}">
               <img src="${avatarSrc}" class="team-dist-avatar-img" alt="${t.name}">
               <span class="team-dist-chip-name">${t.name}</span>
             </span>

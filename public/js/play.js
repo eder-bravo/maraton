@@ -11,26 +11,26 @@ document.addEventListener('DOMContentLoaded', () => {
   const roomCode = (urlParams.get('room') || 'MARA').toUpperCase();
 
   const AVATAR_DEFS = [
-    { id: 'zorro', name: 'Zorro' },
-    { id: 'leon', name: 'León' },
-    { id: 'panda', name: 'Panda' },
-    { id: 'tigre', name: 'Tigre' },
-    { id: 'oso', name: 'Oso' },
-    { id: 'perro', name: 'Perro' },
-    { id: 'gato', name: 'Gato' },
-    { id: 'conejo', name: 'Conejo' },
-    { id: 'mono', name: 'Mono' },
-    { id: 'unicornio', name: 'Unicornio' },
-    { id: 'dragon', name: 'Dragón' },
-    { id: 'aguila', name: 'Águila' },
-    { id: 'robot', name: 'Robot' },
-    { id: 'cohete', name: 'Cohete' },
-    { id: 'fuego', name: 'Fuego' },
-    { id: 'corona', name: 'Corona' },
-    { id: 'diamante', name: 'Diamante' },
-    { id: 'estrella', name: 'Estrella' },
-    { id: 'rayo', name: 'Rayo' },
-    { id: 'trofeo', name: 'Trofeo' }
+    { id: 'zorro', name: 'Zorro', gradient: 'linear-gradient(135deg, #ffedd5 0%, #fed7aa 100%)' },
+    { id: 'leon', name: 'León', gradient: 'linear-gradient(135deg, #fef08a 0%, #fde047 100%)' },
+    { id: 'panda', name: 'Panda', gradient: 'linear-gradient(135deg, #f1f5f9 0%, #cbd5e1 100%)' },
+    { id: 'tigre', name: 'Tigre', gradient: 'linear-gradient(135deg, #fed7aa 0%, #fb923c 100%)' },
+    { id: 'oso', name: 'Oso', gradient: 'linear-gradient(135deg, #fef3c7 0%, #d97706 100%)' },
+    { id: 'perro', name: 'Perro', gradient: 'linear-gradient(135deg, #ffedd5 0%, #f97316 100%)' },
+    { id: 'gato', name: 'Gato', gradient: 'linear-gradient(135deg, #fce7f3 0%, #f472b6 100%)' },
+    { id: 'conejo', name: 'Conejo', gradient: 'linear-gradient(135deg, #ffe4e6 0%, #fda4af 100%)' },
+    { id: 'mono', name: 'Mono', gradient: 'linear-gradient(135deg, #fae8ff 0%, #e879f9 100%)' },
+    { id: 'unicornio', name: 'Unicornio', gradient: 'linear-gradient(135deg, #ede9fe 0%, #c084fc 100%)' },
+    { id: 'dragon', name: 'Dragón', gradient: 'linear-gradient(135deg, #ccfbf1 0%, #2dd4bf 100%)' },
+    { id: 'aguila', name: 'Águila', gradient: 'linear-gradient(135deg, #e0f2fe 0%, #38bdf8 100%)' },
+    { id: 'robot', name: 'Robot', gradient: 'linear-gradient(135deg, #dcfce7 0%, #4ade80 100%)' },
+    { id: 'cohete', name: 'Cohete', gradient: 'linear-gradient(135deg, #e0e7ff 0%, #818cf8 100%)' },
+    { id: 'fuego', name: 'Fuego', gradient: 'linear-gradient(135deg, #fee2e2 0%, #f87171 100%)' },
+    { id: 'corona', name: 'Corona', gradient: 'linear-gradient(135deg, #fef9c3 0%, #facc15 100%)' },
+    { id: 'diamante', name: 'Diamante', gradient: 'linear-gradient(135deg, #cffafe 0%, #22d3ee 100%)' },
+    { id: 'estrella', name: 'Estrella', gradient: 'linear-gradient(135deg, #fef08a 0%, #f59e0b 100%)' },
+    { id: 'rayo', name: 'Rayo', gradient: 'linear-gradient(135deg, #fef9c3 0%, #fbbf24 100%)' },
+    { id: 'trofeo', name: 'Trofeo', gradient: 'linear-gradient(135deg, #fde68a 0%, #f59e0b 100%)' }
   ];
 
   const COLOR_DEFS = [
@@ -45,6 +45,25 @@ document.addEventListener('DOMContentLoaded', () => {
     { id: 'esmeralda', name: 'Esmeralda', hex: '#059669' },
     { id: 'terracota', name: 'Terracota', hex: '#c2410c' }
   ];
+
+  const APPLE_GRADIENTS = {
+    '#d93829': 'linear-gradient(135deg, #ff7b72 0%, #d93829 100%)',
+    '#1d63b8': 'linear-gradient(135deg, #60a5fa 0%, #1d63b8 100%)',
+    '#1b8a4b': 'linear-gradient(135deg, #4ade80 0%, #1b8a4b 100%)',
+    '#d97706': 'linear-gradient(135deg, #fcd34d 0%, #d97706 100%)',
+    '#7c3aed': 'linear-gradient(135deg, #c084fc 0%, #7c3aed 100%)',
+    '#ea580c': 'linear-gradient(135deg, #fb923c 0%, #ea580c 100%)',
+    '#0891b2': 'linear-gradient(135deg, #38bdf8 0%, #0891b2 100%)',
+    '#db2777': 'linear-gradient(135deg, #f472b6 0%, #db2777 100%)',
+    '#059669': 'linear-gradient(135deg, #34d399 0%, #059669 100%)',
+    '#c2410c': 'linear-gradient(135deg, #fb923c 0%, #c2410c 100%)'
+  };
+
+  function getAppleGradient(hex) {
+    if (!hex) return 'linear-gradient(135deg, #ff7b72 0%, #d93829 100%)';
+    const lower = hex.toLowerCase();
+    return APPLE_GRADIENTS[lower] || `linear-gradient(135deg, ${hex}cc 0%, ${hex} 100%)`;
+  }
 
   function getAvatarHtml(avatarId) {
     const valid = AVATAR_DEFS.find(a => a.id === avatarId);
@@ -118,7 +137,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Inicializar pickers de Avatar y Color
   function updateLiveTokenPreview() {
     if (tokenPreviewCircle) {
-      tokenPreviewCircle.style.setProperty('--preview-color', selectedColor);
+      tokenPreviewCircle.style.background = getAppleGradient(selectedColor);
     }
     if (tokenPreviewIcon) {
       tokenPreviewIcon.innerHTML = getAvatarHtml(selectedAvatar);
@@ -139,6 +158,7 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.title = av.name;
       btn.setAttribute('role', 'radio');
       btn.setAttribute('aria-checked', av.id === selectedAvatar ? 'true' : 'false');
+      btn.style.background = av.gradient;
       btn.innerHTML = `<img src="/img/avatars/${av.id}.png" class="avatar-3d-img" alt="${av.name}">`;
 
       btn.addEventListener('click', () => {
@@ -305,7 +325,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (updatedMyTeam) myTeam = updatedMyTeam;
 
     if (myTeamToken) {
-      myTeamToken.style.borderColor = myTeam.color || '#d93829';
+      myTeamToken.style.background = getAppleGradient(myTeam.color);
       myTeamToken.innerHTML = getAvatarHtml(myTeam.avatar || 'zorro');
     }
     if (myTeamName) myTeamName.textContent = myTeam.name;
@@ -321,7 +341,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (phoneLobbyWait) {
         phoneLobbyWait.style.display = 'flex';
         if (phoneLobbyToken) {
-          phoneLobbyToken.style.borderColor = myTeam.color || '#d93829';
+          phoneLobbyToken.style.background = getAppleGradient(myTeam.color);
           phoneLobbyToken.innerHTML = getAvatarHtml(myTeam.avatar || 'zorro');
         }
         if (phoneLobbyName) phoneLobbyName.textContent = myTeam.name;
@@ -329,7 +349,7 @@ document.addEventListener('DOMContentLoaded', () => {
           const connectedTeams = (state.teams || []).filter(t => t.connected);
           phoneLobbyChips.innerHTML = connectedTeams.map(t => `
             <span class="phone-roster-chip" style="--chip-bg: ${t.color}">
-              <span class="phone-roster-chip-token" style="border: 1.5px solid ${t.color}; background-color: #ffffff;">${getAvatarHtml(t.avatar || 'zorro')}</span>
+              <span class="phone-roster-chip-token" style="background: ${getAppleGradient(t.color)};">${getAvatarHtml(t.avatar || 'zorro')}</span>
               <span>${t.name}</span>
             </span>
           `).join('');
@@ -388,7 +408,7 @@ document.addEventListener('DOMContentLoaded', () => {
     phoneWaitCard.style.display = 'flex';
 
     if (waitActiveToken) {
-      waitActiveToken.style.borderColor = myTeam.color;
+      waitActiveToken.style.background = getAppleGradient(myTeam.color);
       waitActiveToken.innerHTML = getAvatarHtml(myTeam.avatar || 'zorro');
     }
     if (waitActiveName) {

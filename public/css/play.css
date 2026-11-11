@@ -112,26 +112,25 @@ body.phone-body {
 }
 
 .token-preview-circle {
-  width: 56px;
-  height: 56px;
-  min-width: 56px;
+  width: 58px;
+  height: 58px;
+  min-width: 58px;
   border-radius: 50%;
-  background-color: #ffffff;
-  border: 3px solid var(--preview-color, #d93829);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
-  transition: all 0.2s ease;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.65);
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
   box-sizing: border-box;
   padding: 3px;
 }
 
 .token-preview-circle img.avatar-3d-img {
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   object-fit: contain;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.12));
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.22));
 }
 
 .token-preview-icon {
@@ -184,42 +183,40 @@ body.phone-body {
 }
 
 .avatar-btn {
-  height: 52px;
-  background-color: var(--surface);
-  border: 1.5px solid var(--hairline);
-  border-radius: var(--r-md);
+  height: 54px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
   padding: 4px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06), inset 0 1px 1px rgba(255, 255, 255, 0.8);
 }
 
 .avatar-btn img.avatar-3d-img {
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   object-fit: contain;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
-  transition: transform 0.15s ease;
-}
-
-.avatar-btn:hover:not(:disabled) img.avatar-3d-img {
-  transform: scale(1.12);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.14));
+  transition: transform 0.18s ease;
 }
 
 .avatar-btn:hover:not(:disabled) {
-  border-color: var(--ink-secondary);
-  background-color: var(--surface-subtle);
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+}
+
+.avatar-btn:hover:not(:disabled) img.avatar-3d-img {
+  transform: scale(1.08);
 }
 
 .avatar-btn.selected {
-  border-color: var(--accent-vermilion);
-  background-color: #fef2f2;
-  box-shadow: 0 0 0 2px var(--accent-vermilion);
-  transform: scale(1.05);
+  transform: scale(1.08);
+  box-shadow: 0 0 0 2.5px #ffffff, 0 0 0 4.5px var(--accent-vermilion), 0 6px 16px rgba(221, 79, 25, 0.25);
 }
 
 .colors-picker-grid {
@@ -377,8 +374,6 @@ body.phone-body {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background-color: #ffffff;
-  border: 2.5px solid var(--team-rojo);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -386,13 +381,15 @@ body.phone-body {
   box-sizing: border-box;
   overflow: hidden;
   padding: 2px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
 }
 
 .phone-token img.avatar-3d-img {
   width: 28px;
   height: 28px;
   object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.18));
 }
 
 .phone-status-line {
@@ -588,23 +585,23 @@ body.phone-body {
 }
 
 .phone-lobby-pawn {
-  width: 56px;
-  height: 56px;
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
-  background-color: #ffffff;
-  border: 3px solid var(--dot-color, var(--team-rojo));
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 6px 16px rgba(20, 23, 21, 0.1);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18), inset 0 2px 2px rgba(255, 255, 255, 0.7);
+  border: 2.5px solid rgba(255, 255, 255, 0.9);
   box-sizing: border-box;
   padding: 4px;
 }
 
 .phone-lobby-pawn img.avatar-3d-img {
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   object-fit: contain;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.22));
 }
 
 .phone-lobby-name {
@@ -684,12 +681,15 @@ body.phone-body {
   box-sizing: border-box;
   overflow: hidden;
   padding: 1px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.7);
 }
 
 .phone-roster-chip-token img.avatar-3d-img {
   width: 16px;
   height: 16px;
   object-fit: contain;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
 }
 
 /* ======================================================== */
@@ -733,11 +733,9 @@ body.phone-body {
 }
 
 .wait-active-token {
-  width: 54px;
-  height: 54px;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
-  background-color: #ffffff;
-  border: 3px solid var(--wait-team-color, #d93829);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -745,13 +743,15 @@ body.phone-body {
   box-sizing: border-box;
   overflow: hidden;
   padding: 3px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.65);
+  border: 2px solid rgba(255, 255, 255, 0.9);
 }
 
 .wait-active-token img.avatar-3d-img {
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   object-fit: contain;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.2));
 }
 
 .wait-active-info {
