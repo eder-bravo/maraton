@@ -670,9 +670,6 @@ class MaratonGame {
       correctCount,
       failCount,
       totalTeams: connectedTeams.length,
-      ignoranceAdvance: 0,
-      ignoranciaKm: 0,
-      ignoranciaGain: 0,
       isGameOver,
       winner
     };
@@ -742,7 +739,6 @@ class MaratonGame {
       targetKm: this.targetKm,
       timePerQuestion: this.timePerQuestion,
       difficulty: this.difficulty,
-      ignorancia: null,
       teams: mappedTeams,
       teamsCount: mappedTeams.length,
       answeredCount: Object.keys(this.currentVotes).length,

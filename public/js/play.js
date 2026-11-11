@@ -584,20 +584,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
   socket.on('game:reset_to_lobby', () => {
     myTeam = null;
-    currentQuestion = null;
     selectedOptionIndex = null;
     isQuestionActive = false;
-    sessionStorage.removeItem('maraton_team_id');
-    sessionStorage.removeItem('maraton_team_token');
-    sessionStorage.removeItem('maraton_team_name');
-    sessionStorage.removeItem('maraton_team_avatar');
-    sessionStorage.removeItem('maraton_team_color');
+    activeQuestionKey = null;
+    stopQuestionTimer();
+    try {
+      sessionStorage.removeItem('maraton_team_id');
+      sessionStorage.removeItem('maraton_custom_name');
+      sessionStorage.removeItem('maraton_avatar');
+      sessionStorage.removeItem('maraton_color');
+    } catch (_) {}
     if (phoneTopicStage) phoneTopicStage.style.display = 'none';
     controllerView.style.display = 'none';
     connectView.style.display = 'block';
     if (connectErrorBox) connectErrorBox.style.display = 'none';
-    socket.emit('lobby:get_available_slots', {}, res => {
-      if (res && res.slots) renderSlotSelector(res.slots);
-    });
   });
 });

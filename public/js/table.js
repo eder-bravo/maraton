@@ -12,7 +12,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const tableRoomInput = document.getElementById('table-room-input');
   const btnSyncRoom = document.getElementById('btn-sync-room');
   const teamsControlsList = document.getElementById('teams-controls-list');
-  const tableKmIgnorancia = document.getElementById('table-km-ignorancia');
 
   const btnTableRoll = document.getElementById('btn-table-roll');
   const btnTableNext = document.getElementById('btn-table-next');
@@ -63,7 +62,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!state) return;
     const activeId = state.activeTeam ? state.activeTeam.id : null;
     renderTeamsControls(state.teams, activeId);
-    tableKmIgnorancia.textContent = `${state.ignorancia.km} KM`;
   });
 
   socket.on('question:new', data => {
@@ -74,9 +72,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   socket.on('question:resolved', res => {
     readerQuestionText.textContent = res.isCorrect
-      ? `ACIERTO: ${res.teamName} sumó +${res.kmGained} KM`
-      : `FALLO: La Ignorancia sumó +${res.ignoranceAdvance} KM`;
-    readerExplanation.textContent = res.explanation || '';
+      ? `ACIERTO: ${res.teamName || 'Equipo'} sumó +${res.kmGained} KM`
+      : 'Ronda sin aciertos (+0 KM)';
+    readerExplanation.textContent = '';
   });
 
   function renderTeamsControls(teams, activeTeamId) {

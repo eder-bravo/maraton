@@ -266,12 +266,11 @@ class MaratonAudio {
 
     const startPlayback = () => {
       const voiceClips = {
-        'roll': ['/audio/locutora/roll-1.mp3', '/audio/locutora/roll-2.mp3', '/audio/locutora/roll-3.mp3', '/audio/locutora/roll-4.mp3'],
-        'question': ['/audio/locutora/question-1.mp3', '/audio/locutora/question-2.mp3'],
-        'correct': ['/audio/locutora/correct-1.mp3', '/audio/locutora/correct-2.mp3'],
-        'wrong': ['/audio/locutora/wrong-1.mp3', '/audio/locutora/wrong-2.mp3'],
-        'win-team': ['/audio/locutora/win-team.mp3'],
-        'win-ig': ['/audio/locutora/win-team.mp3']
+        'roll': ['/audio/locutora/v3-roll-1.mp3?v=20261111b', '/audio/locutora/v3-roll-2.mp3?v=20261111b', '/audio/locutora/v3-roll-3.mp3?v=20261111b', '/audio/locutora/v3-roll-4.mp3?v=20261111b'],
+        'question': ['/audio/locutora/v3-question-1.mp3?v=20261111b', '/audio/locutora/v3-question-2.mp3?v=20261111b'],
+        'correct': ['/audio/locutora/v3-correct-1.mp3?v=20261111b', '/audio/locutora/v3-correct-2.mp3?v=20261111b'],
+        'wrong': ['/audio/locutora/v3-wrong-1.mp3?v=20261111b', '/audio/locutora/v3-wrong-2.mp3?v=20261111b'],
+        'win-team': ['/audio/locutora/v3-win-team.mp3?v=20261111b']
       };
 
       const list = voiceClips[category] || voiceClips['roll'];
@@ -331,8 +330,6 @@ class MaratonAudio {
     } else if (text.includes('pena') || text.includes('nadie') || text.includes('cuidado') || text === 'wrong') {
       cat = 'wrong';
     } else if (text.includes('felicidades') || text.includes('ganador') || text === 'win-team') {
-      cat = 'win-team';
-    } else if (text.includes('meta primero') || text === 'win-ig') {
       cat = 'win-team';
     }
     this.playLocutora(cat, onComplete, delayMs);
@@ -643,32 +640,6 @@ class MaratonAudio {
     osc.stop(now + 0.18);
   }
 
-  // Avance pesado de La Ignorancia en el tablero
-  playIgnoranceStomp() {
-    if (this.sfxMuted) return;
-    this.init();
-    if (!this.ctx) return;
-    this._duckMusic(0.45);
-
-    const ctx = this.ctx;
-    const now = ctx.currentTime;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-
-    osc.type = 'sawtooth';
-    osc.frequency.setValueAtTime(115, now);
-    osc.frequency.exponentialRampToValueAtTime(42, now + 0.24);
-
-    gain.gain.setValueAtTime(0.38, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
-
-    osc.connect(gain);
-    gain.connect(this.sfxGain);
-
-    osc.start(now);
-    osc.stop(now + 0.26);
-  }
-
   // Tic-tac de reloj en los últimos segundos
   playTick() {
     if (this.sfxMuted) return;
@@ -760,11 +731,6 @@ class MaratonAudio {
       osc.start(now);
       osc.stop(now + 0.6);
     });
-  }
-
-  // Motivo grave cuando avanza La Ignorancia
-  playIgnoranceLaugh() {
-    this.playWrong();
   }
 
   // Fanfarria de Victoria en el Km 42

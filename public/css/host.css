@@ -119,11 +119,6 @@
   filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
 }
 
-.score-pill-token.token-ignorancia {
-  background-color: #18181b;
-  border: 1.5px solid #ef4444;
-}
-
 .score-pill.is-active {
   background-color: #fef3c7;
   border-color: #d97706;
@@ -1257,73 +1252,37 @@
   color: #ffffff;
 }
 
-/* Pie de resolución cohesivo en fila única */
+/* Pie de resolución con botón de siguiente pregunta */
 .sheet-resolution {
-  margin-top: 10px;
-  padding: 8px 12px;
-  background-color: var(--surface-subtle);
-  border: 1px solid var(--hairline);
-  border-radius: var(--r-md);
+  margin-top: auto;
+  padding-top: 10px;
+  width: 100%;
   box-sizing: border-box;
 }
 
-.resolution-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  width: 100%;
-}
-
-.resolution-left {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-  flex: 1;
-}
-
-.resolution-verdict {
-  font-size: 14px;
-  font-weight: 750;
-  color: var(--ink);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.resolution-delta {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  font-weight: 750;
-  padding: 3px 8px;
-  border-radius: 999px;
-  color: #ffffff;
-  background-color: var(--ink-dark);
-  flex-shrink: 0;
-}
-
 .btn-next-round {
+  width: 100%;
+  height: 44px;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px 16px;
-  font-size: 13.5px;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 20px;
+  font-size: 14.5px;
   font-weight: 700;
   border-radius: var(--r-md);
-  flex-shrink: 0;
   background-color: #dd4f19;
   color: #ffffff;
   border: none;
   cursor: pointer;
-  box-shadow: 0 2px 6px rgba(221, 79, 25, 0.25);
+  box-shadow: 0 3px 10px rgba(221, 79, 25, 0.25);
   transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
 }
 
 .btn-next-round:hover {
   background-color: #c43f0e;
   transform: translateY(-1px);
-  box-shadow: 0 4px 10px rgba(221, 79, 25, 0.35);
+  box-shadow: 0 4px 12px rgba(221, 79, 25, 0.35);
 }
 
 .btn-next-round:active {

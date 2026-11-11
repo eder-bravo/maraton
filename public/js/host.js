@@ -162,9 +162,7 @@ document.addEventListener('DOMContentLoaded', () => {
     41: 0
   };
 
-  const currentPositions = {
-    ignorancia: 0
-  };
+  const currentPositions = {};
 
   // Referencias DOM
   const scoreboardRibbon = document.getElementById('scoreboard-ribbon');
@@ -222,9 +220,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const triviaOptionsList = document.getElementById('trivia-options-list');
   const triviaFeedbackFooter = document.getElementById('trivia-feedback-footer');
-  const feedbackVerdict = document.getElementById('feedback-verdict');
-  const feedbackKmDelta = document.getElementById('feedback-km-delta');
-  const feedbackExplanation = document.getElementById('feedback-explanation');
   const btnHostNextRound = document.getElementById('btn-host-next-round');
 
   const victoryStageBanner = document.getElementById('victory-stage-banner');
@@ -404,32 +399,22 @@ document.addEventListener('DOMContentLoaded', () => {
       pawnsLayer.appendChild(g);
     }
 
-    if (p.isIgnorance) {
-      g.innerHTML = `
-        <title>Ficha Negra: La Ignorancia</title>
-        <circle r="18" fill="rgba(0,0,0,0.55)" filter="url(#pawn-drop-shadow)" cy="3"/>
-        <circle r="16.5" fill="#141416" stroke="#ef4444" stroke-width="2.5"/>
-        <circle r="10.5" fill="#27272a" stroke="#f8f3e8" stroke-width="1.5"/>
-        <circle r="4.5" fill="#ef4444"/>
-      `;
-    } else {
-      const avatarSrc = getAvatarImgSrc(p.avatar);
-      const stops = getAppleGradientStops(p.color);
-      const gradId = `pawn-grad-${String(p.id).replace(/[^a-zA-Z0-9-_]/g, '')}`;
-      g.innerHTML = `
-        <defs>
-          <radialGradient id="${gradId}" cx="35%" cy="30%" r="70%">
-            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.45"/>
-            <stop offset="28%" stop-color="${stops.light}"/>
-            <stop offset="100%" stop-color="${stops.dark}"/>
-          </radialGradient>
-        </defs>
-        <title>${p.name || 'Equipo'}</title>
-        <circle r="19" fill="rgba(0,0,0,0.4)" filter="url(#pawn-drop-shadow)" cy="3"/>
-        <circle r="17.5" fill="url(#${gradId})" stroke="#ffffff" stroke-width="2"/>
-        <image href="${avatarSrc}" x="-12.5" y="-12.5" width="25" height="25" preserveAspectRatio="xMidYMid meet"/>
-      `;
-    }
+    const avatarSrc = getAvatarImgSrc(p.avatar);
+    const stops = getAppleGradientStops(p.color);
+    const gradId = `pawn-grad-${String(p.id).replace(/[^a-zA-Z0-9-_]/g, '')}`;
+    g.innerHTML = `
+      <defs>
+        <radialGradient id="${gradId}" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.45"/>
+          <stop offset="28%" stop-color="${stops.light}"/>
+          <stop offset="100%" stop-color="${stops.dark}"/>
+        </radialGradient>
+      </defs>
+      <title>${p.name || 'Equipo'}</title>
+      <circle r="19" fill="rgba(0,0,0,0.4)" filter="url(#pawn-drop-shadow)" cy="3"/>
+      <circle r="17.5" fill="url(#${gradId})" stroke="#ffffff" stroke-width="2"/>
+      <image href="${avatarSrc}" x="-12.5" y="-12.5" width="25" height="25" preserveAspectRatio="xMidYMid meet"/>
+    `;
     return g;
   }
 
@@ -625,11 +610,7 @@ document.addEventListener('DOMContentLoaded', () => {
       pawnEl.classList.add('pawn-hopping');
       pawnEl.setAttribute('transform', `translate(${cx}, ${cy})`);
 
-      if (isIgnorance) {
-        window.maratonAudio.playIgnoranceStomp();
-      } else {
-        window.maratonAudio.playStepHop(stepCount);
-      }
+      window.maratonAudio.playStepHop(stepCount);
       stepCount++;
 
       await new Promise(r => setTimeout(r, 230));
@@ -644,23 +625,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const activeTeamId = gameState.activeTeam ? gameState.activeTeam.id : (gameState.teams && gameState.teams[gameState.currentTeamIndex]?.id);
 
     pawnsData.forEach(p => {
-      const isTurn = !p.isIgnorance && p.id === activeTeamId && gameState.phase !== 'lobby';
+      const isTurn = p.id === activeTeamId && gameState.phase !== 'lobby';
       const pill = document.createElement('div');
-      pill.className = `score-pill ${isTurn ? 'is-active' : ''} ${p.connected && !p.isIgnorance ? 'is-connected' : ''}`;
+      pill.className = `score-pill ${isTurn ? 'is-active' : ''} ${p.connected ? 'is-connected' : ''}`;
 
-      let tokenHtml;
-      if (p.isIgnorance) {
-        tokenHtml = '<span class="score-pill-token token-ignorancia" title="Ficha Negra: La Ignorancia"></span>';
-      } else {
-        const avatarSrc = getAvatarImgSrc(p.avatar);
-        tokenHtml = `
-          <span class="score-pill-token" style="background: ${getAppleGradient(p.color)};">
-            <img src="${avatarSrc}" class="score-pill-avatar-img" alt="${p.name}">
-          </span>
-        `;
-      }
-
-      const dotHtml = p.isIgnorance ? '' : '<span class="score-conn-dot" title="Estado del celular"></span>';
+      const avatarSrc = getAvatarImgSrc(p.avatar);
+      const tokenHtml = `
+        <span class="score-pill-token" style="background: ${getAppleGradient(p.color)};">
+          <img src="${avatarSrc}" class="score-pill-avatar-img" alt="${p.name}">
+        </span>
+      `;
+      const dotHtml = '<span class="score-conn-dot" title="Estado del celular"></span>';
 
       pill.innerHTML = `
         ${tokenHtml}
@@ -901,26 +876,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (correctCount > 0) {
       window.maratonAudio.playCorrect();
-      feedbackVerdict.textContent = correctCount === 1
-        ? '¡1 equipo acertó y avanza en la pista!'
-        : `¡${correctCount} equipos acertaron y avanzan en la pista!`;
-      feedbackVerdict.style.color = '#15803d';
-      feedbackKmDelta.textContent = `+${stakeKm} km`;
-      feedbackKmDelta.style.backgroundColor = '#15803d';
       // Secuencia limpia: el acorde de acierto suena primero y la voz entra tras 680 ms
       window.maratonAudio.speakLocutora('correct', null, 680);
     } else {
       window.maratonAudio.playWrong();
-      feedbackVerdict.textContent = '¡Nadie acertó en esta ronda!';
-      feedbackVerdict.style.color = '#b91c1c';
-      feedbackKmDelta.textContent = '+0 km';
-      feedbackKmDelta.style.backgroundColor = '#64748b';
       // Secuencia limpia: el acorde de fallo suena primero y la voz entra tras 550 ms
       window.maratonAudio.speakLocutora('wrong', null, 550);
-    }
-
-    if (feedbackExplanation) {
-      feedbackExplanation.textContent = '';
     }
   }
 
