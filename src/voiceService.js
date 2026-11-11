@@ -101,66 +101,99 @@ class VoiceService {
     return promise;
   }
 
+  getTeamPhrases(clean) {
+    return {
+      first: [
+        `¡Guao, el equipo ${clean} está que arde!`,
+        `¡Qué bárbaros los de ${clean}! Fueron los más veloces en acertar.`,
+        `¡Velocidad pura de ${clean}! Contestaron primero y nadie los alcanza.`,
+        `¡Qué reflejos de ${clean}! Se llevaron la delantera en esta ronda.`,
+        `¡Imparables los de ${clean}! Clavaron la respuesta antes que nadie.`
+      ],
+      correct: [
+        `¡Punto para ${clean}!`,
+        `¡Gran respuesta del equipo ${clean}!`,
+        `¡Eso es todo, punto merecido para ${clean}!`,
+        `¡Excelente jugada de ${clean}!`
+      ],
+      win: [
+        `¡Felicidades a ${clean}, campeones indiscutibles del Maratón!`,
+        `¡Qué carrera inolvidable! ${clean} cruza la meta y se lleva la victoria absoluta.`,
+        `¡Tenemos campeones! Gran ovación para el equipo ${clean}.`
+      ]
+    };
+  }
+
   /**
-   * Prepara en segundo plano los clips de audio con el nombre del equipo
-   * para que estén listos antes de cualquier respuesta.
+   * Prepara en segundo plano un repertorio variado de clips de audio
+   * para el equipo dado para dar dinamismo a la narración.
    */
   async prepareTeamClips(teamName) {
     const clean = cleanTeamName(teamName);
     const slug = getSlug(clean);
+    const phraseMap = this.getTeamPhrases(clean);
+    const promises = [];
 
-    const correctFilename = `team_${slug}_correct.mp3`;
-    const firstFilename = `team_${slug}_first.mp3`;
-    const winFilename = `team_${slug}_win.mp3`;
-
-    const correctPhrase = `¡Punto para ${clean}!`;
-    const firstPhrase = `¡Ven, fuiste primero, ${clean}!`;
-    const winPhrase = `¡Felicidades a ${clean}, campeones del Maratón!`;
-
-    // Lanzar en background sin bloquear
-    const correctPromise = this.synthesize(correctPhrase, correctFilename);
-    const firstPromise = this.synthesize(firstPhrase, firstFilename);
-    const winPromise = this.synthesize(winPhrase, winFilename);
+    for (const [type, list] of Object.entries(phraseMap)) {
+      list.forEach((phrase, idx) => {
+        const filename = `team_${slug}_${type}_${idx}.mp3`;
+        promises.push(this.synthesize(phrase, filename));
+      });
+    }
 
     return {
-      correctUrl: `/audio/cache/${correctFilename}`,
-      firstUrl: `/audio/cache/${firstFilename}`,
-      winUrl: `/audio/cache/${winFilename}`,
-      promises: Promise.all([correctPromise, firstPromise, winPromise])
+      slug,
+      teamName: clean,
+      promises: Promise.all(promises)
     };
+  }
+
+  getAvailableVariantUrl(slug, type, totalVariants) {
+    const valid = [];
+    for (let i = 0; i < totalVariants; i++) {
+      const filename = `team_${slug}_${type}_${i}.mp3`;
+      const filePath = path.join(CACHE_DIR, filename);
+      if (fs.existsSync(filePath)) {
+        try {
+          if (fs.statSync(filePath).size > 1500) {
+            valid.push(`/audio/cache/${filename}`);
+          }
+        } catch (_) {}
+      }
+    }
+
+    // Compatibilidad con clip legado sin índice
+    const legacyFile = `team_${slug}_${type}.mp3`;
+    const legacyPath = path.join(CACHE_DIR, legacyFile);
+    if (fs.existsSync(legacyPath)) {
+      try {
+        if (fs.statSync(legacyPath).size > 1500) {
+          valid.push(`/audio/cache/${legacyFile}`);
+        }
+      } catch (_) {}
+    }
+
+    if (valid.length === 0) return null;
+    const choice = valid[Math.floor(Math.random() * valid.length)];
+    return choice;
   }
 
   getTeamCorrectUrl(teamName) {
     const clean = cleanTeamName(teamName);
     const slug = getSlug(clean);
-    const filename = `team_${slug}_correct.mp3`;
-    const filePath = path.join(CACHE_DIR, filename);
-    if (fs.existsSync(filePath) && fs.statSync(filePath).size > 1500) {
-      return `/audio/cache/${filename}`;
-    }
-    return null;
+    return this.getAvailableVariantUrl(slug, 'correct', 4);
   }
 
   getTeamFirstUrl(teamName) {
     const clean = cleanTeamName(teamName);
     const slug = getSlug(clean);
-    const filename = `team_${slug}_first.mp3`;
-    const filePath = path.join(CACHE_DIR, filename);
-    if (fs.existsSync(filePath) && fs.statSync(filePath).size > 1500) {
-      return `/audio/cache/${filename}`;
-    }
-    return null;
+    return this.getAvailableVariantUrl(slug, 'first', 5);
   }
 
   getTeamWinUrl(teamName) {
     const clean = cleanTeamName(teamName);
     const slug = getSlug(clean);
-    const filename = `team_${slug}_win.mp3`;
-    const filePath = path.join(CACHE_DIR, filename);
-    if (fs.existsSync(filePath) && fs.statSync(filePath).size > 1500) {
-      return `/audio/cache/${filename}`;
-    }
-    return null;
+    return this.getAvailableVariantUrl(slug, 'win', 3);
   }
 }
 

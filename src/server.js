@@ -47,8 +47,11 @@ app.use(express.static(path.join(__dirname, '../public'), {
 function clearRoomTimers(code) {
   const timers = roomTimers.get(code);
   if (timers) {
-    if (timers.diceTimer) clearTimeout(timers.diceTimer);
-    if (timers.nextTurnTimer) clearTimeout(timers.nextTurnTimer);
+    for (const key of Object.keys(timers)) {
+      if (timers[key]) {
+        clearTimeout(timers[key]);
+      }
+    }
     roomTimers.delete(code);
   }
 }
@@ -268,9 +271,18 @@ io.on('connection', socket => {
   socket.on('host:reset_game', handleResetGame);
   socket.on('game:reset', handleResetGame);
 
-  function triggerSimultaneousResolution(code) {
+  function triggerSimultaneousResolution(code, { force = false } = {}) {
     const g = roomManager.getRoom(code);
     if (!g || g.phase !== 'question') return;
+
+    // Protección anti-cierre prematuro: si no todos han respondido y lleva menos de 8.5s abierta, ignorar timeout
+    const timeOpen = Date.now() - (g.questionOpenedAt || 0);
+    const allAnswered = g.haveAllConnectedTeamsAnswered();
+    if (!allAnswered && !force && timeOpen < 8500) {
+      console.warn(`[Maratón] Intento de cierre prematuro ignorado (${timeOpen}ms abierta)`);
+      return;
+    }
+
     clearRoomTimers(code);
     const res = g.resolveSimultaneousQuestion();
     if (res && res.resolution) {
@@ -349,9 +361,13 @@ io.on('connection', socket => {
       io.to(`room_${code}`).emit('question:show', qPayload);
       broadcastState(code, game);
 
-      // Temporizador de 10.5 segundos para la resolución simultánea
+      // Temporizador de 10.5 segundos para la resolución simultánea ligado al token de la pregunta
+      const expectedToken = game.questionToken;
       const qTimer = setTimeout(() => {
-        triggerSimultaneousResolution(code);
+        const currentGame = roomManager.getRoom(code);
+        if (currentGame && currentGame.questionToken === expectedToken) {
+          triggerSimultaneousResolution(code, { force: true });
+        }
       }, 10500);
       setRoomTimer(code, 'questionTimer', qTimer);
     }, 3200);
@@ -381,8 +397,12 @@ io.on('connection', socket => {
     io.to(`room_${code}`).emit('question:show', qPayload);
     broadcastState(code, game);
 
+    const expectedToken = game.questionToken;
     const qTimer = setTimeout(() => {
-      triggerSimultaneousResolution(code);
+      const currentGame = roomManager.getRoom(code);
+      if (currentGame && currentGame.questionToken === expectedToken) {
+        triggerSimultaneousResolution(code, { force: true });
+      }
     }, 10500);
     setRoomTimer(code, 'questionTimer', qTimer);
   }
@@ -420,9 +440,14 @@ io.on('connection', socket => {
 
     // Si todos los equipos conectados ya respondieron, dar 1.2s para que el último usuario vea su voto registrado antes de revelar
     if (rec.allDone) {
-      setTimeout(() => {
-        triggerSimultaneousResolution(currentRoomCode);
+      const expectedToken = game.questionToken;
+      const allDoneTimer = setTimeout(() => {
+        const currentGame = roomManager.getRoom(currentRoomCode);
+        if (currentGame && currentGame.questionToken === expectedToken) {
+          triggerSimultaneousResolution(currentRoomCode, { force: true });
+        }
       }, 1200);
+      setRoomTimer(currentRoomCode, 'allDoneTimer', allDoneTimer);
     }
   }
 
@@ -455,7 +480,7 @@ io.on('connection', socket => {
   // Tiempo agotado (resuelve de forma simultánea)
   function handleTimeout(payload = {}) {
     const code = (payload.roomCode || currentRoomCode || 'MARA').toUpperCase();
-    triggerSimultaneousResolution(code);
+    triggerSimultaneousResolution(code, { force: false });
   }
 
   socket.on('host:resolve_timeout', handleTimeout);

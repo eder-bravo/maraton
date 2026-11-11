@@ -81,6 +81,8 @@ class MaratonGame {
     this.confirmedAnswer = null;
     this.resolution = null;
     this.winner = null;
+    this.questionOpenedAt = 0;
+    this.questionToken = null;
     this.checkpointsTriggered = new Set();
   }
 
@@ -368,6 +370,8 @@ class MaratonGame {
     this.confirmedAnswer = null;
     this.resolution = null;
     this.winner = null;
+    this.questionOpenedAt = 0;
+    this.questionToken = null;
     this.phase = 'turn_start';
     this.ensureActiveTeamConnected();
     return { success: true, state: this.getPublicState() };
@@ -386,6 +390,8 @@ class MaratonGame {
     this.confirmedAnswer = null;
     this.resolution = null;
     this.winner = null;
+    this.questionOpenedAt = 0;
+    this.questionToken = null;
     this.phase = 'lobby';
     return { success: true, state: this.getPublicState() };
   }
@@ -400,6 +406,8 @@ class MaratonGame {
     this.voteOrder = [];
     this.confirmedAnswer = null;
     this.resolution = null;
+    this.questionOpenedAt = 0;
+    this.questionToken = null;
     this.ensureActiveTeamConnected();
     return { success: true, state: this.getPublicState() };
   }
@@ -470,6 +478,8 @@ class MaratonGame {
     this.confirmedAnswer = null;
     this.resolution = null;
     this.phase = 'question';
+    this.questionOpenedAt = Date.now();
+    this.questionToken = `${selected.id}_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
 
     return this.getPublicQuestion();
   }
