@@ -112,23 +112,32 @@ body.phone-body {
 }
 
 .token-preview-circle {
-  width: 52px;
-  height: 52px;
-  min-width: 52px;
+  width: 56px;
+  height: 56px;
+  min-width: 56px;
   border-radius: 50%;
-  background-color: var(--preview-color, #d93829);
-  color: #ffffff;
+  background-color: #ffffff;
+  border: 3px solid var(--preview-color, #d93829);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15), inset 0 0 0 1.5px rgba(255, 255, 255, 0.3);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
   transition: all 0.2s ease;
+  box-sizing: border-box;
+  padding: 3px;
 }
 
-.token-preview-icon svg {
-  width: 26px;
-  height: 26px;
-  fill: currentColor;
+.token-preview-circle img.avatar-3d-img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.12));
+}
+
+.token-preview-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .token-preview-meta {
@@ -175,11 +184,10 @@ body.phone-body {
 }
 
 .avatar-btn {
-  height: 48px;
+  height: 52px;
   background-color: var(--surface);
   border: 1.5px solid var(--hairline);
   border-radius: var(--r-md);
-  color: var(--ink-secondary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -187,26 +195,31 @@ body.phone-body {
   transition: all 0.15s ease;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
+  padding: 4px;
 }
 
-.avatar-btn svg {
-  width: 24px;
-  height: 24px;
-  fill: currentColor;
+.avatar-btn img.avatar-3d-img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+  transition: transform 0.15s ease;
+}
+
+.avatar-btn:hover:not(:disabled) img.avatar-3d-img {
+  transform: scale(1.12);
 }
 
 .avatar-btn:hover:not(:disabled) {
   border-color: var(--ink-secondary);
-  color: var(--ink);
   background-color: var(--surface-subtle);
 }
 
 .avatar-btn.selected {
   border-color: var(--accent-vermilion);
   background-color: #fef2f2;
-  color: var(--accent-vermilion);
   box-shadow: 0 0 0 2px var(--accent-vermilion);
-  transform: scale(1.04);
+  transform: scale(1.05);
 }
 
 .colors-picker-grid {
@@ -361,23 +374,25 @@ body.phone-body {
 }
 
 .phone-token {
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
-  background-color: var(--team-rojo);
-  border: 2px solid var(--paper);
-  color: #ffffff;
-  font-size: 16px;
-  font-weight: 800;
+  background-color: #ffffff;
+  border: 2.5px solid var(--team-rojo);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 2px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
 
-.phone-token svg {
-  width: 20px;
-  height: 20px;
+.phone-token img.avatar-3d-img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
 }
 
 .phone-status-line {
@@ -573,16 +588,23 @@ body.phone-body {
 }
 
 .phone-lobby-pawn {
-  width: 52px;
-  height: 52px;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
-  color: #ffffff;
-  font-size: 24px;
-  font-weight: 900;
+  background-color: #ffffff;
+  border: 3px solid var(--dot-color, var(--team-rojo));
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 6px 16px rgba(20, 23, 21, 0.15);
+  box-shadow: 0 6px 16px rgba(20, 23, 21, 0.1);
+  box-sizing: border-box;
+  padding: 4px;
+}
+
+.phone-lobby-pawn img.avatar-3d-img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
 }
 
 .phone-lobby-name {
@@ -653,15 +675,21 @@ body.phone-body {
 }
 
 .phone-roster-chip-token {
-  width: 16px;
-  height: 16px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
-  color: #ffffff;
-  font-size: 10px;
-  font-weight: 800;
   display: flex;
   align-items: center;
   justify-content: center;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 1px;
+}
+
+.phone-roster-chip-token img.avatar-3d-img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
 }
 
 /* ======================================================== */
@@ -705,18 +733,25 @@ body.phone-body {
 }
 
 .wait-active-token {
-  width: 52px;
-  height: 52px;
+  width: 54px;
+  height: 54px;
   border-radius: 50%;
-  background-color: var(--wait-team-color, #d93829);
-  border: 2.5px solid var(--paper);
-  color: #ffffff;
-  font-size: 22px;
-  font-weight: 800;
+  background-color: #ffffff;
+  border: 3px solid var(--wait-team-color, #d93829);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 3px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.wait-active-token img.avatar-3d-img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
 }
 
 .wait-active-info {

@@ -18,18 +18,17 @@ document.addEventListener('DOMContentLoaded', () => {
   let remainingSeconds = 10;
   let masterAudioEnabled = true;
 
-  const AVATAR_PATHS = {
-    rayo: 'M13 2L3 14h7v8l11-12h-7l3-8z',
-    estrella: 'M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z',
-    fuego: 'M12 2.5C9.5 6 7 8.5 7 12a5 5 0 0010 0c0-3.5-2.5-6-5-9.5zm0 14.5a2.5 2.5 0 01-2.5-2.5c0-1.8 1.5-3 2.5-4.5 1 1.5 2.5 2.7 2.5 4.5A2.5 2.5 0 0112 17z',
-    cohete: 'M12 2.5s-4 4-4 9.5c0 2 .5 3.5 1 4.5l-2 3.5 3.5-1c1 .5 2.5 1 4.5 1s3.5-.5 4.5-1l3.5 1-2-3.5c.5-1 1-2.5 1-4.5 0-5.5-4-9.5-4-9.5zm0 9a2 2 0 110-4 2 2 0 010 4z',
-    corona: 'M3 18h18v2H3zm1-4l3 2 5-6 5 6 3-2-1 5H5z',
-    trofeo: 'M19 4h-3V2H8v2H5a2 2 0 00-2 2v2a5 5 0 004 4.9V15a3 3 0 002.8 3H11v2H8v2h8v-2h-3v-2h1.2A3 3 0 0017 15v-2.1A5 5 0 0021 8V6a2 2 0 00-2-2zM5 8V6h3v4.7A3 3 0 015 8zm14 0a3 3 0 01-3 2.7V6h3v2z',
-    corazon: 'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z',
-    aguila: 'M12 3L4 9l4 2-3 3 5-1-1 4 4-2-1 4 3-2 1 4 3-3 1 3 3-5-2-1 5-3-4-1 3-3-5 1 1-3z',
-    trebol: 'M12 9a3 3 0 10-3-3 3 3 0 003 3zm-2 3a3 3 0 10-3 3 3 3 0 003-3zm4 0a3 3 0 103 3 3 3 0 00-3-3zm-1 3v5h-2v-5z',
-    tenis: 'M2 18h20v2H2zm19-4.5c0-1.5-1.5-2.5-3.5-3L14 8l-3 3H7c-2.5 0-4.5 1-4.8 3.5H21z'
-  };
+  const AVATAR_KEYS = [
+    'zorro', 'leon', 'panda', 'tigre', 'oso',
+    'perro', 'gato', 'conejo', 'mono', 'unicornio',
+    'dragon', 'aguila', 'robot', 'cohete', 'fuego',
+    'corona', 'diamante', 'estrella', 'rayo', 'trofeo'
+  ];
+
+  function getAvatarImgSrc(avatarId) {
+    const id = AVATAR_KEYS.includes(avatarId) ? avatarId : 'zorro';
+    return `/img/avatars/${id}.png`;
+  }
 
   const CASILLAS_COORDS = [
     { col: 6, row: 6 },
@@ -376,27 +375,14 @@ document.addEventListener('DOMContentLoaded', () => {
         <circle r="4.5" fill="#ef4444"/>
       `;
     } else {
-      const avatarPath = AVATAR_PATHS[p.avatar] || (p.token && AVATAR_PATHS[p.token]);
-      if (avatarPath) {
-        g.innerHTML = `
-          <title>${p.name || 'Equipo'}</title>
-          <circle r="18" fill="rgba(0,0,0,0.55)" filter="url(#pawn-drop-shadow)" cy="3"/>
-          <circle r="16.5" fill="#f8f3e8" stroke="#262626" stroke-width="1.5"/>
-          <circle r="13.5" fill="${p.color}" stroke="#ffffff" stroke-width="1.5"/>
-          <g transform="translate(-8, -8) scale(0.66)">
-            <path d="${avatarPath}" fill="#ffffff"/>
-          </g>
-        `;
-      } else {
-        const fontSize = String(p.token).length > 1 ? '11' : '13.5';
-        g.innerHTML = `
-          <title>Ficha ${p.token}: ${p.name || 'Equipo'}</title>
-          <circle r="18" fill="rgba(0,0,0,0.55)" filter="url(#pawn-drop-shadow)" cy="3"/>
-          <circle r="16.5" fill="#f8f3e8" stroke="#262626" stroke-width="1.5"/>
-          <circle r="13.5" fill="${p.color}" stroke="#ffffff" stroke-width="1.5"/>
-          <text y="5" text-anchor="middle" font-family="'Arial Black', Impact, sans-serif" font-size="${fontSize}" font-weight="900" fill="#ffffff">${p.token}</text>
-        `;
-      }
+      const avatarSrc = getAvatarImgSrc(p.avatar);
+      g.innerHTML = `
+        <title>${p.name || 'Equipo'}</title>
+        <circle r="19" fill="rgba(0,0,0,0.55)" filter="url(#pawn-drop-shadow)" cy="3"/>
+        <circle r="17.5" fill="#ffffff" stroke="${p.color || '#262626'}" stroke-width="2.5"/>
+        <circle r="14.5" fill="${p.color || '#f8f3e8'}" fill-opacity="0.15"/>
+        <image href="${avatarSrc}" x="-12.5" y="-12.5" width="25" height="25" preserveAspectRatio="xMidYMid meet"/>
+      `;
     }
     return g;
   }
@@ -537,16 +523,14 @@ document.addEventListener('DOMContentLoaded', () => {
       item.className = `leaderboard-item ${index === 0 ? 'is-leader' : ''}`;
       item.dataset.teamId = team.id;
 
-      const avatarPath = AVATAR_PATHS[team.avatar] || AVATAR_PATHS.rayo;
+      const avatarSrc = getAvatarImgSrc(team.avatar);
       const rank = index + 1;
       const rankLabel = rank === 1 ? '1º' : `${rank}º`;
 
       item.innerHTML = `
         <span class="leaderboard-rank rank-${rank}">${rankLabel}</span>
-        <div class="leaderboard-avatar-wrap" style="background-color: ${team.color || '#d93829'};">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="#ffffff" aria-hidden="true">
-            <path d="${avatarPath}"/>
-          </svg>
+        <div class="leaderboard-avatar-wrap" style="border: 2px solid ${team.color || '#d93829'}; background-color: #ffffff;">
+          <img src="${avatarSrc}" class="leaderboard-avatar-img" alt="${team.name}">
         </div>
         <div class="leaderboard-info">
           <span class="leaderboard-team-name">${team.name}</span>
@@ -622,12 +606,12 @@ document.addEventListener('DOMContentLoaded', () => {
       if (p.isIgnorance) {
         tokenHtml = '<span class="score-pill-token token-ignorancia" title="Ficha Negra: La Ignorancia"></span>';
       } else {
-        const avatarPath = AVATAR_PATHS[p.avatar];
-        if (avatarPath) {
-          tokenHtml = `<span class="score-pill-token" style="background-color: ${p.color};"><svg viewBox="0 0 24 24" width="13" height="13" fill="#ffffff"><path d="${avatarPath}"/></svg></span>`;
-        } else {
-          tokenHtml = `<span class="score-pill-token" style="background-color: ${p.color};">${p.token}</span>`;
-        }
+        const avatarSrc = getAvatarImgSrc(p.avatar);
+        tokenHtml = `
+          <span class="score-pill-token" style="border: 1.5px solid ${p.color}; background-color: #ffffff;">
+            <img src="${avatarSrc}" class="score-pill-avatar-img" alt="${p.name}">
+          </span>
+        `;
       }
 
       const dotHtml = p.isIgnorance ? '' : '<span class="score-conn-dot" title="Estado del celular"></span>';
@@ -675,11 +659,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!simulTeamDots || !simulCounterLabel) return;
     simulCounterLabel.textContent = `Respuestas: 0 de ${teams.length} equipos`;
     simulTeamDots.innerHTML = teams.map(t => {
-      const avatarPath = AVATAR_PATHS[t.avatar];
-      const icon = avatarPath
-        ? `<svg viewBox="0 0 24 24" width="10" height="10" fill="#ffffff"><path d="${avatarPath}"/></svg>`
-        : (t.token || '1');
-      return `<div class="team-dot-chip" id="vote-dot-${t.id}" style="--dot-color: ${t.color};" title="${t.name}">${icon}</div>`;
+      const avatarSrc = getAvatarImgSrc(t.avatar);
+      return `<div class="team-dot-chip" id="vote-dot-${t.id}" style="--team-col: ${t.color};" title="${t.name}">
+        <img src="${avatarSrc}" alt="${t.name}">
+      </div>`;
     }).join('');
   }
 
@@ -709,13 +692,12 @@ document.addEventListener('DOMContentLoaded', () => {
           lobbyTeamsList.innerHTML = '<p class="lobby-empty-text">Aún no hay equipos conectados. Escanea el código QR o ingresa al enlace para unirte.</p>';
         } else {
           lobbyTeamsList.innerHTML = connectedTeams.map(t => {
-            const avatarPath = AVATAR_PATHS[t.avatar];
-            const tokenVisual = avatarPath
-              ? `<svg viewBox="0 0 24 24" width="16" height="16" fill="#ffffff"><path d="${avatarPath}"/></svg>`
-              : t.token;
+            const avatarSrc = getAvatarImgSrc(t.avatar);
             return `
               <div class="lobby-team-chip" style="--team-col: ${t.color};">
-                <span class="lobby-team-token" style="background-color: ${t.color};">${tokenVisual}</span>
+                <span class="lobby-team-token" style="border: 2px solid ${t.color}; background-color: #ffffff;">
+                  <img src="${avatarSrc}" class="lobby-team-avatar-img" alt="${t.name}">
+                </span>
                 <span class="lobby-team-name">${t.name}</span>
                 <span class="lobby-team-status">Listo</span>
               </div>
@@ -744,13 +726,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const activeTeam = state.activeTeam || (state.teams ? state.teams[state.currentTeamIndex] : null) || (state.teams ? state.teams[0] : null);
     if (activeTeam && activeTeamToken) {
-      const avatarPath = AVATAR_PATHS[activeTeam.avatar];
-      activeTeamToken.style.backgroundColor = activeTeam.color;
-      if (avatarPath) {
-        activeTeamToken.innerHTML = `<svg viewBox="0 0 24 24" width="16" height="16" fill="#ffffff"><path d="${avatarPath}"/></svg>`;
-      } else {
-        activeTeamToken.textContent = activeTeam.token || '1';
-      }
+      const avatarSrc = getAvatarImgSrc(activeTeam.avatar);
+      activeTeamToken.style.borderColor = activeTeam.color;
+      activeTeamToken.style.backgroundColor = '#ffffff';
+      activeTeamToken.innerHTML = `<img src="${avatarSrc}" class="active-team-avatar-img" alt="${activeTeam.name}">`;
       if (activeTeamName) activeTeamName.textContent = activeTeam.name;
       if (activeTeamKm) activeTeamKm.textContent = `${activeTeam.km}\u00A0km`;
       if (activeTeamMeta) activeTeamMeta.textContent = `${state.targetKm || 42}\u00A0km`;
@@ -855,13 +834,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const teamsVoted = distribution[idx] || [];
       if (teamsVoted.length > 0 && distContainer) {
         distContainer.innerHTML = teamsVoted.map(t => {
-          const avatarPath = AVATAR_PATHS[t.avatar];
-          const icon = avatarPath
-            ? `<svg viewBox="0 0 24 24" width="11" height="11" fill="#ffffff"><path d="${avatarPath}"/></svg>`
-            : '';
+          const avatarSrc = getAvatarImgSrc(t.avatar);
           return `
-            <span class="team-dist-chip" style="background-color: ${t.color};" title="${t.name}">
-              ${icon}
+            <span class="team-dist-chip" style="--chip-col: ${t.color};" title="${t.name}">
+              <img src="${avatarSrc}" class="team-dist-avatar-img" alt="${t.name}">
               <span class="team-dist-chip-name">${t.name}</span>
             </span>
           `;

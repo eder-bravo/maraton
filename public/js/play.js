@@ -11,16 +11,26 @@ document.addEventListener('DOMContentLoaded', () => {
   const roomCode = (urlParams.get('room') || 'MARA').toUpperCase();
 
   const AVATAR_DEFS = [
-    { id: 'rayo', name: 'Rayo', path: 'M13 2L3 14h7v8l11-12h-7l3-8z' },
-    { id: 'estrella', name: 'Estrella', path: 'M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z' },
-    { id: 'fuego', name: 'Fuego', path: 'M12 2.5C9.5 6 7 8.5 7 12a5 5 0 0010 0c0-3.5-2.5-6-5-9.5zm0 14.5a2.5 2.5 0 01-2.5-2.5c0-1.8 1.5-3 2.5-4.5 1 1.5 2.5 2.7 2.5 4.5A2.5 2.5 0 0112 17z' },
-    { id: 'cohete', name: 'Cohete', path: 'M12 2.5s-4 4-4 9.5c0 2 .5 3.5 1 4.5l-2 3.5 3.5-1c1 .5 2.5 1 4.5 1s3.5-.5 4.5-1l3.5 1-2-3.5c.5-1 1-2.5 1-4.5 0-5.5-4-9.5-4-9.5zm0 9a2 2 0 110-4 2 2 0 010 4z' },
-    { id: 'corona', name: 'Corona', path: 'M3 18h18v2H3zm1-4l3 2 5-6 5 6 3-2-1 5H5z' },
-    { id: 'trofeo', name: 'Trofeo', path: 'M19 4h-3V2H8v2H5a2 2 0 00-2 2v2a5 5 0 004 4.9V15a3 3 0 002.8 3H11v2H8v2h8v-2h-3v-2h1.2A3 3 0 0017 15v-2.1A5 5 0 0021 8V6a2 2 0 00-2-2zM5 8V6h3v4.7A3 3 0 015 8zm14 0a3 3 0 01-3 2.7V6h3v2z' },
-    { id: 'corazon', name: 'Corazón', path: 'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z' },
-    { id: 'aguila', name: 'Halcón', path: 'M12 3L4 9l4 2-3 3 5-1-1 4 4-2-1 4 3-2 1 4 3-3 1 3 3-5-2-1 5-3-4-1 3-3-5 1 1-3z' },
-    { id: 'trebol', name: 'Trébol', path: 'M12 9a3 3 0 10-3-3 3 3 0 003 3zm-2 3a3 3 0 10-3 3 3 3 0 003-3zm4 0a3 3 0 103 3 3 3 0 00-3-3zm-1 3v5h-2v-5z' },
-    { id: 'tenis', name: 'Tenis', path: 'M2 18h20v2H2zm19-4.5c0-1.5-1.5-2.5-3.5-3L14 8l-3 3H7c-2.5 0-4.5 1-4.8 3.5H21z' }
+    { id: 'zorro', name: 'Zorro' },
+    { id: 'leon', name: 'León' },
+    { id: 'panda', name: 'Panda' },
+    { id: 'tigre', name: 'Tigre' },
+    { id: 'oso', name: 'Oso' },
+    { id: 'perro', name: 'Perro' },
+    { id: 'gato', name: 'Gato' },
+    { id: 'conejo', name: 'Conejo' },
+    { id: 'mono', name: 'Mono' },
+    { id: 'unicornio', name: 'Unicornio' },
+    { id: 'dragon', name: 'Dragón' },
+    { id: 'aguila', name: 'Águila' },
+    { id: 'robot', name: 'Robot' },
+    { id: 'cohete', name: 'Cohete' },
+    { id: 'fuego', name: 'Fuego' },
+    { id: 'corona', name: 'Corona' },
+    { id: 'diamante', name: 'Diamante' },
+    { id: 'estrella', name: 'Estrella' },
+    { id: 'rayo', name: 'Rayo' },
+    { id: 'trofeo', name: 'Trofeo' }
   ];
 
   const COLOR_DEFS = [
@@ -36,12 +46,13 @@ document.addEventListener('DOMContentLoaded', () => {
     { id: 'terracota', name: 'Terracota', hex: '#c2410c' }
   ];
 
-  function getAvatarSvg(avatarId) {
-    const def = AVATAR_DEFS.find(a => a.id === avatarId) || AVATAR_DEFS[0];
-    return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${def.path}" fill="currentColor"/></svg>`;
+  function getAvatarHtml(avatarId) {
+    const valid = AVATAR_DEFS.find(a => a.id === avatarId);
+    const id = valid ? valid.id : 'zorro';
+    return `<img src="/img/avatars/${id}.png" class="avatar-3d-img" alt="${id}">`;
   }
 
-  let selectedAvatar = 'rayo';
+  let selectedAvatar = 'zorro';
   let selectedColor = '#d93829';
   let selectedTeamId = null;
   let myTeam = null;
@@ -110,7 +121,7 @@ document.addEventListener('DOMContentLoaded', () => {
       tokenPreviewCircle.style.setProperty('--preview-color', selectedColor);
     }
     if (tokenPreviewIcon) {
-      tokenPreviewIcon.innerHTML = getAvatarSvg(selectedAvatar);
+      tokenPreviewIcon.innerHTML = getAvatarHtml(selectedAvatar);
     }
     if (tokenPreviewName) {
       const name = (inputCustomName && inputCustomName.value.trim()) || 'Mi Equipo';
@@ -128,7 +139,7 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.title = av.name;
       btn.setAttribute('role', 'radio');
       btn.setAttribute('aria-checked', av.id === selectedAvatar ? 'true' : 'false');
-      btn.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${av.path}"/></svg>`;
+      btn.innerHTML = `<img src="/img/avatars/${av.id}.png" class="avatar-3d-img" alt="${av.name}">`;
 
       btn.addEventListener('click', () => {
         selectedAvatar = av.id;
@@ -294,8 +305,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (updatedMyTeam) myTeam = updatedMyTeam;
 
     if (myTeamToken) {
-      myTeamToken.style.backgroundColor = myTeam.color || '#d93829';
-      myTeamToken.innerHTML = getAvatarSvg(myTeam.avatar || 'rayo');
+      myTeamToken.style.borderColor = myTeam.color || '#d93829';
+      myTeamToken.innerHTML = getAvatarHtml(myTeam.avatar || 'zorro');
     }
     if (myTeamName) myTeamName.textContent = myTeam.name;
     if (myTeamKm) myTeamKm.textContent = `${myTeam.km} km`;
@@ -310,15 +321,15 @@ document.addEventListener('DOMContentLoaded', () => {
       if (phoneLobbyWait) {
         phoneLobbyWait.style.display = 'flex';
         if (phoneLobbyToken) {
-          phoneLobbyToken.style.backgroundColor = myTeam.color || '#d93829';
-          phoneLobbyToken.innerHTML = getAvatarSvg(myTeam.avatar || 'rayo');
+          phoneLobbyToken.style.borderColor = myTeam.color || '#d93829';
+          phoneLobbyToken.innerHTML = getAvatarHtml(myTeam.avatar || 'zorro');
         }
         if (phoneLobbyName) phoneLobbyName.textContent = myTeam.name;
         if (phoneLobbyChips) {
           const connectedTeams = (state.teams || []).filter(t => t.connected);
           phoneLobbyChips.innerHTML = connectedTeams.map(t => `
             <span class="phone-roster-chip" style="--chip-bg: ${t.color}">
-              <span class="phone-roster-chip-token" style="background-color: ${t.color};">${getAvatarSvg(t.avatar || 'rayo')}</span>
+              <span class="phone-roster-chip-token" style="border: 1.5px solid ${t.color}; background-color: #ffffff;">${getAvatarHtml(t.avatar || 'zorro')}</span>
               <span>${t.name}</span>
             </span>
           `).join('');
@@ -377,8 +388,8 @@ document.addEventListener('DOMContentLoaded', () => {
     phoneWaitCard.style.display = 'flex';
 
     if (waitActiveToken) {
-      waitActiveToken.style.backgroundColor = myTeam.color;
-      waitActiveToken.innerHTML = getAvatarSvg(myTeam.avatar || 'rayo');
+      waitActiveToken.style.borderColor = myTeam.color;
+      waitActiveToken.innerHTML = getAvatarHtml(myTeam.avatar || 'zorro');
     }
     if (waitActiveName) {
       waitActiveName.textContent = '¡Listos para la siguiente pregunta!';
