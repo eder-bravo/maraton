@@ -473,9 +473,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (phoneResultExplanation) {
-      phoneResultExplanation.textContent = res.explanation
-        ? `${res.explanation}`
-        : (res.correctText ? `Respuesta correcta: ${res.correctText}` : '');
+      phoneResultExplanation.textContent = '';
+      phoneResultExplanation.style.display = 'none';
     }
   }
 

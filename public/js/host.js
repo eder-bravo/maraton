@@ -1,6 +1,6 @@
 /**
  * host.js - Controlador de la Pantalla Principal del Tablero (Maratón Clásico)
- * - Modo simultáneo: Todos los equipos compiten contra La Ignorancia respondiendo en 10 segundos.
+ * - Modo simultáneo: Todos los equipos compiten en la pista respondiendo en 10 segundos.
  * - Soporte de Avatares vectoriales y Colores personalizados por equipo.
  * - Botón "¡Hacer girar el dado!" con efectos de sonido, locutora coqueta y ducking musical.
  * - Control de volumen de música en barra superior con bucle suave.
@@ -873,7 +873,9 @@ document.addEventListener('DOMContentLoaded', () => {
       window.maratonAudio.speakLocutora('wrong', null, 550);
     }
 
-    feedbackExplanation.textContent = res.explanation || '';
+    if (feedbackExplanation) {
+      feedbackExplanation.textContent = '';
+    }
   }
 
   function showVictoryBanner(winner) {
@@ -933,6 +935,7 @@ document.addEventListener('DOMContentLoaded', () => {
   socket.on('dice:rolled', (data) => {
     const roll = data.diceResult || data.dice || data || {};
     window.maratonAudio.playDiceRoll();
+    window.maratonAudio.speakLocutora('roll');
 
     diceStageCard.style.display = 'flex';
     if (topicStageCard) topicStageCard.style.display = 'none';
@@ -963,8 +966,6 @@ document.addEventListener('DOMContentLoaded', () => {
           topicPulseFill.style.animation = 'topicProgress 3.2s linear forwards';
         }
       }
-
-      window.maratonAudio.speakLocutora('roll');
     }, 600);
   });
 
