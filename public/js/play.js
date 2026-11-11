@@ -547,7 +547,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (phoneTopicBar) {
         phoneTopicBar.style.animation = 'none';
         void phoneTopicBar.offsetWidth;
-        phoneTopicBar.style.animation = 'phoneTopicProgress 2.6s linear forwards';
+        phoneTopicBar.style.animation = 'phoneTopicProgress 3.2s linear forwards';
       }
     }
   });

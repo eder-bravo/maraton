@@ -984,7 +984,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (topicPulseFill) {
           topicPulseFill.style.animation = 'none';
           void topicPulseFill.offsetWidth;
-          topicPulseFill.style.animation = 'topicProgress 2.6s linear forwards';
+          topicPulseFill.style.animation = 'topicProgress 3.2s linear forwards';
         }
       }
 

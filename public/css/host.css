@@ -217,17 +217,17 @@
 .arena-grid {
   display: grid;
   grid-template-columns: minmax(360px, 1.04fr) minmax(380px, 0.96fr);
-  align-items: stretch;
+  align-items: start;
   gap: var(--s-5);
   flex: 1;
-  padding-top: var(--s-3);
+  padding-top: var(--s-2);
   min-height: 0;
   overflow: hidden;
 }
 
 .board-canvas-wrap {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   min-height: 0;
   height: 100%;
@@ -236,13 +236,14 @@
 
 .board-canvas-wrap svg {
   width: 100%;
-  height: 100%;
-  max-width: min(100%, calc(100svh - 80px));
-  max-height: calc(100svh - 80px);
+  height: auto;
+  max-width: min(100%, calc(100svh - 84px));
+  max-height: calc(100svh - 84px);
   aspect-ratio: 1 / 1;
   display: block;
+  margin: 0 auto;
   border-radius: var(--r-lg);
-  box-shadow: 0 14px 34px rgba(20, 23, 21, 0.12);
+  box-shadow: 0 10px 28px rgba(20, 23, 21, 0.10);
 }
 
 .board-casilla rect {
@@ -509,14 +510,14 @@
   background-color: var(--surface);
   border: 1px solid var(--hairline);
   border-radius: var(--r-lg);
-  padding: 16px 20px;
+  padding: 14px 18px;
   box-shadow: 0 10px 30px rgba(20, 23, 21, 0.06);
-  flex: 0 0 460px;
-  height: 460px;
-  max-height: 460px;
-  min-height: 460px;
+  flex: 0 0 540px;
+  height: 540px;
+  max-height: 540px;
+  min-height: 540px;
   box-sizing: border-box;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .turn-header {
@@ -778,7 +779,7 @@
   width: 100%;
   height: 100%;
   background: linear-gradient(90deg, #dd4f19, #f59e0b);
-  animation: topicProgress 2.6s linear forwards;
+  animation: topicProgress 3.2s linear forwards;
 }
 
 @keyframes topicProgress {
@@ -790,16 +791,17 @@
 /* TABLA DE POSICIONES EN VIVO (DEBAJO DE LA CONSOLA)       */
 /* ======================================================== */
 .live-leaderboard-card {
-  flex: 1 1 0;
-  min-height: 0;
+  flex: 1 1 140px;
+  min-height: 120px;
+  max-height: 200px;
   display: flex;
   flex-direction: column;
   background-color: var(--surface);
   border: 1px solid var(--hairline);
   border-radius: var(--r-lg);
-  padding: 12px 16px;
+  padding: 10px 14px;
   box-shadow: 0 4px 16px rgba(20, 23, 21, 0.04);
-  gap: 8px;
+  gap: 6px;
   box-sizing: border-box;
   overflow: hidden;
 }
@@ -809,7 +811,7 @@
   align-items: center;
   justify-content: space-between;
   border-bottom: 1px solid var(--hairline);
-  padding-bottom: 8px;
+  padding-bottom: 6px;
   flex-shrink: 0;
 }
 
@@ -846,10 +848,10 @@
 
 .leaderboard-list {
   flex: 1 1 0;
-  min-height: 0;
+  min-height: 60px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
   overflow-y: auto;
   position: relative;
   padding-right: 4px;
@@ -952,11 +954,11 @@
   color: var(--ink-dark);
   border: 1px solid var(--paper-border);
   border-radius: var(--r-md);
-  padding: 16px 20px;
+  padding: 12px 16px;
   height: 100%;
   min-height: 0;
   box-sizing: border-box;
-  overflow-y: auto;
+  overflow: visible;
 }
 
 .sheet-header {
@@ -964,7 +966,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--s-3);
-  margin-bottom: var(--s-2);
+  margin-bottom: 4px;
 }
 
 .sheet-category {
@@ -981,7 +983,7 @@
 }
 
 .sheet-cat-name {
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--ink-dark);
 }
@@ -996,28 +998,28 @@
   background-color: var(--surface-subtle);
   color: var(--ink-dark);
   border: 1px solid var(--hairline-strong);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
-  padding: 3px 11px;
+  padding: 2px 10px;
   border-radius: 999px;
 }
 
 .sheet-timer-text {
   font-family: var(--font-mono);
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--ink-dark-muted);
-  min-width: 38px;
+  min-width: 36px;
   text-align: right;
 }
 
 .sheet-progress-track {
   width: 100%;
-  height: 4px;
+  height: 3px;
   background-color: rgba(20, 22, 20, 0.1);
   border-radius: 999px;
   overflow: hidden;
-  margin-bottom: var(--s-4);
+  margin-bottom: 8px;
 }
 
 .sheet-progress-fill {
@@ -1028,14 +1030,16 @@
 }
 
 .sheet-question-wrap {
-  margin-bottom: var(--s-4);
+  margin-bottom: 8px;
 }
 
 .sheet-question-text {
-  font-size: clamp(19px, 1.45vw, 24px);
+  font-size: clamp(17px, 1.25vw, 21px);
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
   color: var(--ink-dark);
+  line-height: 1.28;
+}
   line-height: 1.34;
 }
 
@@ -1087,43 +1091,43 @@
 .sheet-options-grid {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 5px;
 }
 
 .sheet-option {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 6px;
-  min-height: 56px;
+  gap: 3px;
+  min-height: 40px;
   background-color: var(--paper-muted);
-  border: 2px solid rgba(20, 22, 20, 0.12);
+  border: 1.5px solid rgba(20, 22, 20, 0.12);
   border-radius: var(--r-md);
-  padding: 10px 14px;
+  padding: 6px 12px;
   transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
 }
 
 .option-header-row {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   width: 100%;
 }
 
 .option-team-distribution {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  padding-left: 44px;
+  gap: 4px;
+  padding-left: 38px;
 }
 
 .team-dist-chip {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 3px 8px;
-  border-radius: 6px;
-  font-size: 11.5px;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-size: 11px;
   font-weight: 750;
   background-color: var(--team-chip-color, #d93829);
   color: #ffffff;
@@ -1131,24 +1135,24 @@
 }
 
 .team-dist-chip svg {
-  width: 13px;
-  height: 13px;
+  width: 12px;
+  height: 12px;
   fill: currentColor;
 }
 
 .resolution-action-bar {
-  margin-top: 14px;
+  margin-top: 6px;
   display: flex;
   justify-content: flex-end;
 }
 
 .sheet-option-key {
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   border-radius: var(--r-sm);
   background-color: var(--ink-dark);
   color: var(--paper);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
   display: inline-flex;
   align-items: center;
@@ -1157,10 +1161,10 @@
 }
 
 .sheet-option-label {
-  font-size: clamp(15.5px, 1.05vw, 18px);
+  font-size: clamp(14.5px, 0.95vw, 16.5px);
   font-weight: 600;
   color: var(--ink-dark);
-  line-height: 1.35;
+  line-height: 1.25;
   flex: 1;
 }
 
@@ -1212,8 +1216,8 @@
 
 /* Pie de resolución */
 .sheet-resolution {
-  margin-top: var(--s-4);
-  padding-top: var(--s-3);
+  margin-top: 8px;
+  padding-top: 6px;
   border-top: 1px solid var(--paper-border);
 }
 
@@ -1222,19 +1226,19 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--s-2);
-  margin-bottom: var(--s-1);
+  margin-bottom: 2px;
 }
 
 .resolution-verdict {
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 700;
 }
 
 .resolution-delta {
   font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 700;
-  padding: 4px 10px;
+  padding: 3px 9px;
   border-radius: 999px;
   color: #ffffff;
   background-color: var(--ink-dark);
@@ -1242,9 +1246,10 @@
 }
 
 .resolution-explanation {
-  font-size: 14.5px;
+  font-size: 13.5px;
   color: var(--ink-dark-muted);
-  line-height: 1.45;
+  line-height: 1.35;
+  margin: 0;
 }
 
 .victory-sheet {

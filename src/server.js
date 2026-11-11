@@ -277,7 +277,7 @@ io.on('connection', socket => {
     });
     broadcastState(code, game);
 
-    // Presentar primero el tema/materia sorteada (~2.6s) antes de abrir la pregunta
+    // Presentar primero el tema/materia sorteada (~3.2s) antes de abrir la pregunta
     const timerId = setTimeout(() => {
       const q = game.nextQuestion(dice.categoryKey);
       const qPayload = {
@@ -295,7 +295,7 @@ io.on('connection', socket => {
         triggerSimultaneousResolution(code);
       }, 10500);
       setRoomTimer(code, 'questionTimer', qTimer);
-    }, 2600);
+    }, 3200);
 
     setRoomTimer(code, 'diceTimer', timerId);
   }
