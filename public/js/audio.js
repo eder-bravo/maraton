@@ -273,8 +273,13 @@ class MaratonAudio {
         'win-team': ['/audio/locutora/v3-win-team.mp3?v=20261111b']
       };
 
-      const list = voiceClips[category] || voiceClips['roll'];
-      const chosenUrl = list[Math.floor(Math.random() * list.length)];
+      let chosenUrl;
+      if (typeof category === 'string' && (category.startsWith('/') || category.startsWith('http'))) {
+        chosenUrl = category;
+      } else {
+        const list = voiceClips[category] || voiceClips['roll'];
+        chosenUrl = list[Math.floor(Math.random() * list.length)];
+      }
 
       const audio = new Audio(chosenUrl);
       audio.volume = 1.0;
@@ -316,6 +321,14 @@ class MaratonAudio {
     } else {
       startPlayback();
     }
+  }
+
+  playCustomVoice(audioUrl, onComplete, delayMs = 0) {
+    if (!audioUrl) {
+      if (typeof onComplete === 'function') onComplete();
+      return;
+    }
+    this.playLocutora(audioUrl, onComplete, delayMs);
   }
 
   speakLocutora(categoryOrText, onComplete, delayMs = 0) {

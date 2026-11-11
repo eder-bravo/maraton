@@ -3,10 +3,12 @@
  */
 
 const express = require('express');
+const fs = require('fs');
 const http = require('http');
 const path = require('path');
 const { Server } = require('socket.io');
 const { RoomManager, CATEGORIES } = require('./gameManager');
+const voiceService = require('./voiceService');
 
 const app = express();
 const server = http.createServer(app);
@@ -19,6 +21,19 @@ const roomManager = new RoomManager();
 const roomTimers = new Map();
 
 app.use(express.json());
+
+// Servir clips de audio neural cacheados desde el volumen persistente de datos
+const audioCacheDir = process.env.AUDIO_CACHE_DIR || path.join(__dirname, '../data/audio-cache');
+if (!fs.existsSync(audioCacheDir)) {
+  try { fs.mkdirSync(audioCacheDir, { recursive: true }); } catch (_) {}
+}
+app.use('/audio/cache', express.static(audioCacheDir, {
+  etag: false,
+  lastModified: false,
+  setHeaders: (res) => {
+    res.setHeader('Cache-Control', 'public, max-age=86400');
+  }
+}));
 app.use(express.static(path.join(__dirname, '../public'), {
   etag: false,
   lastModified: false,
@@ -175,6 +190,9 @@ io.on('connection', socket => {
     socket.join(`room_${code}`);
     socket.join(`team_${code}_${result.team.id}`);
 
+    // Pre-generar clips de voz neural en background con el nombre del equipo
+    voiceService.prepareTeamClips(result.team.name).catch(() => {});
+
     const state = game.getPublicState();
     if (typeof callback === 'function') {
       callback({
@@ -244,11 +262,25 @@ io.on('connection', socket => {
     clearRoomTimers(code);
     const res = g.resolveSimultaneousQuestion();
     if (res && res.resolution) {
-      io.to(`room_${code}`).emit('question:resolved', res.resolution);
-      io.to(`room_${code}`).emit('question:result', res.resolution);
+      const resolution = res.resolution;
+      // Si exactamente 1 equipo acertó, usar clip de voz con el nombre del equipo
+      if (resolution.correctCount === 1 && resolution.correctTeams && resolution.correctTeams[0]) {
+        const teamName = resolution.correctTeams[0].name;
+        const voiceUrl = voiceService.getTeamCorrectUrl(teamName);
+        if (voiceUrl) {
+          resolution.customVoiceUrl = voiceUrl;
+        }
+      }
+      io.to(`room_${code}`).emit('question:resolved', resolution);
+      io.to(`room_${code}`).emit('question:result', resolution);
       broadcastState(code, g);
       if (g.phase === 'game_over' && g.winner) {
-        io.to(`room_${code}`).emit('game:victory', { winner: g.winner });
+        const winnerName = g.winner.teamName || g.winner.name;
+        const winVoiceUrl = voiceService.getTeamWinUrl(winnerName);
+        io.to(`room_${code}`).emit('game:victory', {
+          winner: g.winner,
+          customVoiceUrl: winVoiceUrl || null
+        });
       }
     }
   }

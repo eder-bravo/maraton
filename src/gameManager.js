@@ -586,6 +586,7 @@ class MaratonGame {
 
     const distribution = { 0: [], 1: [], 2: [], 3: [] };
     const resultsByTeam = {};
+    const correctTeams = [];
     let correctCount = 0;
     let failCount = 0;
 
@@ -606,6 +607,12 @@ class MaratonGame {
       if (isCorrect) {
         team.km = Math.min(this.targetKm, team.km + kmStake);
         correctCount++;
+        correctTeams.push({
+          id: team.id,
+          name: team.name,
+          avatar: team.avatar || 'rayo',
+          color: team.color
+        });
         resultsByTeam[team.id] = {
           answered: true,
           optionIndex: vote,
@@ -667,6 +674,7 @@ class MaratonGame {
       kmGained: isCorrectActive ? kmStake : 0,
       distribution,
       resultsByTeam,
+      correctTeams,
       correctCount,
       failCount,
       totalTeams: connectedTeams.length,

@@ -876,16 +876,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (correctCount > 0) {
       window.maratonAudio.playCorrect();
-      // Secuencia limpia: el acorde de acierto suena primero y la voz entra tras 680 ms
-      window.maratonAudio.speakLocutora('correct', null, 680);
+      // Si exactamente 1 equipo acertó, reproducir voz personalizada con su nombre
+      if (res.customVoiceUrl) {
+        window.maratonAudio.playCustomVoice(res.customVoiceUrl, null, 680);
+      } else {
+        window.maratonAudio.speakLocutora('correct', null, 680);
+      }
     } else {
       window.maratonAudio.playWrong();
-      // Secuencia limpia: el acorde de fallo suena primero y la voz entra tras 550 ms
       window.maratonAudio.speakLocutora('wrong', null, 550);
     }
   }
 
-  function showVictoryBanner(winner) {
+  function showVictoryBanner(winner, customVoiceUrl = null) {
     clearInterval(timerInterval);
     diceStageCard.style.display = 'none';
     if (topicStageCard) topicStageCard.style.display = 'none';
@@ -897,8 +900,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const winnerName = (winner && (winner.name || winner.teamName)) || 'El equipo ganador';
     victoryHeadline.textContent = `${winnerName} gana el Maratón`;
     victorySub.textContent = '¡Felicidades! Completaron la carrera de los 42 kilómetros.';
-    // Fanfarria suena primero y la felicitación entra tras 1.4s
-    window.maratonAudio.speakLocutora('win-team', null, 1400);
+    if (customVoiceUrl) {
+      window.maratonAudio.playCustomVoice(customVoiceUrl, null, 1400);
+    } else {
+      window.maratonAudio.speakLocutora('win-team', null, 1400);
+    }
   }
 
   // ========================================================
@@ -1018,7 +1024,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   socket.on('game:victory', (data) => {
-    showVictoryBanner(data.winner);
+    showVictoryBanner(data.winner, data.customVoiceUrl);
   });
 
   initSvgBoard();
