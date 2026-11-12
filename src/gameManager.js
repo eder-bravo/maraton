@@ -63,6 +63,9 @@ class MaratonGame {
         token: t.token || t.icon || String(index + 1),
         code: t.code || `E${index + 1}`,
         km: 0,
+        totalTimeMs: 0,
+        totalQuestionsAnswered: 0,
+        lastResponseTimeMs: 0,
         connected: Boolean(t.connected),
         controllerSocketId: t.controllerSocketId || null,
         members: t.members || [],
@@ -196,6 +199,9 @@ class MaratonGame {
       token: String(nextNum),
       code: `E${nextNum}`,
       km: 0,
+      totalTimeMs: 0,
+      totalQuestionsAnswered: 0,
+      lastResponseTimeMs: 0,
       connected: false,
       controllerSocketId: null,
       members: [],
@@ -361,6 +367,9 @@ class MaratonGame {
     this.activeTeamIndex = 0;
     this.teams.forEach(t => {
       t.km = 0;
+      t.totalTimeMs = 0;
+      t.totalQuestionsAnswered = 0;
+      t.lastResponseTimeMs = 0;
     });
     this.currentQuestion = null;
     this.currentDice = null;
@@ -426,8 +435,8 @@ class MaratonGame {
       category: catObj,
       categoryName: catObj.name,
       categoryColor: catObj.color,
-      stakeKm: 2,
-      kmStake: 2,
+      stakeKm: 1,
+      kmStake: 1,
       rolledAt: Date.now()
     };
 
@@ -459,7 +468,7 @@ class MaratonGame {
     const selected = candidates[Math.floor(Math.random() * candidates.length)];
     this.usedQuestionIds.add(selected.id);
 
-    const kmStake = selected.km || 1;
+    const kmStake = 1; // Todas las preguntas valen estrictamente 1 km
 
     this.currentQuestion = {
       id: selected.id,
@@ -531,12 +540,15 @@ class MaratonGame {
     const { team } = found;
     if (this.currentVotes[team.id] === undefined) {
       this.currentVotes[team.id] = optionIndex;
+      const now = Date.now();
+      const responseTimeMs = Math.max(0, now - (this.questionOpenedAt || now));
       if (!Array.isArray(this.voteOrder)) this.voteOrder = [];
       this.voteOrder.push({
         teamId: team.id,
         teamName: team.name,
         optionIndex,
-        timestamp: Date.now()
+        responseTimeMs,
+        timestamp: now
       });
     }
 
@@ -605,7 +617,7 @@ class MaratonGame {
 
     const q = this.currentQuestion;
     const correctIdx = q.correct;
-    const kmStake = q.kmStake || 2;
+    const kmStake = 1; // Todas las preguntas valen estrictamente 1 km
     const connectedTeams = this.getConnectedTeams();
 
     const distribution = { 0: [], 1: [], 2: [], 3: [] };
@@ -619,12 +631,26 @@ class MaratonGame {
       const hasAnswered = vote !== undefined && vote !== null;
       const isCorrect = hasAnswered && vote === correctIdx;
 
+      // Desempate por tiempo: calcular tiempo invertido en este problema
+      if (typeof team.totalTimeMs !== 'number') team.totalTimeMs = 0;
+      if (typeof team.totalQuestionsAnswered !== 'number') team.totalQuestionsAnswered = 0;
+
+      const voteEntry = (this.voteOrder || []).find(v => v.teamId === team.id);
+      const timeSpentMs = (voteEntry && typeof voteEntry.responseTimeMs === 'number')
+        ? voteEntry.responseTimeMs
+        : (this.timePerQuestion || 10) * 1000; // Penalización por no responder antes de los 10 segundos
+
+      team.totalTimeMs += timeSpentMs;
+      team.totalQuestionsAnswered++;
+      team.lastResponseTimeMs = timeSpentMs;
+
       if (hasAnswered && distribution[vote]) {
         distribution[vote].push({
           id: team.id,
           name: team.name,
           avatar: team.avatar || 'rayo',
-          color: team.color
+          color: team.color,
+          responseTimeMs: timeSpentMs
         });
       }
 
@@ -635,14 +661,18 @@ class MaratonGame {
           id: team.id,
           name: team.name,
           avatar: team.avatar || 'rayo',
-          color: team.color
+          color: team.color,
+          responseTimeMs: timeSpentMs,
+          totalTimeMs: team.totalTimeMs
         });
         resultsByTeam[team.id] = {
           answered: true,
           optionIndex: vote,
           isCorrect: true,
           kmDelta: kmStake,
-          currentKm: team.km
+          currentKm: team.km,
+          responseTimeMs: timeSpentMs,
+          totalTimeMs: team.totalTimeMs
         };
       } else {
         failCount++;
@@ -651,7 +681,9 @@ class MaratonGame {
           optionIndex: hasAnswered ? vote : -1,
           isCorrect: false,
           kmDelta: 0,
-          currentKm: team.km
+          currentKm: team.km,
+          responseTimeMs: timeSpentMs,
+          totalTimeMs: team.totalTimeMs
         };
       }
     });
@@ -659,13 +691,17 @@ class MaratonGame {
     this.turnNumber++;
     this.currentDice = null;
 
-    // Verificar victoria (primer equipo que alcance los 42 km)
+    // Verificar victoria (primer equipo que alcance los 42 km con desempate por tiempo acumulado)
     const winningTeams = this.teams.filter(t => t.km >= this.targetKm);
     let isGameOver = false;
     let winner = null;
 
     if (winningTeams.length > 0) {
-      winningTeams.sort((a, b) => b.km - a.km);
+      winningTeams.sort((a, b) => {
+        const kmDiff = b.km - a.km;
+        if (kmDiff !== 0) return kmDiff;
+        return (a.totalTimeMs || 0) - (b.totalTimeMs || 0);
+      });
       this.phase = 'game_over';
       isGameOver = true;
       winner = {
@@ -674,7 +710,8 @@ class MaratonGame {
         teamName: winningTeams[0].name,
         avatar: winningTeams[0].avatar || 'rayo',
         color: winningTeams[0].color,
-        km: winningTeams[0].km
+        km: winningTeams[0].km,
+        totalTimeMs: winningTeams[0].totalTimeMs || 0
       };
       this.winner = winner;
     } else {
@@ -765,6 +802,10 @@ class MaratonGame {
       token: t.token || t.icon,
       code: t.code,
       km: t.km,
+      totalTimeMs: t.totalTimeMs || 0,
+      totalTimeSec: Math.round(((t.totalTimeMs || 0) / 1000) * 10) / 10,
+      totalQuestionsAnswered: t.totalQuestionsAnswered || 0,
+      lastResponseTimeMs: t.lastResponseTimeMs || 0,
       connected: Boolean(t.connected || t.members.length > 0),
       hasAnswered: this.currentVotes[t.id] !== undefined,
       membersCount: t.members.length,

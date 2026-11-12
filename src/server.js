@@ -343,7 +343,8 @@ io.on('connection', socket => {
       categoryKey: dice.categoryKey,
       categoryName: dice.categoryName || (dice.category && dice.category.name) || 'Cultura General',
       categoryColor: dice.categoryColor || (dice.category && dice.category.color) || '#d93829',
-      stakeKm: dice.stakeKm || 2,
+      stakeKm: 1,
+      kmStake: 1,
       activeTeam: game.getActiveTeam()
     });
     broadcastState(code, game);
@@ -355,7 +356,8 @@ io.on('connection', socket => {
         ...q,
         question: q,
         timeLimit: 10,
-        kmStake: q.kmStake || 2
+        kmStake: 1,
+        stakeKm: 1
       };
       io.to(`room_${code}`).emit('question:new', qPayload);
       io.to(`room_${code}`).emit('question:show', qPayload);
@@ -391,7 +393,8 @@ io.on('connection', socket => {
       ...q,
       question: q,
       timeLimit: 10,
-      kmStake: q.kmStake || 2
+      kmStake: 1,
+      stakeKm: 1
     };
     io.to(`room_${code}`).emit('question:new', qPayload);
     io.to(`room_${code}`).emit('question:show', qPayload);

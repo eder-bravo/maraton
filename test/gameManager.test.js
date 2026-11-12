@@ -112,10 +112,10 @@ test('Acierto avanza equipo y fallo no suma kilómetros', () => {
   game.startGame();
 
   // Pregunta 1: Rojo acierta
-  game.nextQuestion('geografia'); // km: 2, correct: 0
+  game.nextQuestion('geografia'); // cada pregunta vale estrictamente 1 km, correct: 0
   const r1 = game.resolveQuestion(0);
   assert.strictEqual(r1.resolution.isCorrect, true);
-  assert.strictEqual(game.teams[0].km, 2);
+  assert.strictEqual(game.teams[0].km, 1);
 
   // Pregunta 2: Turno del equipo Azul (falla)
   game.nextQuestion('historia');
@@ -190,11 +190,53 @@ test('Ronda simultánea con avatares, colores personalizados y distribución de 
   assert.ok(res.resolution.firstCorrectTeam);
   assert.strictEqual(res.resolution.firstCorrectTeam.name, 'Halcones');
 
-  // Halcones y Pumas avanzan 2 km, Titanes 0 km
+  // Halcones y Pumas avanzan 1 km, Titanes 0 km (todas las preguntas valen 1 km)
   const halcones = game.teams.find(t => t.name === 'Halcones');
   const pumas = game.teams.find(t => t.name === 'Pumas');
   const titanes = game.teams.find(t => t.name === 'Titanes');
-  assert.strictEqual(halcones.km, 2);
-  assert.strictEqual(pumas.km, 2);
+  assert.strictEqual(halcones.km, 1);
+  assert.strictEqual(pumas.km, 1);
   assert.strictEqual(titanes.km, 0);
+
+  // Comprobar que se registró tiempo acumulado para el desempate
+  assert.strictEqual(typeof halcones.totalTimeMs, 'number');
+  assert.ok(halcones.totalTimeMs >= 0);
+  assert.ok(pumas.totalTimeMs >= 0);
+  assert.ok(titanes.totalTimeMs >= 0);
+});
+
+test('Desempate por tiempo acumulado de respuesta en caso de empate de kilómetros', () => {
+  const game = new MaratonGame('TIE', { targetKm: 2, timePerQuestion: 10 }, sampleQuestions);
+  game.connectTeam({ socketId: 's_rapido', customName: 'Guepardos' });
+  game.connectTeam({ socketId: 's_lento', customName: 'Tortugas' });
+  game.startGame();
+
+  // Pregunta 1: ambos contestan correctamente
+  game.nextQuestion('geografia'); // correct: 0
+  game.questionOpenedAt = Date.now() - 5000;
+
+  // Guepardos contesta a los 2s
+  game.recordTeamAnswer('s_rapido', 0);
+  const rapidoEntry = game.voteOrder.find(v => v.teamId.includes('s_rapido') || v.teamName === 'Guepardos');
+  if (rapidoEntry) rapidoEntry.responseTimeMs = 2000;
+
+  // Tortugas contesta a los 6s
+  game.recordTeamAnswer('s_lento', 0);
+  const lentoEntry = game.voteOrder.find(v => v.teamId.includes('s_lento') || v.teamName === 'Tortugas');
+  if (lentoEntry) lentoEntry.responseTimeMs = 6000;
+
+  game.resolveSimultaneousQuestion();
+
+  const rapido = game.teams.find(t => t.name === 'Guepardos');
+  const lento = game.teams.find(t => t.name === 'Tortugas');
+
+  assert.strictEqual(rapido.km, 1);
+  assert.strictEqual(lento.km, 1);
+  assert.strictEqual(rapido.totalTimeMs, 2000);
+  assert.strictEqual(lento.totalTimeMs, 6000);
+
+  // Verificar orden en getPublicState
+  const state = game.getPublicState();
+  assert.strictEqual(state.teams[0].totalTimeMs, 2000);
+  assert.strictEqual(state.teams[1].totalTimeMs, 6000);
 });

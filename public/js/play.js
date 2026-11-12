@@ -387,13 +387,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const dice = state.diceResult || state.dice || {};
         const catName = dice.categoryName || (dice.category && dice.category.name) || 'Cultura General';
         const catColor = dice.categoryColor || (dice.category && dice.category.color) || '#dd4f19';
-        const stakeKm = dice.stakeKm || 2;
+        const stakeKm = 1;
         if (phoneTopicTitle) phoneTopicTitle.textContent = catName;
         if (phoneTopicDot) {
           phoneTopicDot.style.backgroundColor = catColor;
           phoneTopicDot.style.boxShadow = `0 0 12px ${catColor}`;
         }
-        if (phoneTopicStake) phoneTopicStake.textContent = `Por ${stakeKm} km de avance`;
+        if (phoneTopicStake) phoneTopicStake.textContent = 'Por 1 km de avance';
       }
       return;
     }
@@ -437,7 +437,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const cat = q.category || q.categoryInfo || {};
     if (phoneCatDot) phoneCatDot.style.backgroundColor = cat.color || '#dd4f19';
     if (phoneCatTitle) phoneCatTitle.textContent = cat.name || 'Cultura General';
-    if (phoneStakeBadge) phoneStakeBadge.textContent = `Por ${q.kmStake || 2} km`;
+    if (phoneStakeBadge) phoneStakeBadge.textContent = 'Por 1 km';
     if (phoneQuestionText) phoneQuestionText.textContent = q.prompt || q.question;
 
     const optButtons = phoneOptionsStack ? phoneOptionsStack.querySelectorAll('.phone-opt-card') : [];
@@ -489,7 +489,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (phoneResultKm) {
-      phoneResultKm.textContent = isCorrect ? `+${res.kmStake || 2} km` : '+0 km';
+      phoneResultKm.textContent = isCorrect ? '+1 km' : '+0 km';
     }
 
     if (phoneResultExplanation) {
@@ -560,7 +560,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const roll = (data && (data.diceResult || data.dice || data)) || {};
     const catName = data.categoryName || roll.categoryName || (roll.category && roll.category.name) || 'Cultura General';
     const catColor = data.categoryColor || roll.categoryColor || (roll.category && roll.category.color) || '#dd4f19';
-    const stakeKm = data.stakeKm || roll.stakeKm || 2;
+    const stakeKm = 1;
 
     phoneWaitCard.style.display = 'none';
     phoneQuestionStage.style.display = 'none';
@@ -573,7 +573,7 @@ document.addEventListener('DOMContentLoaded', () => {
         phoneTopicDot.style.backgroundColor = catColor;
         phoneTopicDot.style.boxShadow = `0 0 12px ${catColor}`;
       }
-      if (phoneTopicStake) phoneTopicStake.textContent = `Por ${stakeKm} km de avance`;
+      if (phoneTopicStake) phoneTopicStake.textContent = 'Por 1 km de avance';
       if (phoneTopicBar) {
         phoneTopicBar.style.animation = 'none';
         void phoneTopicBar.offsetWidth;

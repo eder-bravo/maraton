@@ -530,6 +530,17 @@ document.addEventListener('DOMContentLoaded', () => {
     renderLiveLeaderboard(gameState.teams || []);
   }
 
+  function formatResponseTime(ms) {
+    if (!ms || ms <= 0) return '0.0s';
+    const totalSec = ms / 1000;
+    if (totalSec < 60) {
+      return `${totalSec.toFixed(1)}s`;
+    }
+    const mins = Math.floor(totalSec / 60);
+    const remSec = (totalSec % 60).toFixed(1);
+    return `${mins}m ${remSec < 10 ? '0' : ''}${remSec}s`;
+  }
+
   function renderLiveLeaderboard(teams) {
     if (!leaderboardList) return;
     if (!teams || teams.length === 0) {
@@ -537,7 +548,12 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    const sorted = [...teams].sort((a, b) => (b.km || 0) - (a.km || 0));
+    const sorted = [...teams].sort((a, b) => {
+      const kmDiff = (b.km || 0) - (a.km || 0);
+      if (kmDiff !== 0) return kmDiff;
+      // Desempate por tiempo acumulado de respuesta (el más veloz primero)
+      return (a.totalTimeMs || 0) - (b.totalTimeMs || 0);
+    });
 
     // Capturar posiciones previas para animación FLIP suave
     const prevPositions = new Map();
@@ -569,7 +585,10 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="leaderboard-bar-fill" style="width: ${Math.min(100, ((team.km || 0) / 42) * 100)}%; background-color: ${team.color || '#d93829'};"></div>
           </div>
         </div>
-        <span class="leaderboard-km">${team.km || 0}&nbsp;km</span>
+        <div class="leaderboard-score-col">
+          <span class="leaderboard-km">${team.km || 0}&nbsp;km</span>
+          <span class="leaderboard-time" title="Tiempo acumulado de desempate">${formatResponseTime(team.totalTimeMs)}</span>
+        </div>
       `;
       leaderboardList.appendChild(item);
     });
@@ -785,8 +804,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const catColor = q.category?.color || '#dd4f19';
     qCatDot.style.backgroundColor = catColor;
     qCatName.textContent = q.category?.name || 'Cultura General';
-    const stake = q.stakeKm || q.kmStake || 2;
-    qStakePill.textContent = `Por ${stake}\u00A0km`;
+    const stake = 1;
+    qStakePill.textContent = 'Por 1\u00A0km';
     qText.textContent = q.prompt || q.question;
 
     const letters = ['A', 'B', 'C', 'D'];
@@ -835,7 +854,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const correctIdx = res.correctIndex;
     const distribution = res.distribution || {};
     const correctCount = res.correctCount !== undefined ? res.correctCount : 0;
-    const stakeKm = res.stakeKm || res.kmStake || 2;
+    const stakeKm = 1;
 
     Array.from(triviaOptionsList.children).forEach((row, idx) => {
       row.classList.remove('is-team-selected', 'is-correct', 'is-wrong-choice');
@@ -957,7 +976,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const catName = data.categoryName || roll.categoryName || (roll.category && roll.category.name) || 'Cultura General';
     const catColor = data.categoryColor || roll.categoryColor || (roll.category && roll.category.color) || '#dd4f19';
-    const stakeKm = data.stakeKm || roll.stakeKm || 2;
+    const stakeKm = 1;
 
     setTimeout(() => {
       svgDieWrapper.classList.remove('rolling');
@@ -972,7 +991,7 @@ document.addEventListener('DOMContentLoaded', () => {
           topicCatDot.style.backgroundColor = catColor;
           topicCatDot.style.boxShadow = `0 0 16px ${catColor}`;
         }
-        if (topicStake) topicStake.textContent = `Por ${stakeKm} km de avance simultáneo`;
+        if (topicStake) topicStake.textContent = 'Por 1 km de avance simultáneo';
         if (topicPulseFill) {
           topicPulseFill.style.animation = 'none';
           void topicPulseFill.offsetWidth;
@@ -999,13 +1018,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const catName = q.categoryName || (q.category && q.category.name) || 'Cultura General';
     const catColor = q.categoryColor || (q.category && q.category.color) || '#dd4f19';
-    const stakeKm = q.stakeKm || q.kmStake || payload.kmStake || 2;
+    const stakeKm = 1;
 
     populateQuestionCard({
       prompt: q.prompt || q.question,
       options: q.options,
       category: { name: catName, color: catColor },
-      stakeKm
+      stakeKm: 1
     });
 
     startQuestionCountdown(q.timeLimit || q.timeLimitSec || 10);
