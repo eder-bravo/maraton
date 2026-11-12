@@ -269,7 +269,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (res && res.success) {
         gameState = res.state;
         pawnsLayer.innerHTML = '';
-        scoreboardRibbon.innerHTML = '';
+        if (scoreboardRibbon) scoreboardRibbon.innerHTML = '';
         if (leaderboardList) leaderboardList.innerHTML = '';
         if (liveLeaderboardCard) liveLeaderboardCard.style.display = 'none';
         Object.keys(currentPositions).forEach(k => delete currentPositions[k]);
@@ -621,6 +621,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function renderUnifiedScoreboard(pawnsData) {
+    if (!scoreboardRibbon) return;
     scoreboardRibbon.innerHTML = '';
     const activeTeamId = gameState.activeTeam ? gameState.activeTeam.id : (gameState.teams && gameState.teams[gameState.currentTeamIndex]?.id);
 
@@ -843,46 +844,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const teamsVoted = distribution[idx] || [];
       if (teamsVoted.length > 0 && distContainer) {
-        if (teamsVoted.length === 1) {
-          const t = teamsVoted[0];
-          const avatarSrc = getAvatarImgSrc(t.avatar);
-          distContainer.innerHTML = `
-            <div class="team-dist-badge is-single" title="${t.name}">
-              <span class="team-dist-avatar-circle" style="background: ${getAppleGradient(t.color)};">
-                <img src="${avatarSrc}" alt="${t.name}">
-              </span>
-              <span class="team-dist-single-name">${t.name}</span>
-            </div>
-          `;
-        } else {
-          const maxAvatars = 5;
-          const visible = teamsVoted.slice(0, maxAvatars);
-          const remainder = teamsVoted.length - maxAvatars;
-          const allNames = teamsVoted.map(t => t.name).join(', ');
+        // Mostrar únicamente al primer equipo que respondió para mantener la opción en una sola línea
+        const firstTeam = teamsVoted[0];
+        const avatarSrc = getAvatarImgSrc(firstTeam.avatar);
+        const allNames = teamsVoted.map(t => t.name).join(', ');
+        const tooltip = teamsVoted.length > 1
+          ? `Primero en responder: ${firstTeam.name} (${teamsVoted.length} equipos: ${allNames})`
+          : firstTeam.name;
 
-          const avatarsHtml = visible.map((t, i) => {
-            const avatarSrc = getAvatarImgSrc(t.avatar);
-            return `
-              <span class="facepile-avatar" style="background: ${getAppleGradient(t.color)}; z-index: ${maxAvatars - i};" title="${t.name}">
-                <img src="${avatarSrc}" alt="${t.name}">
-              </span>
-            `;
-          }).join('');
-
-          const moreBadgeHtml = remainder > 0
-            ? `<span class="facepile-more" title="${allNames}">+${remainder}</span>`
-            : '';
-
-          distContainer.innerHTML = `
-            <div class="team-dist-badge is-pile" title="${allNames}">
-              <div class="team-facepile-stack">
-                ${avatarsHtml}
-                ${moreBadgeHtml}
-              </div>
-              <span class="team-facepile-count">${teamsVoted.length} equipos</span>
-            </div>
-          `;
-        }
+        distContainer.innerHTML = `
+          <div class="team-dist-badge is-single" title="${tooltip}">
+            <span class="team-dist-avatar-circle" style="background: ${getAppleGradient(firstTeam.color)};">
+              <img src="${avatarSrc}" alt="${firstTeam.name}">
+            </span>
+            <span class="team-dist-single-name">${firstTeam.name}</span>
+          </div>
+        `;
       }
 
       if (idx === correctIdx) {
