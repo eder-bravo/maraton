@@ -776,7 +776,10 @@ document.addEventListener('DOMContentLoaded', () => {
   function populateQuestionCard(q) {
     diceStageCard.style.display = 'none';
     triviaCardSurface.style.display = 'flex';
-    triviaFeedbackFooter.style.display = 'none';
+    if (btnHostNextRound) {
+      btnHostNextRound.style.visibility = 'hidden';
+      btnHostNextRound.style.pointerEvents = 'none';
+    }
 
     const catColor = q.category?.color || '#dd4f19';
     qCatDot.style.backgroundColor = catColor;
@@ -889,7 +892,10 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    triviaFeedbackFooter.style.display = 'block';
+    if (btnHostNextRound) {
+      btnHostNextRound.style.visibility = 'visible';
+      btnHostNextRound.style.pointerEvents = 'auto';
+    }
 
     if (correctCount > 0) {
       window.maratonAudio.playCorrect();
