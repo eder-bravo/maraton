@@ -677,25 +677,11 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function initSimulStatusBar(teams = []) {
-    if (!simulTeamDots || !simulCounterLabel) return;
-    simulCounterLabel.textContent = `Respuestas: 0 de ${teams.length} equipos`;
-    simulTeamDots.innerHTML = teams.map(t => {
-      const avatarSrc = getAvatarImgSrc(t.avatar);
-      return `<div class="team-dot-chip" id="vote-dot-${t.id}" style="background: ${getAppleGradient(t.color)};" title="${t.name}">
-        <img src="${avatarSrc}" alt="${t.name}">
-      </div>`;
-    }).join('');
+    // La barra de respuestas en vivo se retiró para mantener la pantalla limpia con muchos equipos
   }
 
   function markTeamVoteDot(teamId, answeredCount, totalTeams) {
-    const total = totalTeams || (gameState && gameState.teams ? gameState.teams.filter(t => t.connected || t.membersCount > 0).length : 1);
-    if (simulCounterLabel) {
-      simulCounterLabel.textContent = `Respuestas: ${answeredCount} de ${total} equipos`;
-    }
-    const dot = document.getElementById(`vote-dot-${teamId}`);
-    if (dot) {
-      dot.classList.add('has-voted');
-    }
+    // El avance visual se concentra en el temporizador superior
   }
 
   function renderStageFromState(state) {
@@ -854,15 +840,46 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const teamsVoted = distribution[idx] || [];
       if (teamsVoted.length > 0 && distContainer) {
-        distContainer.innerHTML = teamsVoted.map(t => {
+        if (teamsVoted.length === 1) {
+          const t = teamsVoted[0];
           const avatarSrc = getAvatarImgSrc(t.avatar);
-          return `
-            <span class="team-dist-chip" style="background: ${getAppleGradient(t.color)};" title="${t.name}">
-              <img src="${avatarSrc}" class="team-dist-avatar-img" alt="${t.name}">
-              <span class="team-dist-chip-name">${t.name}</span>
-            </span>
+          distContainer.innerHTML = `
+            <div class="team-dist-badge is-single" title="${t.name}">
+              <span class="team-dist-avatar-circle" style="background: ${getAppleGradient(t.color)};">
+                <img src="${avatarSrc}" alt="${t.name}">
+              </span>
+              <span class="team-dist-single-name">${t.name}</span>
+            </div>
           `;
-        }).join('');
+        } else {
+          const maxAvatars = 5;
+          const visible = teamsVoted.slice(0, maxAvatars);
+          const remainder = teamsVoted.length - maxAvatars;
+          const allNames = teamsVoted.map(t => t.name).join(', ');
+
+          const avatarsHtml = visible.map((t, i) => {
+            const avatarSrc = getAvatarImgSrc(t.avatar);
+            return `
+              <span class="facepile-avatar" style="background: ${getAppleGradient(t.color)}; z-index: ${maxAvatars - i};" title="${t.name}">
+                <img src="${avatarSrc}" alt="${t.name}">
+              </span>
+            `;
+          }).join('');
+
+          const moreBadgeHtml = remainder > 0
+            ? `<span class="facepile-more" title="${allNames}">+${remainder}</span>`
+            : '';
+
+          distContainer.innerHTML = `
+            <div class="team-dist-badge is-pile" title="${allNames}">
+              <div class="team-facepile-stack">
+                ${avatarsHtml}
+                ${moreBadgeHtml}
+              </div>
+              <span class="team-facepile-count">${teamsVoted.length} equipos</span>
+            </div>
+          `;
+        }
       }
 
       if (idx === correctIdx) {
