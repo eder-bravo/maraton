@@ -19,8 +19,12 @@ document.addEventListener('DOMContentLoaded', () => {
   let questionDeadlineMs = 0;
   let questionTotalMs = 15000;
   let activeQuestionToken = null;
+  let activeQuestionEndsAt = 0;
   let lastTickSecond = null;
   let timeoutEmittedForToken = null;
+  let serverOffsetMs = 0;
+  let bestRttMs = Infinity;
+  let hasClockOffset = false;
   let masterAudioEnabled = true;
 
   const AVATAR_KEYS = [
@@ -867,6 +871,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function syncHostQuestionTimer(qOrSeconds) {
     let totalMs = 15000;
     let remainingMs = 15000;
+    let endsAt = 0;
     let token = null;
 
     if (typeof qOrSeconds === 'number') {
@@ -877,6 +882,7 @@ document.addEventListener('DOMContentLoaded', () => {
       totalMs = Number(qOrSeconds.questionDurationMs) > 0
         ? Number(qOrSeconds.questionDurationMs)
         : Math.max(1000, limitSec * 1000);
+      endsAt = Number(qOrSeconds.questionEndsAt) || 0;
       if (typeof qOrSeconds.remainingMs === 'number' && Number.isFinite(qOrSeconds.remainingMs)) {
         remainingMs = Math.max(0, Math.min(totalMs, qOrSeconds.remainingMs));
       } else {
@@ -885,6 +891,7 @@ document.addEventListener('DOMContentLoaded', () => {
       token = qOrSeconds.questionToken || qOrSeconds.prompt || qOrSeconds.question || null;
     }
 
+    const isSameToken = Boolean(token && token === activeQuestionToken && questionDeadlineMs > 0);
     if (token && token !== activeQuestionToken) {
       lastTickSecond = null;
       timeoutEmittedForToken = null;
@@ -892,13 +899,26 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     questionTotalMs = totalMs;
-    questionDeadlineMs = Date.now() + remainingMs;
+    if (endsAt > 0) {
+      activeQuestionEndsAt = endsAt;
+    }
+
+    if (hasClockOffset && endsAt > 0) {
+      questionDeadlineMs = endsAt - serverOffsetMs;
+    } else if (!isSameToken) {
+      questionDeadlineMs = Date.now() + remainingMs;
+    } else {
+      const candidateDeadline = Date.now() + remainingMs;
+      if (Math.abs(candidateDeadline - questionDeadlineMs) > 1200) {
+        questionDeadlineMs = candidateDeadline;
+      }
+    }
 
     clearInterval(timerInterval);
     timerInterval = null;
     renderHostTimerTick();
 
-    if (remainingMs > 0) {
+    if (Math.max(0, questionDeadlineMs - Date.now()) > 0) {
       timerInterval = setInterval(renderHostTimerTick, 100);
     }
   }
@@ -992,14 +1012,49 @@ document.addEventListener('DOMContentLoaded', () => {
   // ========================================================
   // 5. EVENTOS SOCKET.IO
   // ========================================================
-  socket.emit('host:join', { roomCode }, (res) => {
-    if (res && res.success && res.state) {
-      gameState = res.state;
-      initSvgBoard();
-      initLobbyQR();
-      updatePawnsAndStandings(false);
-      renderStageFromState(gameState);
+  function measureHostClockOffset(samples = 3) {
+    let count = 0;
+    function pingOnce() {
+      if (!socket || !socket.connected) return;
+      const clientSentAt = Date.now();
+      socket.emit('time:sync', { clientSentAt }, (res) => {
+        if (!res || !res.serverNow) return;
+        const now = Date.now();
+        const rtt = Math.max(0, now - (res.clientSentAt || clientSentAt));
+        if (rtt < bestRttMs || !hasClockOffset) {
+          bestRttMs = rtt;
+          serverOffsetMs = res.serverNow + (rtt / 2) - now;
+          hasClockOffset = true;
+          if (questionDeadlineMs > 0 && activeQuestionEndsAt > 0 && gameState && gameState.phase === 'question') {
+            questionDeadlineMs = activeQuestionEndsAt - serverOffsetMs;
+            renderHostTimerTick();
+          }
+        }
+      });
+      count++;
+      if (count < samples) {
+        setTimeout(pingOnce, 250);
+      }
     }
+    pingOnce();
+  }
+
+  function joinHostRoom() {
+    socket.emit('host:join', { roomCode }, (res) => {
+      if (res && res.success && res.state) {
+        gameState = res.state;
+        initSvgBoard();
+        initLobbyQR();
+        updatePawnsAndStandings(false);
+        renderStageFromState(gameState);
+      }
+    });
+  }
+
+  socket.on('connect', () => {
+    bestRttMs = Infinity;
+    measureHostClockOffset(3);
+    joinHostRoom();
   });
 
   socket.on('state:sync', (state) => {

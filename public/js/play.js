@@ -78,10 +78,15 @@ document.addEventListener('DOMContentLoaded', () => {
   let gameState = null;
   let selectedOptionIndex = null;
   let timerInterval = null;
+  let diceWatchdogTimer = null;
   let questionDeadlineMs = 0;
   let questionTotalMs = 15000;
   let activeQuestionKey = null;
   let isQuestionActive = false;
+  let serverOffsetMs = 0;
+  let bestRttMs = Infinity;
+  let hasClockOffset = false;
+  let lastTokenVisualKey = '';
 
   // Elementos del DOM
   const connectView = document.getElementById('connect-view');
@@ -215,33 +220,71 @@ document.addEventListener('DOMContentLoaded', () => {
   renderColorPicker();
   updateLiveTokenPreview();
 
-  // Re-conexión automática si ya estaba conectado
-  try {
-    const savedTeamId = sessionStorage.getItem('maraton_team_id');
-    const savedCustomName = sessionStorage.getItem('maraton_custom_name') || '';
-    const savedAvatar = sessionStorage.getItem('maraton_avatar') || 'rayo';
-    const savedColor = sessionStorage.getItem('maraton_color') || '#d93829';
-
-    if (savedTeamId) {
-      selectedAvatar = savedAvatar;
-      selectedColor = savedColor;
-      socket.emit('team:connect', {
-        roomCode,
-        teamId: savedTeamId,
-        customName: savedCustomName,
-        avatar: savedAvatar,
-        color: savedColor
-      }, res => {
-        if (res && res.success) {
-          myTeam = res.team;
-          gameState = res.state;
-          connectView.style.display = 'none';
-          controllerView.style.display = 'flex';
-          renderControllerState(gameState);
+  function measureClockOffset(samples = 3) {
+    let count = 0;
+    function pingOnce() {
+      if (!socket || !socket.connected) return;
+      const clientSentAt = Date.now();
+      socket.emit('time:sync', { clientSentAt }, (res) => {
+        if (!res || !res.serverNow) return;
+        const now = Date.now();
+        const rtt = Math.max(0, now - (res.clientSentAt || clientSentAt));
+        if (rtt <= bestRttMs + 40 || !hasClockOffset) {
+          if (rtt < bestRttMs || !hasClockOffset) {
+            bestRttMs = rtt;
+            serverOffsetMs = res.serverNow + (rtt / 2) - now;
+            hasClockOffset = true;
+            if (isQuestionActive && activeQuestionEndsAt > 0) {
+              questionDeadlineMs = activeQuestionEndsAt - serverOffsetMs;
+              renderPhoneTimerTick();
+            }
+          }
         }
       });
+      count++;
+      if (count < samples) {
+        setTimeout(pingOnce, 250);
+      }
     }
-  } catch (_) {}
+    pingOnce();
+  }
+
+  let activeQuestionEndsAt = 0;
+
+  function rejoinTeamOnConnect() {
+    try {
+      const savedTeamId = (myTeam && myTeam.id) || sessionStorage.getItem('maraton_team_id');
+      const savedCustomName = (myTeam && myTeam.name) || sessionStorage.getItem('maraton_custom_name') || '';
+      const savedAvatar = (myTeam && myTeam.avatar) || sessionStorage.getItem('maraton_avatar') || 'rayo';
+      const savedColor = (myTeam && myTeam.color) || sessionStorage.getItem('maraton_color') || '#d93829';
+
+      if (savedTeamId) {
+        selectedAvatar = savedAvatar;
+        selectedColor = savedColor;
+        socket.emit('team:connect', {
+          roomCode,
+          teamId: savedTeamId,
+          customName: savedCustomName,
+          avatar: savedAvatar,
+          color: savedColor
+        }, res => {
+          if (res && res.success) {
+            myTeam = res.team;
+            gameState = res.state;
+            connectView.style.display = 'none';
+            controllerView.style.display = 'flex';
+            renderControllerState(gameState);
+          }
+        });
+      }
+    } catch (_) {}
+  }
+
+  socket.on('connect', () => {
+    bestRttMs = Infinity;
+    measureClockOffset(3);
+    rejoinTeamOnConnect();
+  });
 
   // Enviar formulario de registro de equipo
   connectTeamForm.addEventListener('submit', e => {
@@ -311,6 +354,8 @@ document.addEventListener('DOMContentLoaded', () => {
   function syncQuestionTimerFromPayload(qOrSeconds) {
     let totalMs = 15000;
     let remainingMs = 15000;
+    let endsAt = 0;
+    let token = '';
 
     if (typeof qOrSeconds === 'number') {
       totalMs = Math.max(1000, qOrSeconds * 1000);
@@ -320,6 +365,8 @@ document.addEventListener('DOMContentLoaded', () => {
       totalMs = Number(qOrSeconds.questionDurationMs) > 0
         ? Number(qOrSeconds.questionDurationMs)
         : Math.max(1000, limitSec * 1000);
+      endsAt = Number(qOrSeconds.questionEndsAt) || 0;
+      token = qOrSeconds.questionToken || qOrSeconds.prompt || qOrSeconds.question || '';
 
       if (typeof qOrSeconds.remainingMs === 'number' && Number.isFinite(qOrSeconds.remainingMs)) {
         remainingMs = Math.max(0, Math.min(totalMs, qOrSeconds.remainingMs));
@@ -328,8 +375,23 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
+    const isSameToken = Boolean(token && token === activeQuestionKey && questionDeadlineMs > 0);
     questionTotalMs = totalMs;
-    questionDeadlineMs = Date.now() + remainingMs;
+    if (endsAt > 0) {
+      activeQuestionEndsAt = endsAt;
+    }
+
+    if (hasClockOffset && endsAt > 0) {
+      // Deadline fijo basado en el reloj del servidor + compensación de RTT: jamás salta por jitter
+      questionDeadlineMs = endsAt - serverOffsetMs;
+    } else if (!isSameToken) {
+      questionDeadlineMs = Date.now() + remainingMs;
+    } else {
+      const candidateDeadline = Date.now() + remainingMs;
+      if (Math.abs(candidateDeadline - questionDeadlineMs) > 1200) {
+        questionDeadlineMs = candidateDeadline;
+      }
+    }
 
     if (timerInterval) {
       clearInterval(timerInterval);
@@ -338,7 +400,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     renderPhoneTimerTick();
 
-    if (remainingMs > 0) {
+    if (Math.max(0, questionDeadlineMs - Date.now()) > 0) {
       timerInterval = setInterval(renderPhoneTimerTick, 100);
     }
   }
@@ -349,6 +411,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function stopQuestionTimer() {
     questionDeadlineMs = 0;
+    activeQuestionEndsAt = 0;
     if (timerInterval) {
       clearInterval(timerInterval);
       timerInterval = null;
@@ -362,7 +425,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const updatedMyTeam = (state.teams || []).find(t => t.id === myTeam.id);
     if (updatedMyTeam) myTeam = updatedMyTeam;
 
-    if (myTeamToken) {
+    const tokenVisualKey = `${myTeam.color || ''}|${myTeam.avatar || 'zorro'}`;
+    if (myTeamToken && tokenVisualKey !== lastTokenVisualKey) {
+      lastTokenVisualKey = tokenVisualKey;
       myTeamToken.style.background = getAppleGradient(myTeam.color);
       myTeamToken.innerHTML = getAvatarHtml(myTeam.avatar || 'zorro');
     }
@@ -463,8 +528,18 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function showQuestionOnPhone(q) {
+    if (diceWatchdogTimer) {
+      clearTimeout(diceWatchdogTimer);
+      diceWatchdogTimer = null;
+    }
+    const qKey = q.questionToken || q.prompt || q.question || '';
+    if (isQuestionActive && activeQuestionKey === qKey) {
+      syncQuestionTimerFromPayload(q);
+      return;
+    }
+
     isQuestionActive = true;
-    activeQuestionKey = q.questionToken || q.prompt || q.question || '';
+    activeQuestionKey = qKey;
     selectedOptionIndex = null;
 
     phoneWaitCard.style.display = 'none';
@@ -620,6 +695,15 @@ document.addEventListener('DOMContentLoaded', () => {
         phoneTopicBar.style.animation = 'phoneTopicProgress 3.2s linear forwards';
       }
     }
+
+    // Respaldo: si por latencia o microcorte no llegó question:new a los 3.8s, pedir sync
+    if (diceWatchdogTimer) clearTimeout(diceWatchdogTimer);
+    diceWatchdogTimer = setTimeout(() => {
+      diceWatchdogTimer = null;
+      if (!isQuestionActive && socket && socket.connected && myTeam) {
+        socket.emit('room:request_sync', { roomCode });
+      }
+    }, 3800);
   });
 
   // Re-sincronizar inmediatamente al volver de segundo plano o desbloquear pantalla

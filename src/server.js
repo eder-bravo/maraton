@@ -13,7 +13,10 @@ const voiceService = require('./voiceService');
 const app = express();
 const server = http.createServer(app);
 const io = new Server(server, {
-  cors: { origin: '*' }
+  cors: { origin: '*' },
+  pingInterval: 10000,
+  pingTimeout: 5000,
+  perMessageDeflate: false
 });
 
 const PORT = process.env.PORT || 3000;
@@ -65,7 +68,6 @@ function setRoomTimer(code, key, timerId) {
 
 function broadcastState(code, game) {
   const state = game.getPublicState();
-  io.to(`room_${code}`).emit('state:update', state);
   io.to(`room_${code}`).emit('state:sync', state);
 }
 
@@ -170,6 +172,19 @@ io.on('connection', socket => {
       callback({ success: true, state });
     }
     socket.emit('state:sync', state);
+  });
+
+  // Ping ligero para medir desfase de reloj (NTP-style) sin depender del reloj local del celular
+  socket.on('time:sync', (payload = {}, callback) => {
+    const response = {
+      clientSentAt: Number(payload.clientSentAt) || 0,
+      serverNow: Date.now()
+    };
+    if (typeof callback === 'function') {
+      callback(response);
+    } else {
+      socket.emit('time:pong', response);
+    }
   });
 
   // Solicitud explícita de re-sincronización de estado (ej. al volver de segundo plano en celular)
@@ -452,7 +467,6 @@ io.on('connection', socket => {
       totalCount: rec.totalCount,
       totalTeams: rec.totalCount
     });
-    broadcastState(currentRoomCode, game);
 
     // Si todos los equipos conectados ya respondieron, dar 1.2s para que el último usuario vea su voto registrado antes de revelar
     if (rec.allDone) {
