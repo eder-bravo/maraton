@@ -6,12 +6,12 @@ const fs = require('fs');
 const path = require('path');
 
 const CATEGORIES = {
-  geografia: { name: 'Geografía', color: '#1d5fa7', code: 'GEO', icon: 'GEO' },
-  historia: { name: 'Historia', color: '#b86b14', code: 'HIS', icon: 'HIS' },
-  arte: { name: 'Arte y Literatura', color: '#b82929', code: 'ART', icon: 'ART' },
-  ciencia: { name: 'Ciencias y Técnica', color: '#1f7343', code: 'CIE', icon: 'CIE' },
-  deportes: { name: 'Deportes y Entretenimiento', color: '#c95118', code: 'DEP', icon: 'DEP' },
-  cultura: { name: 'Cultura General', color: '#5c3799', code: 'CUL', icon: 'CUL' }
+  ciberseguridad: { name: 'Ciberseguridad', color: '#1d5fa7', code: 'CIB', icon: 'CIB' },
+  redes: { name: 'Redes', color: '#1f7343', code: 'RED', icon: 'RED' },
+  electronica: { name: 'Electrónica', color: '#b86b14', code: 'ELE', icon: 'ELE' },
+  estructura_datos: { name: 'Estructura de datos', color: '#5c3799', code: 'EDD', icon: 'EDD' },
+  fundamentos_programacion: { name: 'Fundamentos de programación', color: '#c95118', code: 'FPR', icon: 'FPR' },
+  poo: { name: 'Programación orientada a objetos', color: '#b82929', code: 'POO', icon: 'POO' }
 };
 
 const TEAM_PALETTES = [
@@ -481,7 +481,7 @@ class MaratonGame {
     this.currentQuestion = {
       id: selected.id,
       category: selected.category,
-      categoryInfo: CATEGORIES[selected.category] || CATEGORIES.cultura,
+      categoryInfo: CATEGORIES[selected.category] || CATEGORIES.ciberseguridad,
       question: selected.question,
       options: selected.options,
       correct: selected.correct,

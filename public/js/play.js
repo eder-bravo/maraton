@@ -490,7 +490,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (phoneTopicStage) {
         phoneTopicStage.style.display = 'flex';
         const dice = state.diceResult || state.dice || {};
-        const catName = dice.categoryName || (dice.category && dice.category.name) || 'Cultura General';
+        const catName = dice.categoryName || (dice.category && dice.category.name) || 'Ciberseguridad';
         const catColor = dice.categoryColor || (dice.category && dice.category.color) || '#dd4f19';
         const stakeKm = 1;
         if (phoneTopicTitle) phoneTopicTitle.textContent = catName;
@@ -551,7 +551,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const cat = q.category || q.categoryInfo || {};
     if (phoneCatDot) phoneCatDot.style.backgroundColor = cat.color || '#dd4f19';
-    if (phoneCatTitle) phoneCatTitle.textContent = cat.name || 'Cultura General';
+    if (phoneCatTitle) phoneCatTitle.textContent = cat.name || 'Ciberseguridad';
     if (phoneStakeBadge) phoneStakeBadge.textContent = 'Por 1 km';
     if (phoneQuestionText) phoneQuestionText.textContent = q.prompt || q.question;
 
@@ -673,7 +673,7 @@ document.addEventListener('DOMContentLoaded', () => {
   socket.on('dice:rolled', (data) => {
     if (!myTeam) return;
     const roll = (data && (data.diceResult || data.dice || data)) || {};
-    const catName = data.categoryName || roll.categoryName || (roll.category && roll.category.name) || 'Cultura General';
+    const catName = data.categoryName || roll.categoryName || (roll.category && roll.category.name) || 'Ciberseguridad';
     const catColor = data.categoryColor || roll.categoryColor || (roll.category && roll.category.color) || '#dd4f19';
     const stakeKm = 1;
 

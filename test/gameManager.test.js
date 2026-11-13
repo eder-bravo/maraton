@@ -7,10 +7,10 @@ const test = require('node:test');
 const { MaratonGame, RoomManager } = require('../src/gameManager');
 
 const sampleQuestions = [
-  { id: 1, category: 'geografia', question: '¿Río más largo de México?', options: ['Bravo', 'Lerma', 'Balsas', 'Yaqui'], correct: 0, km: 2, explanation: 'Bravo' },
-  { id: 2, category: 'historia', question: '¿Año de la Revolución?', options: ['1810', '1857', '1910', '1917'], correct: 2, km: 2, explanation: '1910' },
-  { id: 3, category: 'arte', question: '¿Cien años de soledad?', options: ['Fuentes', 'García Márquez', 'Rulfo', 'Paz'], correct: 1, km: 1, explanation: 'Gabo' },
-  { id: 4, category: 'ciencia', question: '¿Símbolo del oro?', options: ['Ag', 'Au', 'Fe', 'Cu'], correct: 1, km: 1, explanation: 'Au' }
+  { id: 1, category: 'ciberseguridad', question: '¿Qué concepto protege los datos contra alteraciones?', options: ['Integridad', 'Pentesting', 'Autenticación', 'MFA'], correct: 0, km: 1, explanation: 'Integridad' },
+  { id: 2, category: 'redes', question: '¿Qué protocolo asigna direcciones IP dinámicas?', options: ['DNS', 'ARP', 'DHCP', 'ICMP'], correct: 2, km: 1, explanation: 'DHCP' },
+  { id: 3, category: 'poo', question: '¿Qué principio permite tratar objetos distintos bajo una misma interfaz?', options: ['Encapsulamiento', 'Polimorfismo', 'Herencia', 'Abstracción'], correct: 1, km: 1, explanation: 'Polimorfismo' },
+  { id: 4, category: 'electronica', question: '¿Qué componente almacena energía en un campo eléctrico?', options: ['Resistor', 'Capacitor', 'Diodo', 'Transistor'], correct: 1, km: 1, explanation: 'Capacitor' }
 ];
 
 test('Inicialización de partida y equipos sin emojis', () => {
@@ -48,7 +48,7 @@ test('Conexión de 1 celular por equipo y control del anfitrión para iniciar', 
   const roll = game.rollDice();
   assert.strictEqual(roll.success, true);
 
-  const qRes = game.nextQuestion('geografia');
+  const qRes = game.nextQuestion('ciberseguridad');
   assert.strictEqual(qRes.success, true);
 
   const sel = game.selectOption('sock_verde', 0);
@@ -112,13 +112,13 @@ test('Acierto avanza equipo y fallo no suma kilómetros', () => {
   game.startGame();
 
   // Pregunta 1: Rojo acierta
-  game.nextQuestion('geografia'); // cada pregunta vale estrictamente 1 km, correct: 0
+  game.nextQuestion('ciberseguridad'); // cada pregunta vale estrictamente 1 km, correct: 0
   const r1 = game.resolveQuestion(0);
   assert.strictEqual(r1.resolution.isCorrect, true);
   assert.strictEqual(game.teams[0].km, 1);
 
   // Pregunta 2: Turno del equipo Azul (falla)
-  game.nextQuestion('historia');
+  game.nextQuestion('redes');
   const r2 = game.resolveQuestion(1); // incorrecto
   assert.strictEqual(r2.resolution.isCorrect, false);
   assert.strictEqual(game.teams[1].km, 0);
@@ -129,7 +129,7 @@ test('Condición de victoria de equipo y reinicio limpio al lobby', () => {
   game1.addPlayer({ socketId: 's1', playerName: 'Ana', teamId: 'rojo' });
   game1.startGame();
   game1.teams[0].km = 4;
-  game1.nextQuestion('geografia');
+  game1.nextQuestion('ciberseguridad');
   game1.resolveQuestion(0);
   assert.strictEqual(game1.phase, 'game_over');
   assert.strictEqual(game1.winner.type, 'team');
@@ -169,7 +169,7 @@ test('Ronda simultánea con avatares, colores personalizados y distribución de 
   assert.strictEqual(game.timePerQuestion, 15);
 
   // Nueva pregunta simultánea: correcta opción 0 (Bravo, 2 km)
-  game.nextQuestion('geografia');
+  game.nextQuestion('ciberseguridad');
 
   // Cada equipo vota desde su celular simultáneamente
   game.recordTeamAnswer('s_halcon', 0); // Correcto
@@ -212,7 +212,7 @@ test('Desempate por tiempo acumulado de respuesta en caso de empate de kilómetr
   game.startGame();
 
   // Pregunta 1: ambos contestan correctamente
-  game.nextQuestion('geografia'); // correct: 0
+  game.nextQuestion('ciberseguridad'); // correct: 0
   game.questionOpenedAt = Date.now() - 5000;
 
   // Guepardos contesta a los 2s

@@ -369,7 +369,7 @@ io.on('connection', socket => {
       pips: dice.pips,
       category: dice.category,
       categoryKey: dice.categoryKey,
-      categoryName: dice.categoryName || (dice.category && dice.category.name) || 'Cultura General',
+      categoryName: dice.categoryName || (dice.category && dice.category.name) || 'Ciberseguridad',
       categoryColor: dice.categoryColor || (dice.category && dice.category.color) || '#d93829',
       stakeKm: 1,
       kmStake: 1,

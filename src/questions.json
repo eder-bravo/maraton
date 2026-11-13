@@ -1,3502 +1,4202 @@
 [
   {
     "id": 1,
-    "category": "geografia",
-    "km": 2,
-    "question": "¿Cuál es el río más largo de México?",
+    "category": "ciberseguridad",
+    "question": "¿Qué concepto se identifica porque delimita las pruebas autorizadas?",
     "options": [
-      "Río Bravo",
-      "Río Lerma",
-      "Río Usumacinta",
-      "Río Balsas"
+      "Confidencialidad",
+      "IDS",
+      "Alcance",
+      "Menor privilegio"
     ],
-    "correct": 0,
-    "explanation": "El río Bravo tiene una longitud de más de 3,000 km en la frontera norte."
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: Alcance."
   },
   {
     "id": 2,
-    "category": "geografia",
-    "km": 2,
-    "question": "¿Qué volcán mexicano nació en un campo de maíz en Michoacán en 1943?",
+    "category": "ciberseguridad",
+    "question": "¿Qué concepto protege los datos contra alteraciones?",
     "options": [
-      "Popocatépetl",
-      "Paricutín",
-      "Iztaccíhuatl",
-      "Nevado de Toluca"
+      "Integridad",
+      "Pentesting",
+      "Autenticación",
+      "MFA"
     ],
-    "correct": 1,
-    "explanation": "El Paricutín es el volcán más joven de América del Norte."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: Integridad."
   },
   {
     "id": 3,
-    "category": "geografia",
-    "km": 1,
-    "question": "¿En qué estado mexicano se encuentra el Cañón del Sumidero?",
+    "category": "ciberseguridad",
+    "question": "¿Qué concepto se identifica porque limita el acceso a la información?",
     "options": [
-      "Oaxaca",
-      "Veracruz",
-      "Chiapas",
-      "Tabasco"
+      "Confidencialidad",
+      "Phishing",
+      "SOC",
+      "Parche de seguridad"
     ],
-    "correct": 2,
-    "explanation": "El Cañón del Sumidero es atravesado por el río Grijalva en Chiapas."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: Confidencialidad."
   },
   {
     "id": 4,
-    "category": "geografia",
-    "km": 2,
-    "question": "¿Cuál es la capital de Australia?",
+    "category": "ciberseguridad",
+    "question": "¿Qué concepto asegura el acceso oportuno al servicio?",
     "options": [
-      "Sídney",
-      "Melbourne",
-      "Canberra",
-      "Brisbane"
+      "Disponibilidad",
+      "Fuerza bruta",
+      "Auditoría",
+      "Integridad"
     ],
-    "correct": 2,
-    "explanation": "Canberra fue elegida como capital de compromiso en 1908."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: Disponibilidad."
   },
   {
     "id": 5,
-    "category": "geografia",
-    "km": 3,
-    "question": "¿Cuál es el desierto no polar más árido del planeta?",
+    "category": "ciberseguridad",
+    "question": "¿Qué concepto suplanta una identidad para engañar?",
     "options": [
-      "Desierto del Sahara",
-      "Desierto de Atacama",
-      "Desierto de Sonora",
-      "Desierto de Gobi"
+      "Phishing",
+      "Botnet",
+      "Pentesting",
+      "Segmentación"
     ],
-    "correct": 1,
-    "explanation": "El desierto de Atacama en Chile registra décadas sin precipitaciones."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: Phishing."
   },
   {
     "id": 6,
-    "category": "geografia",
-    "km": 1,
-    "question": "¿Cuál es la montaña más alta de México?",
+    "category": "ciberseguridad",
+    "question": "¿Qué concepto exige factores de distintas categorías?",
     "options": [
-      "Pico de Orizaba (Citlaltépetl)",
-      "Popocatépetl",
-      "Nevado de Colima",
-      "La Malinche"
+      "Parche de seguridad",
+      "MFA",
+      "CVE",
+      "DDoS"
     ],
-    "correct": 0,
-    "explanation": "El Citlaltépetl mide 5,636 metros sobre el nivel del mar."
+    "correct": 1,
+    "km": 1,
+    "explanation": "Respuesta correcta: MFA."
   },
   {
     "id": 7,
-    "category": "geografia",
-    "km": 2,
-    "question": "¿Qué estrecho marítimo separa a España de Marruecos?",
+    "category": "ciberseguridad",
+    "question": "¿Qué concepto se identifica porque inyecta scripts en páginas web?",
     "options": [
-      "Estrecho del Bósforo",
-      "Estrecho de Gibraltar",
-      "Estrecho de Magallanes",
-      "Estrecho de Ormuz"
+      "Phishing",
+      "Autorización",
+      "SQL injection",
+      "XSS"
     ],
-    "correct": 1,
-    "explanation": "El estrecho de Gibraltar tiene solo 14.4 km de ancho en su punto más estrecho."
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: XSS."
   },
   {
     "id": 8,
-    "category": "geografia",
-    "km": 1,
-    "question": "¿Cuál es el océano más extenso de la Tierra?",
+    "category": "ciberseguridad",
+    "question": "¿Qué concepto se identifica porque analiza el código sin ejecutarlo?",
     "options": [
-      "Atlántico",
-      "Índico",
-      "Pacífico",
-      "Ártico"
+      "Ingeniería social",
+      "Escaneo de puertos",
+      "Disponibilidad",
+      "SAST"
     ],
-    "correct": 2,
-    "explanation": "El océano Pacífico cubre más de 165 millones de km²."
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: SAST."
   },
   {
     "id": 9,
-    "category": "geografia",
-    "km": 2,
-    "question": "¿Cuál es la cascada ininterrumpida más alta del mundo?",
+    "category": "ciberseguridad",
+    "question": "¿Qué concepto analiza una aplicación en ejecución?",
     "options": [
-      "Cataratas del Niágara",
-      "Cataratas del Iguazú",
-      "Salto Ángel",
-      "Cataratas Victoria"
+      "DAST",
+      "Autenticación",
+      "SIEM",
+      "SQL injection"
     ],
-    "correct": 2,
-    "explanation": "El Salto Ángel en Venezuela tiene 979 metros de caída ininterrumpida."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: DAST."
   },
   {
     "id": 10,
-    "category": "geografia",
-    "km": 3,
-    "question": "¿Cuál es el país más grande del mundo por superficie territorial?",
+    "category": "ciberseguridad",
+    "question": "¿Qué concepto se identifica porque limita permisos a lo necesario?",
     "options": [
-      "Canadá",
-      "China",
-      "Estados Unidos",
-      "Rusia"
+      "Menor privilegio",
+      "Integridad",
+      "Riesgo",
+      "Alcance"
     ],
-    "correct": 3,
-    "explanation": "Rusia abarca más de 17 millones de kilómetros cuadrados."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: Menor privilegio."
   },
   {
     "id": 11,
-    "category": "geografia",
-    "km": 2,
-    "question": "¿Qué canal artificial une el Océano Atlántico con el Mar Rojo?",
+    "category": "ciberseguridad",
+    "question": "¿Qué concepto se identifica porque cifra archivos para exigir un pago?",
     "options": [
-      "Canal de Panamá",
-      "Canal de Suez",
-      "Canal de Corinto",
-      "Canal de Kiel"
+      "Phishing",
+      "Gusano",
+      "DAST",
+      "Ransomware"
     ],
-    "correct": 1,
-    "explanation": "El Canal de Suez en Egipto se inauguró en 1869."
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Ransomware."
   },
   {
     "id": 12,
-    "category": "geografia",
-    "km": 2,
-    "question": "¿En qué estado mexicano se ubican las Barrancas del Cobre?",
+    "category": "ciberseguridad",
+    "question": "¿Qué concepto se identifica porque filtra el tráfico según reglas?",
     "options": [
-      "Sonora",
-      "Durango",
-      "Chihuahua",
-      "Zacatecas"
+      "VPN",
+      "Pentesting",
+      "Firewall",
+      "Zero day"
     ],
     "correct": 2,
-    "explanation": "Se encuentran en la Sierra Tarahumara de Chihuahua."
+    "km": 1,
+    "explanation": "Respuesta correcta: Firewall."
   },
   {
     "id": 13,
-    "category": "geografia",
-    "km": 1,
-    "question": "¿Cuál es la capital de Canadá?",
+    "category": "ciberseguridad",
+    "question": "¿Qué concepto detecta actividad de red sospechosa?",
     "options": [
-      "Toronto",
-      "Montreal",
-      "Vancouver",
-      "Ottawa"
+      "Copia inmutable",
+      "IDS",
+      "Ingeniería social",
+      "VPN"
     ],
-    "correct": 3,
-    "explanation": "Ottawa fue designada capital por la reina Victoria en 1857."
+    "correct": 1,
+    "km": 1,
+    "explanation": "Respuesta correcta: IDS."
   },
   {
     "id": 14,
-    "category": "geografia",
-    "km": 2,
-    "question": "¿Qué país sudamericano no tiene litoral marítimo directo?",
+    "category": "ciberseguridad",
+    "question": "¿Qué concepto bloquea actividad de red sospechosa?",
     "options": [
-      "Paraguay",
-      "Uruguay",
-      "Ecuador",
-      "Guyana"
+      "Escaneo de puertos",
+      "IPS",
+      "TLS",
+      "Ransomware"
     ],
-    "correct": 0,
-    "explanation": "Paraguay y Bolivia son los únicos países sin costa marítima en Sudamérica."
+    "correct": 1,
+    "km": 1,
+    "explanation": "Respuesta correcta: IPS."
   },
   {
     "id": 15,
-    "category": "geografia",
-    "km": 3,
-    "question": "¿Cuál es el lago navegable más alto del mundo?",
+    "category": "ciberseguridad",
+    "question": "¿Qué concepto protege una conexión por redes públicas?",
     "options": [
-      "Lago Titicaca",
-      "Lago Baikal",
-      "Lago Victoria",
-      "Lago de Chapala"
+      "HTTPS",
+      "Riesgo",
+      "VPN",
+      "Vulnerabilidad"
     ],
-    "correct": 0,
-    "explanation": "El Titicaca está situado a 3,812 metros de altitud entre Perú y Bolivia."
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: VPN."
   },
   {
     "id": 16,
-    "category": "geografia",
-    "km": 1,
-    "question": "¿Cuál es el lago natural más grande de México?",
+    "category": "ciberseguridad",
+    "question": "¿Qué concepto se identifica porque genera una huella de longitud fija?",
     "options": [
-      "Lago de Pátzcuaro",
-      "Lago de Chapala",
-      "Laguna de Catemaco",
-      "Lago de Cuitzeo"
+      "SOC",
+      "HTTPS",
+      "Hash",
+      "Vulnerabilidad"
     ],
-    "correct": 1,
-    "explanation": "El lago de Chapala en Jalisco y Michoacán es el mayor lago natural del país."
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: Hash."
   },
   {
     "id": 17,
-    "category": "geografia",
-    "km": 2,
-    "question": "¿En qué continente se localiza el Desierto del Kalahari?",
+    "category": "ciberseguridad",
+    "question": "¿Qué concepto usa la misma clave para cifrar y descifrar?",
     "options": [
-      "Asia",
-      "África",
-      "Oceanía",
-      "América"
+      "HTTPS",
+      "DAST",
+      "Cifrado simétrico",
+      "Troyano"
     ],
-    "correct": 1,
-    "explanation": "El Kalahari abarca partes de Botsuana, Namibia y Sudáfrica."
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: Cifrado simétrico."
   },
   {
     "id": 18,
-    "category": "geografia",
-    "km": 2,
-    "question": "¿Cuál es la capital de la República Argentina?",
+    "category": "ciberseguridad",
+    "question": "¿Qué concepto se identifica porque utiliza claves pública y privada?",
     "options": [
-      "Rosario",
-      "Córdoba",
-      "Buenos Aires",
-      "Mendoza"
+      "Disponibilidad",
+      "Cifrado asimétrico",
+      "Malware",
+      "SIEM"
     ],
-    "correct": 2,
-    "explanation": "Buenos Aires es la capital y mayor área metropolitana de Argentina."
+    "correct": 1,
+    "km": 1,
+    "explanation": "Respuesta correcta: Cifrado asimétrico."
   },
   {
     "id": 19,
-    "category": "geografia",
-    "km": 3,
-    "question": "¿Cuál es la isla más grande del mundo que no es continente?",
+    "category": "ciberseguridad",
+    "question": "¿Qué concepto se identifica porque verifica integridad y autoría?",
     "options": [
-      "Madagascar",
-      "Groenlandia",
-      "Nueva Guinea",
-      "Borneo"
+      "Firma digital",
+      "Parche de seguridad",
+      "Riesgo",
+      "SQL injection"
     ],
-    "correct": 1,
-    "explanation": "Groenlandia tiene más de 2.1 millones de km² de extensión."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: Firma digital."
   },
   {
     "id": 20,
-    "category": "geografia",
-    "km": 2,
-    "question": "¿Qué río atraviesa la ciudad de Londres?",
+    "category": "ciberseguridad",
+    "question": "¿Qué concepto dificulta tablas de contraseñas precalculadas?",
     "options": [
-      "Río Sena",
-      "Río Támesis",
-      "Río Danubio",
-      "Río Rin"
+      "VPN",
+      "Sal criptográfica",
+      "XSS",
+      "Copia inmutable"
     ],
     "correct": 1,
-    "explanation": "El Támesis cruza el centro histórico de Londres."
+    "km": 1,
+    "explanation": "Respuesta correcta: Sal criptográfica."
   },
   {
     "id": 21,
-    "category": "geografia",
-    "km": 1,
-    "question": "¿Cuántos estados conforman México además de la Ciudad de México?",
+    "category": "ciberseguridad",
+    "question": "¿Qué concepto se identifica porque prueba múltiples claves posibles?",
     "options": [
-      "30",
-      "31",
-      "32",
-      "33"
+      "HTTPS",
+      "Fuerza bruta",
+      "Hash",
+      "Confidencialidad"
     ],
     "correct": 1,
-    "explanation": "México se compone de 31 estados libres y soberanos y la Ciudad de México."
+    "km": 1,
+    "explanation": "Respuesta correcta: Fuerza bruta."
   },
   {
     "id": 22,
-    "category": "geografia",
-    "km": 2,
-    "question": "¿Cuál es la cordillera continental más larga del planeta?",
+    "category": "ciberseguridad",
+    "question": "¿Qué concepto manipula personas para obtener acceso?",
     "options": [
-      "Himalaya",
-      "Montañas Rocosas",
-      "Cordillera de los Andes",
-      "Alpes"
+      "Botnet",
+      "Ingeniería social",
+      "SOC",
+      "IPS"
     ],
-    "correct": 2,
-    "explanation": "Los Andes recorren cerca de 7,000 km por Sudamérica."
+    "correct": 1,
+    "km": 1,
+    "explanation": "Respuesta correcta: Ingeniería social."
   },
   {
     "id": 23,
-    "category": "geografia",
-    "km": 2,
-    "question": "¿Cuál es la capital de los Países Bajos?",
+    "category": "ciberseguridad",
+    "question": "¿Qué concepto satura un servicio desde múltiples fuentes?",
     "options": [
-      "La Haya",
-      "Róterdam",
-      "Ámsterdam",
-      "Utrecht"
+      "DDoS",
+      "Malware",
+      "Ransomware",
+      "Escaneo de puertos"
     ],
-    "correct": 2,
-    "explanation": "Ámsterdam es la capital oficial de los Países Bajos."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: DDoS."
   },
   {
     "id": 24,
-    "category": "geografia",
-    "km": 3,
-    "question": "¿Cuál es el cuerpo de agua interior (lago cerrado) más grande del planeta?",
+    "category": "ciberseguridad",
+    "question": "¿Qué concepto inserta instrucciones SQL maliciosas?",
     "options": [
-      "Mar Negro",
-      "Mar Caspio",
-      "Mar Báltico",
-      "Mar Muerto"
+      "Integridad",
+      "SQL injection",
+      "Cifrado asimétrico",
+      "Hash"
     ],
     "correct": 1,
-    "explanation": "El Mar Caspio es un lago endorreico de agua salobre con 371,000 km²."
+    "km": 1,
+    "explanation": "Respuesta correcta: SQL injection."
   },
   {
     "id": 25,
-    "category": "geografia",
-    "km": 1,
-    "question": "¿Qué cuerpo de agua baña el litoral oriental de México?",
+    "category": "ciberseguridad",
+    "question": "¿Qué concepto induce acciones usando una sesión activa?",
     "options": [
-      "Océano Pacífico",
-      "Golfo de México y Mar Caribe",
-      "Mar del Norte",
-      "Océano Índico"
+      "Firma digital",
+      "CSRF",
+      "Malware",
+      "Gusano"
     ],
     "correct": 1,
-    "explanation": "El Golfo de México y el Caribe forman la costa este de la República."
+    "km": 1,
+    "explanation": "Respuesta correcta: CSRF."
   },
   {
     "id": 26,
-    "category": "geografia",
-    "km": 2,
-    "question": "¿En qué país se encuentra la ciudad arqueológica de Petra tallada en roca?",
+    "category": "ciberseguridad",
+    "question": "¿Qué concepto explota una falla aún sin corrección disponible?",
     "options": [
-      "Egipto",
-      "Jordania",
-      "Turquía",
-      "Líbano"
+      "VPN",
+      "Zero day",
+      "Escaneo de puertos",
+      "SIEM"
     ],
     "correct": 1,
-    "explanation": "Petra fue la capital del reino nabateo en la actual Jordania."
+    "km": 1,
+    "explanation": "Respuesta correcta: Zero day."
   },
   {
     "id": 27,
-    "category": "geografia",
-    "km": 1,
-    "question": "¿Cuál es el país más poblado de la Tierra actualmente?",
+    "category": "ciberseguridad",
+    "question": "¿Qué concepto corrige vulnerabilidades de software?",
     "options": [
-      "India",
-      "China",
-      "Estados Unidos",
-      "Indonesia"
+      "Parche de seguridad",
+      "Disponibilidad",
+      "Riesgo",
+      "SOC"
     ],
     "correct": 0,
-    "explanation": "La India superó a China en población en 2023 con más de 1,430 millones de habitantes."
+    "km": 1,
+    "explanation": "Respuesta correcta: Parche de seguridad."
   },
   {
     "id": 28,
-    "category": "geografia",
-    "km": 2,
-    "question": "¿Cuál es la capital de España?",
+    "category": "ciberseguridad",
+    "question": "¿Qué concepto impide modificar respaldos durante un periodo?",
     "options": [
-      "Barcelona",
-      "Sevilla",
-      "Madrid",
-      "Valencia"
+      "Copia inmutable",
+      "SOC",
+      "XSS",
+      "Ransomware"
     ],
-    "correct": 2,
-    "explanation": "Madrid es la capital de España desde 1561 con Felipe II."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: Copia inmutable."
   },
   {
     "id": 29,
-    "category": "geografia",
-    "km": 3,
-    "question": "¿En qué océano se ubica la Fosa de las Marianas, la más profunda del planeta?",
+    "category": "ciberseguridad",
+    "question": "¿Qué concepto separa zonas para limitar movimientos laterales?",
     "options": [
-      "Océano Atlántico",
-      "Océano Índico",
-      "Océano Pacífico",
-      "Océano Ártico"
+      "Segmentación",
+      "Copia inmutable",
+      "SAST",
+      "DDoS"
     ],
-    "correct": 2,
-    "explanation": "La Fosa de las Marianas alcanza casi 11,000 metros bajo el nivel del mar en el Pacífico."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: Segmentación."
   },
   {
     "id": 30,
-    "category": "geografia",
-    "km": 2,
-    "question": "¿Qué río atraviesa la ciudad de París?",
+    "category": "ciberseguridad",
+    "question": "¿Qué concepto representa permisos de acceso temporales?",
     "options": [
-      "Río Sena",
-      "Río Rin",
-      "Río Ródano",
-      "Río Loira"
+      "TLS",
+      "Segmentación",
+      "Vulnerabilidad",
+      "Token de acceso"
     ],
-    "correct": 0,
-    "explanation": "El río Sena divide a la capital francesa."
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Token de acceso."
   },
   {
     "id": 31,
-    "category": "geografia",
-    "km": 3,
-    "question": "¿Cuál es la capital oficial de Turquía?",
+    "category": "ciberseguridad",
+    "question": "¿Qué concepto verifica la identidad de una entidad?",
     "options": [
-      "Estambul",
-      "Ankara",
-      "Esmirna",
-      "Bursa"
+      "MFA",
+      "Ransomware",
+      "Autenticación",
+      "TLS"
     ],
-    "correct": 1,
-    "explanation": "Ankara fue declarada capital por Atatürk en 1923."
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: Autenticación."
   },
   {
     "id": 32,
-    "category": "geografia",
-    "km": 1,
-    "question": "¿En qué estado mexicano se ubica Chichén Itzá?",
+    "category": "ciberseguridad",
+    "question": "¿Qué concepto se identifica porque determina las acciones permitidas?",
     "options": [
-      "Quintana Roo",
-      "Yucatán",
-      "Campeche",
-      "Chiapas"
+      "Parche de seguridad",
+      "Certificado digital",
+      "SAST",
+      "Autorización"
     ],
-    "correct": 1,
-    "explanation": "Chichén Itzá se sitúa en la península de Yucatán."
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Autorización."
   },
   {
     "id": 33,
-    "category": "geografia",
-    "km": 2,
-    "question": "¿Cuál es el río más caudaloso del mundo?",
+    "category": "ciberseguridad",
+    "question": "¿Qué concepto revisa controles y evidencias de seguridad?",
     "options": [
-      "Río Nilo",
-      "Río Amazonas",
-      "Río Yangtsé",
-      "Río Misisipi"
+      "HTTPS",
+      "Integridad",
+      "Auditoría",
+      "Ingeniería social"
     ],
-    "correct": 1,
-    "explanation": "El río Amazonas vierte más agua dulce al mar que los siguientes siete ríos combinados."
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: Auditoría."
   },
   {
     "id": 34,
-    "category": "geografia",
-    "km": 3,
-    "question": "¿Cuál es el pico más alto del continente africano?",
+    "category": "ciberseguridad",
+    "question": "¿Qué concepto evalúa seguridad mediante ataques autorizados?",
     "options": [
-      "Monte Kenia",
-      "Kilimanjaro",
-      "Monte Atlas",
-      "Ras Dashen"
+      "Troyano",
+      "Pentesting",
+      "MFA",
+      "Firma digital"
     ],
     "correct": 1,
-    "explanation": "El Kilimanjaro en Tanzania tiene 5,895 metros de altura."
+    "km": 1,
+    "explanation": "Respuesta correcta: Pentesting."
   },
   {
     "id": 35,
-    "category": "geografia",
-    "km": 2,
-    "question": "¿Qué país europeo tiene una reconocible forma de bota en el mapa?",
+    "category": "ciberseguridad",
+    "question": "¿Qué concepto identifica puertos accesibles en un equipo?",
     "options": [
-      "España",
-      "Grecia",
-      "Italia",
-      "Portugal"
+      "Pentesting",
+      "Riesgo",
+      "Escaneo de puertos",
+      "IPS"
     ],
     "correct": 2,
-    "explanation": "La península itálica simula la forma de una bota pateando a Sicilia."
+    "km": 1,
+    "explanation": "Respuesta correcta: Escaneo de puertos."
   },
   {
     "id": 36,
-    "category": "geografia",
-    "km": 1,
-    "question": "¿Cuál es la capital de Francia?",
+    "category": "ciberseguridad",
+    "question": "¿Qué concepto se identifica porque correlaciona eventos de seguridad?",
     "options": [
-      "Marsella",
-      "Lyon",
-      "París",
-      "Niza"
+      "Sal criptográfica",
+      "Fuerza bruta",
+      "Firewall",
+      "SIEM"
     ],
-    "correct": 2,
-    "explanation": "París es la capital de la República Francesa."
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: SIEM."
   },
   {
     "id": 37,
-    "category": "geografia",
-    "km": 2,
-    "question": "¿En qué cordillera montañosa se encuentra el Monte Everest?",
+    "category": "ciberseguridad",
+    "question": "¿Qué concepto se identifica porque supervisa y responde a incidentes?",
     "options": [
-      "Los Andes",
-      "El Cáucaso",
-      "El Himalaya",
-      "Los Urales"
+      "Menor privilegio",
+      "SIEM",
+      "Forense digital",
+      "SOC"
     ],
-    "correct": 2,
-    "explanation": "El Everest se sitúa en la cordillera del Himalaya, en la frontera de Nepal y China."
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: SOC."
   },
   {
     "id": 38,
-    "category": "geografia",
-    "km": 2,
-    "question": "¿Cuál es el estado con mayor superficie territorial de México?",
+    "category": "ciberseguridad",
+    "question": "¿Qué concepto preserva y analiza evidencia digital?",
     "options": [
-      "Sonora",
-      "Coahuila",
-      "Chihuahua",
-      "Durango"
+      "TLS",
+      "Firma digital",
+      "Forense digital",
+      "Phishing"
     ],
     "correct": 2,
-    "explanation": "Chihuahua abarca más de 247,000 km²."
+    "km": 1,
+    "explanation": "Respuesta correcta: Forense digital."
   },
   {
     "id": 39,
-    "category": "geografia",
-    "km": 3,
-    "question": "¿Qué estrecho separa a Alaska (EE.UU.) de Siberia (Rusia)?",
+    "category": "ciberseguridad",
+    "question": "¿Qué concepto se identifica porque documenta el manejo de evidencia?",
     "options": [
-      "Estrecho de Bering",
-      "Estrecho de Malaca",
-      "Estrecho de Magallanes",
-      "Estrecho de Davis"
+      "Alcance",
+      "Cadena de custodia",
+      "Troyano",
+      "Riesgo"
     ],
-    "correct": 0,
-    "explanation": "El estrecho de Bering mide aproximadamente 82 kilómetros de ancho."
+    "correct": 1,
+    "km": 1,
+    "explanation": "Respuesta correcta: Cadena de custodia."
   },
   {
     "id": 40,
-    "category": "geografia",
-    "km": 1,
-    "question": "¿Qué país sudamericano tiene mayor extensión de selva amazónica?",
+    "category": "ciberseguridad",
+    "question": "¿Qué concepto cifra datos durante la comunicación?",
     "options": [
-      "Colombia",
-      "Perú",
-      "Brasil",
-      "Bolivia"
+      "TLS",
+      "Zero day",
+      "Disponibilidad",
+      "DAST"
     ],
-    "correct": 2,
-    "explanation": "Brasil alberga más del 60% de la cuenca amazónica."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: TLS."
   },
   {
     "id": 41,
-    "category": "historia",
-    "km": 1,
-    "question": "¿En qué año inició la Revolución Mexicana con el llamado de Francisco I. Madero?",
+    "category": "ciberseguridad",
+    "question": "¿Qué concepto se identifica porque combina HTTP con protección TLS?",
     "options": [
-      "1810",
-      "1857",
-      "1910",
-      "1917"
+      "Cadena de custodia",
+      "HTTPS",
+      "Ingeniería social",
+      "IPS"
     ],
-    "correct": 2,
-    "explanation": "Madero convocó al levantamiento el 20 de noviembre de 1910."
+    "correct": 1,
+    "km": 1,
+    "explanation": "Respuesta correcta: HTTPS."
   },
   {
     "id": 42,
-    "category": "historia",
-    "km": 2,
-    "question": "¿Quién fue llamado 'El Siervo de la Nación' en el movimiento de Independencia?",
+    "category": "ciberseguridad",
+    "question": "¿Qué concepto vincula una clave pública con una identidad?",
     "options": [
-      "Miguel Hidalgo",
-      "José María Morelos y Pavón",
-      "Vicente Guerrero",
-      "Ignacio Allende"
+      "Certificado digital",
+      "SOC",
+      "DDoS",
+      "CVE"
     ],
-    "correct": 1,
-    "explanation": "Morelos adoptó ese título en los Sentimientos de la Nación de 1813."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: Certificado digital."
   },
   {
     "id": 43,
-    "category": "historia",
-    "km": 1,
-    "question": "¿Qué cultura mesoamericana esculpió las gigantescas cabezas colosales de piedra?",
+    "category": "ciberseguridad",
+    "question": "¿Qué concepto designa software con intención maliciosa?",
     "options": [
-      "Maya",
-      "Mexica",
-      "Olmeca",
-      "Tolteca"
+      "IDS",
+      "Malware",
+      "Ingeniería social",
+      "Parche de seguridad"
     ],
-    "correct": 2,
-    "explanation": "Los olmecas son conocidos como la cultura madre de Mesoamérica."
+    "correct": 1,
+    "km": 1,
+    "explanation": "Respuesta correcta: Malware."
   },
   {
     "id": 44,
-    "category": "historia",
-    "km": 2,
-    "question": "¿Quién fue el primer Presidente de México (1824-1829)?",
+    "category": "ciberseguridad",
+    "question": "¿Qué concepto se identifica porque se presenta como software legítimo?",
     "options": [
-      "Benito Juárez",
-      "Guadalupe Victoria",
-      "Vicente Guerrero",
-      "Antonio López de Santa Anna"
+      "Troyano",
+      "Ingeniería social",
+      "SOC",
+      "Forense digital"
     ],
-    "correct": 1,
-    "explanation": "Guadalupe Victoria gobernó como el primer presidente constitucional."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: Troyano."
   },
   {
     "id": 45,
-    "category": "historia",
-    "km": 1,
-    "question": "¿En qué fecha se conmemora la victoria de México contra las fuerzas francesas en Puebla?",
+    "category": "ciberseguridad",
+    "question": "¿Qué concepto se identifica porque se propaga de forma autónoma?",
     "options": [
-      "16 de Septiembre",
-      "5 de Mayo",
-      "21 de Marzo",
-      "20 de Noviembre"
+      "HTTPS",
+      "Gusano",
+      "IPS",
+      "Firewall"
     ],
     "correct": 1,
-    "explanation": "El 5 de mayo de 1862 el general Ignacio Zaragoza venció en Puebla."
+    "km": 1,
+    "explanation": "Respuesta correcta: Gusano."
   },
   {
     "id": 46,
-    "category": "historia",
-    "km": 2,
-    "question": "¿En qué año se promulgó la actual Constitución Política de México en Querétaro?",
+    "category": "ciberseguridad",
+    "question": "¿Qué concepto agrupa dispositivos controlados remotamente?",
     "options": [
-      "1824",
-      "1857",
-      "1910",
-      "1917"
+      "DDoS",
+      "Integridad",
+      "IDS",
+      "Botnet"
     ],
     "correct": 3,
-    "explanation": "Venustiano Carranza promulgó la Constitución el 5 de febrero de 1917."
+    "km": 1,
+    "explanation": "Respuesta correcta: Botnet."
   },
   {
     "id": 47,
-    "category": "historia",
-    "km": 2,
-    "question": "¿Quién fue la emperatriz de México durante el Segundo Imperio junto a Maximiliano?",
+    "category": "ciberseguridad",
+    "question": "¿Qué concepto se identifica porque describe una debilidad explotable?",
     "options": [
-      "Carlota de Bélgica",
-      "María Antonieta",
-      "Isabel la Católica",
-      "Sor Juana"
+      "Vulnerabilidad",
+      "Integridad",
+      "DDoS",
+      "DAST"
     ],
     "correct": 0,
-    "explanation": "Carlota reinó junto a Maximiliano de Habsburgo entre 1864 y 1867."
+    "km": 1,
+    "explanation": "Respuesta correcta: Vulnerabilidad."
   },
   {
     "id": 48,
-    "category": "historia",
-    "km": 3,
-    "question": "¿En qué año cayó Constantinopla en manos del Imperio Otomano?",
+    "category": "ciberseguridad",
+    "question": "¿Qué concepto representa una posible causa de daño?",
     "options": [
-      "1492",
-      "1453",
-      "1521",
-      "1348"
+      "SIEM",
+      "Menor privilegio",
+      "Amenaza",
+      "Fuerza bruta"
     ],
-    "correct": 1,
-    "explanation": "La caída de Constantinopla en 1453 marcó el fin de la Edad Media."
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: Amenaza."
   },
   {
     "id": 49,
-    "category": "historia",
-    "km": 1,
-    "question": "¿Quién dio el 'Grito de Dolores' la madrugada del 16 de septiembre de 1810?",
+    "category": "ciberseguridad",
+    "question": "¿Qué concepto combina probabilidad e impacto de daño?",
     "options": [
-      "Ignacio Allende",
-      "Miguel Hidalgo y Costilla",
-      "Juan Aldama",
-      "Mariano Abasolo"
+      "HTTPS",
+      "Hash",
+      "Firma digital",
+      "Riesgo"
     ],
-    "correct": 1,
-    "explanation": "Miguel Hidalgo inició la lucha de Independencia en Dolores, Guanajuato."
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Riesgo."
   },
   {
     "id": 50,
-    "category": "historia",
-    "km": 2,
-    "question": "¿En qué año concluyó la Segunda Guerra Mundial?",
+    "category": "ciberseguridad",
+    "question": "¿Qué concepto identifica públicamente una vulnerabilidad?",
     "options": [
-      "1939",
-      "1942",
-      "1945",
-      "1953"
+      "Vulnerabilidad",
+      "SQL injection",
+      "HTTPS",
+      "CVE"
     ],
-    "correct": 2,
-    "explanation": "Terminó en 1945 con la capitulación de Alemania y Japón."
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: CVE."
   },
   {
     "id": 51,
-    "category": "historia",
-    "km": 3,
-    "question": "¿Qué civilización precolombina erigió la ciudadela de Machu Picchu en los Andes?",
+    "category": "redes",
+    "question": "¿Qué concepto reenvía paquetes entre redes distintas?",
     "options": [
-      "Azteca",
-      "Maya",
-      "Inca",
-      "Moche"
+      "LAN",
+      "Wi-Fi",
+      "Router",
+      "WPA3"
     ],
     "correct": 2,
-    "explanation": "Los incas la edificaron en el siglo XV bajo el mandato del inca Pachacútec."
+    "km": 1,
+    "explanation": "Respuesta correcta: Router."
   },
   {
     "id": 52,
-    "category": "historia",
-    "km": 2,
-    "question": "¿Quién fue el líder agrario revolucionario del sur con el lema 'Tierra y Libertad'?",
+    "category": "redes",
+    "question": "¿Qué concepto conecta equipos dentro de una red local?",
     "options": [
-      "Pancho Villa",
-      "Emiliano Zapata",
-      "Álvaro Obregón",
-      "Venustiano Carranza"
+      "Capa de presentación",
+      "Capa de aplicación",
+      "HTTPS",
+      "Switch"
     ],
-    "correct": 1,
-    "explanation": "Emiliano Zapata encabezó el Ejército Libertador del Sur."
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Switch."
   },
   {
     "id": 53,
-    "category": "historia",
-    "km": 1,
-    "question": "¿Qué presidente de México proclamó que 'El respeto al derecho ajeno es la paz'?",
+    "category": "redes",
+    "question": "¿Qué concepto identifica una interfaz a nivel de enlace?",
     "options": [
-      "Lázaro Cárdenas",
-      "Benito Juárez",
-      "Francisco I. Madero",
-      "Porfirio Díaz"
+      "VLAN",
+      "Dirección MAC",
+      "Loopback",
+      "TCP"
     ],
     "correct": 1,
-    "explanation": "Benito Juárez lo pronunció tras el triunfo de la República en 1867."
+    "km": 1,
+    "explanation": "Respuesta correcta: Dirección MAC."
   },
   {
     "id": 54,
-    "category": "historia",
-    "km": 2,
-    "question": "¿En qué año decretó el general Lázaro Cárdenas la Expropiación Petrolera en México?",
+    "category": "redes",
+    "question": "¿Qué concepto identifica un dispositivo en una red lógica?",
     "options": [
-      "1917",
-      "1938",
-      "1945",
-      "1952"
+      "Ping",
+      "Fibra óptica",
+      "Dirección IP",
+      "IPv6"
     ],
-    "correct": 1,
-    "explanation": "Fue decretada el 18 de marzo de 1938."
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: Dirección IP."
   },
   {
     "id": 55,
-    "category": "historia",
-    "km": 3,
-    "question": "¿Quién fue el primer emperador de Roma, antes llamado Octavio?",
+    "category": "redes",
+    "question": "¿Qué concepto traduce nombres de dominio a direcciones IP?",
     "options": [
-      "Julio César",
-      "César Augusto",
-      "Nerón",
-      "Marco Aurelio"
+      "DNS",
+      "Traceroute",
+      "Puerta de enlace",
+      "Dirección MAC"
     ],
-    "correct": 1,
-    "explanation": "Augusto gobernó desde el 27 a.C. iniciando la era imperial romana."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: DNS."
   },
   {
     "id": 56,
-    "category": "historia",
-    "km": 2,
-    "question": "¿Qué tratado puso fin a la guerra de 1846-1848 entre México y Estados Unidos?",
+    "category": "redes",
+    "question": "¿Qué concepto asigna automáticamente parámetros de red?",
     "options": [
-      "Tratado de Velasco",
-      "Tratado de Guadalupe Hidalgo",
-      "Tratado McLane-Ocampo",
-      "Tratado de Bucareli"
+      "Patch panel",
+      "WPA3",
+      "DHCP",
+      "Pérdida de paquetes"
     ],
-    "correct": 1,
-    "explanation": "El Tratado de Guadalupe Hidalgo se firmó el 2 de febrero de 1848."
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: DHCP."
   },
   {
     "id": 57,
-    "category": "historia",
-    "km": 1,
-    "question": "¿En qué año llegó Cristóbal Colón a América?",
+    "category": "redes",
+    "question": "¿Qué concepto ofrece transporte confiable y orientado a conexión?",
     "options": [
-      "1492",
-      "1519",
-      "1521",
-      "1453"
+      "Puerta de enlace",
+      "TCP",
+      "VLAN",
+      "Capa física"
     ],
-    "correct": 0,
-    "explanation": "Colón desembarcó el 12 de octubre de 1492 en la isla de Guanahani."
+    "correct": 1,
+    "km": 1,
+    "explanation": "Respuesta correcta: TCP."
   },
   {
     "id": 58,
-    "category": "historia",
-    "km": 2,
-    "question": "¿Qué emperador francés conquistó gran parte de Europa a inicios del siglo XIX?",
+    "category": "redes",
+    "question": "¿Qué concepto se identifica porque transporta datagramas sin conexión?",
     "options": [
-      "Luis XIV",
-      "Napoleón Bonaparte",
-      "Carlomagno",
-      "Felipe Augusto"
+      "Patch panel",
+      "Puerta de enlace",
+      "UDP",
+      "Máscara de subred"
     ],
-    "correct": 1,
-    "explanation": "Napoleón se coronó emperador en 1804 y reformó el derecho moderno."
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: UDP."
   },
   {
     "id": 59,
-    "category": "historia",
-    "km": 2,
-    "question": "¿En qué año cayó Tenochtitlan en poder de los conquistadores españoles?",
+    "category": "redes",
+    "question": "¿Qué concepto se identifica porque transfiere recursos de la web?",
     "options": [
-      "1492",
-      "1519",
-      "1521",
-      "1535"
+      "Capa de enlace",
+      "WPA3",
+      "HTTP",
+      "Puerto 53"
     ],
     "correct": 2,
-    "explanation": "El 13 de agosto de 1521 cayó la capital mexica tras semanas de asedio."
+    "km": 1,
+    "explanation": "Respuesta correcta: HTTP."
   },
   {
     "id": 60,
-    "category": "historia",
-    "km": 3,
-    "question": "¿Quién fue el último tlatoani y defensor de México-Tenochtitlan?",
+    "category": "redes",
+    "question": "¿Qué concepto se identifica porque protege HTTP mediante TLS?",
     "options": [
-      "Moctezuma II",
-      "Cuitláhuac",
-      "Cuauhtémoc",
-      "Ahízotl"
+      "Puerto 53",
+      "HTTPS",
+      "Latencia",
+      "Loopback"
     ],
-    "correct": 2,
-    "explanation": "Cuauhtémoc fue apresado el 13 de agosto de 1521 defendiendo su ciudad."
+    "correct": 1,
+    "km": 1,
+    "explanation": "Respuesta correcta: HTTPS."
   },
   {
     "id": 61,
-    "category": "historia",
-    "km": 1,
-    "question": "¿En qué año cayó el Muro de Berlín?",
+    "category": "redes",
+    "question": "¿Qué concepto se identifica porque permite acceso remoto cifrado?",
     "options": [
-      "1975",
-      "1989",
-      "1991",
-      "2000"
+      "SSH",
+      "Switch",
+      "WLAN",
+      "Pérdida de paquetes"
     ],
-    "correct": 1,
-    "explanation": "El 9 de noviembre de 1989 cayó el muro que dividía a Alemania."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: SSH."
   },
   {
     "id": 62,
-    "category": "historia",
-    "km": 2,
-    "question": "¿Quién encabezó la lucha de resistencia pacífica por la independencia de la India?",
+    "category": "redes",
+    "question": "¿Qué concepto transfiere archivos sin cifrado por defecto?",
     "options": [
-      "Jawaharlal Nehru",
-      "Mahatma Gandhi",
-      "Subhas Chandra Bose",
-      "Rabindranath Tagore"
+      "FTP",
+      "IPv6",
+      "Pérdida de paquetes",
+      "SSID"
     ],
-    "correct": 1,
-    "explanation": "Mahatma Gandhi lideró la desobediencia civil y no violencia."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: FTP."
   },
   {
     "id": 63,
-    "category": "historia",
-    "km": 2,
-    "question": "¿Quién fue conocido como 'El Centauro del Norte' en la Revolución Mexicana?",
+    "category": "redes",
+    "question": "¿Qué concepto transporta mensajes de control y diagnóstico?",
     "options": [
-      "Pancho Villa",
-      "Felipe Ángeles",
-      "Pascual Orozco",
-      "Rodolfo Fierro"
+      "Capa de red",
+      "WLAN",
+      "Capa de enlace",
+      "ICMP"
     ],
-    "correct": 0,
-    "explanation": "Doroteo Arango (Pancho Villa) comandó la célebre División del Norte."
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: ICMP."
   },
   {
     "id": 64,
-    "category": "historia",
-    "km": 2,
-    "question": "¿Qué reina gobernó Gran Bretaña durante 63 años en el siglo XIX?",
+    "category": "redes",
+    "question": "¿Qué concepto relaciona IPv4 con direcciones MAC locales?",
     "options": [
-      "Isabel I",
-      "Reina Victoria",
-      "Reina Ana",
-      "María Antonieta"
+      "ARP",
+      "LAN",
+      "Duplex completo",
+      "Capa física"
     ],
-    "correct": 1,
-    "explanation": "La reina Victoria definió la Era Victoriana de 1837 a 1901."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: ARP."
   },
   {
     "id": 65,
-    "category": "historia",
-    "km": 1,
-    "question": "¿Quién fue la 'Corregidora' de Querétaro que avisó del descubrimiento de la conspiración de 1810?",
+    "category": "redes",
+    "question": "¿Qué concepto se identifica porque traduce direcciones entre redes?",
     "options": [
-      "Josefa Ortiz de Domínguez",
-      "Leona Vicario",
-      "Sor Juana",
-      "Margarita Maza"
+      "Capa de red",
+      "Puerto 22",
+      "NAT",
+      "Puerto 443"
     ],
-    "correct": 0,
-    "explanation": "Doña Josefa Ortiz alertó a Ignacio Pérez para advertir a Hidalgo y Allende."
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: NAT."
   },
   {
     "id": 66,
-    "category": "historia",
-    "km": 2,
-    "question": "¿En qué barco zarpó Fidel Castro desde Tuxpan rumbo a Cuba en 1956?",
+    "category": "redes",
+    "question": "¿Qué concepto divide lógicamente una red conmutada?",
     "options": [
-      "Victoria",
-      "Yate Granma",
-      "Santa María",
-      "Potemkin"
+      "VLAN",
+      "HTTPS",
+      "NAT",
+      "Patch panel"
     ],
-    "correct": 1,
-    "explanation": "El Granma zarpó con 82 guerrilleros el 25 de noviembre de 1956."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: VLAN."
   },
   {
     "id": 67,
-    "category": "historia",
-    "km": 1,
-    "question": "¿Qué faraona gobernó Egipto y fue famosa por su relación con Julio César y Marco Antonio?",
+    "category": "redes",
+    "question": "¿Qué concepto conecta dispositivos en un área local?",
     "options": [
-      "Nefertiti",
-      "Cleopatra VII",
-      "Hatshepsut",
-      "Nefertari"
+      "DHCP",
+      "Patch panel",
+      "LAN",
+      "Capa de transporte"
     ],
-    "correct": 1,
-    "explanation": "Cleopatra VII fue la última gobernante de la dinastía ptolemaica."
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: LAN."
   },
   {
     "id": 68,
-    "category": "historia",
-    "km": 2,
-    "question": "¿En qué año se firmó la Declaración de Independencia de los Estados Unidos?",
+    "category": "redes",
+    "question": "¿Qué concepto se identifica porque conecta redes a grandes distancias?",
     "options": [
-      "1776",
-      "1789",
-      "1804",
-      "1812"
+      "WAN",
+      "Wi-Fi",
+      "Switch",
+      "Jitter"
     ],
     "correct": 0,
-    "explanation": "El 4 de julio de 1776 en Filadelfia."
+    "km": 1,
+    "explanation": "Respuesta correcta: WAN."
   },
   {
     "id": 69,
-    "category": "historia",
-    "km": 3,
-    "question": "¿Qué pueblo mesopotámico inventó la escritura cuneiforme?",
+    "category": "redes",
+    "question": "¿Qué concepto utiliza radio para conectar una red local?",
     "options": [
-      "Egipcios",
-      "Sumerios",
-      "Fenicios",
-      "Persas"
+      "WLAN",
+      "WAN",
+      "Ancho de banda",
+      "WPA3"
     ],
-    "correct": 1,
-    "explanation": "Los sumerios desarrollaron la escritura sobre tablillas de arcilla hacia el 3200 a.C."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: WLAN."
   },
   {
     "id": 70,
-    "category": "historia",
-    "km": 2,
-    "question": "¿Quién fue el célebre rey de los hunos conocido como 'El Azote de Dios'?",
+    "category": "redes",
+    "question": "¿Qué concepto permite conexión inalámbrica a una red local?",
     "options": [
-      "Atila",
-      "Gengis Kan",
-      "Alarico",
-      "Odoacro"
+      "IPv4",
+      "Wi-Fi",
+      "Capa de presentación",
+      "HTTPS"
     ],
-    "correct": 0,
-    "explanation": "Atila aterrorizó tanto al Imperio Romano de Oriente como al de Occidente."
+    "correct": 1,
+    "km": 1,
+    "explanation": "Respuesta correcta: Wi-Fi."
   },
   {
     "id": 71,
-    "category": "historia",
-    "km": 2,
-    "question": "¿Qué líder británico guió a su nación durante la Segunda Guerra Mundial prometiendo sangre, esfuerzo y lágrimas?",
+    "category": "redes",
+    "question": "¿Qué concepto protege redes inalámbricas modernas?",
     "options": [
-      "Neville Chamberlain",
-      "Winston Churchill",
-      "Clement Attlee",
-      "Anthony Eden"
+      "WPA3",
+      "MTU",
+      "WLAN",
+      "Ancho de banda"
     ],
-    "correct": 1,
-    "explanation": "Winston Churchill fue primer ministro del Reino Unido en los momentos más oscuros de la guerra."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: WPA3."
   },
   {
     "id": 72,
-    "category": "historia",
-    "km": 2,
-    "question": "¿En qué año estalló la Primera Guerra Mundial tras el atentado de Sarajevo?",
+    "category": "redes",
+    "question": "¿Qué concepto organiza las comunicaciones en siete capas?",
     "options": [
-      "1912",
-      "1914",
-      "1917",
-      "1939"
+      "Router",
+      "HTTP",
+      "Modelo OSI",
+      "Punto de acceso"
     ],
-    "correct": 1,
-    "explanation": "Comenzó en el verano de 1914 y duró hasta noviembre de 1918."
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: Modelo OSI."
   },
   {
     "id": 73,
-    "category": "historia",
-    "km": 1,
-    "question": "¿Qué militar gobernó México de forma casi ininterrumpida de 1876 a 1911?",
+    "category": "redes",
+    "question": "¿Qué concepto se identifica porque transmite bits mediante señales?",
     "options": [
-      "Benito Juárez",
-      "Porfirio Díaz",
-      "Santa Anna",
-      "Victoriano Huerta"
+      "Capa física",
+      "WLAN",
+      "Router",
+      "Par trenzado"
     ],
-    "correct": 1,
-    "explanation": "El Porfiriato duró más de tres décadas hasta el estallido revolucionario."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: Capa física."
   },
   {
     "id": 74,
-    "category": "historia",
-    "km": 2,
-    "question": "¿Qué general cartaginés cruzó los Alpes con elefantes de guerra para desafiar a Roma?",
+    "category": "redes",
+    "question": "¿Qué concepto se identifica porque maneja tramas y direcciones MAC?",
     "options": [
-      "Aníbal Barca",
-      "Amílcar",
-      "Asdrúbal",
-      "Escipión"
+      "Capa de enlace",
+      "SSID",
+      "IPv6",
+      "Modelo OSI"
     ],
     "correct": 0,
-    "explanation": "Aníbal protagonizó una de las mayores hazañas bélicas de la antigüedad."
+    "km": 1,
+    "explanation": "Respuesta correcta: Capa de enlace."
   },
   {
     "id": 75,
-    "category": "historia",
-    "km": 1,
-    "question": "¿En qué año alunizó por primera vez el ser humano con la misión Apolo 11?",
+    "category": "redes",
+    "question": "¿Qué concepto se identifica porque encamina paquetes entre redes?",
     "options": [
-      "1965",
-      "1969",
-      "1972",
-      "1975"
+      "Puerto 22",
+      "Ping",
+      "TCP",
+      "Capa de red"
     ],
-    "correct": 1,
-    "explanation": "Neil Armstrong y Buzz Aldrin caminaron sobre la Luna el 20 de julio de 1969."
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Capa de red."
   },
   {
     "id": 76,
-    "category": "arte",
-    "km": 1,
-    "question": "¿Quién escribió la célebre novela 'Cien años de soledad'?",
+    "category": "redes",
+    "question": "¿Qué concepto comunica procesos de extremo a extremo?",
     "options": [
-      "Mario Vargas Llosa",
-      "Gabriel García Márquez",
-      "Julio Cortázar",
-      "Carlos Fuentes"
+      "Ancho de banda",
+      "Capa de transporte",
+      "Wi-Fi",
+      "ICMP"
     ],
     "correct": 1,
-    "explanation": "García Márquez la publicó en 1967 ambientada en el mítico Macondo."
+    "km": 1,
+    "explanation": "Respuesta correcta: Capa de transporte."
   },
   {
     "id": 77,
-    "category": "arte",
-    "km": 1,
-    "question": "¿Qué pintora mexicana vivió en la célebre 'Casa Azul' de Coyoacán?",
+    "category": "redes",
+    "question": "¿Qué concepto administra sesiones de comunicación?",
     "options": [
-      "María Izquierdo",
-      "Leonora Carrington",
-      "Frida Kahlo",
-      "Remedios Varo"
+      "Puerta de enlace",
+      "Jitter",
+      "Fibra óptica",
+      "Capa de sesión"
     ],
-    "correct": 2,
-    "explanation": "Frida Kahlo nació, creó gran parte de su obra y falleció en la Casa Azul."
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Capa de sesión."
   },
   {
     "id": 78,
-    "category": "arte",
-    "km": 2,
-    "question": "¿Quién pintó los frescos de la bóveda de la Capilla Sixtina?",
+    "category": "redes",
+    "question": "¿Qué concepto traduce formatos y representa datos?",
     "options": [
-      "Leonardo da Vinci",
-      "Rafael Sanzio",
-      "Miguel Ángel",
-      "Donatello"
+      "WPA3",
+      "Dirección MAC",
+      "Capa de presentación",
+      "Dirección IP"
     ],
     "correct": 2,
-    "explanation": "Miguel Ángel pintó la Creación de Adán y el Juicio Final en el Vaticano."
+    "km": 1,
+    "explanation": "Respuesta correcta: Capa de presentación."
   },
   {
     "id": 79,
-    "category": "arte",
-    "km": 2,
-    "question": "¿Qué poeta novohispana escribió 'Hombres necios que acusáis a la mujer sin razón'?",
+    "category": "redes",
+    "question": "¿Qué concepto ofrece servicios de red a aplicaciones?",
     "options": [
-      "Sor Juana Inés de la Cruz",
-      "Rosario Castellanos",
-      "Elena Garro",
-      "Concha Urquiza"
+      "Capa de sesión",
+      "Traceroute",
+      "Capa de aplicación",
+      "Router"
     ],
-    "correct": 0,
-    "explanation": "Sor Juana Inés de la Cruz es la mayor figura literaria del barroco hispanoamericano."
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: Capa de aplicación."
   },
   {
     "id": 80,
-    "category": "arte",
-    "km": 2,
-    "question": "¿Quién escribió 'Don Quijote de la Mancha'?",
+    "category": "redes",
+    "question": "¿Qué concepto identifica el puerto habitual de HTTPS?",
     "options": [
-      "Lope de Vega",
-      "Francisco de Quevedo",
-      "Miguel de Cervantes Saavedra",
-      "Calderón de la Barca"
+      "Capa de sesión",
+      "SSID",
+      "HTTPS",
+      "Puerto 443"
     ],
-    "correct": 2,
-    "explanation": "Cervantes publicó la primera parte en 1605."
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Puerto 443."
   },
   {
     "id": 81,
-    "category": "arte",
-    "km": 1,
-    "question": "¿Qué escritor mexicano ganó el Premio Nobel de Literatura en 1990?",
+    "category": "redes",
+    "question": "¿Qué concepto identifica el puerto habitual de DNS?",
     "options": [
-      "Juan Rulfo",
-      "Octavio Paz",
-      "Carlos Fuentes",
-      "José Emilio Pacheco"
+      "Fibra óptica",
+      "Puerto 53",
+      "Ping",
+      "Router"
     ],
     "correct": 1,
-    "explanation": "Octavio Paz, autor de 'El laberinto de la soledad', fue laureado en 1990."
+    "km": 1,
+    "explanation": "Respuesta correcta: Puerto 53."
   },
   {
     "id": 82,
-    "category": "arte",
-    "km": 2,
-    "question": "¿Quién es el autor de las obras maestras 'Pedro Páramo' y 'El llano en llamas'?",
+    "category": "redes",
+    "question": "¿Qué concepto identifica el puerto habitual de SSH?",
     "options": [
-      "Juan Rulfo",
-      "Alfonso Reyes",
-      "Jaime Sabines",
-      "Amado Nervo"
+      "Puerto 22",
+      "Puerta de enlace",
+      "Capa de transporte",
+      "Modelo OSI"
     ],
     "correct": 0,
-    "explanation": "Juan Rulfo revolucionó la narrativa moderna en español con estas dos obras."
+    "km": 1,
+    "explanation": "Respuesta correcta: Puerto 22."
   },
   {
     "id": 83,
-    "category": "arte",
-    "km": 3,
-    "question": "¿Quién esculpió 'El Pensador'?",
+    "category": "redes",
+    "question": "¿Qué concepto separa la parte de red de la de host?",
     "options": [
-      "Auguste Rodin",
-      "Gian Lorenzo Bernini",
-      "Antonio Canova",
-      "Alberto Giacometti"
+      "SSH",
+      "Capa de presentación",
+      "Dirección IP",
+      "Máscara de subred"
     ],
-    "correct": 0,
-    "explanation": "Rodin diseñó 'El Pensador' como figura central de Las Puertas del Infierno."
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Máscara de subred."
   },
   {
     "id": 84,
-    "category": "arte",
-    "km": 2,
-    "question": "¿Qué pintor neerlandés pintó 'La noche estrellada' y 'Los girasoles'?",
+    "category": "redes",
+    "question": "¿Qué concepto se identifica porque conduce tráfico hacia otras redes?",
     "options": [
-      "Rembrandt",
-      "Vincent van Gogh",
-      "Johannes Vermeer",
-      "Claude Monet"
+      "Puerta de enlace",
+      "Patch panel",
+      "Capa de sesión",
+      "Modelo OSI"
     ],
-    "correct": 1,
-    "explanation": "Van Gogh es uno de los máximos exponentes del postimpresionismo."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: Puerta de enlace."
   },
   {
     "id": 85,
-    "category": "arte",
-    "km": 1,
-    "question": "¿Quién pintó la famosa 'Mona Lisa' (La Gioconda)?",
+    "category": "redes",
+    "question": "¿Qué concepto se identifica porque utiliza direcciones de 128 bits?",
     "options": [
-      "Miguel Ángel",
-      "Leonardo da Vinci",
-      "Sandro Botticelli",
-      "Tiziano"
+      "IPv6",
+      "ICMP",
+      "Puerto 443",
+      "Capa física"
     ],
-    "correct": 1,
-    "explanation": "Leonardo da Vinci la pintó a principios del siglo XVI y se exhibe en el Louvre."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: IPv6."
   },
   {
     "id": 86,
-    "category": "arte",
-    "km": 2,
-    "question": "¿Qué dramaturgo inglés escribió 'Hamlet', 'Macbeth' y 'Otelo'?",
+    "category": "redes",
+    "question": "¿Qué concepto se identifica porque utiliza direcciones de 32 bits?",
     "options": [
-      "Charles Dickens",
-      "William Shakespeare",
-      "Oscar Wilde",
-      "George Orwell"
+      "IPv4",
+      "SSH",
+      "Capa de red",
+      "WAN"
     ],
-    "correct": 1,
-    "explanation": "Shakespeare es considerado el más grande escritor de la lengua inglesa."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: IPv4."
   },
   {
     "id": 87,
-    "category": "arte",
-    "km": 3,
-    "question": "¿Qué pintor español pintó el célebre cuadro 'Guernica' en 1937?",
+    "category": "redes",
+    "question": "¿Qué concepto comprueba conectividad mediante ICMP?",
     "options": [
-      "Salvador Dalí",
-      "Pablo Picasso",
-      "Joan Miró",
-      "Francisco de Goya"
+      "LAN",
+      "Dirección IP",
+      "Capa de sesión",
+      "Ping"
     ],
-    "correct": 1,
-    "explanation": "Picasso plasmó el horror del bombardeo alemán sobre la villa vasca de Guernica."
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Ping."
   },
   {
     "id": 88,
-    "category": "arte",
-    "km": 2,
-    "question": "¿Quién compuso 'Las bodas de Fígaro' y 'La flauta mágica'?",
+    "category": "redes",
+    "question": "¿Qué concepto se identifica porque muestra saltos hacia un destino?",
     "options": [
-      "Beethoven",
-      "Mozart",
-      "Bach",
-      "Chopin"
+      "Capa de transporte",
+      "TCP",
+      "Traceroute",
+      "Capa de presentación"
     ],
-    "correct": 1,
-    "explanation": "Wolfgang Amadeus Mozart compuso obras cumbres del clasicismo musical."
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: Traceroute."
   },
   {
     "id": 89,
-    "category": "arte",
-    "km": 1,
-    "question": "¿Qué muralista mexicano pintó los murales de Palacio Nacional y fue esposo de Frida Kahlo?",
+    "category": "redes",
+    "question": "¿Qué concepto se identifica porque expresa capacidad de transmisión?",
     "options": [
-      "David Alfaro Siqueiros",
-      "José Clemente Orozco",
-      "Diego Rivera",
-      "Rufino Tamayo"
+      "Ancho de banda",
+      "MTU",
+      "LAN",
+      "Pérdida de paquetes"
     ],
-    "correct": 2,
-    "explanation": "Diego Rivera reflejó la historia viva de México en majestuosos murales públicos."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: Ancho de banda."
   },
   {
     "id": 90,
-    "category": "arte",
-    "km": 2,
-    "question": "¿En qué museo de París se encuentra la famosa escultura 'Venus de Milo'?",
+    "category": "redes",
+    "question": "¿Qué concepto se identifica porque mide el retraso de transmisión?",
     "options": [
-      "Museo de Orsay",
-      "Museo del Louvre",
-      "Centro Pompidou",
-      "Museo Rodin"
+      "Jitter",
+      "Latencia",
+      "Capa de red",
+      "Par trenzado"
     ],
     "correct": 1,
-    "explanation": "La Venus de Milo se halla en el ala Sully del Museo del Louvre."
+    "km": 1,
+    "explanation": "Respuesta correcta: Latencia."
   },
   {
     "id": 91,
-    "category": "arte",
-    "km": 3,
-    "question": "¿Quién escribió la novela distópica '1984' sobre el 'Gran Hermano'?",
+    "category": "redes",
+    "question": "¿Qué concepto se identifica porque mide variaciones del retraso?",
     "options": [
-      "Aldous Huxley",
-      "George Orwell",
-      "Ray Bradbury",
-      "Arthur C. Clarke"
+      "Jitter",
+      "HTTP",
+      "Par trenzado",
+      "Wi-Fi"
     ],
-    "correct": 1,
-    "explanation": "George Orwell la publicó en 1949 advirtiendo sobre el totalitarismo."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: Jitter."
   },
   {
     "id": 92,
-    "category": "arte",
-    "km": 2,
-    "question": "¿Qué compositor alemán concluyó su Novena Sinfonía estando totalmente sordo?",
+    "category": "redes",
+    "question": "¿Qué concepto se identifica porque cuantifica paquetes que no llegan?",
     "options": [
-      "Ludwig van Beethoven",
-      "Johannes Brahms",
-      "Richard Wagner",
-      "Franz Schubert"
+      "HTTPS",
+      "FTP",
+      "Pérdida de paquetes",
+      "HTTP"
     ],
-    "correct": 0,
-    "explanation": "Beethoven compuso la Oda a la Alegría en su etapa final de sordera completa."
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: Pérdida de paquetes."
   },
   {
     "id": 93,
-    "category": "arte",
-    "km": 2,
-    "question": "¿Quién escribió 'La metamorfosis', donde el protagonista despierta convertido en un insecto?",
+    "category": "redes",
+    "question": "¿Qué concepto permite transmitir en ambos sentidos a la vez?",
     "options": [
-      "Franz Kafka",
-      "Albert Camus",
-      "Jean-Paul Sartre",
-      "Hermann Hesse"
+      "Duplex completo",
+      "Capa de aplicación",
+      "Ping",
+      "LAN"
     ],
     "correct": 0,
-    "explanation": "Kafka publicó la historia de Gregorio Samsa en 1915."
+    "km": 1,
+    "explanation": "Respuesta correcta: Duplex completo."
   },
   {
     "id": 94,
-    "category": "arte",
-    "km": 1,
-    "question": "¿Quién escribió la exitosa serie de novelas de 'Harry Potter'?",
+    "category": "redes",
+    "question": "¿Qué concepto se identifica porque transmite señales mediante luz?",
     "options": [
-      "J.R.R. Tolkien",
-      "J.K. Rowling",
-      "C.S. Lewis",
-      "George R.R. Martin"
+      "Fibra óptica",
+      "Patch panel",
+      "DHCP",
+      "Ping"
     ],
-    "correct": 1,
-    "explanation": "J.K. Rowling creó el universo del joven mago en Hogwarts."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: Fibra óptica."
   },
   {
     "id": 95,
-    "category": "arte",
-    "km": 2,
-    "question": "¿Qué poeta mexicano es autor del célebre poema 'Los amorosos'?",
+    "category": "redes",
+    "question": "¿Qué concepto emplea pares de conductores trenzados?",
     "options": [
-      "Jaime Sabines",
-      "Octavio Paz",
-      "José Gorostiza",
-      "Manuel Acuña"
+      "Máscara de subred",
+      "Capa de aplicación",
+      "VLAN",
+      "Par trenzado"
     ],
-    "correct": 0,
-    "explanation": "El chiapaneco Jaime Sabines escribió: 'Los amorosos callan. El amor es el silencio más fino...'"
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Par trenzado."
   },
   {
     "id": 96,
-    "category": "arte",
-    "km": 3,
-    "question": "¿Quién pintó 'El Grito' en 1893?",
+    "category": "redes",
+    "question": "¿Qué concepto organiza terminaciones del cableado?",
     "options": [
-      "Gustav Klimt",
-      "Edvard Munch",
-      "Egon Schiele",
-      "Paul Cézanne"
+      "Patch panel",
+      "Dirección IP",
+      "UDP",
+      "ARP"
     ],
-    "correct": 1,
-    "explanation": "El pintor noruego Edvard Munch es el autor de este ícono del expresionismo."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: Patch panel."
   },
   {
     "id": 97,
-    "category": "arte",
-    "km": 2,
-    "question": "¿Quién es el autor de la hermosa fábula 'El Principito'?",
+    "category": "redes",
+    "question": "¿Qué concepto conecta clientes inalámbricos a una red?",
     "options": [
-      "Antoine de Saint-Exupéry",
-      "Victor Hugo",
-      "Marcel Proust",
-      "Julio Verne"
+      "Dirección MAC",
+      "ICMP",
+      "Par trenzado",
+      "Punto de acceso"
     ],
-    "correct": 0,
-    "explanation": "El aviador francés Saint-Exupéry ilustró y escribió este clásico en 1943."
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Punto de acceso."
   },
   {
     "id": 98,
-    "category": "arte",
-    "km": 2,
-    "question": "¿Qué muralista jalisciense pintó 'El hombre en llamas' en el Hospicio Cabañas?",
+    "category": "redes",
+    "question": "¿Qué concepto identifica el nombre de una red Wi-Fi?",
     "options": [
-      "Diego Rivera",
-      "David Alfaro Siqueiros",
-      "José Clemente Orozco",
-      "Dr. Atl"
+      "Puerto 53",
+      "SSID",
+      "DNS",
+      "Capa de red"
     ],
-    "correct": 2,
-    "explanation": "Orozco pintó la cúpula del Cabañas en Guadalajara entre 1936 y 1939."
+    "correct": 1,
+    "km": 1,
+    "explanation": "Respuesta correcta: SSID."
   },
   {
     "id": 99,
-    "category": "arte",
-    "km": 1,
-    "question": "¿Quién escribió 'Veinte mil leguas de viaje submarino'?",
+    "category": "redes",
+    "question": "¿Qué concepto indica el tamaño máximo de una unidad transmitida?",
     "options": [
-      "H.G. Wells",
-      "Julio Verne",
-      "Arthur Conan Doyle",
-      "Robert Louis Stevenson"
+      "Fibra óptica",
+      "Puerta de enlace",
+      "MTU",
+      "Par trenzado"
     ],
-    "correct": 1,
-    "explanation": "Julio Verne anticipó las maravillas del submarino con el Capitán Nemo y el Nautilus."
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: MTU."
   },
   {
     "id": 100,
-    "category": "arte",
-    "km": 2,
-    "question": "¿Quién escribió la célebre novela argentina 'Rayuela'?",
+    "category": "redes",
+    "question": "¿Qué concepto permite probar la pila local de red?",
     "options": [
-      "Jorge Luis Borges",
-      "Julio Cortázar",
-      "Ernesto Sabato",
-      "Adolfo Bioy Casares"
+      "DNS",
+      "Loopback",
+      "VLAN",
+      "MTU"
     ],
     "correct": 1,
-    "explanation": "Julio Cortázar publicó 'Rayuela' en 1963 proponiendo una lectura lúdica y múltiple."
+    "km": 1,
+    "explanation": "Respuesta correcta: Loopback."
   },
   {
     "id": 101,
-    "category": "arte",
-    "km": 2,
-    "question": "¿Quién pintó 'Las Meninas' en el Siglo de Oro español?",
+    "category": "electronica",
+    "question": "¿Qué concepto representa la diferencia de potencial eléctrico?",
     "options": [
-      "Diego Velázquez",
-      "Francisco de Goya",
-      "El Greco",
-      "Murillo"
+      "Cortocircuito",
+      "Circuito abierto",
+      "Voltaje",
+      "Frecuencia"
     ],
-    "correct": 0,
-    "explanation": "Velázquez pintó esta cumbre del arte universal en 1656; está en el Museo del Prado."
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: Voltaje."
   },
   {
     "id": 102,
-    "category": "arte",
-    "km": 3,
-    "question": "¿Quién escribió 'La divina comedia'?",
+    "category": "electronica",
+    "question": "¿Qué concepto se identifica porque mide el flujo de carga eléctrica?",
     "options": [
-      "Dante Alighieri",
-      "Giovanni Boccaccio",
-      "Petrarca",
-      "Maquiavelo"
+      "Corriente",
+      "Corriente continua",
+      "Osciloscopio",
+      "Voltio"
     ],
     "correct": 0,
-    "explanation": "Dante compuso la epopeya guiado por Virgilio y Beatriz a través del más allá."
+    "km": 1,
+    "explanation": "Respuesta correcta: Corriente."
   },
   {
     "id": 103,
-    "category": "arte",
-    "km": 2,
-    "question": "¿Quién escribió 'Frankenstein o el moderno Prometeo' en 1818?",
+    "category": "electronica",
+    "question": "¿Qué concepto se identifica porque se opone al paso de corriente?",
     "options": [
-      "Mary Shelley",
-      "Bram Stoker",
-      "Edgar Allan Poe",
-      "Jane Austen"
+      "Rectificador",
+      "Actuador",
+      "Ley de Ohm",
+      "Resistencia"
     ],
-    "correct": 0,
-    "explanation": "Mary Shelley escribió esta obra fundacional de la ciencia ficción moderna a los 19 años."
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Resistencia."
   },
   {
     "id": 104,
-    "category": "arte",
-    "km": 3,
-    "question": "¿Quién compuso los cuatro conciertos para violín conocidos como 'Las cuatro estaciones'?",
+    "category": "electronica",
+    "question": "¿Qué concepto es la unidad de resistencia eléctrica?",
     "options": [
-      "Antonio Vivaldi",
-      "J.S. Bach",
-      "Händel",
-      "Monteverdi"
+      "Ohmio",
+      "Resistencia",
+      "Cátodo",
+      "BJT"
     ],
     "correct": 0,
-    "explanation": "El compositor barroco veneciano Antonio Vivaldi los publicó en 1725."
+    "km": 1,
+    "explanation": "Respuesta correcta: Ohmio."
   },
   {
     "id": 105,
-    "category": "arte",
-    "km": 2,
-    "question": "¿Quién pintó relojes que se derriten en 'La persistencia de la memoria'?",
+    "category": "electronica",
+    "question": "¿Qué concepto es la unidad de corriente eléctrica?",
     "options": [
-      "Salvador Dalí",
-      "Pablo Picasso",
-      "Joan Miró",
-      "René Magritte"
+      "Microcontrolador",
+      "Amperio",
+      "Ánodo",
+      "Circuito en paralelo"
     ],
-    "correct": 0,
-    "explanation": "El maestro del surrealismo Salvador Dalí la pintó en 1931."
+    "correct": 1,
+    "km": 1,
+    "explanation": "Respuesta correcta: Amperio."
   },
   {
     "id": 106,
-    "category": "ciencia",
-    "km": 1,
-    "question": "¿Cuál es el planeta más grande de nuestro Sistema Solar?",
+    "category": "electronica",
+    "question": "¿Qué concepto es la unidad de diferencia de potencial?",
     "options": [
-      "Saturno",
-      "Júpiter",
-      "Neptuno",
-      "Tierra"
+      "Resistor",
+      "Voltio",
+      "Cortocircuito",
+      "Periodo"
     ],
     "correct": 1,
-    "explanation": "Júpiter tiene más de 1,300 veces el volumen de la Tierra."
+    "km": 1,
+    "explanation": "Respuesta correcta: Voltio."
   },
   {
     "id": 107,
-    "category": "ciencia",
-    "km": 1,
-    "question": "¿Cuál es el símbolo químico del oro en la tabla periódica?",
+    "category": "electronica",
+    "question": "¿Qué concepto se identifica porque es la unidad de potencia eléctrica?",
     "options": [
-      "Ag",
-      "Au",
-      "Fe",
-      "Cu"
+      "Vatio",
+      "Cortocircuito",
+      "Puerta XOR",
+      "ADC"
     ],
-    "correct": 1,
-    "explanation": "El símbolo Au proviene del latín 'aurum'."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: Vatio."
   },
   {
     "id": 108,
-    "category": "ciencia",
-    "km": 2,
-    "question": "¿Qué científico formuló la teoría de la relatividad y la fórmula E = mc²?",
+    "category": "electronica",
+    "question": "¿Qué concepto relaciona voltaje corriente y resistencia?",
     "options": [
-      "Isaac Newton",
-      "Albert Einstein",
-      "Niels Bohr",
-      "Max Planck"
+      "Puerta OR",
+      "Regulador de voltaje",
+      "MOSFET",
+      "Ley de Ohm"
     ],
-    "correct": 1,
-    "explanation": "Albert Einstein formuló la teoría de la relatividad especial y general."
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Ley de Ohm."
   },
   {
     "id": 109,
-    "category": "ciencia",
-    "km": 1,
-    "question": "¿Cuál es el órgano más grande del cuerpo humano?",
+    "category": "electronica",
+    "question": "¿Qué concepto se identifica porque limita la corriente en un circuito?",
     "options": [
-      "El hígado",
-      "La piel",
-      "Los pulmones",
-      "El intestino delgado"
+      "Ohmio",
+      "Resistor",
+      "Potenciómetro",
+      "Fusible"
     ],
     "correct": 1,
-    "explanation": "La piel humana cubre un promedio de 2 metros cuadrados."
+    "km": 1,
+    "explanation": "Respuesta correcta: Resistor."
   },
   {
     "id": 110,
-    "category": "ciencia",
-    "km": 2,
-    "question": "¿Qué gas atmosférico absorben las plantas durante la fotosíntesis?",
+    "category": "electronica",
+    "question": "¿Qué concepto almacena energía en un campo eléctrico?",
     "options": [
-      "Oxígeno",
-      "Nitrógeno",
-      "Dióxido de carbono (CO₂)",
-      "Metano"
+      "Inductor",
+      "Circuito en paralelo",
+      "Cortocircuito",
+      "Capacitor"
     ],
-    "correct": 2,
-    "explanation": "Fijan el CO₂ para convertirlo en glucosa liberando oxígeno."
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Capacitor."
   },
   {
     "id": 111,
-    "category": "ciencia",
-    "km": 2,
-    "question": "¿Qué partícula subatómica tiene carga eléctrica negativa?",
+    "category": "electronica",
+    "question": "¿Qué concepto almacena energía en un campo magnético?",
     "options": [
-      "Protón",
-      "Neutrón",
-      "Electrón",
-      "Positrón"
+      "Multímetro",
+      "LED",
+      "Inductor",
+      "Puerta AND"
     ],
     "correct": 2,
-    "explanation": "El electrón orbita el núcleo atómico y posee carga elemental negativa."
+    "km": 1,
+    "explanation": "Respuesta correcta: Inductor."
   },
   {
     "id": 112,
-    "category": "ciencia",
-    "km": 2,
-    "question": "¿A qué velocidad aproximada viaja la luz en el vacío?",
+    "category": "electronica",
+    "question": "¿Qué concepto favorece el paso de corriente en un sentido?",
     "options": [
-      "150,000 km/s",
-      "300,000 km/s",
-      "1,000,000 km/s",
-      "Velocidad del sonido"
+      "Tierra",
+      "Flip-flop",
+      "Ohmio",
+      "Diodo"
     ],
-    "correct": 1,
-    "explanation": "La velocidad de la luz c es aproximadamente 299,792 km/s."
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Diodo."
   },
   {
     "id": 113,
-    "category": "ciencia",
-    "km": 1,
-    "question": "¿Quién descubrió la penicilina a partir de un hongo en 1928?",
+    "category": "electronica",
+    "question": "¿Qué concepto emite luz al polarizarse correctamente?",
     "options": [
-      "Louis Pasteur",
-      "Alexander Fleming",
-      "Robert Koch",
-      "Edward Jenner"
+      "Fusible",
+      "Sensor",
+      "LED",
+      "Circuito en serie"
     ],
-    "correct": 1,
-    "explanation": "Fleming descubrió que el moho Penicillium destruía bacterias infecciosas."
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: LED."
   },
   {
     "id": 114,
-    "category": "ciencia",
-    "km": 1,
-    "question": "¿Cuál es el hueso más largo del cuerpo humano?",
+    "category": "electronica",
+    "question": "¿Qué concepto puede funcionar como interruptor electrónico?",
     "options": [
-      "Húmero",
-      "Tibia",
-      "Fémur",
-      "Peroné"
+      "Corriente alterna",
+      "Circuito en serie",
+      "Puerta AND",
+      "Transistor"
     ],
-    "correct": 2,
-    "explanation": "El fémur se sitúa en el muslo y es el hueso más largo y fuerte del cuerpo."
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Transistor."
   },
   {
     "id": 115,
-    "category": "ciencia",
-    "km": 2,
-    "question": "¿Cuál es el elemento químico más abundante del Universo?",
+    "category": "electronica",
+    "question": "¿Qué concepto controla corriente mediante tensión de puerta?",
     "options": [
-      "Oxígeno",
-      "Helio",
-      "Hidrógeno",
-      "Carbono"
+      "Frecuencia",
+      "BJT",
+      "Tierra",
+      "MOSFET"
     ],
-    "correct": 2,
-    "explanation": "El hidrógeno constituye aproximadamente el 75% de la masa del universo."
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: MOSFET."
   },
   {
     "id": 116,
-    "category": "ciencia",
-    "km": 3,
-    "question": "¿Qué científica ganó dos Premios Nobel en distintas ciencias (Física y Química)?",
+    "category": "electronica",
+    "question": "¿Qué concepto se identifica porque es un transistor de unión bipolar?",
     "options": [
-      "Rosalind Franklin",
-      "Marie Curie",
-      "Lise Meitner",
-      "Ada Lovelace"
+      "BJT",
+      "Inductor",
+      "Voltio",
+      "Microcontrolador"
     ],
-    "correct": 1,
-    "explanation": "Marie Curie fue galardonada por sus aportes a la radiactividad y el descubrimiento del radio y polonio."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: BJT."
   },
   {
     "id": 117,
-    "category": "ciencia",
-    "km": 1,
-    "question": "¿Qué fuerza física atrae los cuerpos hacia el centro de la Tierra?",
+    "category": "electronica",
+    "question": "¿Qué concepto designa el terminal positivo de un diodo en conducción?",
     "options": [
-      "Fuerza nuclear",
-      "Fuerza magnética",
-      "Fuerza gravitacional",
-      "Fuerza centrífuga"
+      "Resistor",
+      "Puerta XOR",
+      "Ánodo",
+      "Circuito abierto"
     ],
     "correct": 2,
-    "explanation": "La gravedad es la aceleración producida por la atracción de la masa terrestre."
+    "km": 1,
+    "explanation": "Respuesta correcta: Ánodo."
   },
   {
     "id": 118,
-    "category": "ciencia",
-    "km": 2,
-    "question": "¿Cuál es la unidad básica y funcional de todo ser vivo?",
+    "category": "electronica",
+    "question": "¿Qué concepto designa el terminal negativo de un diodo en conducción?",
     "options": [
-      "La célula",
-      "El tejido",
-      "El átomo",
-      "La molécula"
+      "Osciloscopio",
+      "Circuito abierto",
+      "Amperio",
+      "Cátodo"
     ],
-    "correct": 0,
-    "explanation": "La célula es la unidad morfológica y fisiológica de la vida."
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Cátodo."
   },
   {
     "id": 119,
-    "category": "ciencia",
-    "km": 2,
-    "question": "¿Qué científico mexicano patentó el sistema de televisión a colores en 1940?",
+    "category": "electronica",
+    "question": "¿Qué concepto sirve como referencia de potencial eléctrico?",
     "options": [
-      "Mario Molina",
-      "Guillermo González Camarena",
-      "Luis Miramontes",
-      "René Drucker"
+      "Voltaje",
+      "Hercio",
+      "Tierra",
+      "Cátodo"
     ],
-    "correct": 1,
-    "explanation": "González Camarena inventó el sistema tricromático secuencial de campos a los 22 años."
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: Tierra."
   },
   {
     "id": 120,
-    "category": "ciencia",
-    "km": 3,
-    "question": "¿Qué químico mexicano ganó el Premio Nobel de Química en 1995 por sus alertas sobre la capa de ozono?",
+    "category": "electronica",
+    "question": "¿Qué concepto mide magnitudes eléctricas como voltaje?",
     "options": [
-      "Mario Molina",
-      "Guillermo Haro",
-      "Marcos Moshinsky",
-      "Sandoval Vallarta"
+      "Multímetro",
+      "Disipador",
+      "BJT",
+      "Puerta NOT"
     ],
     "correct": 0,
-    "explanation": "Mario Molina alertó al mundo del impacto destructor de los gases CFC en la estratosfera."
+    "km": 1,
+    "explanation": "Respuesta correcta: Multímetro."
   },
   {
     "id": 121,
-    "category": "ciencia",
-    "km": 1,
-    "question": "¿A cuántos grados Celsius hierve el agua a nivel del mar?",
+    "category": "electronica",
+    "question": "¿Qué concepto muestra señales eléctricas en el tiempo?",
     "options": [
-      "80 °C",
-      "90 °C",
-      "100 °C",
-      "120 °C"
+      "Osciloscopio",
+      "Resistencia",
+      "Ohmio",
+      "Frecuencia"
     ],
-    "correct": 2,
-    "explanation": "A 1 atmósfera estándar, el punto de ebullición del agua pura es exactamente 100 °C."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: Osciloscopio."
   },
   {
     "id": 122,
-    "category": "ciencia",
-    "km": 2,
-    "question": "¿Qué tipo sanguíneo se considera donante universal de glóbulos rojos?",
+    "category": "electronica",
+    "question": "¿Qué concepto permite montar circuitos sin soldar?",
     "options": [
-      "A positivo",
-      "B negativo",
-      "AB positivo",
-      "O negativo"
+      "Protoboard",
+      "Rectificador",
+      "Relé",
+      "Transistor"
     ],
-    "correct": 3,
-    "explanation": "Los eritrocitos O negativo carecen de antígenos A, B y factor Rh."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: Protoboard."
   },
   {
     "id": 123,
-    "category": "ciencia",
-    "km": 2,
-    "question": "¿Qué molécula en doble hélice contiene la información genética de los seres vivos?",
+    "category": "electronica",
+    "question": "¿Qué concepto interrumpe el circuito ante sobrecorriente?",
     "options": [
-      "ARN",
-      "ADN",
-      "Proteína",
-      "Glucosa"
+      "Puerta AND",
+      "Sensor",
+      "Transformador",
+      "Fusible"
     ],
-    "correct": 1,
-    "explanation": "El ADN (ácido desoxirribonucleico) codifica las instrucciones de desarrollo y función biológica."
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Fusible."
   },
   {
     "id": 124,
-    "category": "ciencia",
-    "km": 1,
-    "question": "¿Cuál es el metal más ligero de la tabla periódica empleado en baterías modernas?",
+    "category": "electronica",
+    "question": "¿Qué concepto se identifica porque proporciona resistencia ajustable?",
     "options": [
-      "Sodio",
-      "Litio",
-      "Aluminio",
-      "Magnesio"
+      "Transistor",
+      "Hercio",
+      "Circuito abierto",
+      "Potenciómetro"
     ],
-    "correct": 1,
-    "explanation": "El litio (Li) tiene número atómico 3 y densidad sumamente baja."
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Potenciómetro."
   },
   {
     "id": 125,
-    "category": "ciencia",
-    "km": 2,
-    "question": "¿En qué galaxia se localiza nuestro Sistema Solar?",
+    "category": "electronica",
+    "question": "¿Qué concepto conmuta contactos mediante una señal de control?",
     "options": [
-      "Andrómeda",
-      "Vía Láctea",
-      "Magallanes",
-      "Sombrero"
+      "Vatio",
+      "Cortocircuito",
+      "Ánodo",
+      "Relé"
     ],
-    "correct": 1,
-    "explanation": "La Vía Láctea es una galaxia espiral barrada con cientos de miles de millones de estrellas."
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Relé."
   },
   {
     "id": 126,
-    "category": "ciencia",
-    "km": 2,
-    "question": "¿Qué naturalista escribió 'El origen de las especies' explicando la selección natural?",
+    "category": "electronica",
+    "question": "¿Qué concepto convierte corriente alterna en pulsante continua?",
     "options": [
-      "Charles Darwin",
-      "Gregor Mendel",
-      "Lamarck",
-      "Wallace"
+      "LED",
+      "Relé",
+      "Rectificador",
+      "Frecuencia"
     ],
-    "correct": 0,
-    "explanation": "Darwin publicó su obra monumental en 1859 tras su viaje en el HMS Beagle."
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: Rectificador."
   },
   {
     "id": 127,
-    "category": "ciencia",
-    "km": 2,
-    "question": "¿Cuál es el gas más abundante en la atmósfera terrestre?",
+    "category": "electronica",
+    "question": "¿Qué concepto modifica tensiones de corriente alterna?",
     "options": [
-      "Oxígeno",
-      "Nitrógeno",
-      "Argón",
-      "Dióxido de carbono"
+      "Transformador",
+      "Rectificador",
+      "Sensor",
+      "Frecuencia"
     ],
-    "correct": 1,
-    "explanation": "El nitrógeno compone aproximadamente el 78% del aire seco terrestre."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: Transformador."
   },
   {
     "id": 128,
-    "category": "ciencia",
-    "km": 1,
-    "question": "¿Qué astro es la estrella central de nuestro Sistema Solar?",
+    "category": "electronica",
+    "question": "¿Qué concepto mantiene estable la tensión de salida?",
     "options": [
-      "La Luna",
-      "El Sol",
-      "Júpiter",
-      "Sirio"
+      "Inductor",
+      "Cortocircuito",
+      "Regulador de voltaje",
+      "DAC"
     ],
-    "correct": 1,
-    "explanation": "El Sol concentra más del 99.8% de la masa de todo el Sistema Solar."
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: Regulador de voltaje."
   },
   {
     "id": 129,
-    "category": "ciencia",
-    "km": 1,
-    "question": "¿Cuál es la fórmula química del agua pura?",
+    "category": "electronica",
+    "question": "¿Qué concepto se identifica porque cambia periódicamente de sentido?",
     "options": [
-      "CO₂",
-      "H₂O",
-      "NaCl",
-      "CH₄"
+      "Corriente alterna",
+      "LED",
+      "Puerta XOR",
+      "Microcontrolador"
     ],
-    "correct": 1,
-    "explanation": "Dos átomos de hidrógeno enlazados con uno de oxígeno."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: Corriente alterna."
   },
   {
     "id": 130,
-    "category": "ciencia",
-    "km": 3,
-    "question": "¿Qué partícula descubierta en el CERN en 2012 explica cómo adquieren masa las partículas fundamentales?",
+    "category": "electronica",
+    "question": "¿Qué concepto se identifica porque circula con polaridad constante?",
     "options": [
-      "Bosón de Higgs",
-      "Neutrino",
-      "Gluón",
-      "Quark"
+      "Puerta NOT",
+      "Corriente continua",
+      "Resistencia pull-up",
+      "Inductor"
     ],
-    "correct": 0,
-    "explanation": "El bosón de Higgs confirmó el mecanismo propuesto por Peter Higgs en 1964."
+    "correct": 1,
+    "km": 1,
+    "explanation": "Respuesta correcta: Corriente continua."
   },
   {
     "id": 131,
-    "category": "ciencia",
-    "km": 2,
-    "question": "¿Cuál es el mineral natural más duro en la escala de Mohs (valor 10)?",
+    "category": "electronica",
+    "question": "¿Qué concepto comparte la misma corriente en sus elementos?",
     "options": [
-      "Cuarzo",
-      "Topacio",
-      "Corindón",
-      "Diamante"
+      "Puerta AND",
+      "Diodo",
+      "Voltio",
+      "Circuito en serie"
     ],
     "correct": 3,
-    "explanation": "El diamante está formado por carbono cristalino en red tetraédrica."
+    "km": 1,
+    "explanation": "Respuesta correcta: Circuito en serie."
   },
   {
     "id": 132,
-    "category": "ciencia",
-    "km": 1,
-    "question": "¿Cuál es el planeta más cercano al Sol?",
+    "category": "electronica",
+    "question": "¿Qué concepto comparte el voltaje entre sus ramas?",
     "options": [
-      "Mercurio",
-      "Venus",
-      "Marte",
-      "Tierra"
+      "Flip-flop",
+      "Circuito en paralelo",
+      "Vatio",
+      "Regulador de voltaje"
     ],
-    "correct": 0,
-    "explanation": "Mercurio es el planeta más próximo al astro rey."
+    "correct": 1,
+    "km": 1,
+    "explanation": "Respuesta correcta: Circuito en paralelo."
   },
   {
     "id": 133,
-    "category": "ciencia",
-    "km": 2,
-    "question": "¿Qué capa atmosférica filtra la radiación ultravioleta del Sol?",
+    "category": "electronica",
+    "question": "¿Qué concepto une puntos con resistencia muy baja?",
     "options": [
-      "Troposfera",
-      "Capa de ozono (estratosfera)",
-      "Mesosfera",
-      "Termosfera"
+      "Cortocircuito",
+      "Corriente alterna",
+      "Capacitor",
+      "Vatio"
     ],
-    "correct": 1,
-    "explanation": "El ozono estratosférico absorbe la mayor parte de la radiación UV dañina."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: Cortocircuito."
   },
   {
     "id": 134,
-    "category": "ciencia",
-    "km": 2,
-    "question": "¿Cuál es el animal más grande que habita en la Tierra actualmente?",
+    "category": "electronica",
+    "question": "¿Qué concepto impide el paso de corriente por interrupción?",
     "options": [
-      "Elefante africano",
-      "Ballena azul",
-      "Orca",
-      "Tiburón ballena"
+      "Circuito abierto",
+      "Transformador",
+      "Transistor",
+      "Voltaje"
     ],
-    "correct": 1,
-    "explanation": "La ballena azul puede pesar hasta 180 toneladas y medir 30 metros."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: Circuito abierto."
   },
   {
     "id": 135,
-    "category": "ciencia",
-    "km": 1,
-    "question": "¿Qué órgano produce la hormona insulina en el cuerpo humano?",
+    "category": "electronica",
+    "question": "¿Qué concepto produce uno si todas sus entradas son uno?",
     "options": [
-      "Hígado",
-      "Páncreas",
-      "Riñón",
-      "Bazo"
+      "Frecuencia",
+      "Hercio",
+      "Puerta AND",
+      "Multímetro"
     ],
-    "correct": 1,
-    "explanation": "El páncreas secreta insulina para controlar la glucemia sanguínea."
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: Puerta AND."
   },
   {
     "id": 136,
-    "category": "deportes",
-    "km": 1,
-    "question": "¿Cuántas Copas Mundiales masculinas de la FIFA ha ganado la selección de Brasil?",
+    "category": "electronica",
+    "question": "¿Qué concepto produce uno si alguna entrada es uno?",
     "options": [
-      "3",
-      "4",
-      "5",
-      "6"
+      "Ley de Ohm",
+      "Puerta OR",
+      "Cortocircuito",
+      "Transistor"
     ],
-    "correct": 2,
-    "explanation": "Brasil es el único país pentacampeón (1958, 1962, 1970, 1994, 2002)."
+    "correct": 1,
+    "km": 1,
+    "explanation": "Respuesta correcta: Puerta OR."
   },
   {
     "id": 137,
-    "category": "deportes",
-    "km": 1,
-    "question": "¿Qué legendario luchador mexicano fue llamado 'El Enmascarado de Plata'?",
+    "category": "electronica",
+    "question": "¿Qué concepto invierte el valor lógico de entrada?",
     "options": [
-      "Blue Demon",
-      "El Santo",
-      "Mil Máscaras",
-      "Tinieblas"
+      "Ohmio",
+      "Corriente alterna",
+      "Resistor",
+      "Puerta NOT"
     ],
-    "correct": 1,
-    "explanation": "El Santo (Rodolfo Guzmán Huerta) es la máxima leyenda de la lucha libre mexicana."
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Puerta NOT."
   },
   {
     "id": 138,
-    "category": "deportes",
-    "km": 2,
-    "question": "¿Quién dirigió las películas ganadoras del Óscar 'El laberinto del fauno' y 'La forma del agua'?",
+    "category": "electronica",
+    "question": "¿Qué concepto produce uno si sus dos entradas son distintas?",
     "options": [
-      "Alejandro G. Iñárritu",
-      "Guillermo del Toro",
-      "Alfonso Cuarón",
-      "Carlos Carrera"
+      "Periodo",
+      "Puerta XOR",
+      "Disipador",
+      "Circuito en serie"
     ],
     "correct": 1,
-    "explanation": "El cineasta tapatío Guillermo del Toro es maestro indiscutible de la fantasía cinematográfica."
+    "km": 1,
+    "explanation": "Respuesta correcta: Puerta XOR."
   },
   {
     "id": 139,
-    "category": "deportes",
-    "km": 1,
-    "question": "¿Cuántos jugadores conforman el equipo titular en la cancha en un partido de fútbol?",
+    "category": "electronica",
+    "question": "¿Qué concepto se identifica porque almacena un bit de información?",
     "options": [
-      "9",
-      "10",
-      "11",
-      "12"
+      "Actuador",
+      "Disipador",
+      "Ley de Ohm",
+      "Flip-flop"
     ],
-    "correct": 2,
-    "explanation": "Once futbolistas por bando inician en el campo de juego."
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Flip-flop."
   },
   {
     "id": 140,
-    "category": "deportes",
-    "km": 2,
-    "question": "¿En qué superficie se juega el torneo de tenis de Wimbledon en Londres?",
+    "category": "electronica",
+    "question": "¿Qué concepto convierte una señal analógica en digital?",
     "options": [
-      "Césped natural",
-      "Tierra batida",
-      "Cemento duro",
-      "Pintura sintética"
+      "Transformador",
+      "ADC",
+      "Disipador",
+      "Resistencia pull-up"
     ],
-    "correct": 0,
-    "explanation": "Wimbledon es el torneo más antiguo y el único Grand Slam jugado sobre hierba tradicional."
+    "correct": 1,
+    "km": 1,
+    "explanation": "Respuesta correcta: ADC."
   },
   {
     "id": 141,
-    "category": "deportes",
-    "km": 1,
-    "question": "¿Qué velocista jamaiquino ostenta el récord mundial de los 100 y 200 metros planos?",
+    "category": "electronica",
+    "question": "¿Qué concepto convierte una señal digital en analógica?",
     "options": [
-      "Carl Lewis",
-      "Tyson Gay",
-      "Usain Bolt",
-      "Yohan Blake"
+      "Corriente",
+      "DAC",
+      "Corriente alterna",
+      "Voltaje"
     ],
-    "correct": 2,
-    "explanation": "Usain Bolt paró el cronómetro en 9.58 segundos en el Mundial de Berlín 2009."
+    "correct": 1,
+    "km": 1,
+    "explanation": "Respuesta correcta: DAC."
   },
   {
     "id": 142,
-    "category": "deportes",
-    "km": 1,
-    "question": "¿Qué comediante mexicano interpretó a Cantinflas?",
+    "category": "electronica",
+    "question": "¿Qué concepto modula el ancho de pulsos de una señal?",
     "options": [
-      "Mario Moreno",
-      "Germán Valdés",
-      "Adalberto Martínez",
-      "Manuel Valdés"
+      "Puerta AND",
+      "Corriente",
+      "PWM",
+      "ADC"
     ],
-    "correct": 0,
-    "explanation": "Mario Moreno convirtió a Cantinflas en un ícono de la identidad popular iberoamericana."
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: PWM."
   },
   {
     "id": 143,
-    "category": "deportes",
-    "km": 2,
-    "question": "¿Qué pugilista mexicano es considerado el más grande boxeador de la historia nacional?",
+    "category": "electronica",
+    "question": "¿Qué concepto integra procesador memoria y periféricos?",
     "options": [
-      "Julio César Chávez",
-      "Canelo Álvarez",
-      "Juan Manuel Márquez",
-      "Rubén Olivares"
+      "Multímetro",
+      "Regulador de voltaje",
+      "Cortocircuito",
+      "Microcontrolador"
     ],
-    "correct": 0,
-    "explanation": "Julio César Chávez ostentó un récord histórico invicto de 89 combates profesionales."
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Microcontrolador."
   },
   {
     "id": 144,
-    "category": "deportes",
-    "km": 1,
-    "question": "¿Qué personaje vivía en un barril en la famosa vecindad creada por Chespirito?",
+    "category": "electronica",
+    "question": "¿Qué concepto convierte una magnitud física en señal?",
     "options": [
-      "Don Ramón",
-      "Quico",
-      "El Chavo del 8",
-      "El Profesor Jirafales"
+      "Sensor",
+      "Circuito en paralelo",
+      "BJT",
+      "Regulador de voltaje"
     ],
-    "correct": 2,
-    "explanation": "El Chavo del 8 es el clásico televisivo que unió a varias generaciones de Latinoamérica."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: Sensor."
   },
   {
     "id": 145,
-    "category": "deportes",
-    "km": 2,
-    "question": "¿En qué país se originaron los Juegos Olímpicos en la antigüedad?",
+    "category": "electronica",
+    "question": "¿Qué concepto produce una acción física desde una señal?",
     "options": [
-      "Italia",
-      "Grecia",
-      "Egipto",
-      "Persia"
+      "Osciloscopio",
+      "Actuador",
+      "BJT",
+      "Disipador"
     ],
     "correct": 1,
-    "explanation": "Nacieron en Olimpia en el año 776 a.C. en honor a los dioses del Olimpo."
+    "km": 1,
+    "explanation": "Respuesta correcta: Actuador."
   },
   {
     "id": 146,
-    "category": "deportes",
-    "km": 2,
-    "question": "¿Quién dirigió la película mexicana 'Roma' ganadora de tres premios de la Academia?",
+    "category": "electronica",
+    "question": "¿Qué concepto cuenta ciclos de una señal por segundo?",
     "options": [
-      "Guillermo del Toro",
-      "Alfonso Cuarón",
-      "Alejandro G. Iñárritu",
-      "Amat Escalante"
+      "Circuito en serie",
+      "DAC",
+      "Frecuencia",
+      "Microcontrolador"
     ],
-    "correct": 1,
-    "explanation": "Alfonso Cuarón escribió y dirigió 'Roma', rodada en blanco y negro en la CDMX."
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: Frecuencia."
   },
   {
     "id": 147,
-    "category": "deportes",
-    "km": 1,
-    "question": "¿Cuál es la distancia exacta de una carrera oficial de maratón?",
+    "category": "electronica",
+    "question": "¿Qué concepto se identifica porque es la unidad de frecuencia?",
     "options": [
-      "40 km",
-      "42.195 km",
-      "45 km",
-      "50 km"
+      "Hercio",
+      "BJT",
+      "Amperio",
+      "Protoboard"
     ],
-    "correct": 1,
-    "explanation": "La distancia olímpica oficial es de 42 kilómetros y 195 metros."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: Hercio."
   },
   {
     "id": 148,
-    "category": "deportes",
-    "km": 2,
-    "question": "¿Qué futbolista argentino fue coronado campeón del mundo en Qatar 2022 y suma 8 Balones de Oro?",
+    "category": "electronica",
+    "question": "¿Qué concepto se identifica porque mide la duración de un ciclo?",
     "options": [
-      "Diego Maradona",
-      "Lionel Messi",
-      "Gabriel Batistuta",
-      "Kun Agüero"
+      "Capacitor",
+      "Puerta AND",
+      "PWM",
+      "Periodo"
     ],
-    "correct": 1,
-    "explanation": "Messi llevó a la Albiceleste a su tercera estrella mundial en 2022."
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Periodo."
   },
   {
     "id": 149,
-    "category": "deportes",
-    "km": 2,
-    "question": "¿Qué astro brasileño del fútbol ganó tres Mundiales (1958, 1962, 1970)?",
+    "category": "electronica",
+    "question": "¿Qué concepto se identifica porque mantiene una entrada en nivel alto?",
     "options": [
-      "Pelé",
-      "Zico",
-      "Ronaldo Nazário",
-      "Romário"
+      "Regulador de voltaje",
+      "Resistor",
+      "Resistencia pull-up",
+      "Corriente alterna"
     ],
-    "correct": 0,
-    "explanation": "Pelé (O Rei) es el único jugador en la historia que ha levantado tres Copas del Mundo."
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: Resistencia pull-up."
   },
   {
     "id": 150,
-    "category": "deportes",
-    "km": 1,
-    "question": "¿Cómo se llama el trofeo que se entrega al campeón del Super Bowl de la NFL?",
+    "category": "electronica",
+    "question": "¿Qué concepto ayuda a evacuar calor de un componente?",
     "options": [
-      "Trofeo Larry O'Brien",
-      "Trofeo Vince Lombardi",
-      "Copa Stanley",
-      "Trofeo Heisman"
+      "Disipador",
+      "Puerta AND",
+      "Regulador de voltaje",
+      "PWM"
     ],
-    "correct": 1,
-    "explanation": "Honra al legendario entrenador Vince Lombardi de los Green Bay Packers."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: Disipador."
   },
   {
     "id": 151,
-    "category": "deportes",
-    "km": 2,
-    "question": "¿Qué pitcher sonorense desató la 'Fernandomanía' en las Grandes Ligas con los Dodgers en 1981?",
+    "category": "estructura_datos",
+    "question": "¿Qué concepto almacena elementos en posiciones indexadas?",
     "options": [
-      "Fernando Valenzuela",
-      "Teodoro Higuera",
-      "Joakim Soria",
-      "Julio Urías"
+      "Arreglo",
+      "Grafo dirigido",
+      "Arista",
+      "Cola"
     ],
     "correct": 0,
-    "explanation": "Fernando 'El Toro' Valenzuela cautivó al mundo del béisbol con su lanzamiento de tirabuzón."
+    "km": 1,
+    "explanation": "Respuesta correcta: Arreglo."
   },
   {
     "id": 152,
-    "category": "deportes",
-    "km": 2,
-    "question": "¿Qué guitarrista mexicano triunfó en Woodstock en 1969 con temas como 'Black Magic Woman'?",
+    "category": "estructura_datos",
+    "question": "¿Qué concepto se identifica porque conecta nodos mediante referencias?",
     "options": [
-      "Carlos Santana",
-      "Javier Bátiz",
-      "Alex Lora",
-      "Sergio Vallín"
+      "O(log n)",
+      "Lista enlazada",
+      "Búsqueda lineal",
+      "Lista circular"
     ],
-    "correct": 0,
-    "explanation": "Carlos Santana fusionó magistralmente el rock con la percusión afrolatina."
+    "correct": 1,
+    "km": 1,
+    "explanation": "Respuesta correcta: Lista enlazada."
   },
   {
     "id": 153,
-    "category": "deportes",
-    "km": 3,
-    "question": "¿Quién es el atleta olímpico más condecorado de todos los tiempos con 28 medallas en natación?",
+    "category": "estructura_datos",
+    "question": "¿Qué concepto extrae primero el elemento más reciente?",
     "options": [
-      "Michael Phelps",
-      "Mark Spitz",
-      "Ian Thorpe",
-      "Caeleb Dressel"
+      "LIFO",
+      "Pila",
+      "Búsqueda lineal",
+      "Recursión"
     ],
-    "correct": 0,
-    "explanation": "Phelps conquistó 23 medallas de oro entre 2004 y 2016."
+    "correct": 1,
+    "km": 1,
+    "explanation": "Respuesta correcta: Pila."
   },
   {
     "id": 154,
-    "category": "deportes",
-    "km": 2,
-    "question": "¿Qué piloto tapatío de Fórmula 1 compite con Red Bull Racing logrando múltiples victorias en GP?",
+    "category": "estructura_datos",
+    "question": "¿Qué concepto extrae primero el elemento más antiguo?",
     "options": [
-      "Pedro Rodríguez",
-      "Sergio 'Checo' Pérez",
-      "Adrián Fernández",
-      "Esteban Gutiérrez"
+      "Cola",
+      "DFS",
+      "BFS",
+      "Pila de llamadas"
     ],
-    "correct": 1,
-    "explanation": "Checo Pérez es el piloto mexicano más laureado de la Fórmula 1 moderna."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: Cola."
   },
   {
     "id": 155,
-    "category": "deportes",
-    "km": 1,
-    "question": "¿Qué cuarteto británico de Liverpool revolucionó la historia de la música con temas como 'Hey Jude'?",
+    "category": "estructura_datos",
+    "question": "¿Qué concepto describe el orden de extracción de una pila?",
     "options": [
-      "The Rolling Stones",
-      "Queen",
-      "The Beatles",
-      "Pink Floyd"
+      "LIFO",
+      "Lista doble",
+      "FIFO",
+      "Recursión"
     ],
-    "correct": 2,
-    "explanation": "The Beatles es la banda más influyente y vendida en la historia del pop y rock."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: LIFO."
   },
   {
     "id": 156,
-    "category": "deportes",
-    "km": 2,
-    "question": "¿En qué emblemático estadio mexicano se consagraron Pelé en 1970 y Maradona en 1986?",
+    "category": "estructura_datos",
+    "question": "¿Qué concepto describe el orden de extracción de una cola?",
     "options": [
-      "Estadio Azteca",
-      "Estadio Jalisco",
-      "Estadio Olímpico",
-      "Estadio Cuauhtémoc"
+      "FIFO",
+      "Colisión hash",
+      "Complejidad espacial",
+      "Pivote"
     ],
     "correct": 0,
-    "explanation": "El Estadio Azteca de la Ciudad de México es el templo sagrado del fútbol mundial."
+    "km": 1,
+    "explanation": "Respuesta correcta: FIFO."
   },
   {
     "id": 157,
-    "category": "deportes",
-    "km": 3,
-    "question": "¿Qué basquetbolista legendario ganó 6 campeonatos con los Chicago Bulls en los años 90?",
+    "category": "estructura_datos",
+    "question": "¿Qué concepto representa un elemento enlazado en una estructura?",
     "options": [
-      "LeBron James",
-      "Michael Jordan",
-      "Kobe Bryant",
-      "Magic Johnson"
+      "Hoja",
+      "Matriz",
+      "Nodo",
+      "Caso base"
     ],
-    "correct": 1,
-    "explanation": "Michael Jordan lideró dos tricampeonatos mundiales con los Bulls."
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: Nodo."
   },
   {
     "id": 158,
-    "category": "deportes",
-    "km": 1,
-    "question": "¿Cómo se llama el exitoso videojuego de construcción de bloques infinitos creado por Mojang?",
+    "category": "estructura_datos",
+    "question": "¿Qué concepto organiza nodos mediante relaciones jerárquicas?",
     "options": [
-      "Roblox",
-      "Fortnite",
-      "Minecraft",
-      "Terraria"
+      "Complejidad espacial",
+      "Nodo",
+      "Árbol",
+      "Búsqueda lineal"
     ],
     "correct": 2,
-    "explanation": "Minecraft es el videojuego más vendido de la historia."
+    "km": 1,
+    "explanation": "Respuesta correcta: Árbol."
   },
   {
     "id": 159,
-    "category": "deportes",
-    "km": 2,
-    "question": "¿En qué ciudad se llevaron a cabo los Juegos Olímpicos de 1968?",
+    "category": "estructura_datos",
+    "question": "¿Qué concepto se identifica porque es el nodo superior de un árbol?",
     "options": [
-      "Tokio",
-      "Múnich",
-      "Ciudad de México",
-      "Roma"
+      "Raíz",
+      "Recursión",
+      "Tabla hash",
+      "Pila de llamadas"
     ],
-    "correct": 2,
-    "explanation": "México 68 introdujo el tartán en pista y transmisiones satelitales a color."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: Raíz."
   },
   {
     "id": 160,
-    "category": "deportes",
-    "km": 1,
-    "question": "¿Quién compuso y cantó el himno vernáculo 'El Rey' ('Yo sé bien que estoy afuera...')?",
+    "category": "estructura_datos",
+    "question": "¿Qué concepto se identifica porque es un nodo de árbol sin hijos?",
     "options": [
-      "Vicente Fernández",
-      "José Alfredo Jiménez",
-      "Pedro Infante",
-      "Jorge Negrete"
+      "Hoja",
+      "Pila",
+      "Diccionario",
+      "Complejidad espacial"
     ],
-    "correct": 1,
-    "explanation": "José Alfredo Jiménez es el compositor más insigne de la canción ranchera mexicana."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: Hoja."
   },
   {
     "id": 161,
-    "category": "cultura",
-    "km": 1,
-    "question": "¿Cuál es el ingrediente base e indispensable del guacamole mexicano?",
+    "category": "estructura_datos",
+    "question": "¿Qué concepto se identifica porque conecta dos vértices de un grafo?",
     "options": [
-      "Tomate",
-      "Aguacate",
-      "Limón",
-      "Cilantro"
+      "Arista",
+      "Grado de vértice",
+      "Inserción",
+      "Matriz"
     ],
-    "correct": 1,
-    "explanation": "El aguacate hass o criollo triturado da origen a esta salsa ancestral."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: Arista."
   },
   {
     "id": 162,
-    "category": "cultura",
-    "km": 1,
-    "question": "¿Qué flor de pétalos anaranjados guía a los difuntos en los altares de Día de Muertos?",
+    "category": "estructura_datos",
+    "question": "¿Qué concepto representa vértices y conexiones entre ellos?",
     "options": [
-      "Rosa",
-      "Girasol",
-      "Cempasúchil",
-      "Nochebuena"
+      "DFS",
+      "Grafo",
+      "Quick sort",
+      "Inserción"
     ],
-    "correct": 2,
-    "explanation": "Cempasúchil proviene del náhuatl 'cempohualxochitl' (veinte flores)."
+    "correct": 1,
+    "km": 1,
+    "explanation": "Respuesta correcta: Grafo."
   },
   {
     "id": 163,
-    "category": "cultura",
-    "km": 2,
-    "question": "¿Cuál es la moneda oficial de curso legal en Japón?",
+    "category": "estructura_datos",
+    "question": "¿Qué concepto asocia claves con valores mediante dispersión?",
     "options": [
-      "Won",
-      "Yuan",
-      "Yen",
-      "Baht"
+      "Búsqueda binaria",
+      "Lista circular",
+      "Tabla hash",
+      "LIFO"
     ],
     "correct": 2,
-    "explanation": "El Yen (¥) es la moneda nacional japonesa."
+    "km": 1,
+    "explanation": "Respuesta correcta: Tabla hash."
   },
   {
     "id": 164,
-    "category": "cultura",
-    "km": 1,
-    "question": "¿Qué bebida destilada con denominación de origen se elabora exclusivamente con agave tequilana Weber azul?",
+    "category": "estructura_datos",
+    "question": "¿Qué concepto ocurre cuando claves distintas comparten índice?",
     "options": [
-      "Mezcal",
-      "Tequila",
-      "Bacanora",
-      "Pulque"
+      "O(log n)",
+      "Colisión hash",
+      "Eliminación",
+      "Índice"
     ],
     "correct": 1,
-    "explanation": "El tequila es el destilado embajador de México por excelencia."
+    "km": 1,
+    "explanation": "Respuesta correcta: Colisión hash."
   },
   {
     "id": 165,
-    "category": "cultura",
-    "km": 2,
-    "question": "¿Cómo concluye el refrán mexicano: 'Al nopal sólo se le arriman cuando...'?",
+    "category": "estructura_datos",
+    "question": "¿Qué concepto divide un conjunto ordenado para buscar?",
     "options": [
-      "...tiene tunas",
-      "...hace frío",
-      "...no hay lluvia",
-      "...hay fiesta"
+      "Inserción",
+      "Búsqueda binaria",
+      "Grafo",
+      "LIFO"
     ],
-    "correct": 0,
-    "explanation": "Refleja a quienes solo buscan a los demás por conveniencia de beneficio."
+    "correct": 1,
+    "km": 1,
+    "explanation": "Respuesta correcta: Búsqueda binaria."
   },
   {
     "id": 166,
-    "category": "cultura",
-    "km": 1,
-    "question": "¿Cuál es el animal terrestre más veloz del mundo en carreras cortas?",
+    "category": "estructura_datos",
+    "question": "¿Qué concepto examina elementos de forma secuencial?",
     "options": [
-      "León",
-      "Caballo",
-      "Guepardo (Chita)",
-      "Antílope"
+      "O(n²)",
+      "Búsqueda lineal",
+      "Pivote",
+      "Lista circular"
     ],
-    "correct": 2,
-    "explanation": "El guepardo alcanza hasta 115 km/h en aceleraciones fulgurantes."
+    "correct": 1,
+    "km": 1,
+    "explanation": "Respuesta correcta: Búsqueda lineal."
   },
   {
     "id": 167,
-    "category": "cultura",
-    "km": 2,
-    "question": "¿Cómo se llama el triángulo que posee sus tres lados con longitudes diferentes?",
+    "category": "estructura_datos",
+    "question": "¿Qué concepto guarda contextos de funciones activas?",
     "options": [
-      "Equilátero",
-      "Isósceles",
-      "Escaleno",
-      "Rectángulo"
+      "LIFO",
+      "Búsqueda binaria",
+      "Pila de llamadas",
+      "Lista enlazada"
     ],
     "correct": 2,
-    "explanation": "El triángulo escaleno tiene lados y ángulos completamente desiguales."
+    "km": 1,
+    "explanation": "Respuesta correcta: Pila de llamadas."
   },
   {
     "id": 168,
-    "category": "cultura",
-    "km": 1,
-    "question": "¿Cuántas teclas en total tiene un teclado de piano acústico estándar?",
+    "category": "estructura_datos",
+    "question": "¿Qué concepto resuelve un problema mediante llamadas a sí misma?",
     "options": [
-      "66",
-      "76",
-      "88",
-      "100"
+      "Grado de vértice",
+      "Recursión",
+      "Eliminación",
+      "FIFO"
     ],
-    "correct": 2,
-    "explanation": "Tiene exactamente 88 teclas: 52 blancas y 36 negras."
+    "correct": 1,
+    "km": 1,
+    "explanation": "Respuesta correcta: Recursión."
   },
   {
     "id": 169,
-    "category": "cultura",
-    "km": 2,
-    "question": "¿Cuál es el idioma oficial más hablado en Brasil?",
+    "category": "estructura_datos",
+    "question": "¿Qué concepto detiene las llamadas de una función recursiva?",
     "options": [
-      "Español",
-      "Portugués",
-      "Francés",
-      "Inglés"
+      "Merge sort",
+      "Matriz",
+      "DFS",
+      "Caso base"
     ],
-    "correct": 1,
-    "explanation": "El portugués es la lengua vernácula y oficial de todo el territorio brasileño."
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Caso base."
   },
   {
     "id": 170,
-    "category": "cultura",
-    "km": 1,
-    "question": "¿Qué artesanía tradicional de 7 picos se rompe cantando en las posadas mexicanas?",
+    "category": "estructura_datos",
+    "question": "¿Qué concepto tiene como máximo dos hijos por nodo?",
     "options": [
-      "Alebrije",
-      "La piñata",
-      "Calaverita",
-      "Matraca"
+      "Puntero",
+      "Árbol binario",
+      "O(1)",
+      "Grafo"
     ],
     "correct": 1,
-    "explanation": "Los 7 picos simbolizan los pecados capitales que se vencen con los ojos vendados."
+    "km": 1,
+    "explanation": "Respuesta correcta: Árbol binario."
   },
   {
     "id": 171,
-    "category": "cultura",
-    "km": 2,
-    "question": "¿De qué estado de México es originario el tradicional 'Chile en Nogada'?",
+    "category": "estructura_datos",
+    "question": "¿Qué concepto ordena claves menores a la izquierda?",
     "options": [
-      "Puebla",
-      "Oaxaca",
-      "Jalisco",
-      "Michoacán"
+      "Grafo",
+      "LIFO",
+      "Árbol BST",
+      "Lista enlazada"
     ],
-    "correct": 0,
-    "explanation": "Creado por las monjas de Santa Mónica en Puebla para celebrar la Independencia."
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: Árbol BST."
   },
   {
     "id": 172,
-    "category": "cultura",
-    "km": 1,
-    "question": "¿Qué letra romana representa numéricamente al valor 50?",
+    "category": "estructura_datos",
+    "question": "¿Qué concepto mantiene prioridad entre padres e hijos?",
     "options": [
-      "C",
-      "L",
-      "D",
-      "X"
+      "Quick sort",
+      "Árbol",
+      "Montículo",
+      "Colisión hash"
     ],
-    "correct": 1,
-    "explanation": "L equivale a 50 en la numeración romana."
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: Montículo."
   },
   {
     "id": 173,
-    "category": "cultura",
-    "km": 2,
-    "question": "¿Qué bebida alcohólica prehispánica se produce por la fermentación del aguamiel del maguey?",
+    "category": "estructura_datos",
+    "question": "¿Qué concepto extrae elementos según su prioridad?",
     "options": [
-      "Tepache",
-      "Pulque",
-      "Tejuino",
-      "Pozol"
+      "Camino",
+      "Quick sort",
+      "Cola de prioridad",
+      "Colisión hash"
     ],
-    "correct": 1,
-    "explanation": "El pulque era la 'bebida de los dioses' en el México antiguo."
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: Cola de prioridad."
   },
   {
     "id": 174,
-    "category": "cultura",
-    "km": 3,
-    "question": "¿Qué artesanías de seres fantásticos y coloridos fueron creadas por don Pedro Linares?",
+    "category": "estructura_datos",
+    "question": "¿Qué concepto se identifica porque recorre un grafo por niveles?",
     "options": [
-      "Los alebrijes",
-      "Los árboles de la vida",
-      "Las catrinas",
-      "Los toritos"
+      "Recorrido",
+      "Cola",
+      "Grafo",
+      "BFS"
     ],
-    "correct": 0,
-    "explanation": "Linares concibió los alebrijes en cartonería tras un delirio febril en 1936."
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: BFS."
   },
   {
     "id": 175,
-    "category": "cultura",
-    "km": 1,
-    "question": "¿Cuántos días tiene un año bisiesto?",
+    "category": "estructura_datos",
+    "question": "¿Qué concepto explora una rama antes de retroceder?",
     "options": [
-      "364",
-      "365",
-      "366",
-      "367"
+      "Adyacencia",
+      "Diccionario",
+      "DFS",
+      "Árbol BST"
     ],
     "correct": 2,
-    "explanation": "Suma el día 29 de febrero para ajustar el ciclo orbital solar."
+    "km": 1,
+    "explanation": "Respuesta correcta: DFS."
   },
   {
     "id": 176,
-    "category": "cultura",
-    "km": 2,
-    "question": "¿Cuál es el texto sagrado del islam?",
+    "category": "estructura_datos",
+    "question": "¿Qué concepto enlaza cada nodo con anterior y siguiente?",
     "options": [
-      "La Torá",
-      "El Corán",
-      "Los Vedas",
-      "El Talmud"
+      "Montículo",
+      "Recursión",
+      "Diccionario",
+      "Lista doble"
     ],
-    "correct": 1,
-    "explanation": "El Corán es el libro revelado al profeta Mahoma."
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Lista doble."
   },
   {
     "id": 177,
-    "category": "cultura",
-    "km": 1,
-    "question": "¿Quién fue el grabador de Aguascalientes que creó la icónica figura de 'La Catrina'?",
+    "category": "estructura_datos",
+    "question": "¿Qué concepto conecta el último nodo con el primero?",
     "options": [
-      "José Guadalupe Posada",
-      "Manuel Manilla",
-      "Leopoldo Méndez",
-      "Saturnino Herrán"
+      "Árbol",
+      "Complejidad temporal",
+      "Lista circular",
+      "Matriz"
     ],
-    "correct": 0,
-    "explanation": "Posada grabó 'La Calavera Garbancera' en 1912 criticando la vanidad social."
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: Lista circular."
   },
   {
     "id": 178,
-    "category": "cultura",
-    "km": 1,
-    "question": "¿Cómo se llama el platillo mexicano a base de granos de maíz cocido con carne en caldo caliente?",
+    "category": "estructura_datos",
+    "question": "¿Qué concepto organiza elementos mediante filas y columnas?",
     "options": [
-      "Menudo",
-      "Pozole",
-      "Birria",
-      "Pancita"
+      "Cola de prioridad",
+      "Montículo",
+      "Matriz",
+      "Camino"
     ],
-    "correct": 1,
-    "explanation": "El pozole es el plato ceremonial festivo por antonomasia de México."
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: Matriz."
   },
   {
     "id": 179,
-    "category": "cultura",
-    "km": 2,
-    "question": "¿Cómo se completa el refrán: 'Camarón que se duerme...'?",
+    "category": "estructura_datos",
+    "question": "¿Qué concepto se identifica porque almacena una dirección de memoria?",
     "options": [
-      "...amanece en caldo",
-      "...se lo lleva la corriente",
-      "...nunca engorda",
-      "...pierde su silla"
+      "Pila de llamadas",
+      "Grafo dirigido",
+      "Puntero",
+      "Eliminación"
     ],
-    "correct": 1,
-    "explanation": "Sabio refrán popular sobre no descuidarse ante los retos de la vida."
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: Puntero."
   },
   {
     "id": 180,
-    "category": "cultura",
-    "km": 1,
-    "question": "¿Qué postre mexicano se elabora mezclando semillas tostadas de amaranto con miel de piloncillo?",
+    "category": "estructura_datos",
+    "question": "¿Qué concepto identifica la posición de un elemento?",
     "options": [
-      "Palanqueta",
-      "Alegría",
-      "Muégano",
-      "Glorias"
+      "Grafo",
+      "Tabla hash",
+      "BFS",
+      "Índice"
     ],
-    "correct": 1,
-    "explanation": "Las alegrías de amaranto son patrimonio culinario desde la época mesoamericana."
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Índice."
   },
   {
     "id": 181,
-    "category": "geografia",
-    "km": 2,
-    "question": "¿En qué país se encuentra la famosa cordillera de los Alpes Suizos?",
+    "category": "estructura_datos",
+    "question": "¿Qué concepto agrega un elemento a una estructura?",
     "options": [
-      "Austria",
-      "Suiza",
-      "Alemania",
-      "Francia"
+      "Árbol binario",
+      "Caso base",
+      "Árbol",
+      "Inserción"
     ],
-    "correct": 1,
-    "explanation": "Suiza contiene las cumbres más emblemáticas de los Alpes, como el Cervino (Matterhorn)."
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Inserción."
   },
   {
     "id": 182,
-    "category": "geografia",
-    "km": 2,
-    "question": "¿Cuál es la capital de Alemania?",
+    "category": "estructura_datos",
+    "question": "¿Qué concepto retira un elemento de una estructura?",
     "options": [
-      "Múnich",
-      "Fráncfort",
-      "Berlín",
-      "Hamburgo"
+      "Pivote",
+      "FIFO",
+      "Eliminación",
+      "Camino"
     ],
     "correct": 2,
-    "explanation": "Berlín es la capital federal y ciudad más poblada de Alemania."
+    "km": 1,
+    "explanation": "Respuesta correcta: Eliminación."
   },
   {
     "id": 183,
-    "category": "geografia",
-    "km": 1,
-    "question": "¿Qué país tiene forma alargada y estrecha entre la cordillera de los Andes y el océano Pacífico?",
+    "category": "estructura_datos",
+    "question": "¿Qué concepto se identifica porque visita elementos de una estructura?",
     "options": [
-      "Perú",
-      "Chile",
-      "Argentina",
-      "Ecuador"
+      "Matriz",
+      "Árbol binario",
+      "Recorrido",
+      "DFS"
     ],
-    "correct": 1,
-    "explanation": "Chile tiene más de 4,300 km de largo y solo 177 km de ancho promedio."
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: Recorrido."
   },
   {
     "id": 184,
-    "category": "geografia",
-    "km": 2,
-    "question": "¿Cuál es la capital de Colombia?",
+    "category": "estructura_datos",
+    "question": "¿Qué concepto describe cómo crece el tiempo con la entrada?",
     "options": [
-      "Medellín",
-      "Cali",
-      "Bogotá",
-      "Barranquilla"
+      "Hoja",
+      "Quick sort",
+      "Complejidad temporal",
+      "DFS"
     ],
     "correct": 2,
-    "explanation": "Bogotá es la capital colombiana situada a 2,640 metros sobre el nivel del mar."
+    "km": 1,
+    "explanation": "Respuesta correcta: Complejidad temporal."
   },
   {
     "id": 185,
-    "category": "geografia",
-    "km": 3,
-    "question": "¿Qué país europeo alberga más de 180,000 lagos y es conocido como 'la tierra de los mil lagos'?",
+    "category": "estructura_datos",
+    "question": "¿Qué concepto describe cómo crece la memoria utilizada?",
     "options": [
-      "Noruega",
-      "Suecia",
-      "Finlandia",
-      "Islandia"
+      "Matriz",
+      "BFS",
+      "Complejidad espacial",
+      "Ordenamiento inserción"
     ],
     "correct": 2,
-    "explanation": "Finlandia cuenta con cerca de 188,000 lagos interiores."
+    "km": 1,
+    "explanation": "Respuesta correcta: Complejidad espacial."
   },
   {
     "id": 186,
-    "category": "geografia",
-    "km": 1,
-    "question": "¿Qué río desemboca en el Golfo de México formando un inmenso delta en Luisiana?",
+    "category": "estructura_datos",
+    "question": "¿Qué concepto se identifica porque representa tiempo constante?",
     "options": [
-      "Río Colorado",
-      "Río Misisipi",
-      "Río Hudson",
-      "Río Columbia"
+      "O(n²)",
+      "Hoja",
+      "O(1)",
+      "Colisión hash"
     ],
-    "correct": 1,
-    "explanation": "El Misisipi es la principal arteria fluvial de los Estados Unidos."
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: O(1)."
   },
   {
     "id": 187,
-    "category": "geografia",
-    "km": 2,
-    "question": "¿Cuál es la capital del estado de Jalisco en México?",
+    "category": "estructura_datos",
+    "question": "¿Qué concepto se identifica porque representa crecimiento lineal?",
     "options": [
-      "Zapopan",
-      "Guadalajara",
-      "Puerto Vallarta",
-      "Tlaquepaque"
+      "Caso base",
+      "O(n)",
+      "Árbol BST",
+      "Árbol binario"
     ],
     "correct": 1,
-    "explanation": "Guadalajara es la 'Perla Tapatía', cuna del mariachi y el tequila."
+    "km": 1,
+    "explanation": "Respuesta correcta: O(n)."
   },
   {
     "id": 188,
-    "category": "geografia",
-    "km": 2,
-    "question": "¿En qué mar se ubican las islas de Cuba, Jamaica y Puerto Rico?",
+    "category": "estructura_datos",
+    "question": "¿Qué concepto se identifica porque representa crecimiento logarítmico?",
     "options": [
-      "Golfo de México",
-      "Mar Caribe",
-      "Mar de los Sargazos",
-      "Océano Atlántico Norte"
+      "BFS",
+      "Arreglo",
+      "Arista",
+      "O(log n)"
     ],
-    "correct": 1,
-    "explanation": "El Mar Caribe baña las Antillas Mayores y Menores."
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: O(log n)."
   },
   {
     "id": 189,
-    "category": "geografia",
-    "km": 3,
-    "question": "¿Cuál es el volcán activo más alto del mundo?",
+    "category": "estructura_datos",
+    "question": "¿Qué concepto se identifica porque representa crecimiento cuadrático?",
     "options": [
-      "Ojos del Salado",
-      "Monte Fuji",
-      "Krakatoa",
-      "Vesubio"
+      "O(n²)",
+      "DFS",
+      "Camino",
+      "Eliminación"
     ],
     "correct": 0,
-    "explanation": "El Nevado Ojos del Salado en la frontera entre Chile y Argentina mide 6,893 metros."
+    "km": 1,
+    "explanation": "Respuesta correcta: O(n²)."
   },
   {
     "id": 190,
-    "category": "geografia",
-    "km": 1,
-    "question": "¿Qué país asiático está formado por un archipiélago de más de 6,800 islas?",
+    "category": "estructura_datos",
+    "question": "¿Qué concepto intercambia repetidamente vecinos desordenados?",
     "options": [
-      "Corea del Sur",
-      "Japón",
-      "Tailandia",
-      "Vietnam"
+      "Tabla hash",
+      "Ordenamiento burbuja",
+      "Recursión",
+      "Cola"
     ],
     "correct": 1,
-    "explanation": "Japón comprende 4 islas principales (Honshu, Hokkaido, Kyushu y Shikoku) y miles de menores."
+    "km": 1,
+    "explanation": "Respuesta correcta: Ordenamiento burbuja."
   },
   {
     "id": 191,
-    "category": "geografia",
-    "km": 2,
-    "question": "¿Cuál es la capital de Portugal?",
+    "category": "estructura_datos",
+    "question": "¿Qué concepto inserta elementos en una región ordenada?",
     "options": [
-      "Oporto",
-      "Lisboa",
-      "Coímbra",
-      "Faro"
+      "Búsqueda binaria",
+      "DFS",
+      "Ordenamiento inserción",
+      "Grado de vértice"
     ],
-    "correct": 1,
-    "explanation": "Lisboa, situada en la desembocadura del río Tajo, es una de las capitales más antiguas de Europa."
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: Ordenamiento inserción."
   },
   {
     "id": 192,
-    "category": "geografia",
-    "km": 2,
-    "question": "¿En qué estado mexicano se encuentra la zona del silencio y la comarca lagunera?",
+    "category": "estructura_datos",
+    "question": "¿Qué concepto combina mitades ordenadas de una colección?",
     "options": [
-      "Chihuahua, Durango y Coahuila",
-      "Sonora y Sinaloa",
-      "Tamaulipas y Nuevo León",
-      "San Luis Potosí"
+      "O(log n)",
+      "Merge sort",
+      "Búsqueda lineal",
+      "Complejidad espacial"
     ],
-    "correct": 0,
-    "explanation": "La Zona del Silencio en la Reserva de la Biosfera de Mapimí abarca Durango, Coahuila y Chihuahua."
+    "correct": 1,
+    "km": 1,
+    "explanation": "Respuesta correcta: Merge sort."
   },
   {
     "id": 193,
-    "category": "historia",
-    "km": 2,
-    "question": "¿Quién fue el legendario conquistador de Babilonia y fundador del Imperio Aqueménida persa?",
+    "category": "estructura_datos",
+    "question": "¿Qué concepto particiona datos alrededor de un pivote?",
     "options": [
-      "Ciro el Grande",
-      "Darío I",
-      "Jerjes",
-      "Alejandro Magno"
+      "Árbol BST",
+      "Diccionario",
+      "Arista",
+      "Quick sort"
     ],
-    "correct": 0,
-    "explanation": "Ciro II el Grande proclamó el famoso Cilindro de Ciro en 539 a.C., considerado primera carta de derechos humanos."
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Quick sort."
   },
   {
     "id": 194,
-    "category": "historia",
-    "km": 1,
-    "question": "¿En qué año se firmó el Tratado de Tlatelolco contra la proliferación nuclear en América Latina?",
+    "category": "estructura_datos",
+    "question": "¿Qué concepto es el elemento usado para particionar datos?",
     "options": [
-      "1955",
-      "1967",
-      "1975",
-      "1982"
+      "Pivote",
+      "Recorrido",
+      "Inserción",
+      "Adyacencia"
     ],
-    "correct": 1,
-    "explanation": "Alfonso García Robles ganó el Nobel de la Paz en 1982 por impulsar este tratado histórico."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: Pivote."
   },
   {
     "id": 195,
-    "category": "historia",
-    "km": 2,
-    "question": "¿Qué papa encabezó la Iglesia Católica durante 26 años e influyó en la caída del comunismo soviético?",
+    "category": "estructura_datos",
+    "question": "¿Qué concepto se identifica porque almacena elementos sin duplicados?",
     "options": [
-      "Juan XXIII",
-      "Pablo VI",
-      "Juan Pablo II",
-      "Benedicto XVI"
+      "O(n)",
+      "Complejidad espacial",
+      "DFS",
+      "Conjunto"
     ],
-    "correct": 2,
-    "explanation": "Karol Wojtyła (Juan Pablo II) visitó México en cinco ocasiones."
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Conjunto."
   },
   {
     "id": 196,
-    "category": "historia",
-    "km": 3,
-    "question": "¿Quién fue el célebre cartógrafo flamenco que diseñó la proyección de mapa cilíndrica de 1569?",
+    "category": "estructura_datos",
+    "question": "¿Qué concepto se identifica porque almacena pares de clave y valor?",
     "options": [
-      "Gerardus Mercator",
-      "Abraham Ortelius",
-      "Ptolomeo",
-      "Martin Waldseemüller"
+      "Ordenamiento inserción",
+      "Índice",
+      "LIFO",
+      "Diccionario"
     ],
-    "correct": 0,
-    "explanation": "Mercator revolucionó la navegación marítima con su famosa proyección que preserva los rumbos."
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Diccionario."
   },
   {
     "id": 197,
-    "category": "historia",
-    "km": 2,
-    "question": "¿En qué año se fundó la Organización de las Naciones Unidas (ONU) tras la Segunda Guerra Mundial?",
+    "category": "estructura_datos",
+    "question": "¿Qué concepto indica conexión directa entre vértices?",
     "options": [
-      "1919",
-      "1945",
-      "1948",
-      "1950"
+      "DFS",
+      "Adyacencia",
+      "O(n)",
+      "Camino"
     ],
     "correct": 1,
-    "explanation": "La Carta de las Naciones Unidas se firmó en San Francisco el 26 de junio de 1945."
+    "km": 1,
+    "explanation": "Respuesta correcta: Adyacencia."
   },
   {
     "id": 198,
-    "category": "historia",
-    "km": 1,
-    "question": "¿Quién fue el gran rey de Macedonia que conquistó desde Grecia hasta la India antes de los 32 años?",
+    "category": "estructura_datos",
+    "question": "¿Qué concepto cuenta aristas incidentes a un vértice?",
     "options": [
-      "Filipo II",
-      "Alejandro Magno",
-      "Pericles",
-      "Leónidas"
+      "Ordenamiento inserción",
+      "Grado de vértice",
+      "Árbol",
+      "Búsqueda lineal"
     ],
     "correct": 1,
-    "explanation": "Alejandro Magno jamás fue derrotado en el campo de batalla."
+    "km": 1,
+    "explanation": "Respuesta correcta: Grado de vértice."
   },
   {
     "id": 199,
-    "category": "historia",
-    "km": 2,
-    "question": "¿Qué revolucionario mexicano promulgó el Plan de Ayala en 1911 exigiendo la restitución de tierras comunales?",
+    "category": "estructura_datos",
+    "question": "¿Qué concepto es una secuencia de vértices conectados?",
     "options": [
-      "Pancho Villa",
-      "Emiliano Zapata",
-      "Pascual Orozco",
-      "Venustiano Carranza"
+      "Camino",
+      "Grado de vértice",
+      "Adyacencia",
+      "O(1)"
     ],
-    "correct": 1,
-    "explanation": "Zapata firmó el Plan de Ayala en Ayala, Morelos."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: Camino."
   },
   {
     "id": 200,
-    "category": "historia",
-    "km": 2,
-    "question": "¿Qué batalla naval de 1805 en las costas de Cádiz consolidó la hegemonía marítima británica bajo el Almirante Nelson?",
+    "category": "estructura_datos",
+    "question": "¿Qué concepto se identifica porque tiene aristas con orientación?",
     "options": [
-      "Batalla de Trafalgar",
-      "Batalla de Lepanto",
-      "Batalla de Jutlandia",
-      "Batalla de Waterloo"
+      "Grafo dirigido",
+      "LIFO",
+      "Cola de prioridad",
+      "Cola"
     ],
     "correct": 0,
-    "explanation": "El almirante Horatio Nelson derrotó a la flota combinada franco-española."
+    "km": 1,
+    "explanation": "Respuesta correcta: Grafo dirigido."
   },
   {
     "id": 201,
-    "category": "historia",
-    "km": 3,
-    "question": "¿Qué célebre líder de los derechos civiles en EE.UU. pronunció el discurso 'I Have a Dream' en 1963?",
+    "category": "fundamentos_programacion",
+    "question": "¿Qué concepto almacena un valor que puede cambiar?",
     "options": [
-      "Malcolm X",
-      "Martin Luther King Jr.",
-      "Rosa Parks",
-      "John Lewis"
+      "Validación",
+      "Variable",
+      "Booleano",
+      "Error de ejecución"
     ],
     "correct": 1,
-    "explanation": "Martin Luther King Jr. lideró la Marcha sobre Washington por el trabajo y la libertad."
+    "km": 1,
+    "explanation": "Respuesta correcta: Variable."
   },
   {
     "id": 202,
-    "category": "historia",
-    "km": 1,
-    "question": "¿En qué año proclamó México las Leyes de Reforma impulsadas por Benito Juárez?",
+    "category": "fundamentos_programacion",
+    "question": "¿Qué concepto representa un valor que no debe cambiar?",
     "options": [
-      "1824",
-      "1859",
-      "1876",
-      "1910"
+      "Constante",
+      "Bucle",
+      "Asignación",
+      "Cadena"
     ],
-    "correct": 1,
-    "explanation": "Las Leyes de Reforma separaron definitivamente a la Iglesia del Estado."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: Constante."
   },
   {
     "id": 203,
-    "category": "historia",
-    "km": 2,
-    "question": "¿Qué líder soviético impulsó las reformas de la 'Perestroika' y la 'Glásnost' en los años 80?",
+    "category": "fundamentos_programacion",
+    "question": "¿Qué concepto representa números sin parte decimal?",
     "options": [
-      "Leonid Brézhnev",
-      "Mijaíl Gorbachov",
-      "Nikita Jrushchov",
-      "Borís Yeltsin"
+      "Entero",
+      "Recursión",
+      "Módulo",
+      "Salida"
     ],
-    "correct": 1,
-    "explanation": "Gorbachov promovió la apertura y reestructuración política que desembocó en el fin de la URSS."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: Entero."
   },
   {
     "id": 204,
-    "category": "historia",
-    "km": 2,
-    "question": "¿Qué presidente mexicano fundó el Instituto Politécnico Nacional (IPN) y PEMEX?",
+    "category": "fundamentos_programacion",
+    "question": "¿Qué concepto representa valores verdadero o falso?",
     "options": [
-      "Álvaro Obregón",
-      "Plutarco Elías Calles",
-      "Lázaro Cárdenas",
-      "Manuel Ávila Camacho"
+      "Bucle for",
+      "Booleano",
+      "Condición de salida",
+      "Prueba de integración"
     ],
-    "correct": 2,
-    "explanation": "Lázaro Cárdenas del Río impulsó la educación técnica y el desarrollo petrolero estatal."
+    "correct": 1,
+    "km": 1,
+    "explanation": "Respuesta correcta: Booleano."
   },
   {
     "id": 205,
-    "category": "arte",
-    "km": 2,
-    "question": "¿Quién es el autor de la célebre novela 'Crimen y castigo'?",
+    "category": "fundamentos_programacion",
+    "question": "¿Qué concepto representa una secuencia de caracteres?",
     "options": [
-      "León Tolstói",
-      "Fiódor Dostoyevski",
-      "Antón Chéjov",
-      "Aleksandr Pushkin"
+      "Expresión",
+      "Cadena",
+      "Bucle",
+      "Bucle for"
     ],
     "correct": 1,
-    "explanation": "Dostoyevski narra el dilema moral y psicológico de Rodión Raskólnikov."
+    "km": 1,
+    "explanation": "Respuesta correcta: Cadena."
   },
   {
     "id": 206,
-    "category": "arte",
-    "km": 2,
-    "question": "¿Quién pintó 'La joven de la perla' a mediados del siglo XVII?",
+    "category": "fundamentos_programacion",
+    "question": "¿Qué concepto se identifica porque realiza operaciones matemáticas?",
     "options": [
-      "Johannes Vermeer",
-      "Rembrandt",
-      "Frans Hals",
-      "Rubens"
+      "Bucle for",
+      "Índice de arreglo",
+      "Refactorización",
+      "Operador aritmético"
     ],
-    "correct": 0,
-    "explanation": "El maestro holandés de Delft, Johannes Vermeer, la pintó alrededor de 1665."
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Operador aritmético."
   },
   {
     "id": 207,
-    "category": "arte",
-    "km": 1,
-    "question": "¿Qué famoso detective ficticio vive en el 221B de Baker Street en Londres?",
+    "category": "fundamentos_programacion",
+    "question": "¿Qué concepto combina o invierte condiciones booleanas?",
     "options": [
-      "Hércules Poirot",
-      "Sherlock Holmes",
-      "Sam Spade",
-      "Inspector Clouseau"
+      "Condicional",
+      "Error sintáctico",
+      "Compilador",
+      "Operador lógico"
     ],
-    "correct": 1,
-    "explanation": "Creado por Sir Arthur Conan Doyle en 1887."
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Operador lógico."
   },
   {
     "id": 208,
-    "category": "arte",
-    "km": 2,
-    "question": "¿Quién compuso la famosa ópera 'Carmen' ambientada en Sevilla?",
+    "category": "fundamentos_programacion",
+    "question": "¿Qué concepto se identifica porque compara dos valores?",
     "options": [
-      "Georges Bizet",
-      "Giuseppe Verdi",
-      "Giacomo Puccini",
-      "Gioachino Rossini"
+      "Operador relacional",
+      "Bucle for",
+      "Error de ejecución",
+      "Recursión"
     ],
     "correct": 0,
-    "explanation": "Bizet estrenó Carmen en París en 1875."
+    "km": 1,
+    "explanation": "Respuesta correcta: Operador relacional."
   },
   {
     "id": 209,
-    "category": "arte",
-    "km": 3,
-    "question": "¿Qué poeta mexicano escribió 'Muerte sin fin', una de las cumbres líricas en español del siglo XX?",
+    "category": "fundamentos_programacion",
+    "question": "¿Qué concepto se identifica porque guarda un valor en una variable?",
     "options": [
-      "José Gorostiza",
-      "Xavier Villaurrutia",
-      "Salvador Novo",
-      "Jaime Torres Bodet"
+      "Comentario",
+      "Cadena",
+      "Asignación",
+      "Módulo"
     ],
-    "correct": 0,
-    "explanation": "José Gorostiza publicó 'Muerte sin fin' en 1939 con el grupo de los Contemporáneos."
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: Asignación."
   },
   {
     "id": 210,
-    "category": "arte",
-    "km": 2,
-    "question": "¿Quién escribió la célebre novela 'Orgullo y prejuicio'?",
+    "category": "fundamentos_programacion",
+    "question": "¿Qué concepto selecciona instrucciones según una condición?",
     "options": [
-      "Charlotte Brontë",
-      "Jane Austen",
-      "Emily Brontë",
-      "Virginia Woolf"
+      "Compilador",
+      "Booleano",
+      "Iteración",
+      "Condicional"
     ],
-    "correct": 1,
-    "explanation": "Jane Austen publicó las andanzas de Elizabeth Bennet y Mr. Darcy en 1813."
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Condicional."
   },
   {
     "id": 211,
-    "category": "arte",
-    "km": 1,
-    "question": "¿Quién pintó los relojes monumentales en los frescos de la Escuela de Atenas?",
+    "category": "fundamentos_programacion",
+    "question": "¿Qué concepto repite instrucciones bajo una condición?",
     "options": [
-      "Rafael Sanzio",
-      "Leonardo da Vinci",
-      "Miguel Ángel",
-      "Botticelli"
+      "Error sintáctico",
+      "Booleano",
+      "Bucle",
+      "Pseudocódigo"
     ],
-    "correct": 0,
-    "explanation": "Rafael pintó 'La escuela de Atenas' en las Estancias Vaticanas con Platón y Aristóteles al centro."
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: Bucle."
   },
   {
     "id": 212,
-    "category": "arte",
-    "km": 2,
-    "question": "¿Qué escritor estadounidense escribió 'El viejo y el mar' y ganó el Nobel de Literatura en 1954?",
+    "category": "fundamentos_programacion",
+    "question": "¿Qué concepto repite instrucciones con control de iteración?",
     "options": [
-      "F. Scott Fitzgerald",
-      "Ernest Hemingway",
-      "John Steinbeck",
-      "William Faulkner"
+      "Error lógico",
+      "Error de ejecución",
+      "Bucle infinito",
+      "Bucle for"
     ],
-    "correct": 1,
-    "explanation": "Hemingway retrató la épica batalla del pescador cubano Santiago contra un gran pez espada."
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Bucle for."
   },
   {
     "id": 213,
-    "category": "arte",
-    "km": 3,
-    "question": "¿Quién compuso 'El barbero de Sevilla' y 'Guillermo Tell'?",
+    "category": "fundamentos_programacion",
+    "question": "¿Qué concepto repite mientras se cumpla una condición?",
     "options": [
-      "Gioachino Rossini",
-      "Vincenzo Bellini",
-      "Gaetano Donizetti",
-      "Giuseppe Verdi"
+      "Condición de salida",
+      "Bucle while",
+      "Entrada",
+      "Depuración"
     ],
-    "correct": 0,
-    "explanation": "Rossini fue el rey absoluto del bel canto italiano cómico y heroico."
+    "correct": 1,
+    "km": 1,
+    "explanation": "Respuesta correcta: Bucle while."
   },
   {
     "id": 214,
-    "category": "arte",
-    "km": 2,
-    "question": "¿Quién escribió la novela modernista 'La muerte de Artemio Cruz' y 'Aura'?",
+    "category": "fundamentos_programacion",
+    "question": "¿Qué concepto se identifica porque agrupa instrucciones reutilizables?",
     "options": [
-      "Juan Rulfo",
-      "Carlos Fuentes",
-      "Jorge Ibargüengoitia",
-      "Fernando del Paso"
+      "Parámetro",
+      "Operador relacional",
+      "Función",
+      "Conversión de tipo"
     ],
-    "correct": 1,
-    "explanation": "Carlos Fuentes es uno de los grandes autores del Boom latinoamericano."
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: Función."
   },
   {
     "id": 215,
-    "category": "arte",
-    "km": 1,
-    "question": "¿Qué pintor impresionista francés pintó series de nenúfares en su jardín de Giverny?",
+    "category": "fundamentos_programacion",
+    "question": "¿Qué concepto recibe un dato en la definición de una función?",
     "options": [
-      "Claude Monet",
-      "Pierre-Auguste Renoir",
-      "Edgar Degas",
-      "Paul Cézanne"
+      "Repositorio",
+      "Retorno",
+      "Parámetro",
+      "Desbordamiento"
     ],
-    "correct": 0,
-    "explanation": "Monet pintó cerca de 250 lienzos de sus amados nenúfares ('Nymphéas')."
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: Parámetro."
   },
   {
     "id": 216,
-    "category": "arte",
-    "km": 2,
-    "question": "¿Quién escribió la trilogía fantástica de 'El Señor de los Anillos'?",
+    "category": "fundamentos_programacion",
+    "question": "¿Qué concepto es el valor enviado al llamar una función?",
     "options": [
-      "J.R.R. Tolkien",
-      "C.S. Lewis",
-      "George R.R. Martin",
-      "Philip Pullman"
+      "Argumento",
+      "Pseudocódigo",
+      "Variable",
+      "Módulo"
     ],
     "correct": 0,
-    "explanation": "El filólogo y académico de Oxford J.R.R. Tolkien creó la Tierra Media."
+    "km": 1,
+    "explanation": "Respuesta correcta: Argumento."
   },
   {
     "id": 217,
-    "category": "ciencia",
-    "km": 2,
-    "question": "¿Qué tipo de energía aprovecha la fuerza del viento mediante aerogeneradores?",
+    "category": "fundamentos_programacion",
+    "question": "¿Qué concepto entrega un resultado al terminar una función?",
     "options": [
-      "Energía solar",
-      "Energía eólica",
-      "Energía geotérmica",
-      "Energía hidroeléctrica"
+      "Retorno",
+      "Parámetro",
+      "Índice de arreglo",
+      "Depuración"
     ],
-    "correct": 1,
-    "explanation": "La energía eólica transforma la energía cinética del viento en electricidad limpia."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: Retorno."
   },
   {
     "id": 218,
-    "category": "ciencia",
-    "km": 1,
-    "question": "¿Cuántos dientes permanentes tiene una persona adulta sana con muelas del juicio?",
+    "category": "fundamentos_programacion",
+    "question": "¿Qué concepto limita una variable a su bloque o función?",
     "options": [
-      "28",
-      "30",
-      "32",
-      "36"
+      "Ámbito local",
+      "Repositorio",
+      "Condicional",
+      "Asignación"
     ],
-    "correct": 2,
-    "explanation": "Un adulto completo posee 32 piezas dentales (8 incisivos, 4 caninos, 8 premolares y 12 molares)."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: Ámbito local."
   },
   {
     "id": 219,
-    "category": "ciencia",
-    "km": 2,
-    "question": "¿Qué gas noble emite un característico brillo anaranjado en los anuncios luminosos?",
+    "category": "fundamentos_programacion",
+    "question": "¿Qué concepto hace una variable accesible desde varios ámbitos?",
     "options": [
-      "Helio",
-      "Neón",
-      "Argón",
-      "Kriptón"
+      "Constante",
+      "Cadena",
+      "Condicional",
+      "Ámbito global"
     ],
-    "correct": 1,
-    "explanation": "El gas neón (Ne) emite luz naranja rojiza al ser excitado eléctricamente."
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Ámbito global."
   },
   {
     "id": 220,
-    "category": "ciencia",
-    "km": 3,
-    "question": "¿Qué físico británico predijo la existencia de la radiación emitida por los agujeros negros?",
+    "category": "fundamentos_programacion",
+    "question": "¿Qué concepto describe pasos finitos para resolver un problema?",
     "options": [
-      "Stephen Hawking",
-      "Roger Penrose",
-      "Peter Higgs",
-      "Paul Dirac"
+      "Residuo",
+      "Algoritmo",
+      "Repositorio",
+      "Prueba de integración"
     ],
-    "correct": 0,
-    "explanation": "La 'Radiación de Hawking' teoriza que los agujeros negros emiten partículas térmicas y pueden evaporarse."
+    "correct": 1,
+    "km": 1,
+    "explanation": "Respuesta correcta: Algoritmo."
   },
   {
     "id": 221,
-    "category": "ciencia",
-    "km": 2,
-    "question": "¿Qué porcentaje aproximado de la superficie terrestre está cubierto por agua?",
+    "category": "fundamentos_programacion",
+    "question": "¿Qué concepto expresa algoritmos sin sintaxis estricta?",
     "options": [
-      "50%",
-      "60%",
-      "71%",
-      "85%"
+      "Pseudocódigo",
+      "Residuo",
+      "Caso base",
+      "Booleano"
     ],
-    "correct": 2,
-    "explanation": "Cerca del 71% del planeta es agua oceánica y continental."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: Pseudocódigo."
   },
   {
     "id": 222,
-    "category": "ciencia",
-    "km": 1,
-    "question": "¿Cuál es el principal combustible consumido por el cerebro humano para obtener energía?",
+    "category": "fundamentos_programacion",
+    "question": "¿Qué concepto traduce código fuente a otra representación?",
     "options": [
-      "Lípidos",
-      "Glucosa",
-      "Proteínas",
-      "Fructosa"
+      "Cadena",
+      "Intérprete",
+      "Compilador",
+      "Asignación"
     ],
-    "correct": 1,
-    "explanation": "El cerebro humano consume cerca del 20% de toda la glucosa corporal diaria."
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: Compilador."
   },
   {
     "id": 223,
-    "category": "ciencia",
-    "km": 2,
-    "question": "¿Qué planeta de nuestro Sistema Solar posee los anillos más vistosos y extensos?",
+    "category": "fundamentos_programacion",
+    "question": "¿Qué concepto ejecuta instrucciones mediante un entorno?",
     "options": [
-      "Urano",
-      "Júpiter",
-      "Saturno",
-      "Neptuno"
+      "Intérprete",
+      "Operador relacional",
+      "Comentario",
+      "Entero"
     ],
-    "correct": 2,
-    "explanation": "Saturno cuenta con un complejo sistema de anillos compuesto de hielo y polvo rocoso."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: Intérprete."
   },
   {
     "id": 224,
-    "category": "ciencia",
-    "km": 2,
-    "question": "¿Cuál es el proceso físico por el cual un líquido pasa al estado gaseoso a cualquier temperatura ambiente?",
+    "category": "fundamentos_programacion",
+    "question": "¿Qué concepto contiene instrucciones escritas por programadores?",
     "options": [
-      "Sublimación",
-      "Evaporación",
-      "Condensación",
-      "Fusión"
+      "Caso base",
+      "Código fuente",
+      "Operador aritmético",
+      "Iteración"
     ],
     "correct": 1,
-    "explanation": "La evaporación ocurre en la superficie de un líquido sin necesidad de alcanzar su punto de ebullición."
+    "km": 1,
+    "explanation": "Respuesta correcta: Código fuente."
   },
   {
     "id": 225,
-    "category": "ciencia",
-    "km": 3,
-    "question": "¿Quién inventó la píldora anticonceptiva oral en los laboratorios Syntex de México en 1951?",
+    "category": "fundamentos_programacion",
+    "question": "¿Qué concepto viola las reglas gramaticales del lenguaje?",
     "options": [
-      "Luis Ernesto Miramontes",
-      "Mario Molina",
-      "González Camarena",
-      "Ruy Pérez Tamayo"
+      "Recursión",
+      "Error sintáctico",
+      "Error de ejecución",
+      "Caso base"
     ],
-    "correct": 0,
-    "explanation": "El químico nayarita Luis E. Miramontes sintetizó la noretisterona, base del primer anticonceptivo oral."
+    "correct": 1,
+    "km": 1,
+    "explanation": "Respuesta correcta: Error sintáctico."
   },
   {
     "id": 226,
-    "category": "ciencia",
-    "km": 1,
-    "question": "¿Qué escala mide la magnitud sismológica de la energía liberada en un terremoto?",
+    "category": "fundamentos_programacion",
+    "question": "¿Qué concepto produce un resultado incorrecto sin fallar necesariamente?",
     "options": [
-      "Escala de Mohs",
-      "Escala de Richter / Momento",
-      "Escala de Beaufort",
-      "Escala de Scoville"
+      "Error lógico",
+      "Argumento",
+      "Ámbito global",
+      "Residuo"
     ],
-    "correct": 1,
-    "explanation": "Las escalas sismológicas miden la energía sísmica liberada en el foco del movimiento telúrico."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: Error lógico."
   },
   {
     "id": 227,
-    "category": "ciencia",
-    "km": 2,
-    "question": "¿Qué orgánulo celular es conocido como la 'central energética' de la célula eucariota?",
+    "category": "fundamentos_programacion",
+    "question": "¿Qué concepto ocurre mientras se ejecuta el programa?",
     "options": [
-      "Ribosoma",
-      "Mitocondria",
-      "Aparato de Golgi",
-      "Lisosoma"
+      "Condición de salida",
+      "Error de ejecución",
+      "Operador aritmético",
+      "Pseudocódigo"
     ],
     "correct": 1,
-    "explanation": "Las mitocondrias sintetizan ATP mediante la fosforilación oxidativa."
+    "km": 1,
+    "explanation": "Respuesta correcta: Error de ejecución."
   },
   {
     "id": 228,
-    "category": "ciencia",
-    "km": 2,
-    "question": "¿Qué nombre recibe el cambio directo de estado de sólido a gas sin pasar por líquido?",
+    "category": "fundamentos_programacion",
+    "question": "¿Qué concepto permite localizar y corregir errores?",
     "options": [
-      "Fusión",
-      "Sublimación",
-      "Vaporización",
-      "Solidificación"
+      "Depuración",
+      "Bucle",
+      "Error de ejecución",
+      "Ámbito global"
     ],
-    "correct": 1,
-    "explanation": "La sublimación permite que sólidos como el hielo seco (CO₂) pasen directo a gas."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: Depuración."
   },
   {
     "id": 229,
-    "category": "deportes",
-    "km": 2,
-    "question": "¿Quién interpretó a 'Quico' en la serie cómica El Chavo del 8?",
+    "category": "fundamentos_programacion",
+    "question": "¿Qué concepto detiene temporalmente la ejecución al depurar?",
     "options": [
-      "Carlos Villagrán",
-      "Horacio Gómez Bolaños",
-      "Édgar Vivar",
-      "Florinda Meza"
+      "Conversión de tipo",
+      "Argumento",
+      "Depuración",
+      "Punto de interrupción"
     ],
-    "correct": 0,
-    "explanation": "Carlos Villagrán dio vida a Quico con sus inolvidables cachetes inflados."
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Punto de interrupción."
   },
   {
     "id": 230,
-    "category": "deportes",
-    "km": 1,
-    "question": "¿Qué país fue campeón del mundo de fútbol en Brasil 2014 derrotando a Argentina?",
+    "category": "fundamentos_programacion",
+    "question": "¿Qué concepto se identifica porque aporta datos a un programa?",
     "options": [
-      "Alemania",
-      "España",
-      "Holanda",
-      "Francia"
+      "Entrada",
+      "Concatenación",
+      "Módulo",
+      "Retorno"
     ],
     "correct": 0,
-    "explanation": "Alemania se coronó con gol de Mario Götze en el Estadio Maracaná."
+    "km": 1,
+    "explanation": "Respuesta correcta: Entrada."
   },
   {
     "id": 231,
-    "category": "deportes",
-    "km": 2,
-    "question": "¿En qué deporte se entregan las prestigiosas 'Chaquetas Verdes' a sus campeones?",
+    "category": "fundamentos_programacion",
+    "question": "¿Qué concepto presenta resultados producidos por el programa?",
     "options": [
-      "Tenis",
-      "Golf (Torneo Masters de Augusta)",
-      "Hípica",
-      "Billar"
+      "Retorno",
+      "Salida",
+      "Iteración",
+      "Operador lógico"
     ],
     "correct": 1,
-    "explanation": "El Masters de Augusta en Georgia entrega la codiciada Green Jacket."
+    "km": 1,
+    "explanation": "Respuesta correcta: Salida."
   },
   {
     "id": 232,
-    "category": "deportes",
-    "km": 3,
-    "question": "¿Qué clavadista mexicano ganó dos medallas olímpicas y da nombre a una fosa olímpica en la Alberca Olímpica?",
+    "category": "fundamentos_programacion",
+    "question": "¿Qué concepto transforma un valor a otra representación?",
     "options": [
-      "Joaquín Capilla",
-      "Fernando Platas",
-      "Rommel Pacheco",
-      "Jesús Mena"
+      "Prueba de integración",
+      "Condicional",
+      "Conversión de tipo",
+      "Cadena"
     ],
-    "correct": 0,
-    "explanation": "Joaquín Capilla es el máximo medallista olímpico mexicano en clavados (4 medallas)."
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: Conversión de tipo."
   },
   {
     "id": 233,
-    "category": "deportes",
-    "km": 1,
-    "question": "¿Qué actor y comediante mexicano creó el programa dominical 'En Familia con Chabelo' durante 48 años?",
+    "category": "fundamentos_programacion",
+    "question": "¿Qué concepto agrupa componentes relacionados de un programa?",
     "options": [
-      "Xavier López 'Chabelo'",
-      "Mauricio Garcés",
-      "Paco Stanley",
-      "Cepillín"
+      "Bucle for",
+      "Refactorización",
+      "Operador relacional",
+      "Módulo"
     ],
-    "correct": 0,
-    "explanation": "Xavier López interpretó al entrañable 'amigo de todos los niños' desde 1967 hasta 2015."
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Módulo."
   },
   {
     "id": 234,
-    "category": "deportes",
-    "km": 2,
-    "question": "¿Cuántos puntos vale un tiro encestado desde atrás de la línea de perímetro en baloncesto?",
+    "category": "fundamentos_programacion",
+    "question": "¿Qué concepto documenta código sin formar instrucciones ejecutables?",
     "options": [
-      "1 punto",
-      "2 puntos",
-      "3 puntos",
-      "4 puntos"
+      "Comentario",
+      "Parámetro",
+      "Ámbito global",
+      "Algoritmo"
     ],
-    "correct": 2,
-    "explanation": "La línea de 3 puntos recompensa los tiros de larga distancia en el básquetbol."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: Comentario."
   },
   {
     "id": 235,
-    "category": "deportes",
-    "km": 2,
-    "question": "¿Qué directora de cine mexicana dirigió la multipremiada cinta 'Noche de fuego'?",
+    "category": "fundamentos_programacion",
+    "question": "¿Qué concepto combina valores y operadores para producir un valor?",
     "options": [
-      "Tatiana Huezo",
-      "Issa López",
-      "María Novaro",
-      "Almudena Carracedo"
+      "Refactorización",
+      "Expresión",
+      "Variable",
+      "Concatenación"
     ],
-    "correct": 0,
-    "explanation": "Tatiana Huezo fue ovacionada en el Festival de Cannes por su poderosa película."
+    "correct": 1,
+    "km": 1,
+    "explanation": "Respuesta correcta: Expresión."
   },
   {
     "id": 236,
-    "category": "deportes",
-    "km": 1,
-    "question": "¿Qué juego de mesa clásico mexicano de naipes tiene figuras como El Catrín, La Sirena, El Borracho y El Nopal?",
+    "category": "fundamentos_programacion",
+    "question": "¿Qué concepto se identifica porque es el resto de una división entera?",
     "options": [
-      "La Lotería Mexicana",
-      "Maratón",
-      "Dominó",
-      "Serpientes y Escaleras"
+      "Bucle",
+      "Concatenación",
+      "Residuo",
+      "Recursión"
     ],
-    "correct": 0,
-    "explanation": "La Lotería es una tradición entrañable ilustrada por Don Clemente Jacques."
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: Residuo."
   },
   {
     "id": 237,
-    "category": "deportes",
-    "km": 3,
-    "question": "¿Quién fue el legendario portero mexicano apodado 'La Araña Negra' del fútbol mundial?",
+    "category": "fundamentos_programacion",
+    "question": "¿Qué concepto se identifica porque une cadenas en una sola?",
     "options": [
-      "Lev Yashin",
-      "Jorge Campos",
-      "Antonio Carbajal",
-      "Guillermo Ochoa"
+      "Ámbito global",
+      "Bucle",
+      "Concatenación",
+      "Iteración"
     ],
-    "correct": 0,
-    "explanation": "El soviético Lev Yashin es el único portero en ganar el Balón de Oro (1963)."
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: Concatenación."
   },
   {
     "id": 238,
-    "category": "deportes",
-    "km": 2,
-    "question": "¿Qué boxeador mexicano derrotó a Manny Pacquiao en 2012 con un fulminante nocaut en el sexto asalto?",
+    "category": "fundamentos_programacion",
+    "question": "¿Qué concepto identifica una posición dentro del arreglo?",
     "options": [
-      "Juan Manuel Márquez",
-      "Erik Morales",
-      "Marco Antonio Barrera",
-      "Canelo Álvarez"
+      "Constante",
+      "Residuo",
+      "Índice de arreglo",
+      "Depuración"
     ],
-    "correct": 0,
-    "explanation": "'Dinamita' Márquez noqueó a Pacquiao en Las Vegas en una de las victorias más celebradas de México."
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: Índice de arreglo."
   },
   {
     "id": 239,
-    "category": "deportes",
-    "km": 1,
-    "question": "¿Qué compañía de videojuegos creó la franquicia de 'Super Mario Bros' y 'The Legend of Zelda'?",
+    "category": "fundamentos_programacion",
+    "question": "¿Qué concepto se identifica porque es una repetición de un ciclo?",
     "options": [
-      "Sony",
-      "Nintendo",
-      "Sega",
-      "Microsoft"
+      "Retorno",
+      "Iteración",
+      "Ámbito local",
+      "Bucle infinito"
     ],
     "correct": 1,
-    "explanation": "Nintendo, fundada en Kioto en 1889, es el gigante japonés de los videojuegos."
+    "km": 1,
+    "explanation": "Respuesta correcta: Iteración."
   },
   {
     "id": 240,
-    "category": "cultura",
-    "km": 1,
-    "question": "¿Cuál es la moneda oficial de la Unión Europea compartida por más de 20 países?",
+    "category": "fundamentos_programacion",
+    "question": "¿Qué concepto se identifica porque determina cuándo termina un ciclo?",
     "options": [
-      "Libra esterlina",
-      "Euro (€)",
-      "Franco suizo",
-      "Corona"
+      "Residuo",
+      "Comentario",
+      "Operador lógico",
+      "Condición de salida"
     ],
-    "correct": 1,
-    "explanation": "El Euro entró en circulación física el 1 de enero de 2002."
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Condición de salida."
   },
   {
     "id": 241,
-    "category": "cultura",
-    "km": 2,
-    "question": "¿Cómo se llama el tradicional sombrero cilíndrico de fieltro rojo con borla negra propio del Medio Oriente?",
+    "category": "fundamentos_programacion",
+    "question": "¿Qué concepto continúa sin alcanzar su condición de salida?",
     "options": [
-      "Fez (o Tarbush)",
-      "Sombrero Panamá",
-      "Kufiya",
-      "Bicornio"
+      "Algoritmo",
+      "Retorno",
+      "Bucle infinito",
+      "Operador relacional"
     ],
-    "correct": 0,
-    "explanation": "El Fez fue popularizado durante el Imperio Otomano."
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: Bucle infinito."
   },
   {
     "id": 242,
-    "category": "cultura",
-    "km": 1,
-    "question": "¿Cuántas vidas se dice popularmente en la cultura hispana que tienen los gatos?",
+    "category": "fundamentos_programacion",
+    "question": "¿Qué concepto comprueba que los datos cumplan reglas?",
     "options": [
-      "7 vidas",
-      "9 vidas",
-      "5 vidas",
-      "1 vida"
+      "Validación",
+      "Caso base",
+      "Comentario",
+      "Refactorización"
     ],
     "correct": 0,
-    "explanation": "En los países de habla hispana se les atribuyen 7 vidas (en el mundo anglosajón, 9)."
+    "km": 1,
+    "explanation": "Respuesta correcta: Validación."
   },
   {
     "id": 243,
-    "category": "cultura",
-    "km": 2,
-    "question": "¿De qué planta se extrae el jarabe de chocolate natural?",
+    "category": "fundamentos_programacion",
+    "question": "¿Qué concepto verifica una unidad pequeña de código?",
     "options": [
-      "Del árbol de café",
-      "Del árbol de cacao (Theobroma cacao)",
-      "De la vainilla",
-      "Del mezquite"
+      "Prueba unitaria",
+      "Módulo",
+      "Refactorización",
+      "Expresión"
     ],
-    "correct": 1,
-    "explanation": "Theobroma cacao significa literalmente 'alimento de los dioses' en griego."
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: Prueba unitaria."
   },
   {
     "id": 244,
-    "category": "cultura",
-    "km": 3,
-    "question": "¿Qué estado mexicano es el mayor productor de sal marina del mundo en las salinas de Guerrero Negro?",
+    "category": "fundamentos_programacion",
+    "question": "¿Qué concepto verifica la interacción entre componentes?",
     "options": [
-      "Baja California Sur",
-      "Sonora",
-      "Colima",
-      "Yucatán"
+      "Error sintáctico",
+      "Error lógico",
+      "Refactorización",
+      "Prueba de integración"
     ],
-    "correct": 0,
-    "explanation": "Las salinas de Guerrero Negro en BCS son la instalación salinera a cielo abierto más grande del orbe."
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Prueba de integración."
   },
   {
     "id": 245,
-    "category": "cultura",
-    "km": 1,
-    "question": "¿Cuál es el color de las tres franjas de la bandera nacional de México de izquierda a derecha?",
+    "category": "fundamentos_programacion",
+    "question": "¿Qué concepto mejora estructura sin cambiar comportamiento?",
     "options": [
-      "Verde, Blanco y Rojo",
-      "Rojo, Blanco y Verde",
-      "Blanco, Verde y Rojo",
-      "Verde, Amarillo y Rojo"
+      "Refactorización",
+      "Algoritmo",
+      "Operador relacional",
+      "Variable"
     ],
     "correct": 0,
-    "explanation": "Verde (esperanza), Blanco (unidad) y Rojo (la sangre de los héroes de la patria)."
+    "km": 1,
+    "explanation": "Respuesta correcta: Refactorización."
   },
   {
     "id": 246,
-    "category": "cultura",
-    "km": 2,
-    "question": "¿Cómo se completa el refrán: 'Cría cuervos y...'?",
+    "category": "fundamentos_programacion",
+    "question": "¿Qué concepto registra cambios del código a través del tiempo?",
     "options": [
-      "...te sacarán los ojos",
-      "...volarán alto",
-      "...nunca tendrán hambre",
-      "...llenarán el nido"
+      "Iteración",
+      "Pseudocódigo",
+      "Entrada",
+      "Control de versiones"
     ],
-    "correct": 0,
-    "explanation": "Alude a la ingratitud de quienes pagan con malas acciones los favores recibidos."
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Control de versiones."
   },
   {
     "id": 247,
-    "category": "cultura",
-    "km": 1,
-    "question": "¿Cómo se llama el instrumento musical de cuerdas pulsadas con forma de pera y caja cóncava muy popular en el Renacimiento?",
+    "category": "fundamentos_programacion",
+    "question": "¿Qué concepto almacena archivos y su historial de cambios?",
     "options": [
-      "El laúd",
-      "El clavicémbalo",
-      "El arpa",
-      "La gaita"
+      "Operador relacional",
+      "Condicional",
+      "Repositorio",
+      "Depuración"
     ],
-    "correct": 0,
-    "explanation": "El laúd fue el instrumento doméstico preferido durante el Renacimiento y Barroco."
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: Repositorio."
   },
   {
     "id": 248,
-    "category": "cultura",
-    "km": 2,
-    "question": "¿Qué animal marino tiene 3 corazones y sangre de color azul?",
+    "category": "fundamentos_programacion",
+    "question": "¿Qué concepto se identifica porque usa llamadas a la misma función?",
     "options": [
-      "El pulpo",
-      "La ballena",
-      "El tiburón blanco",
-      "La mantarraya"
+      "Prueba de integración",
+      "Recursión",
+      "Código fuente",
+      "Repositorio"
     ],
-    "correct": 0,
-    "explanation": "El pulpo transporta oxígeno mediante hemocianina rica en cobre, lo que tiñe su sangre de azul."
+    "correct": 1,
+    "km": 1,
+    "explanation": "Respuesta correcta: Recursión."
   },
   {
     "id": 249,
-    "category": "cultura",
-    "km": 1,
-    "question": "¿Qué famosa avenida de la Ciudad de México alberga el Ángel de la Independencia y la Diana Cazadora?",
+    "category": "fundamentos_programacion",
+    "question": "¿Qué concepto se identifica porque detiene una ejecución recursiva?",
     "options": [
-      "Paseo de la Reforma",
-      "Avenida Insurgentes",
-      "Eje Central",
-      "Avenida Juárez"
+      "Caso base",
+      "Prueba unitaria",
+      "Entrada",
+      "Código fuente"
     ],
     "correct": 0,
-    "explanation": "Paseo de la Reforma fue trazado en la época de Maximiliano bajo el nombre de Paseo de la Emperatriz."
+    "km": 1,
+    "explanation": "Respuesta correcta: Caso base."
   },
   {
     "id": 250,
-    "category": "cultura",
-    "km": 2,
-    "question": "¿Qué dulce tradicional mexicano se elabora batiendo claras de huevo con almíbar de azúcar en forma de merengue horneado?",
+    "category": "fundamentos_programacion",
+    "question": "¿Qué concepto ocurre cuando un valor excede la capacidad disponible?",
     "options": [
-      "Merengues y Gaznates",
-      "Cocada",
-      "Borrachitos",
-      "Ate"
+      "Desbordamiento",
+      "Cadena",
+      "Salida",
+      "Prueba de integración"
     ],
     "correct": 0,
-    "explanation": "Los merengues tradicionales los venden en duelas los famosos 'merengueros' ambulantes."
+    "km": 1,
+    "explanation": "Respuesta correcta: Desbordamiento."
+  },
+  {
+    "id": 251,
+    "category": "poo",
+    "question": "¿Qué concepto define una plantilla para crear objetos?",
+    "options": [
+      "Visibilidad",
+      "Clase abstracta",
+      "Generalización UML",
+      "Clase"
+    ],
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Clase."
+  },
+  {
+    "id": 252,
+    "category": "poo",
+    "question": "¿Qué concepto es una instancia concreta de una clase?",
+    "options": [
+      "Estado",
+      "Composición UML",
+      "Subclase",
+      "Objeto"
+    ],
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Objeto."
+  },
+  {
+    "id": 253,
+    "category": "poo",
+    "question": "¿Qué concepto representa un dato asociado a un objeto?",
+    "options": [
+      "Sobrecarga",
+      "Atributo",
+      "Visibilidad",
+      "Interfaz funcional"
+    ],
+    "correct": 1,
+    "km": 1,
+    "explanation": "Respuesta correcta: Atributo."
+  },
+  {
+    "id": 254,
+    "category": "poo",
+    "question": "¿Qué concepto define un comportamiento de una clase?",
+    "options": [
+      "Mensaje",
+      "Abstracción",
+      "Método",
+      "Inmutabilidad"
+    ],
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: Método."
+  },
+  {
+    "id": 255,
+    "category": "poo",
+    "question": "¿Qué concepto se identifica porque inicializa un objeto al crearlo?",
+    "options": [
+      "Constructor",
+      "Método público",
+      "Clase",
+      "Getter"
+    ],
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: Constructor."
+  },
+  {
+    "id": 256,
+    "category": "poo",
+    "question": "¿Qué concepto controla el acceso al estado de un objeto?",
+    "options": [
+      "Encapsulación",
+      "Objeto nulo",
+      "Método público",
+      "Agregación UML"
+    ],
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: Encapsulación."
+  },
+  {
+    "id": 257,
+    "category": "poo",
+    "question": "¿Qué concepto se identifica porque permite derivar una clase de otra?",
+    "options": [
+      "Asociación",
+      "Delegación",
+      "Herencia",
+      "Agregación UML"
+    ],
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: Herencia."
+  },
+  {
+    "id": 258,
+    "category": "poo",
+    "question": "¿Qué concepto permite tratar distintas clases mediante una interfaz común?",
+    "options": [
+      "Patrón Factory",
+      "Subclase",
+      "Método estático",
+      "Polimorfismo"
+    ],
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Polimorfismo."
+  },
+  {
+    "id": 259,
+    "category": "poo",
+    "question": "¿Qué concepto expone lo esencial y oculta detalles internos?",
+    "options": [
+      "Cohesión",
+      "Acoplamiento",
+      "Abstracción",
+      "Dependencia"
+    ],
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: Abstracción."
+  },
+  {
+    "id": 260,
+    "category": "poo",
+    "question": "¿Qué concepto se identifica porque define un contrato de operaciones?",
+    "options": [
+      "Interfaz",
+      "Constructor",
+      "Visibilidad",
+      "Delegación"
+    ],
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: Interfaz."
+  },
+  {
+    "id": 261,
+    "category": "poo",
+    "question": "¿Qué concepto define una base que no se instancia directamente?",
+    "options": [
+      "Sobrecarga",
+      "Generalización UML",
+      "Encapsulación",
+      "Clase abstracta"
+    ],
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Clase abstracta."
+  },
+  {
+    "id": 262,
+    "category": "poo",
+    "question": "¿Qué concepto es un objeto creado a partir de una clase?",
+    "options": [
+      "Atributo estático",
+      "Generalización UML",
+      "Patrón Observer",
+      "Instancia"
+    ],
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Instancia."
+  },
+  {
+    "id": 263,
+    "category": "poo",
+    "question": "¿Qué concepto es el conjunto de valores de un objeto?",
+    "options": [
+      "Subclase",
+      "Estado",
+      "Método protegido",
+      "Visibilidad"
+    ],
+    "correct": 1,
+    "km": 1,
+    "explanation": "Respuesta correcta: Estado."
+  },
+  {
+    "id": 264,
+    "category": "poo",
+    "question": "¿Qué concepto distingue un objeto de otros objetos?",
+    "options": [
+      "Atributo estático",
+      "Identidad",
+      "Abstracción",
+      "Subclase"
+    ],
+    "correct": 1,
+    "km": 1,
+    "explanation": "Respuesta correcta: Identidad."
+  },
+  {
+    "id": 265,
+    "category": "poo",
+    "question": "¿Qué concepto solicita a un objeto que ejecute una operación?",
+    "options": [
+      "Mensaje",
+      "Método público",
+      "Agregación UML",
+      "Subclase"
+    ],
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: Mensaje."
+  },
+  {
+    "id": 266,
+    "category": "poo",
+    "question": "¿Qué concepto restringe acceso según las reglas de la clase?",
+    "options": [
+      "this",
+      "Mensaje",
+      "Método",
+      "Método privado"
+    ],
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Método privado."
+  },
+  {
+    "id": 267,
+    "category": "poo",
+    "question": "¿Qué concepto permite acceso desde otros componentes autorizados?",
+    "options": [
+      "Clase abstracta",
+      "Sobrescritura",
+      "Método público",
+      "Polimorfismo"
+    ],
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: Método público."
+  },
+  {
+    "id": 268,
+    "category": "poo",
+    "question": "¿Qué concepto restringe acceso según herencia y lenguaje?",
+    "options": [
+      "Método estático",
+      "Instancia",
+      "Clase abstracta",
+      "Método protegido"
+    ],
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Método protegido."
+  },
+  {
+    "id": 269,
+    "category": "poo",
+    "question": "¿Qué concepto define métodos con nombre común y parámetros distintos?",
+    "options": [
+      "Sobrecarga",
+      "Herencia",
+      "Identidad",
+      "Método privado"
+    ],
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: Sobrecarga."
+  },
+  {
+    "id": 270,
+    "category": "poo",
+    "question": "¿Qué concepto redefine en una subclase un método heredado?",
+    "options": [
+      "Herencia múltiple",
+      "Patrón Strategy",
+      "Objeto",
+      "Sobrescritura"
+    ],
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Sobrescritura."
+  },
+  {
+    "id": 271,
+    "category": "poo",
+    "question": "¿Qué concepto se identifica porque es la clase de la que otra hereda?",
+    "options": [
+      "Herencia",
+      "Método público",
+      "Patrón Factory",
+      "Superclase"
+    ],
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Superclase."
+  },
+  {
+    "id": 272,
+    "category": "poo",
+    "question": "¿Qué concepto se identifica porque es una clase derivada de otra?",
+    "options": [
+      "Acoplamiento",
+      "Subclase",
+      "Mensaje",
+      "Método protegido"
+    ],
+    "correct": 1,
+    "km": 1,
+    "explanation": "Respuesta correcta: Subclase."
+  },
+  {
+    "id": 273,
+    "category": "poo",
+    "question": "¿Qué concepto forma un objeto con componentes de ciclo de vida ligado?",
+    "options": [
+      "Sobrecarga",
+      "Instancia",
+      "Composición",
+      "Diagrama de clases"
+    ],
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: Composición."
+  },
+  {
+    "id": 274,
+    "category": "poo",
+    "question": "¿Qué concepto relaciona objetos con ciclos de vida independientes?",
+    "options": [
+      "this",
+      "Agregación",
+      "Asociación",
+      "Visibilidad"
+    ],
+    "correct": 1,
+    "km": 1,
+    "explanation": "Respuesta correcta: Agregación."
+  },
+  {
+    "id": 275,
+    "category": "poo",
+    "question": "¿Qué concepto representa una relación entre objetos?",
+    "options": [
+      "Sobrecarga",
+      "Acoplamiento",
+      "Atributo",
+      "Asociación"
+    ],
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Asociación."
+  },
+  {
+    "id": 276,
+    "category": "poo",
+    "question": "¿Qué concepto indica que un componente utiliza otro?",
+    "options": [
+      "Subclase",
+      "Composición",
+      "Método privado",
+      "Dependencia"
+    ],
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Dependencia."
+  },
+  {
+    "id": 277,
+    "category": "poo",
+    "question": "¿Qué concepto refiere al objeto actual en muchos lenguajes?",
+    "options": [
+      "Sobrecarga",
+      "Setter",
+      "Instancia",
+      "this"
+    ],
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: this."
+  },
+  {
+    "id": 278,
+    "category": "poo",
+    "question": "¿Qué concepto permite acceder a miembros de la clase base?",
+    "options": [
+      "Abstracción",
+      "super",
+      "Mensaje",
+      "Sobrecarga"
+    ],
+    "correct": 1,
+    "km": 1,
+    "explanation": "Respuesta correcta: super."
+  },
+  {
+    "id": 279,
+    "category": "poo",
+    "question": "¿Qué concepto proporciona acceso controlado a un atributo?",
+    "options": [
+      "Getter",
+      "Instancia",
+      "Agregación UML",
+      "this"
+    ],
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: Getter."
+  },
+  {
+    "id": 280,
+    "category": "poo",
+    "question": "¿Qué concepto permite modificar un atributo bajo reglas?",
+    "options": [
+      "Setter",
+      "Asociación",
+      "Dependencia",
+      "Sobrecarga"
+    ],
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: Setter."
+  },
+  {
+    "id": 281,
+    "category": "poo",
+    "question": "¿Qué concepto pertenece a la clase y no a una instancia?",
+    "options": [
+      "Superclase",
+      "Método estático",
+      "Identidad",
+      "Enlace dinámico"
+    ],
+    "correct": 1,
+    "km": 1,
+    "explanation": "Respuesta correcta: Método estático."
+  },
+  {
+    "id": 282,
+    "category": "poo",
+    "question": "¿Qué concepto es compartido por las instancias de una clase?",
+    "options": [
+      "Atributo estático",
+      "Encapsulación",
+      "Diagrama de clases",
+      "Generalización UML"
+    ],
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: Atributo estático."
+  },
+  {
+    "id": 283,
+    "category": "poo",
+    "question": "¿Qué concepto determina desde dónde se accede a un miembro?",
+    "options": [
+      "Objeto nulo",
+      "Visibilidad",
+      "Interfaz funcional",
+      "Composición"
+    ],
+    "correct": 1,
+    "km": 1,
+    "explanation": "Respuesta correcta: Visibilidad."
+  },
+  {
+    "id": 284,
+    "category": "poo",
+    "question": "¿Qué concepto mide la dependencia entre componentes?",
+    "options": [
+      "Generalización UML",
+      "Acoplamiento",
+      "Principio SOLID",
+      "Clase abstracta"
+    ],
+    "correct": 1,
+    "km": 1,
+    "explanation": "Respuesta correcta: Acoplamiento."
+  },
+  {
+    "id": 285,
+    "category": "poo",
+    "question": "¿Qué concepto refleja qué tan relacionadas están las responsabilidades?",
+    "options": [
+      "Acoplamiento",
+      "Patrón Factory",
+      "Cohesión",
+      "Diagrama de clases"
+    ],
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: Cohesión."
+  },
+  {
+    "id": 286,
+    "category": "poo",
+    "question": "¿Qué concepto se identifica porque encarga una tarea a otro objeto?",
+    "options": [
+      "Objeto nulo",
+      "Método protegido",
+      "Visibilidad",
+      "Delegación"
+    ],
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Delegación."
+  },
+  {
+    "id": 287,
+    "category": "poo",
+    "question": "¿Qué concepto impide cambiar el estado tras la creación?",
+    "options": [
+      "this",
+      "Inmutabilidad",
+      "Instancia",
+      "Composición UML"
+    ],
+    "correct": 1,
+    "km": 1,
+    "explanation": "Respuesta correcta: Inmutabilidad."
+  },
+  {
+    "id": 288,
+    "category": "poo",
+    "question": "¿Qué concepto impide la herencia en lenguajes que la soportan?",
+    "options": [
+      "Clase final",
+      "Método protegido",
+      "Patrón Factory",
+      "Patrón Strategy"
+    ],
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: Clase final."
+  },
+  {
+    "id": 289,
+    "category": "poo",
+    "question": "¿Qué concepto declara un único método abstracto en Java?",
+    "options": [
+      "Interfaz funcional",
+      "Setter",
+      "Estado",
+      "Patrón Factory"
+    ],
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: Interfaz funcional."
+  },
+  {
+    "id": 290,
+    "category": "poo",
+    "question": "¿Qué concepto selecciona implementación durante la ejecución?",
+    "options": [
+      "Cohesión",
+      "Superclase",
+      "Polimorfismo",
+      "Enlace dinámico"
+    ],
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Enlace dinámico."
+  },
+  {
+    "id": 291,
+    "category": "poo",
+    "question": "¿Qué concepto deriva una clase de más de una clase base?",
+    "options": [
+      "Objeto nulo",
+      "Herencia múltiple",
+      "Cohesión",
+      "Clase"
+    ],
+    "correct": 1,
+    "km": 1,
+    "explanation": "Respuesta correcta: Herencia múltiple."
+  },
+  {
+    "id": 292,
+    "category": "poo",
+    "question": "¿Qué concepto representa clases y relaciones en UML?",
+    "options": [
+      "Enlace dinámico",
+      "Diagrama de clases",
+      "Atributo",
+      "Asociación"
+    ],
+    "correct": 1,
+    "km": 1,
+    "explanation": "Respuesta correcta: Diagrama de clases."
+  },
+  {
+    "id": 293,
+    "category": "poo",
+    "question": "¿Qué concepto se identifica porque se representa con un rombo sólido?",
+    "options": [
+      "Generalización UML",
+      "super",
+      "Composición UML",
+      "Herencia"
+    ],
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: Composición UML."
+  },
+  {
+    "id": 294,
+    "category": "poo",
+    "question": "¿Qué concepto se identifica porque se representa con un rombo vacío?",
+    "options": [
+      "Identidad",
+      "Agregación UML",
+      "this",
+      "Diagrama de clases"
+    ],
+    "correct": 1,
+    "km": 1,
+    "explanation": "Respuesta correcta: Agregación UML."
+  },
+  {
+    "id": 295,
+    "category": "poo",
+    "question": "¿Qué concepto se identifica porque representa la relación de herencia?",
+    "options": [
+      "Objeto",
+      "Inmutabilidad",
+      "Método público",
+      "Generalización UML"
+    ],
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Generalización UML."
+  },
+  {
+    "id": 296,
+    "category": "poo",
+    "question": "¿Qué concepto usa un objeto especial para evitar ausencia explícita?",
+    "options": [
+      "Agregación",
+      "Atributo",
+      "Sobrescritura",
+      "Objeto nulo"
+    ],
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Objeto nulo."
+  },
+  {
+    "id": 297,
+    "category": "poo",
+    "question": "¿Qué concepto se identifica porque encapsula la creación de objetos?",
+    "options": [
+      "Principio SOLID",
+      "Getter",
+      "Patrón Factory",
+      "Generalización UML"
+    ],
+    "correct": 2,
+    "km": 1,
+    "explanation": "Respuesta correcta: Patrón Factory."
+  },
+  {
+    "id": 298,
+    "category": "poo",
+    "question": "¿Qué concepto notifica a dependientes cuando cambia un estado?",
+    "options": [
+      "Sobrecarga",
+      "Patrón Observer",
+      "Constructor",
+      "Asociación"
+    ],
+    "correct": 1,
+    "km": 1,
+    "explanation": "Respuesta correcta: Patrón Observer."
+  },
+  {
+    "id": 299,
+    "category": "poo",
+    "question": "¿Qué concepto intercambia algoritmos mediante una interfaz?",
+    "options": [
+      "Generalización UML",
+      "Atributo",
+      "Visibilidad",
+      "Patrón Strategy"
+    ],
+    "correct": 3,
+    "km": 1,
+    "explanation": "Respuesta correcta: Patrón Strategy."
+  },
+  {
+    "id": 300,
+    "category": "poo",
+    "question": "¿Qué concepto agrupa principios de diseño orientado a objetos?",
+    "options": [
+      "Principio SOLID",
+      "Composición",
+      "Visibilidad",
+      "Atributo estático"
+    ],
+    "correct": 0,
+    "km": 1,
+    "explanation": "Respuesta correcta: Principio SOLID."
   }
 ]

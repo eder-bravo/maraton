@@ -817,7 +817,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const catColor = q.category?.color || '#dd4f19';
     qCatDot.style.backgroundColor = catColor;
-    qCatName.textContent = q.category?.name || 'Cultura General';
+    qCatName.textContent = q.category?.name || 'Ciberseguridad';
     const stake = 1;
     qStakePill.textContent = 'Por 1\u00A0km';
     qText.textContent = q.prompt || q.question;
@@ -1092,7 +1092,7 @@ document.addEventListener('DOMContentLoaded', () => {
     triviaCardSurface.style.display = 'none';
     svgDieWrapper.classList.add('rolling');
 
-    const catName = data.categoryName || roll.categoryName || (roll.category && roll.category.name) || 'Cultura General';
+    const catName = data.categoryName || roll.categoryName || (roll.category && roll.category.name) || 'Ciberseguridad';
     const catColor = data.categoryColor || roll.categoryColor || (roll.category && roll.category.color) || '#dd4f19';
     const stakeKm = 1;
 
@@ -1134,7 +1134,7 @@ document.addEventListener('DOMContentLoaded', () => {
       : [];
     initSimulStatusBar(teams);
 
-    const catName = q.categoryName || (q.category && q.category.name) || 'Cultura General';
+    const catName = q.categoryName || (q.category && q.category.name) || 'Ciberseguridad';
     const catColor = q.categoryColor || (q.category && q.category.color) || '#dd4f19';
     const stakeKm = 1;
 
