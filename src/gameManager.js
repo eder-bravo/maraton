@@ -38,7 +38,7 @@ class MaratonGame {
   constructor(roomCode, options = {}, questionBank = []) {
     this.roomCode = (roomCode || 'MARA').toUpperCase();
     this.targetKm = options.targetKm || 42;
-    this.timePerQuestion = options.timePerQuestion || 10; // 10 segundos simultáneos para todos
+    this.timePerQuestion = options.timePerQuestion || 15; // 15 segundos simultáneos para todos
     this.difficulty = options.difficulty || 'normal';
     this.questionBank = Array.isArray(questionBank) && questionBank.length > 0
       ? [...questionBank]
@@ -638,7 +638,7 @@ class MaratonGame {
       const voteEntry = (this.voteOrder || []).find(v => v.teamId === team.id);
       const timeSpentMs = (voteEntry && typeof voteEntry.responseTimeMs === 'number')
         ? voteEntry.responseTimeMs
-        : (this.timePerQuestion || 10) * 1000; // Penalización por no responder antes de los 10 segundos
+        : (this.timePerQuestion || 15) * 1000; // Penalización por no responder antes de los 15 segundos
 
       team.totalTimeMs += timeSpentMs;
       team.totalQuestionsAnswered++;

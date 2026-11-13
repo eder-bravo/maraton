@@ -102,7 +102,7 @@ app.post('/api/rooms', (req, res) => {
   const { roomCode, targetKm, timePerQuestion, difficulty, teams } = req.body || {};
   const game = roomManager.createRoom(roomCode, {
     targetKm: targetKm ? parseInt(targetKm, 10) : 42,
-    timePerQuestion: timePerQuestion ? parseInt(timePerQuestion, 10) : 30,
+    timePerQuestion: timePerQuestion ? parseInt(timePerQuestion, 10) : 15,
     difficulty: difficulty || 'normal',
     teams
   });
@@ -275,10 +275,10 @@ io.on('connection', socket => {
     const g = roomManager.getRoom(code);
     if (!g || g.phase !== 'question') return;
 
-    // Protección anti-cierre prematuro: si no todos han respondido y lleva menos de 8.5s abierta, ignorar timeout
+    // Protección anti-cierre prematuro: si no todos han respondido y lleva menos de 13.5s abierta, ignorar timeout
     const timeOpen = Date.now() - (g.questionOpenedAt || 0);
     const allAnswered = g.haveAllConnectedTeamsAnswered();
-    if (!allAnswered && !force && timeOpen < 8500) {
+    if (!allAnswered && !force && timeOpen < 13500) {
       console.warn(`[Maratón] Intento de cierre prematuro ignorado (${timeOpen}ms abierta)`);
       return;
     }
@@ -355,7 +355,7 @@ io.on('connection', socket => {
       const qPayload = {
         ...q,
         question: q,
-        timeLimit: 10,
+        timeLimit: 15,
         kmStake: 1,
         stakeKm: 1
       };
@@ -363,14 +363,14 @@ io.on('connection', socket => {
       io.to(`room_${code}`).emit('question:show', qPayload);
       broadcastState(code, game);
 
-      // Temporizador de 10.5 segundos para la resolución simultánea ligado al token de la pregunta
+      // Temporizador de 15.5 segundos para la resolución simultánea ligado al token de la pregunta
       const expectedToken = game.questionToken;
       const qTimer = setTimeout(() => {
         const currentGame = roomManager.getRoom(code);
         if (currentGame && currentGame.questionToken === expectedToken) {
           triggerSimultaneousResolution(code, { force: true });
         }
-      }, 10500);
+      }, 15500);
       setRoomTimer(code, 'questionTimer', qTimer);
     }, 3200);
 
@@ -392,7 +392,7 @@ io.on('connection', socket => {
     const qPayload = {
       ...q,
       question: q,
-      timeLimit: 10,
+      timeLimit: 15,
       kmStake: 1,
       stakeKm: 1
     };
@@ -406,14 +406,14 @@ io.on('connection', socket => {
       if (currentGame && currentGame.questionToken === expectedToken) {
         triggerSimultaneousResolution(code, { force: true });
       }
-    }, 10500);
+    }, 15500);
     setRoomTimer(code, 'questionTimer', qTimer);
   }
 
   socket.on('host:next_question', handleNextQuestion);
   socket.on('game:reveal-question', handleNextQuestion);
 
-  // Respuesta de un equipo (simultánea durante los 10 segundos)
+  // Respuesta de un equipo (simultánea durante los 15 segundos)
   function handleTeamAnswer({ optionIndex } = {}, callback) {
     if (!currentRoomCode) return;
     const game = roomManager.getRoom(currentRoomCode);

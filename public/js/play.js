@@ -1,7 +1,7 @@
 /**
  * play.js - Mando Móvil Oficial de Maratón Clásico (Modo Simultáneo con Avatares y Colores)
  * - Los equipos personalizan su ficha con su Nombre, Avatar vectorial y Color.
- * - Todos los equipos juegan y responden simultáneamente durante 10 segundos.
+ * - Todos los equipos juegan y responden simultáneamente durante 15 segundos.
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -283,8 +283,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Temporizador de 10 segundos en el celular
-  function startQuestionTimer(seconds = 10) {
+  // Temporizador de 15 segundos en el celular
+  function startQuestionTimer(seconds = 15) {
     if (timerInterval) clearInterval(timerInterval);
     let remaining = seconds;
 
@@ -418,7 +418,7 @@ document.addEventListener('DOMContentLoaded', () => {
       waitPhaseTitle.textContent = 'Esperando al anfitrión';
     }
     if (waitPhaseDesc) {
-      waitPhaseDesc.textContent = 'El anfitrión hará girar el dado en el tablero para comenzar la ronda de 10 segundos.';
+      waitPhaseDesc.textContent = 'El anfitrión hará girar el dado en el tablero para comenzar la ronda de 15 segundos.';
     }
   }
 
@@ -450,7 +450,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    startQuestionTimer(q.timeLimit || 10);
+    startQuestionTimer(q.timeLimit || 15);
   }
 
   function renderResolutionOnPhone(res) {

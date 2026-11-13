@@ -153,7 +153,7 @@ test('RoomManager genera y recupera salas', () => {
 });
 
 test('Ronda simultánea con avatares, colores personalizados y distribución de respuestas', () => {
-  const game = new MaratonGame('PARTY', { targetKm: 42, timePerQuestion: 10 }, sampleQuestions);
+  const game = new MaratonGame('PARTY', { targetKm: 42, timePerQuestion: 15 }, sampleQuestions);
   
   // Registrar 3 equipos con avatar y color libre
   const t1 = game.connectTeam({ socketId: 's_halcon', teamId: null, customName: 'Halcones', avatar: 'rayo', color: '#d93829' });
@@ -166,7 +166,7 @@ test('Ronda simultánea con avatares, colores personalizados y distribución de 
   assert.strictEqual(t3.team.avatar, 'fuego');
 
   game.startGame();
-  assert.strictEqual(game.timePerQuestion, 10);
+  assert.strictEqual(game.timePerQuestion, 15);
 
   // Nueva pregunta simultánea: correcta opción 0 (Bravo, 2 km)
   game.nextQuestion('geografia');
@@ -206,7 +206,7 @@ test('Ronda simultánea con avatares, colores personalizados y distribución de 
 });
 
 test('Desempate por tiempo acumulado de respuesta en caso de empate de kilómetros', () => {
-  const game = new MaratonGame('TIE', { targetKm: 2, timePerQuestion: 10 }, sampleQuestions);
+  const game = new MaratonGame('TIE', { targetKm: 2, timePerQuestion: 15 }, sampleQuestions);
   game.connectTeam({ socketId: 's_rapido', customName: 'Guepardos' });
   game.connectTeam({ socketId: 's_lento', customName: 'Tortugas' });
   game.startGame();

@@ -1,6 +1,6 @@
 /**
  * host.js - Controlador de la Pantalla Principal del Tablero (Maratón Clásico)
- * - Modo simultáneo: Todos los equipos compiten en la pista respondiendo en 10 segundos.
+ * - Modo simultáneo: Todos los equipos compiten en la pista respondiendo en 15 segundos.
  * - Soporte de Avatares vectoriales y Colores personalizados por equipo.
  * - Botón "¡Hacer girar el dado!" con efectos de sonido, locutora coqueta y ducking musical.
  * - Control de volumen de música en barra superior con bucle suave.
@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let gameState = null;
   let timerInterval = null;
-  let remainingSeconds = 10;
+  let remainingSeconds = 15;
   let masterAudioEnabled = true;
 
   const AVATAR_KEYS = [
@@ -835,7 +835,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (remainingSeconds <= 3 && remainingSeconds > 0) {
         triviaTimerFill.style.backgroundColor = '#b91c1c';
         window.maratonAudio.playTick(true);
-      } else if (remainingSeconds <= 6) {
+      } else if (remainingSeconds <= 8) {
         triviaTimerFill.style.backgroundColor = '#d97706';
       }
 
@@ -1027,7 +1027,7 @@ document.addEventListener('DOMContentLoaded', () => {
       stakeKm: 1
     });
 
-    startQuestionCountdown(q.timeLimit || q.timeLimitSec || 10);
+    startQuestionCountdown(q.timeLimit || q.timeLimitSec || 15);
     // El chime de revelación de pregunta suena primero y la voz entra tras 380 ms
     window.maratonAudio.speakLocutora('question', null, 380);
   });
