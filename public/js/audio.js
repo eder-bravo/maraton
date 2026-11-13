@@ -267,7 +267,7 @@ class MaratonAudio {
     const startPlayback = () => {
       const voiceClips = {
         'roll': ['/audio/locutora/v3-roll-1.mp3?v=20261111b', '/audio/locutora/v3-roll-2.mp3?v=20261111b', '/audio/locutora/v3-roll-3.mp3?v=20261111b', '/audio/locutora/v3-roll-4.mp3?v=20261111b'],
-        'question': ['/audio/locutora/v3-question-1.mp3?v=20261111b', '/audio/locutora/v3-question-2.mp3?v=20261111b'],
+        'question': ['/audio/locutora/v3-question-1.mp3?v=20261113b', '/audio/locutora/v3-question-2.mp3?v=20261113b'],
         'correct': ['/audio/locutora/v3-correct-1.mp3?v=20261111b', '/audio/locutora/v3-correct-2.mp3?v=20261111b'],
         'wrong': ['/audio/locutora/v3-wrong-1.mp3?v=20261111b', '/audio/locutora/v3-wrong-2.mp3?v=20261111b'],
         'win-team': ['/audio/locutora/v3-win-team.mp3?v=20261111b']
