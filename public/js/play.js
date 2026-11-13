@@ -78,6 +78,8 @@ document.addEventListener('DOMContentLoaded', () => {
   let gameState = null;
   let selectedOptionIndex = null;
   let timerInterval = null;
+  let questionDeadlineMs = 0;
+  let questionTotalMs = 15000;
   let activeQuestionKey = null;
   let isQuestionActive = false;
 
@@ -283,34 +285,70 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Temporizador de 15 segundos en el celular
-  function startQuestionTimer(seconds = 15) {
-    if (timerInterval) clearInterval(timerInterval);
-    let remaining = seconds;
+  // Temporizador sincronizado contra deadline local derivado del tiempo restante del servidor
+  function renderPhoneTimerTick() {
+    if (!questionDeadlineMs) return;
+    const remainingMs = Math.max(0, questionDeadlineMs - Date.now());
+    const remainingSec = Math.ceil(remainingMs / 1000);
+    const ratio = questionTotalMs > 0 ? Math.max(0, Math.min(1, remainingMs / questionTotalMs)) : 0;
 
-    if (phoneTimerCount) phoneTimerCount.textContent = `${remaining} s`;
+    if (phoneTimerCount) {
+      phoneTimerCount.textContent = `${remainingSec} s`;
+    }
     if (phoneTimerBar) {
       phoneTimerBar.style.transition = 'none';
-      phoneTimerBar.style.transform = 'scaleX(1)';
-      setTimeout(() => {
-        phoneTimerBar.style.transition = `transform ${seconds}s linear`;
-        phoneTimerBar.style.transform = 'scaleX(0)';
-      }, 50);
+      phoneTimerBar.style.transform = `scaleX(${ratio})`;
     }
 
-    timerInterval = setInterval(() => {
-      remaining--;
-      if (remaining >= 0 && phoneTimerCount) {
-        phoneTimerCount.textContent = `${remaining} s`;
-      }
-      if (remaining <= 0) {
+    if (remainingMs <= 0) {
+      if (timerInterval) {
         clearInterval(timerInterval);
         timerInterval = null;
       }
-    }, 1000);
+    }
+  }
+
+  function syncQuestionTimerFromPayload(qOrSeconds) {
+    let totalMs = 15000;
+    let remainingMs = 15000;
+
+    if (typeof qOrSeconds === 'number') {
+      totalMs = Math.max(1000, qOrSeconds * 1000);
+      remainingMs = totalMs;
+    } else if (qOrSeconds && typeof qOrSeconds === 'object') {
+      const limitSec = Number(qOrSeconds.timeLimit || qOrSeconds.timeLimitSec || 15);
+      totalMs = Number(qOrSeconds.questionDurationMs) > 0
+        ? Number(qOrSeconds.questionDurationMs)
+        : Math.max(1000, limitSec * 1000);
+
+      if (typeof qOrSeconds.remainingMs === 'number' && Number.isFinite(qOrSeconds.remainingMs)) {
+        remainingMs = Math.max(0, Math.min(totalMs, qOrSeconds.remainingMs));
+      } else {
+        remainingMs = totalMs;
+      }
+    }
+
+    questionTotalMs = totalMs;
+    questionDeadlineMs = Date.now() + remainingMs;
+
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+
+    renderPhoneTimerTick();
+
+    if (remainingMs > 0) {
+      timerInterval = setInterval(renderPhoneTimerTick, 100);
+    }
+  }
+
+  function startQuestionTimer(seconds = 15) {
+    syncQuestionTimerFromPayload(seconds);
   }
 
   function stopQuestionTimer() {
+    questionDeadlineMs = 0;
     if (timerInterval) {
       clearInterval(timerInterval);
       timerInterval = null;
@@ -368,9 +406,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 3. Estado Question (responder simultáneamente)
     if (state.phase === 'question' && state.currentQuestion) {
-      const qKey = state.currentQuestion.prompt || state.currentQuestion.question || '';
+      const qKey = state.currentQuestion.questionToken || state.currentQuestion.prompt || state.currentQuestion.question || '';
       if (!isQuestionActive || activeQuestionKey !== qKey) {
         showQuestionOnPhone(state.currentQuestion);
+      } else {
+        syncQuestionTimerFromPayload(state.currentQuestion);
       }
       return;
     }
@@ -424,7 +464,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function showQuestionOnPhone(q) {
     isQuestionActive = true;
-    activeQuestionKey = q.prompt || q.question || '';
+    activeQuestionKey = q.questionToken || q.prompt || q.question || '';
     selectedOptionIndex = null;
 
     phoneWaitCard.style.display = 'none';
@@ -450,7 +490,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    startQuestionTimer(q.timeLimit || 15);
+    syncQuestionTimerFromPayload(q);
   }
 
   function renderResolutionOnPhone(res) {
@@ -581,6 +621,21 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
   });
+
+  // Re-sincronizar inmediatamente al volver de segundo plano o desbloquear pantalla
+  function handleVisibilityResync() {
+    if (document.visibilityState === 'hidden') return;
+    if (isQuestionActive && questionDeadlineMs > 0) {
+      renderPhoneTimerTick();
+    }
+    if (socket && socket.connected && myTeam) {
+      socket.emit('room:request_sync', { roomCode });
+    }
+  }
+
+  document.addEventListener('visibilitychange', handleVisibilityResync);
+  window.addEventListener('pageshow', handleVisibilityResync);
+  window.addEventListener('focus', handleVisibilityResync);
 
   socket.on('game:reset_to_lobby', () => {
     myTeam = null;

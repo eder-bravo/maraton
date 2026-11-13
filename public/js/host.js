@@ -16,6 +16,11 @@ document.addEventListener('DOMContentLoaded', () => {
   let gameState = null;
   let timerInterval = null;
   let remainingSeconds = 15;
+  let questionDeadlineMs = 0;
+  let questionTotalMs = 15000;
+  let activeQuestionToken = null;
+  let lastTickSecond = null;
+  let timeoutEmittedForToken = null;
   let masterAudioEnabled = true;
 
   const AVATAR_KEYS = [
@@ -777,6 +782,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (state.phase === 'turn_start') {
       clearInterval(timerInterval);
+      timerInterval = null;
+      questionDeadlineMs = 0;
+      activeQuestionToken = null;
+      lastTickSecond = null;
       diceStageCard.style.display = 'flex';
       if (topicStageCard) topicStageCard.style.display = 'none';
       triviaCardSurface.style.display = 'none';
@@ -790,6 +799,7 @@ document.addEventListener('DOMContentLoaded', () => {
     } else if (state.phase === 'question' && state.currentQuestion) {
       if (topicStageCard) topicStageCard.style.display = 'none';
       populateQuestionCard(state.currentQuestion);
+      syncHostQuestionTimer(state.currentQuestion);
     }
   }
 
@@ -819,35 +829,88 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  function startQuestionCountdown(seconds) {
-    clearInterval(timerInterval);
-    remainingSeconds = seconds;
-    triviaTimerFill.style.width = '100%';
-    triviaTimerFill.style.backgroundColor = '#15803d';
+  function renderHostTimerTick() {
+    if (!questionDeadlineMs) return;
+    const remainingMs = Math.max(0, questionDeadlineMs - Date.now());
+    remainingSeconds = Math.ceil(remainingMs / 1000);
+    const pct = questionTotalMs > 0 ? Math.max(0, Math.min(100, (remainingMs / questionTotalMs) * 100)) : 0;
+
+    triviaTimerFill.style.transition = 'none';
+    triviaTimerFill.style.width = `${pct}%`;
     triviaTimerSeconds.textContent = `${remainingSeconds}\u00A0s`;
 
-    timerInterval = setInterval(() => {
-      remainingSeconds--;
-      const pct = Math.max(0, (remainingSeconds / seconds) * 100);
-      triviaTimerFill.style.width = `${pct}%`;
-      triviaTimerSeconds.textContent = `${Math.max(0, remainingSeconds)}\u00A0s`;
-
-      if (remainingSeconds <= 3 && remainingSeconds > 0) {
-        triviaTimerFill.style.backgroundColor = '#b91c1c';
+    if (remainingSeconds <= 3 && remainingSeconds > 0) {
+      triviaTimerFill.style.backgroundColor = '#b91c1c';
+      if (lastTickSecond !== remainingSeconds) {
+        lastTickSecond = remainingSeconds;
         window.maratonAudio.playTick(true);
-      } else if (remainingSeconds <= 8) {
-        triviaTimerFill.style.backgroundColor = '#d97706';
       }
+    } else if (remainingSeconds <= 8) {
+      triviaTimerFill.style.backgroundColor = '#d97706';
+      lastTickSecond = remainingSeconds;
+    } else {
+      triviaTimerFill.style.backgroundColor = '#15803d';
+      lastTickSecond = remainingSeconds;
+    }
 
-      if (remainingSeconds <= 0) {
-        clearInterval(timerInterval);
+    if (remainingMs <= 0) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      const tokenKey = activeQuestionToken || 'current';
+      if (timeoutEmittedForToken !== tokenKey) {
+        timeoutEmittedForToken = tokenKey;
         socket.emit('host:resolve_timeout', { roomCode });
       }
-    }, 1000);
+    }
+  }
+
+  function syncHostQuestionTimer(qOrSeconds) {
+    let totalMs = 15000;
+    let remainingMs = 15000;
+    let token = null;
+
+    if (typeof qOrSeconds === 'number') {
+      totalMs = Math.max(1000, qOrSeconds * 1000);
+      remainingMs = totalMs;
+    } else if (qOrSeconds && typeof qOrSeconds === 'object') {
+      const limitSec = Number(qOrSeconds.timeLimit || qOrSeconds.timeLimitSec || 15);
+      totalMs = Number(qOrSeconds.questionDurationMs) > 0
+        ? Number(qOrSeconds.questionDurationMs)
+        : Math.max(1000, limitSec * 1000);
+      if (typeof qOrSeconds.remainingMs === 'number' && Number.isFinite(qOrSeconds.remainingMs)) {
+        remainingMs = Math.max(0, Math.min(totalMs, qOrSeconds.remainingMs));
+      } else {
+        remainingMs = totalMs;
+      }
+      token = qOrSeconds.questionToken || qOrSeconds.prompt || qOrSeconds.question || null;
+    }
+
+    if (token && token !== activeQuestionToken) {
+      lastTickSecond = null;
+      timeoutEmittedForToken = null;
+      activeQuestionToken = token;
+    }
+
+    questionTotalMs = totalMs;
+    questionDeadlineMs = Date.now() + remainingMs;
+
+    clearInterval(timerInterval);
+    timerInterval = null;
+    renderHostTimerTick();
+
+    if (remainingMs > 0) {
+      timerInterval = setInterval(renderHostTimerTick, 100);
+    }
+  }
+
+  function startQuestionCountdown(seconds) {
+    syncHostQuestionTimer(seconds);
   }
 
   function renderResolvedQuestionOnCard(res) {
     clearInterval(timerInterval);
+    timerInterval = null;
+    questionDeadlineMs = 0;
     diceStageCard.style.display = 'none';
     triviaCardSurface.style.display = 'flex';
 
@@ -1027,7 +1090,7 @@ document.addEventListener('DOMContentLoaded', () => {
       stakeKm: 1
     });
 
-    startQuestionCountdown(q.timeLimit || q.timeLimitSec || 15);
+    syncHostQuestionTimer(q);
     // El chime de revelación de pregunta suena primero y la voz entra tras 380 ms
     window.maratonAudio.speakLocutora('question', null, 380);
   });
@@ -1045,6 +1108,20 @@ document.addEventListener('DOMContentLoaded', () => {
   socket.on('game:victory', (data) => {
     showVictoryBanner(data.winner, data.customVoiceUrl);
   });
+
+  function handleHostVisibilityResync() {
+    if (document.visibilityState === 'hidden') return;
+    if (questionDeadlineMs > 0 && gameState && gameState.phase === 'question') {
+      renderHostTimerTick();
+    }
+    if (socket && socket.connected) {
+      socket.emit('room:request_sync', { roomCode });
+    }
+  }
+
+  document.addEventListener('visibilitychange', handleHostVisibilityResync);
+  window.addEventListener('pageshow', handleHostVisibilityResync);
+  window.addEventListener('focus', handleHostVisibilityResync);
 
   initSvgBoard();
   initLobbyQR();

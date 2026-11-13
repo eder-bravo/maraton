@@ -172,6 +172,19 @@ io.on('connection', socket => {
     socket.emit('state:sync', state);
   });
 
+  // Solicitud explícita de re-sincronización de estado (ej. al volver de segundo plano en celular)
+  socket.on('room:request_sync', (payload = {}, callback) => {
+    const code = (payload.roomCode || currentRoomCode || 'MARA').toUpperCase();
+    const game = roomManager.getRoom(code);
+    if (!game) return;
+    socket.join(`room_${code}`);
+    const state = game.getPublicState();
+    if (typeof callback === 'function') {
+      callback({ success: true, state });
+    }
+    socket.emit('state:sync', state);
+  });
+
   // Conexión de un Equipo desde su celular (/play.html)
   function handleTeamJoin({ roomCode, playerName, customName, teamId, avatar, color }, callback) {
     const { code, game } = ensureRoom(roomCode);

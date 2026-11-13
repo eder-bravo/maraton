@@ -85,6 +85,8 @@ class MaratonGame {
     this.resolution = null;
     this.winner = null;
     this.questionOpenedAt = 0;
+    this.questionDurationMs = 0;
+    this.questionEndsAt = 0;
     this.questionToken = null;
     this.checkpointsTriggered = new Set();
   }
@@ -380,6 +382,8 @@ class MaratonGame {
     this.resolution = null;
     this.winner = null;
     this.questionOpenedAt = 0;
+    this.questionDurationMs = 0;
+    this.questionEndsAt = 0;
     this.questionToken = null;
     this.phase = 'turn_start';
     this.ensureActiveTeamConnected();
@@ -400,6 +404,8 @@ class MaratonGame {
     this.resolution = null;
     this.winner = null;
     this.questionOpenedAt = 0;
+    this.questionDurationMs = 0;
+    this.questionEndsAt = 0;
     this.questionToken = null;
     this.phase = 'lobby';
     return { success: true, state: this.getPublicState() };
@@ -416,6 +422,8 @@ class MaratonGame {
     this.confirmedAnswer = null;
     this.resolution = null;
     this.questionOpenedAt = 0;
+    this.questionDurationMs = 0;
+    this.questionEndsAt = 0;
     this.questionToken = null;
     this.ensureActiveTeamConnected();
     return { success: true, state: this.getPublicState() };
@@ -488,16 +496,23 @@ class MaratonGame {
     this.resolution = null;
     this.phase = 'question';
     this.questionOpenedAt = Date.now();
-    this.questionToken = `${selected.id}_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
+    this.questionDurationMs = (this.timePerQuestion || 15) * 1000;
+    this.questionEndsAt = this.questionOpenedAt + this.questionDurationMs;
+    this.questionToken = `${selected.id}_${this.questionOpenedAt}_${Math.random().toString(36).substring(2, 7)}`;
 
     return this.getPublicQuestion();
   }
 
   getPublicQuestion() {
     if (!this.currentQuestion) return null;
+    const now = Date.now();
+    const durationMs = this.questionDurationMs || (this.timePerQuestion || 15) * 1000;
+    const remainingMs = this.questionEndsAt ? Math.max(0, this.questionEndsAt - now) : durationMs;
+
     return {
       success: true,
       id: this.currentQuestion.id,
+      questionToken: this.questionToken,
       category: this.currentQuestion.categoryInfo,
       categoryKey: this.currentQuestion.category,
       categoryInfo: this.currentQuestion.categoryInfo,
@@ -515,7 +530,12 @@ class MaratonGame {
       activeTeamToken: this.getActiveTeam().token || '1',
       activeVocero: this.getActiveCaptain(this.getActiveTeam()),
       timeLimit: this.timePerQuestion,
-      timeLimitSec: this.timePerQuestion
+      timeLimitSec: this.timePerQuestion,
+      serverNow: now,
+      questionOpenedAt: this.questionOpenedAt,
+      questionEndsAt: this.questionEndsAt,
+      questionDurationMs: durationMs,
+      remainingMs
     };
   }
 
@@ -817,6 +837,7 @@ class MaratonGame {
 
     return {
       roomCode: this.roomCode,
+      serverNow: Date.now(),
       status: this.phase === 'game_over' ? 'finished' : (this.phase === 'lobby' ? 'lobby' : 'playing'),
       phase: this.phase,
       turnNumber: this.turnNumber,

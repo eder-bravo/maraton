@@ -240,3 +240,26 @@ test('Desempate por tiempo acumulado de respuesta en caso de empate de kilómetr
   assert.strictEqual(state.teams[0].totalTimeMs, 2000);
   assert.strictEqual(state.teams[1].totalTimeMs, 6000);
 });
+
+test('getPublicQuestion expone timestamps y remainingMs decreciente para sincronizacion', () => {
+  const game = new MaratonGame('SYNC', { targetKm: 42, timePerQuestion: 15 }, sampleQuestions);
+  game.connectTeam({ socketId: 's1', customName: 'Equipo A' });
+  game.startGame();
+
+  const q1 = game.nextQuestion();
+  assert.ok(q1.questionToken, 'Debe incluir questionToken');
+  assert.strictEqual(q1.questionDurationMs, 15000);
+  assert.ok(q1.serverNow >= q1.questionOpenedAt);
+  assert.strictEqual(q1.questionEndsAt, q1.questionOpenedAt + 15000);
+  assert.ok(q1.remainingMs <= 15000 && q1.remainingMs > 14000);
+
+  // Simular que pasaron 5 segundos
+  game.questionOpenedAt -= 5000;
+  game.questionEndsAt -= 5000;
+  const q2 = game.getPublicQuestion();
+  assert.ok(q2.remainingMs <= 10000 && q2.remainingMs > 9000);
+
+  const state = game.getPublicState();
+  assert.ok(state.serverNow >= q2.serverNow);
+  assert.ok(state.currentQuestion.remainingMs <= 10000);
+});
